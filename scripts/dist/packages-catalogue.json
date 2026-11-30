@@ -4010,6 +4010,159 @@
       "install": {
         "github": "gh release download --repo sebastienrousseau/jspassgen.github.io"
       }
+    },
+    {
+      "name": "corrallib.github.io",
+      "slug": "corrallib-github-io",
+      "category": "web",
+      "tagline": "Official website and documentation for Corral and corralctl (corrallib.com): CLI tool that clones, audits, and organises every repository you own into a pred...",
+      "repo": "sebastienrousseau/corrallib.github.io",
+      "archived": false,
+      "registries": [
+        {
+          "type": "github-releases",
+          "repo": "sebastienrousseau/corrallib.github.io"
+        }
+      ],
+      "install": {
+        "github": "gh release view --repo sebastienrousseau/corrallib.github.io --web"
+      }
+    },
+    {
+      "name": "godev",
+      "slug": "godev",
+      "category": "cli",
+      "tagline": "Portable, disposable, hardened Go dev container — gopls, delve, staticcheck, gofumpt; your dotfiles + tmux; Docker & Podman",
+      "repo": "sebastienrousseau/godev",
+      "archived": false,
+      "registries": [
+        {
+          "type": "github-releases",
+          "repo": "sebastienrousseau/godev"
+        }
+      ],
+      "install": {
+        "github": "gh release view --repo sebastienrousseau/godev --web"
+      }
+    },
+    {
+      "name": "javadev",
+      "slug": "javadev",
+      "category": "cli",
+      "tagline": "Portable, disposable, hardened Java dev container — OpenJDK 21, Maven, Gradle, JDT LS; your dotfiles + tmux; Docker & Podman",
+      "repo": "sebastienrousseau/javadev",
+      "archived": false,
+      "registries": [
+        {
+          "type": "github-releases",
+          "repo": "sebastienrousseau/javadev"
+        }
+      ],
+      "install": {
+        "github": "gh release view --repo sebastienrousseau/javadev --web"
+      }
+    },
+    {
+      "name": "kotlindev",
+      "slug": "kotlindev",
+      "category": "cli",
+      "tagline": "Portable, disposable Kotlin development container (langdev suite)",
+      "repo": "sebastienrousseau/kotlindev",
+      "archived": false,
+      "registries": [
+        {
+          "type": "github-releases",
+          "repo": "sebastienrousseau/kotlindev"
+        }
+      ],
+      "install": {
+        "github": "gh release view --repo sebastienrousseau/kotlindev --web"
+      }
+    },
+    {
+      "name": "langdev",
+      "slug": "langdev",
+      "category": "cli",
+      "tagline": "Shared hardened core for the langdev suite — portable, disposable, per-language development containers (Docker & Podman)",
+      "repo": "sebastienrousseau/langdev",
+      "archived": false,
+      "registries": [
+        {
+          "type": "github-releases",
+          "repo": "sebastienrousseau/langdev"
+        }
+      ],
+      "install": {
+        "github": "gh release view --repo sebastienrousseau/langdev --web"
+      }
+    },
+    {
+      "name": "petitcarnets",
+      "slug": "petitcarnets",
+      "category": "cli",
+      "tagline": "Terminal user interfaces in the Elm architecture for Rust, with no dependencies.",
+      "repo": "sebastienrousseau/petitcarnets",
+      "archived": false,
+      "registries": [
+        {
+          "type": "github-releases",
+          "repo": "sebastienrousseau/petitcarnets"
+        }
+      ],
+      "install": {
+        "github": "gh release download --repo sebastienrousseau/petitcarnets"
+      }
+    },
+    {
+      "name": "pythondev",
+      "slug": "pythondev",
+      "category": "cli",
+      "tagline": "Portable, disposable, hardened Python dev container — CPython, uv, ruff, mypy, pytest; your dotfiles + tmux; Docker & Podman",
+      "repo": "sebastienrousseau/pythondev",
+      "archived": false,
+      "registries": [
+        {
+          "type": "github-releases",
+          "repo": "sebastienrousseau/pythondev"
+        }
+      ],
+      "install": {
+        "github": "gh release view --repo sebastienrousseau/pythondev --web"
+      }
+    },
+    {
+      "name": "rustlogs.github.io",
+      "slug": "rustlogs-github-io",
+      "category": "ai",
+      "tagline": "Source of rustlogs.com, the website of rlg (RustLogs): near-lock-free structured logging for Rust with a ring buffer, 14 output formats, journald and os_log...",
+      "repo": "sebastienrousseau/rustlogs.github.io",
+      "archived": false,
+      "registries": [
+        {
+          "type": "github-releases",
+          "repo": "sebastienrousseau/rustlogs.github.io"
+        }
+      ],
+      "install": {
+        "github": "gh release view --repo sebastienrousseau/rustlogs.github.io --web"
+      }
+    },
+    {
+      "name": "swiftdev",
+      "slug": "swiftdev",
+      "category": "cli",
+      "tagline": "Portable, disposable, hardened Swift dev container — SourceKit-LSP, swift-format; your dotfiles + tmux; Docker & Podman",
+      "repo": "sebastienrousseau/swiftdev",
+      "archived": false,
+      "registries": [
+        {
+          "type": "github-releases",
+          "repo": "sebastienrousseau/swiftdev"
+        }
+      ],
+      "install": {
+        "github": "gh release view --repo sebastienrousseau/swiftdev --web"
+      }
     }
   ]
 }
