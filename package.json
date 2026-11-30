@@ -35,20 +35,20 @@
     "check:edge": "node scripts/check-edge-headers.mjs"
   },
   "devDependencies": {
-    "@axe-core/playwright": "4.14.0",
+    "@axe-core/playwright": "4.14.1",
     "@eslint/js": "10.0.1",
     "@playwright/test": "1.65.1",
     "@sebastienrousseau/skeletonic-stylus": "3.0.0",
     "@tailwindcss/cli": "4.3.5",
-    "@vitest/coverage-v8": "5.1.1",
+    "@vitest/coverage-v8": "5.1.2",
     "eslint": "10.15.0",
-    "eslint-plugin-sonarjs": "4.2.2",
+    "eslint-plugin-sonarjs": "4.2.3",
     "globals": "17.14.0",
     "happy-dom": "21.0.4",
     "husky": "9.1.7",
     "tailwindcss": "4.3.5",
     "vitest": "5.1.1",
-    "wrangler": "4.166.0"
+    "wrangler": "4.168.0"
   },
   "dependencies": {
     "sharp": "0.35.5"
