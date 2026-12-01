@@ -1,0 +1,62 @@
+name: Bug Report
+description: Report a reproducible defect in CloudCDN or @sebastienrousseau/cloudcdn-mcp
+title: "[Bug]: "
+labels: ["bug", "triage"]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: CloudCDN / MCP Version
+      placeholder: "0.0.10"
+    validations:
+      required: true
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Affected Surface
+      options:
+        - Edge Middleware / Static Delivery
+        - Control / Storage / Assets API
+        - Delivery Transforms / Signed URLs / HLS
+        - AI Search / Concierge / Vision
+        - Dashboard / Passkey Auth
+        - Software Marketplace (/dist/)
+        - MCP Server (@sebastienrousseau/cloudcdn-mcp)
+        - Stratos CLI Installer
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating System / Environment
+      options:
+        - Cloudflare Edge (cloudcdn.pro)
+        - Linux
+        - macOS
+        - Windows
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: What happened and what did you expect instead?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal Reproduction
+      description: |
+        Exact curl command, MCP tool call, or script to reproduce (redact all
+        API keys, session cookies, and private tokens).
+      render: bash
+    validations:
+      required: true
+  - type: textarea
+    id: error_output
+    attributes:
+      label: Response / Error Output
+      description: HTTP status, X-Trace-Id header, JSON error envelope, or stack trace.
+    validations:
+      required: true

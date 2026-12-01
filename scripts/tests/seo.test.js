@@ -83,4 +83,13 @@ describe('public search metadata', () => {
       '[Apache License 2.0](LICENSE-APACHE) or [MIT license](LICENSE-MIT)',
     );
   });
+
+  it('links the copyright author line on every localized homepage and marketplace page', () => {
+    const expected = '© 2026 <a href="https://sebastienrousseau.com/" rel="author">Sebastien Rousseau</a>';
+    for (const language of LANGUAGES) {
+      const html = fs.readFileSync(path.join(CDN, language.code, 'index.html'), 'utf8');
+      expect(html).toContain(expected);
+    }
+    expect(fs.readFileSync(path.join(CDN, 'en/dist/index.html'), 'utf8')).toContain(expected);
+  });
 });

@@ -107,6 +107,7 @@ function runAuto() {
   const autoPath = AUTO_PATHS[Math.floor(Math.random() * AUTO_PATHS.length)];
   const res = http.get(`${BASE}/api/auto?path=${encodeURIComponent(autoPath)}`, {
     headers: { Accept: accept },
+    responseCallback: http.expectedStatuses(PROTECTED_STATUS),
   });
   check(res, {
     'auto expected status': (r) => r.status === PROTECTED_STATUS,
@@ -120,6 +121,7 @@ function runTransform() {
   const w = [128, 256, 512, 800, 1024][Math.floor(Math.random() * 5)];
   const res = http.get(
     `${BASE}/api/transform?url=/cloudcdn/v1/logos/cloudcdn.svg&w=${w}&format=webp`,
+    { responseCallback: http.expectedStatuses(PROTECTED_STATUS) },
   );
   check(res, {
     'transform expected status': (r) => r.status === PROTECTED_STATUS,

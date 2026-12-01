@@ -1,3 +1,5 @@
+<!-- SPDX-License-Identifier: Apache-2.0 OR MIT -->
+
 # CloudCDN architecture
 
 A pragmatic, code-anchored description of how the system is built. Read alongside the repo — every claim below points at a file you can open.
@@ -6,7 +8,7 @@ A pragmatic, code-anchored description of how the system is built. Read alongsid
 
 CloudCDN runs entirely on Cloudflare. There are no other origins, no databases off-platform, no third-party object stores in the request path.
 
-```
+```text
             ┌─────────────────────────────────────────────┐
             │  GitHub (origin of truth — signed commits)  │
             └──────────────────────┬──────────────────────┘
@@ -38,7 +40,7 @@ The Git repo is the only source of truth for both code and assets. The deploy pi
 
 ## Data layout
 
-```
+```text
 /
 ├─ clients/          59 tenant zones, each `clients/<name>/v1/<...>`
 ├─ stocks/           global stock media (images, diagrams, videos)
@@ -97,7 +99,7 @@ Cross-cutting concerns live in `functions/api/_shared.js`:
 
 Two endpoints depend on Workers AI and Vectorize: `/api/search` and `/api/chat`. Both run a layered fallback so users do not see errors when the daily neuron budget is exhausted.
 
-```
+```text
                         ┌──────────────────────────────┐
                         │ Edge response cache (Cache API)
                         │ Day-bucketed key path        │
@@ -165,7 +167,7 @@ The `createTrace(request)` helper emits a W3C-compatible trace ID and span ID pe
 
 ## Security model
 
-A short list of the load-bearing controls — the long form lives in [`SECURITY.md`](SECURITY.md).
+A short list of the load-bearing controls — the long form lives in [`SECURITY.md`](../SECURITY.md).
 
 - Signed commits enforced before deploy. The `verify-signatures` job in `deploy.yml` queries the GitHub API for each commit's verification status and fails the deploy if any commit in the push range is unverified.
 - SLSA provenance attestation on every build.

@@ -10,7 +10,7 @@ The published API exposes a date-based version (`X-API-Version`, currently `2026
 
 ## Reporting a vulnerability
 
-Please report suspected vulnerabilities to **security@cloudcdn.pro**. Encrypt sensitive details using the PGP key published at <https://cloudcdn.pro/.well-known/security.txt>.
+Please report suspected vulnerabilities to **<security@cloudcdn.pro>**. Encrypt sensitive details using the PGP key published at <https://cloudcdn.pro/.well-known/security.txt>.
 
 When reporting, please include:
 

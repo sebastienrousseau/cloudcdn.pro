@@ -1,0 +1,32 @@
+// SPDX-License-Identifier: Apache-2.0 OR MIT
+//
+// Markdown rules for cloudcdn.pro, aligned with the portfolio standard.
+// Enforces heading hierarchy, sibling heading uniqueness, language-tagged
+// code fences, explicit link syntax, and trailing newlines across docs.
+{
+  "globs": [
+    "*.md",
+    "docs/**/*.md",
+    "mcp/README.md"
+  ],
+  "ignores": [
+    "node_modules/**",
+    "mcp/node_modules/**",
+    "cdn/**",
+    "clients/**",
+    "stocks/**",
+    "vendor/**",
+    ".github/ISSUE_TEMPLATE/**",
+    ".github/pull_request_template.md",
+    ".claude/**"
+  ],
+  "config": {
+    "default": true,
+    "MD013": false,
+    "MD024": { "siblings_only": true },
+    "MD033": false,
+    "MD036": false,
+    "MD041": false,
+    "MD060": false
+  }
+}

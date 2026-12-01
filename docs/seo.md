@@ -35,11 +35,11 @@ search performance:
 
 | Group | Search Console query filter |
 | :--- | :--- |
-| Branded | `cloudcdn|cloud cdn|cloudcdn\.pro` |
+| Branded | `cloudcdn\|cloud cdn\|cloudcdn\.pro` |
 | Self-hosted CDN | `self[- ]hosted cdn` |
 | Cloudflare image CDN | `cloudflare image cdn` |
 | Digital asset management | `digital asset management` |
-| MCP server | `mcp server|model context protocol server` |
+| MCP server | `mcp server\|model context protocol server` |
 
 Search Console query regex uses RE2 and is case-insensitive by default. In
 Bing, review each phrase in **Search Performance > Keywords** because the Bing

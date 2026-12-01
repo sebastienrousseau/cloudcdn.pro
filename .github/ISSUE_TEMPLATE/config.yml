@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Interactive OpenAPI Explorer
+    url: https://cloudcdn.pro/api-reference
+    about: Inspect endpoints, request schemas, and live Try-It examples before filing an API issue.
+  - name: Development & Contribution Guide
+    url: https://github.com/sebastienrousseau/cloudcdn.pro/blob/main/DEVELOPMENT.md
+    about: Set up a local environment and run the test and lint gates.
+  - name: Security Vulnerability Disclosure
+    url: https://github.com/sebastienrousseau/cloudcdn.pro/blob/main/SECURITY.md
+    about: Do NOT open public issues for security vulnerabilities; report privately via GitHub Security Advisories.

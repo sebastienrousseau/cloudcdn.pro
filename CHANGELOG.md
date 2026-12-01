@@ -8,36 +8,50 @@ Versioning is calendar-based on the **`apiVersion`** field returned by
 every API envelope (currently `2026-04-01`). This file groups commits
 into the *sprints* used during development.
 
-## [Unreleased]
-
-### Changed
-
-- The k6 edge smoke test runs after each production deploy and daily
-  (`edge-load-smoke.yml`) instead of on pull requests. A PR is not
-  deployed, so the PR-time run measured production, not the change, and
-  failed PRs on unrelated edge blips. Budget failures still fail the
-  workflow.
-
 ## [0.0.10]
 
 ### Security
 
+- Replace `cross-spawn@^7.0.0` with a zero-dependency in-house module
+  (`vendor/cross-spawn`) in both the root and `mcp/` lockfiles, clearing
+  GHSA-ghv9-86vm-4v8m (CWE-78 Windows batch-file command injection) and
+  removing five transitive dependencies.
 - The MCP server (`mcp/`) now requires hono 4.13.16 or later and
   @hono/node-server 2.1.8 or later, so no version affected by
   GHSA-46wx-v44x-9hh2, GHSA-4m76-xfj5-7975, GHSA-3gg2-335m-rxc6,
   GHSA-h7mg-cq63-vhpq, GHSA-4h7h-rv7c-7m2v, GHSA-qv5m-9pm6-hqp3 or
   GHSA-jpvv-r467-5p4w can resolve.
 
+### Added
+
+- Portfolio repository standards alignment: `AGENTS.md`, `DEVELOPMENT.md`,
+  `Makefile`, `.compliance.yml`, `.editorconfig`, `.markdownlint-cli2.jsonc`,
+  `.github/pull_request_template.md`, `.github/ISSUE_TEMPLATE/`,
+  `docs/POLICIES.md`, `docs/COMPARISON.md`, `docs/BENCHMARKS.md`,
+  `scripts/readme-check.sh`, `.github/demo.tape` + `.github/demo.gif`,
+  `docs-lint.yml`, OpenSSF Scorecard workflow (`scorecard.yml`), and the
+  `mcp` test and advisory audit job in `test.yml`.
+- Author copyright link (`rel="author"`) on all 28 localized homepages and
+  the `/dist/` software marketplace footer.
+
 ### Changed
 
+- Rewrite `README.md` to the canonical portfolio template and move
+  `ARCHITECTURE.md` to `docs/ARCHITECTURE.md`.
+- The k6 edge smoke test runs after each production deploy and daily
+  (`edge-load-smoke.yml`) instead of on pull requests, warms the probed
+  asset URLs once before measurement so cold POP fill does not trip the
+  cached `edge_ttfb` budget, and marks expected unauthenticated `401` API
+  probes in `load.k6.js`.
+- `cron-refresh-dist.yml` resolves the next release branch from the latest
+  `v0.*` git tag rather than an unreleased `package.json` version and
+  follows the canonical PR description template.
 - The marketplace catalogue lists newly published repositories and
   their latest npm, crates.io, PyPI and GitHub release versions.
-- Dependencies: @playwright/test 1.65.0, tailwindcss 4.3.4, vitest and
-  @vitest/coverage-v8 5.1.0, wrangler 4.158.0; CI actions
-  (create-pull-request, codeql-action 4.39.3, the shared pipelines),
-  all still pinned by commit SHA.
 - Dependencies: @playwright/test 1.65.1, @tailwindcss/cli and
-  tailwindcss 4.3.5, eslint 10.15.0 (from Dependabot #224).
+  tailwindcss 4.3.5, eslint 10.15.0, vitest and @vitest/coverage-v8 5.1.1,
+  wrangler 4.167.0, and CI actions (`codeql-action` 4.39.5,
+  `create-pull-request`, shared pipelines), all pinned by commit SHA.
 
 ## [0.0.9]
 
@@ -307,7 +321,7 @@ The biggest sprint to date: 21 PRs (#97-#117) over four days, triggered by hitti
 - **Bandwidth on `/api/transform`** dropped −99.9% at the 2026-06-24 00:00 UTC spike window vs the prior day — validated by Cloudflare analytics.
 - **Workers Paid** upgrade ($5/month base, 10M req included). At current traffic (~200k/day worst case = ~6M/month) you'd use 60% of included quota. Spending hard cap can't be set via dashboard; Cloudflare's $0-overage feature for Workers Paid is API-only (separate ticket to enable).
 
-
+### 2026-06-19 — Sprint 16
 
 Carry-over polish from Sprint 15: CSP allowlisting for Cloudflare Bot
 Fight Mode, weekly auto-refresh of the marketplace catalogue, and
@@ -315,6 +329,7 @@ contributor-facing docs for the new dist surface. To be expanded as
 commits land.
 
 #### Added
+
 - **`.github/workflows/cron-refresh-dist.yml`** — Monday 06:00 UTC
   cron + manual `workflow_dispatch` that re-runs the dist catalogue
   generator and opens a PR if any version drifted. Keeps the
@@ -325,6 +340,7 @@ commits land.
   registry types, and the regen workflow.
 
 #### Fixed
+
 - **CSP allowlist for the Cloudflare Bot Fight Mode inline script.**
   The edge injects a `window.__CF$cv$params` tracker into every HTML
   response *after* our middleware runs, which was tripping our strict
@@ -337,7 +353,8 @@ commits land.
 
 ## 2026-06-17 — Sprint 15 — cleanup, open-source, release pipeline
 
-#### Added (dist marketplace)
+### Added (dist marketplace)
+
 - **Setapp-style `/dist/` marketplace.** Replaces the two-package
   hardcoded list with a discovery surface that catalogues every
   published software product. Featured hero card + nine
@@ -359,7 +376,8 @@ commits land.
   plus generator behaviour (per-registry parsing, primary-version
   selection, 404/network failure handling).
 
-#### Added (release pipeline)
+### Added (release pipeline)
+
 - **`.github/workflows/release.yml`** — tag-triggered workflow that
   publishes `@cloudcdn/mcp-server` to npm with **sigstore provenance**
   attestation (`npm publish --provenance`). Requires `NPM_TOKEN` repo
@@ -380,7 +398,8 @@ headline docs, the MCP package overhauled to library-grade publication
 standard, every empty placeholder filled with a single source of truth,
 release pipeline in place with sigstore provenance.
 
-#### Added
+### Added
+
 - **`@cloudcdn/mcp-server`** — first publishable revision of the MCP
   package. Adds `exports` map (`/server`, `/api-client`), `bin`,
   `files` allowlist, runnable `examples/` (quickstart-stdio,
@@ -398,14 +417,15 @@ release pipeline in place with sigstore provenance.
   `clients/dotfiles/v1`, `clients/dotfiles/v2` — each describes
   whether the directory is a tenant zone or a shared library.
 
-#### Changed
+### Changed
+
 - **Hardened `webhook_delete` and `token_revoke`** to pass `id` as a
   URL-encoded query param via the api-client rather than interpolating
   it into the URL string. Defensive against ids with reserved chars.
 - **Refreshed root README** to live source-of-truth counts: 3,190
   tests across 72 suites (was 2,994), 1,824 manifest assets (was
   1,647), 65 tenant zones + 2 shared libraries (was 59), 42 MCP tools
-  + 6 resources (was 22 + 3), 36 edge API endpoints (was 38).
+  and 6 resources (was 22 + 3), 36 edge API endpoints (was 38).
 - **Hot-path dependency bumps** (Dependabot): `actions/checkout` 6.0.2
   → 6.0.3, `sharp` 0.34.5 → 0.35.1, `@vitest/coverage-v8` 4.1.7 →
   4.1.9, `vitest` 4.1.7 → 4.1.9, `happy-dom` 20.9.0 → 20.10.3,
@@ -417,15 +437,18 @@ End-to-end strict CSP, dashboard hardening, and the first **Stratos** CLI
 release. `apiVersion` unchanged at `2026-04-01`.
 
 ### Added
+
 - **Stratos v0.1.0** — official CloudCDN CLI shipped at
   `https://cloudcdn.pro/dist/stratos/`. Single-file Node ≥ 18 script
   (`stratos.mjs`) plus `install.sh` / `install.ps1` with pinned
   SHA-256 verification. Commands: `version`, `health [--deep]`,
   `purge <url|--tag|--everything>`, `signed <path> --expires`,
   `assets [--project= --format= --page=]`. One-liner installer:
-  ```
+
+  ```bash
   curl -sL https://cloudcdn.pro/dist/stratos/install.sh | bash
   ```
+
 - `functions/dist/_middleware.js` PUBLIC_ARTIFACT_RE bypass so the
   install one-liner reaches `/dist/<pkg>/install.{sh,ps1}` and
   artifact files without the dashboard session check.
@@ -438,6 +461,7 @@ release. `apiVersion` unchanged at `2026-04-01`.
   coverage gate after adding them to the gated file list.
 
 ### Changed
+
 - **Strict Content-Security-Policy** site-wide. `script-src 'self'`
   enforced; public pages and dashboard now share an identical CSP
   header. Inline scripts externalised into 5 new files: chat widget
@@ -459,6 +483,7 @@ release. `apiVersion` unchanged at `2026-04-01`.
 - README points at SECRETS.md and documents `/api/health?deep=1`.
 
 ### Fixed
+
 - `/dist/` was rendering `Detected: detecting...` because its inline
   script and the dynamically-injected `onclick="copyCmd(this)"` were
   blocked by strict CSP. Externalised to `_dist.js`; copy button
@@ -467,6 +492,7 @@ release. `apiVersion` unchanged at `2026-04-01`.
   documented and pinned SHAs to the `-o`-pattern (matches git source).
 
 ### Security
+
 - `functions/_middleware.js` global CSP now: `script-src 'self';
   style-src 'self' 'unsafe-inline'; base-uri 'self'; form-action
   'self'; frame-ancestors 'none'; object-src 'none';
@@ -480,6 +506,7 @@ Background-removal stub, OpenAPI cleanup, dashboard XSS hardening, and
 the entire CodeQL backlog cleared.
 
 ### Added
+
 - `POST /api/ai/background-remove` — 501 Not Implemented stub plus
   MCP tool. Documents the endpoint shape while Workers AI lacks a
   segmentation model. ([914a291])
@@ -490,6 +517,7 @@ the entire CodeQL backlog cleared.
   chat widget; previously inline.
 
 ### Changed
+
 - `functions/api/pipeline.js sanitizeSvg` rewritten as a string-walker
   state machine; no regex over tag names. Fixes
   `js/incomplete-multi-character-sanitization` and `js/bad-tag-filter`
@@ -498,6 +526,7 @@ the entire CodeQL backlog cleared.
   subtypes (only inert binary image types are allowed). ([9b845d7])
 
 ### Fixed
+
 - 32 open CodeQL alerts closed (28 `js/xss-through-dom` across locale
   files + 4 `js/incomplete-multi-character-sanitization` /
   `js/bad-tag-filter` on `pipeline.js`). ([2cd8eb5], [eb1a37e],
@@ -512,6 +541,7 @@ the entire CodeQL backlog cleared.
   upload-result commit line built via DOM ops. ([c3453e0], [f6fc3c9])
 
 ### Security
+
 - Minimal CSP shipped: `base-uri 'self'; form-action 'self';
   frame-ancestors 'none'; object-src 'none';
   upgrade-insecure-requests`. ([7cf015e])
@@ -521,6 +551,7 @@ the entire CodeQL backlog cleared.
 Cryptographic WebAuthn verification with a safe rollout flag.
 
 ### Added
+
 - `verifyAssertion()` in `functions/api/passkeys/index.js` — full
   Level 2 WebAuthn assertion verify (clientDataJSON type/origin/
   challenge + signature over `authData || sha256(clientDataJSON)`).
@@ -531,6 +562,7 @@ Cryptographic WebAuthn verification with a safe rollout flag.
   accepts to make rollout safe. ([3bd0488])
 
 ### Changed
+
 - Stale `Path=/dashboard` session cookie cleared on every successful
   passkey login (matches the password-login flow).
 
@@ -540,6 +572,7 @@ KV-quota fire (passkey lockout), error envelope migration, expanded
 image format chain, and the health-probe deep mode.
 
 ### Added
+
 - **Animated AVIF (`.avifs`), animated WebP, APNG, GIF, HEIC, HEIF**
   added to `/api/auto` format negotiation. Accept-gated so non-Apple
   clients don't waste probes on HEIF. ([80989ad])
@@ -553,10 +586,12 @@ image format chain, and the health-probe deep mode.
   timestamp, apiVersion) on top.
 
 ### Changed
+
 - 5 endpoints migrated to the envelope: `/api/purge`, `/api/stream`,
   `/api/auto`, `/api/analytics`, `/api/transform`. ([b8670a2])
 
 ### Fixed
+
 - **Passkey login fixed** after a KV-quota outage:
   1. `/api/passkeys/*` handlers now return structured JSON 500
      instead of letting exceptions crash the Worker. ([80959ce])

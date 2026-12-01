@@ -197,6 +197,24 @@
       50% { opacity: 0.4; }
     }
 
+    footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 1.5rem 1rem;
+      font-size: 0.75rem;
+      color: var(--text-dim);
+      border-top: 1px solid var(--border-subtle);
+    }
+    footer a {
+      color: var(--text-dim);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    footer a:hover {
+      color: var(--accent-hover);
+    }
+
     /* Site navigation styles are loaded from /shared/site-nav.css */
     /* Language switcher (locale dropdown) */
     .lang-switcher { position: relative; display: inline-block; }
@@ -865,6 +883,10 @@
       جميع الأنظمة تعمل
     </div>
   </main>
+
+  <footer>
+    © 2026 <a href="https://sebastienrousseau.com/" rel="author">Sebastien Rousseau</a> &middot; CloudCDN
+  </footer>
 
   <script defer src="/shared/homepage-lang-switcher.js"></script>
 
