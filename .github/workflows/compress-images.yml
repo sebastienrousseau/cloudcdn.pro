@@ -27,6 +27,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 2
+          fetch-tags: true
 
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v6
         with:
@@ -100,7 +101,7 @@ jobs:
         if: steps.diff.outputs.changed == 'true'
         id: release
         run: |
-          current="$(node -p "require('./package.json').version")"
+          current="$(node scripts/release/next-version.mjs --current)"
           version="$(node scripts/release/next-version.mjs)"
           {
             echo "current=$current"
@@ -125,8 +126,6 @@ jobs:
           sign-commits: true
           title: 'feat: prepare v${{ steps.release.outputs.version }}'
           body: |
-            Hi Sebastien,
-
             This PR prepares CloudCDN v${{ steps.release.outputs.version }}.
 
             Newly added images now include optimized web delivery formats.
@@ -148,7 +147,7 @@ jobs:
 
             ## Checksums
 
-            ```
+            ```text
             No release artifacts are produced by this workflow.
             ```
 
