@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-23T06:14:39.407Z",
+  "generated_at": "2026-11-30T06:15:09.509Z",
   "featured": "stratos",
   "categories": [
     {
@@ -127,7 +127,7 @@
         {
           "type": "pypi",
           "name": "pain001",
-          "version": "0.0.90",
+          "version": "0.0.91",
           "ok": true,
           "page": "https://pypi.org/project/pain001/",
           "error": null
@@ -135,7 +135,7 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/pain001",
-          "version": "0.0.90",
+          "version": "0.0.91",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/pain001/releases/latest",
           "error": null
@@ -145,7 +145,7 @@
         "pip": "pip install pain001",
         "pipx": "pipx install pain001"
       },
-      "primary_version": "0.0.90",
+      "primary_version": "0.0.91",
       "primary_registry": "pypi"
     },
     {
@@ -287,7 +287,7 @@
         {
           "type": "pypi",
           "name": "bankstatementparser",
-          "version": "0.0.34",
+          "version": "0.0.37",
           "ok": true,
           "page": "https://pypi.org/project/bankstatementparser/",
           "error": null
@@ -295,7 +295,7 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/bankstatementparser",
-          "version": "0.0.34",
+          "version": "0.0.37",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/bankstatementparser/releases/latest",
           "error": null
@@ -305,7 +305,7 @@
         "pip": "pip install bankstatementparser",
         "pipx": "pipx install bankstatementparser"
       },
-      "primary_version": "0.0.34",
+      "primary_version": "0.0.37",
       "primary_registry": "pypi"
     },
     {
@@ -349,7 +349,7 @@
         {
           "type": "crates.io",
           "name": "kyberlib",
-          "version": "0.0.11",
+          "version": "0.0.18",
           "ok": true,
           "page": "https://crates.io/crates/kyberlib",
           "error": null
@@ -357,7 +357,7 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/kyberlib",
-          "version": "0.0.11",
+          "version": "0.0.18",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/kyberlib/releases/latest",
           "error": null
@@ -366,7 +366,7 @@
       "install": {
         "cargo": "cargo add kyberlib"
       },
-      "primary_version": "0.0.11",
+      "primary_version": "0.0.18",
       "primary_registry": "crates.io"
     },
     {
@@ -380,7 +380,7 @@
         {
           "type": "crates.io",
           "name": "kyberlib-wasm",
-          "version": "0.0.11",
+          "version": "0.0.18",
           "ok": true,
           "page": "https://crates.io/crates/kyberlib-wasm",
           "error": null
@@ -388,7 +388,7 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/kyberlib",
-          "version": "0.0.11",
+          "version": "0.0.18",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/kyberlib/releases/latest",
           "error": null
@@ -397,7 +397,7 @@
       "install": {
         "cargo": "cargo add kyberlib-wasm"
       },
-      "primary_version": "0.0.11",
+      "primary_version": "0.0.18",
       "primary_registry": "crates.io"
     },
     {
@@ -411,7 +411,7 @@
         {
           "type": "crates.io",
           "name": "hsh",
-          "version": "0.0.10",
+          "version": "0.0.14",
           "ok": true,
           "page": "https://crates.io/crates/hsh",
           "error": null
@@ -419,7 +419,7 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/hsh",
-          "version": "0.0.12",
+          "version": "0.0.14",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/hsh/releases/latest",
           "error": null
@@ -429,7 +429,7 @@
         "cargo": "cargo add hsh",
         "cargo install": "cargo install hsh"
       },
-      "primary_version": "0.0.10",
+      "primary_version": "0.0.14",
       "primary_registry": "crates.io"
     },
     {
@@ -473,7 +473,7 @@
         {
           "type": "crates.io",
           "name": "ssg",
-          "version": "0.0.76",
+          "version": "0.0.77",
           "ok": true,
           "page": "https://crates.io/crates/ssg",
           "error": null
@@ -481,7 +481,7 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/static-site-generator",
-          "version": "0.0.76",
+          "version": "0.0.77",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/static-site-generator/releases/latest",
           "error": null
@@ -493,7 +493,7 @@
         "linux": "curl -sL https://github.com/sebastienrousseau/static-site-generator/releases/latest/download/ssg-installer.sh | bash",
         "windows": "irm https://github.com/sebastienrousseau/static-site-generator/releases/latest/download/ssg-installer.ps1 | iex"
       },
-      "primary_version": "0.0.76",
+      "primary_version": "0.0.77",
       "primary_registry": "crates.io"
     },
     {
@@ -566,7 +566,7 @@
         {
           "type": "crates.io",
           "name": "nucleusflow",
-          "version": "0.0.11",
+          "version": "0.0.12",
           "ok": true,
           "page": "https://crates.io/crates/nucleusflow",
           "error": null
@@ -574,7 +574,7 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/nucleusflow",
-          "version": "0.0.11",
+          "version": "0.0.12",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/nucleusflow/releases/latest",
           "error": null
@@ -583,7 +583,7 @@
       "install": {
         "cargo": "cargo add nucleusflow"
       },
-      "primary_version": "0.0.11",
+      "primary_version": "0.0.12",
       "primary_registry": "crates.io"
     },
     {
@@ -626,7 +626,7 @@
         {
           "type": "crates.io",
           "name": "metadata-gen",
-          "version": "0.0.9",
+          "version": "0.0.10",
           "ok": true,
           "page": "https://crates.io/crates/metadata-gen",
           "error": null
@@ -634,7 +634,7 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/metadata-gen",
-          "version": "0.0.9",
+          "version": "0.0.10",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/metadata-gen/releases/latest",
           "error": null
@@ -643,7 +643,7 @@
       "install": {
         "cargo": "cargo add metadata-gen"
       },
-      "primary_version": "0.0.9",
+      "primary_version": "0.0.10",
       "primary_registry": "crates.io"
     },
     {
@@ -686,7 +686,7 @@
         {
           "type": "crates.io",
           "name": "staticdatagen",
-          "version": "0.0.32",
+          "version": "0.0.33",
           "ok": true,
           "page": "https://crates.io/crates/staticdatagen",
           "error": null
@@ -694,7 +694,7 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/staticdatagen",
-          "version": "0.0.32",
+          "version": "0.0.33",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/staticdatagen/releases/latest",
           "error": null
@@ -703,7 +703,7 @@
       "install": {
         "cargo": "cargo add staticdatagen"
       },
-      "primary_version": "0.0.32",
+      "primary_version": "0.0.33",
       "primary_registry": "crates.io"
     },
     {
@@ -747,7 +747,7 @@
         {
           "type": "crates.io",
           "name": "noyalib",
-          "version": "0.0.63",
+          "version": "0.0.64",
           "ok": true,
           "page": "https://crates.io/crates/noyalib",
           "error": null
@@ -755,7 +755,7 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/noyalib",
-          "version": "0.0.63",
+          "version": "0.0.64",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/noyalib/releases/latest",
           "error": null
@@ -764,7 +764,7 @@
       "install": {
         "cargo": "cargo add noyalib"
       },
-      "primary_version": "0.0.63",
+      "primary_version": "0.0.64",
       "primary_registry": "crates.io"
     },
     {
@@ -778,7 +778,7 @@
         {
           "type": "crates.io",
           "name": "noya-cli",
-          "version": "0.0.63",
+          "version": "0.0.64",
           "ok": true,
           "page": "https://crates.io/crates/noya-cli",
           "error": null
@@ -786,7 +786,7 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/noya-cli",
-          "version": "0.0.63",
+          "version": "0.0.64",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/noya-cli/releases/latest",
           "error": null
@@ -795,7 +795,7 @@
       "install": {
         "cargo install": "cargo install noya-cli"
       },
-      "primary_version": "0.0.63",
+      "primary_version": "0.0.64",
       "primary_registry": "crates.io"
     },
     {
@@ -809,7 +809,7 @@
         {
           "type": "crates.io",
           "name": "noyalib-mcp",
-          "version": "0.0.63",
+          "version": "0.0.64",
           "ok": true,
           "page": "https://crates.io/crates/noyalib-mcp",
           "error": null
@@ -817,7 +817,7 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/noyalib-mcp",
-          "version": "0.0.63",
+          "version": "0.0.64",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/noyalib-mcp/releases/latest",
           "error": null
@@ -826,7 +826,7 @@
       "install": {
         "cargo install": "cargo install noyalib-mcp"
       },
-      "primary_version": "0.0.63",
+      "primary_version": "0.0.64",
       "primary_registry": "crates.io"
     },
     {
@@ -840,7 +840,7 @@
         {
           "type": "crates.io",
           "name": "noyalib-lsp",
-          "version": "0.0.63",
+          "version": "0.0.64",
           "ok": true,
           "page": "https://crates.io/crates/noyalib-lsp",
           "error": null
@@ -848,7 +848,7 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/noyalib-lsp",
-          "version": "0.0.63",
+          "version": "0.0.64",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/noyalib-lsp/releases/latest",
           "error": null
@@ -857,7 +857,7 @@
       "install": {
         "cargo install": "cargo install noyalib-lsp"
       },
-      "primary_version": "0.0.63",
+      "primary_version": "0.0.64",
       "primary_registry": "crates.io"
     },
     {
@@ -1198,7 +1198,7 @@
         {
           "type": "crates.io",
           "name": "rlg",
-          "version": "0.0.18",
+          "version": "0.0.23",
           "ok": true,
           "page": "https://crates.io/crates/rlg",
           "error": null
@@ -1206,7 +1206,7 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/rlg",
-          "version": "0.0.18",
+          "version": "0.0.23",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/rlg/releases/latest",
           "error": null
@@ -1215,7 +1215,7 @@
       "install": {
         "cargo": "cargo add rlg"
       },
-      "primary_version": "0.0.18",
+      "primary_version": "0.0.23",
       "primary_registry": "crates.io"
     },
     {
@@ -1383,7 +1383,7 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/dotfiles",
-          "version": "0.2.550",
+          "version": "0.2.556",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/dotfiles/releases/latest",
           "error": null
@@ -1393,7 +1393,7 @@
         "macos": "curl -fsSL https://raw.githubusercontent.com/sebastienrousseau/dotfiles/main/install.sh | bash",
         "linux": "curl -fsSL https://raw.githubusercontent.com/sebastienrousseau/dotfiles/main/install.sh | bash"
       },
-      "primary_version": "0.2.550",
+      "primary_version": "0.2.556",
       "primary_registry": "github-releases"
     },
     {
@@ -1453,7 +1453,7 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/askiso",
-          "version": "0.0.6",
+          "version": "0.0.8",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/askiso/releases/latest",
           "error": null
@@ -1462,7 +1462,7 @@
       "install": {
         "github": "gh release download --repo sebastienrousseau/askiso"
       },
-      "primary_version": "0.0.6",
+      "primary_version": "0.0.8",
       "primary_registry": "github-releases"
     },
     {
@@ -1522,7 +1522,7 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/bankstatementparser-loader-bacs",
-          "version": "0.0.19",
+          "version": "0.0.37",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/bankstatementparser-loader-bacs/releases/latest",
           "error": null
@@ -1531,7 +1531,7 @@
       "install": {
         "github": "gh release view --repo sebastienrousseau/bankstatementparser-loader-bacs --web"
       },
-      "primary_version": "0.0.19",
+      "primary_version": "0.0.37",
       "primary_registry": "github-releases"
     },
     {
@@ -1545,7 +1545,7 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/bankstatementparser-loader-bai2",
-          "version": "0.0.34",
+          "version": "0.0.37",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/bankstatementparser-loader-bai2/releases/latest",
           "error": null
@@ -1554,7 +1554,7 @@
       "install": {
         "github": "gh release download --repo sebastienrousseau/bankstatementparser-loader-bai2"
       },
-      "primary_version": "0.0.34",
+      "primary_version": "0.0.37",
       "primary_registry": "github-releases"
     },
     {
@@ -1568,7 +1568,7 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/bankstatementparser-loader-camt054",
-          "version": "0.0.19",
+          "version": "0.0.37",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/bankstatementparser-loader-camt054/releases/latest",
           "error": null
@@ -1577,7 +1577,7 @@
       "install": {
         "github": "gh release view --repo sebastienrousseau/bankstatementparser-loader-camt054 --web"
       },
-      "primary_version": "0.0.19",
+      "primary_version": "0.0.37",
       "primary_registry": "github-releases"
     },
     {
@@ -1591,7 +1591,7 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/bankstatementparser-loader-cfonb",
-          "version": "0.0.19",
+          "version": "0.0.37",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/bankstatementparser-loader-cfonb/releases/latest",
           "error": null
@@ -1600,7 +1600,7 @@
       "install": {
         "github": "gh release view --repo sebastienrousseau/bankstatementparser-loader-cfonb --web"
       },
-      "primary_version": "0.0.19",
+      "primary_version": "0.0.37",
       "primary_registry": "github-releases"
     },
     {
@@ -1614,7 +1614,7 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/bankstatementparser-loader-mt942",
-          "version": "0.0.34",
+          "version": "0.0.37",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/bankstatementparser-loader-mt942/releases/latest",
           "error": null
@@ -1623,7 +1623,7 @@
       "install": {
         "github": "gh release download --repo sebastienrousseau/bankstatementparser-loader-mt942"
       },
-      "primary_version": "0.0.34",
+      "primary_version": "0.0.37",
       "primary_registry": "github-releases"
     },
     {
@@ -1637,7 +1637,7 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/bankstatementparser-loader-sepa",
-          "version": "0.0.19",
+          "version": "0.0.37",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/bankstatementparser-loader-sepa/releases/latest",
           "error": null
@@ -1646,7 +1646,7 @@
       "install": {
         "github": "gh release view --repo sebastienrousseau/bankstatementparser-loader-sepa --web"
       },
-      "primary_version": "0.0.19",
+      "primary_version": "0.0.37",
       "primary_registry": "github-releases"
     },
     {
@@ -1660,7 +1660,7 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/bankstatementparser-lsp",
-          "version": "0.0.34",
+          "version": "0.0.37",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/bankstatementparser-lsp/releases/latest",
           "error": null
@@ -1669,7 +1669,7 @@
       "install": {
         "github": "gh release download --repo sebastienrousseau/bankstatementparser-lsp"
       },
-      "primary_version": "0.0.34",
+      "primary_version": "0.0.37",
       "primary_registry": "github-releases"
     },
     {
@@ -1683,7 +1683,7 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/bankstatementparser-mcp",
-          "version": "0.0.34",
+          "version": "0.0.37",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/bankstatementparser-mcp/releases/latest",
           "error": null
@@ -1692,7 +1692,7 @@
       "install": {
         "github": "gh release download --repo sebastienrousseau/bankstatementparser-mcp"
       },
-      "primary_version": "0.0.34",
+      "primary_version": "0.0.37",
       "primary_registry": "github-releases"
     },
     {
@@ -1706,7 +1706,7 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/bankstatementparser-transport-ebics",
-          "version": "0.0.19",
+          "version": "0.0.37",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/bankstatementparser-transport-ebics/releases/latest",
           "error": null
@@ -1715,7 +1715,7 @@
       "install": {
         "github": "gh release view --repo sebastienrousseau/bankstatementparser-transport-ebics --web"
       },
-      "primary_version": "0.0.19",
+      "primary_version": "0.0.37",
       "primary_registry": "github-releases"
     },
     {
@@ -1729,7 +1729,7 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/bankstatementparser-writer-ofx",
-          "version": "0.0.19",
+          "version": "0.0.37",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/bankstatementparser-writer-ofx/releases/latest",
           "error": null
@@ -1738,7 +1738,7 @@
       "install": {
         "github": "gh release view --repo sebastienrousseau/bankstatementparser-writer-ofx --web"
       },
-      "primary_version": "0.0.19",
+      "primary_version": "0.0.37",
       "primary_registry": "github-releases"
     },
     {
@@ -1752,7 +1752,7 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/bankstatementparser-writer-qif",
-          "version": "0.0.19",
+          "version": "0.0.37",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/bankstatementparser-writer-qif/releases/latest",
           "error": null
@@ -1761,7 +1761,7 @@
       "install": {
         "github": "gh release view --repo sebastienrousseau/bankstatementparser-writer-qif --web"
       },
-      "primary_version": "0.0.19",
+      "primary_version": "0.0.37",
       "primary_registry": "github-releases"
     },
     {
@@ -1775,7 +1775,7 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/bankstatementparser-writer-swift",
-          "version": "0.0.19",
+          "version": "0.0.37",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/bankstatementparser-writer-swift/releases/latest",
           "error": null
@@ -1784,7 +1784,7 @@
       "install": {
         "github": "gh release view --repo sebastienrousseau/bankstatementparser-writer-swift --web"
       },
-      "primary_version": "0.0.19",
+      "primary_version": "0.0.37",
       "primary_registry": "github-releases"
     },
     {
@@ -1798,7 +1798,7 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/bankstatementparser-writer-xlsx",
-          "version": "0.0.34",
+          "version": "0.0.37",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/bankstatementparser-writer-xlsx/releases/latest",
           "error": null
@@ -1807,7 +1807,7 @@
       "install": {
         "github": "gh release download --repo sebastienrousseau/bankstatementparser-writer-xlsx"
       },
-      "primary_version": "0.0.34",
+      "primary_version": "0.0.37",
       "primary_registry": "github-releases"
     },
     {
@@ -1821,7 +1821,7 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/bankstatementparser.github.io",
-          "version": "0.0.9",
+          "version": "0.0.37",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/bankstatementparser.github.io/releases/latest",
           "error": null
@@ -1830,7 +1830,7 @@
       "install": {
         "github": "gh release download --repo sebastienrousseau/bankstatementparser.github.io"
       },
-      "primary_version": "0.0.9",
+      "primary_version": "0.0.37",
       "primary_registry": "github-releases"
     },
     {
@@ -2166,7 +2166,7 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/config-kit",
-          "version": "0.0.9",
+          "version": "0.0.10",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/config-kit/releases/latest",
           "error": null
@@ -2175,7 +2175,7 @@
       "install": {
         "github": "gh release view --repo sebastienrousseau/config-kit --web"
       },
-      "primary_version": "0.0.9",
+      "primary_version": "0.0.10",
       "primary_registry": "github-releases"
     },
     {
@@ -2189,17 +2189,17 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/corral-sync",
-          "version": "0.0.7",
-          "ok": true,
-          "page": "https://github.com/sebastienrousseau/corral-sync/releases/latest",
-          "error": null
+          "version": null,
+          "ok": false,
+          "page": null,
+          "error": "HTTP 404"
         }
       ],
       "install": {
         "github": "gh release download --repo sebastienrousseau/corral-sync"
       },
-      "primary_version": "0.0.7",
-      "primary_registry": "github-releases"
+      "primary_version": null,
+      "primary_registry": null
     },
     {
       "name": "corralctl",
@@ -2212,7 +2212,7 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/corralctl",
-          "version": "0.0.54",
+          "version": "0.0.57",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/corralctl/releases/latest",
           "error": null
@@ -2221,7 +2221,7 @@
       "install": {
         "github": "gh release download --repo sebastienrousseau/corralctl"
       },
-      "primary_version": "0.0.54",
+      "primary_version": "0.0.57",
       "primary_registry": "github-releases"
     },
     {
@@ -2373,7 +2373,7 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/draft",
-          "version": "0.0.50",
+          "version": "0.0.56",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/draft/releases/latest",
           "error": null
@@ -2382,7 +2382,7 @@
       "install": {
         "github": "gh release download --repo sebastienrousseau/draft"
       },
-      "primary_version": "0.0.50",
+      "primary_version": "0.0.56",
       "primary_registry": "github-releases"
     },
     {
@@ -2419,7 +2419,7 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/euxis",
-          "version": "0.0.16",
+          "version": "0.0.18",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/euxis/releases/latest",
           "error": null
@@ -2428,7 +2428,7 @@
       "install": {
         "github": "gh release download --repo sebastienrousseau/euxis"
       },
-      "primary_version": "0.0.16",
+      "primary_version": "0.0.18",
       "primary_registry": "github-releases"
     },
     {
@@ -2810,7 +2810,7 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/nalufx",
-          "version": "0.0.2",
+          "version": "0.0.15",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/nalufx/releases/latest",
           "error": null
@@ -2819,7 +2819,7 @@
       "install": {
         "github": "gh release view --repo sebastienrousseau/nalufx --web"
       },
-      "primary_version": "0.0.2",
+      "primary_version": "0.0.15",
       "primary_registry": "github-releases"
     },
     {
@@ -2856,7 +2856,7 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/noyalib-serde-yaml",
-          "version": "0.0.63",
+          "version": "0.0.64",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/noyalib-serde-yaml/releases/latest",
           "error": null
@@ -2865,7 +2865,7 @@
       "install": {
         "github": "gh release download --repo sebastienrousseau/noyalib-serde-yaml"
       },
-      "primary_version": "0.0.63",
+      "primary_version": "0.0.64",
       "primary_registry": "github-releases"
     },
     {
@@ -2879,7 +2879,7 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/noyalib-wasm",
-          "version": "0.0.63",
+          "version": "0.0.64",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/noyalib-wasm/releases/latest",
           "error": null
@@ -2888,7 +2888,7 @@
       "install": {
         "github": "gh release download --repo sebastienrousseau/noyalib-wasm"
       },
-      "primary_version": "0.0.63",
+      "primary_version": "0.0.64",
       "primary_registry": "github-releases"
     },
     {
@@ -3132,7 +3132,7 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/pain001-loader-mt101",
-          "version": "0.0.90",
+          "version": "0.0.91",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/pain001-loader-mt101/releases/latest",
           "error": null
@@ -3141,7 +3141,7 @@
       "install": {
         "github": "gh release download --repo sebastienrousseau/pain001-loader-mt101"
       },
-      "primary_version": "0.0.90",
+      "primary_version": "0.0.91",
       "primary_registry": "github-releases"
     },
     {
@@ -3155,7 +3155,7 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/pain001-loader-xlsx",
-          "version": "0.0.90",
+          "version": "0.0.91",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/pain001-loader-xlsx/releases/latest",
           "error": null
@@ -3164,7 +3164,7 @@
       "install": {
         "github": "gh release download --repo sebastienrousseau/pain001-loader-xlsx"
       },
-      "primary_version": "0.0.90",
+      "primary_version": "0.0.91",
       "primary_registry": "github-releases"
     },
     {
@@ -3178,7 +3178,7 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/pain001-lsp",
-          "version": "0.0.90",
+          "version": "0.0.91",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/pain001-lsp/releases/latest",
           "error": null
@@ -3187,7 +3187,7 @@
       "install": {
         "github": "gh release download --repo sebastienrousseau/pain001-lsp"
       },
-      "primary_version": "0.0.90",
+      "primary_version": "0.0.91",
       "primary_registry": "github-releases"
     },
     {
@@ -3201,7 +3201,7 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/pain001-mcp",
-          "version": "0.0.90",
+          "version": "0.0.91",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/pain001-mcp/releases/latest",
           "error": null
@@ -3210,7 +3210,7 @@
       "install": {
         "github": "gh release download --repo sebastienrousseau/pain001-mcp"
       },
-      "primary_version": "0.0.90",
+      "primary_version": "0.0.91",
       "primary_registry": "github-releases"
     },
     {
@@ -3224,7 +3224,7 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/pain001.github.io",
-          "version": "0.0.90",
+          "version": "0.0.91",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/pain001.github.io/releases/latest",
           "error": null
@@ -3233,7 +3233,7 @@
       "install": {
         "github": "gh release download --repo sebastienrousseau/pain001.github.io"
       },
-      "primary_version": "0.0.90",
+      "primary_version": "0.0.91",
       "primary_registry": "github-releases"
     },
     {
@@ -3523,7 +3523,7 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/pm2md",
-          "version": "0.0.3",
+          "version": "0.0.4",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/pm2md/releases/latest",
           "error": null
@@ -3532,7 +3532,7 @@
       "install": {
         "github": "gh release view --repo sebastienrousseau/pm2md --web"
       },
-      "primary_version": "0.0.3",
+      "primary_version": "0.0.4",
       "primary_registry": "github-releases"
     },
     {
@@ -4029,7 +4029,7 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/stylelint-config",
-          "version": "0.0.9",
+          "version": "0.0.10",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/stylelint-config/releases/latest",
           "error": null
@@ -4038,7 +4038,7 @@
       "install": {
         "github": "gh release view --repo sebastienrousseau/stylelint-config --web"
       },
-      "primary_version": "0.0.9",
+      "primary_version": "0.0.10",
       "primary_registry": "github-releases"
     },
     {
@@ -4489,7 +4489,7 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/pain001-fast",
-          "version": "0.0.90",
+          "version": "0.0.91",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/pain001-fast/releases/latest",
           "error": null
@@ -4498,7 +4498,7 @@
       "install": {
         "github": "gh release view --repo sebastienrousseau/pain001-fast --web"
       },
-      "primary_version": "0.0.90",
+      "primary_version": "0.0.91",
       "primary_registry": "github-releases"
     },
     {
@@ -4535,7 +4535,7 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/standards",
-          "version": "0.0.1",
+          "version": "0.0.16",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/standards/releases/latest",
           "error": null
@@ -4544,7 +4544,7 @@
       "install": {
         "github": "gh release view --repo sebastienrousseau/standards --web"
       },
-      "primary_version": "0.0.1",
+      "primary_version": "0.0.16",
       "primary_registry": "github-releases"
     },
     {
@@ -4834,7 +4834,7 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/pain001-mockbank",
-          "version": "0.0.90",
+          "version": "0.0.91",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/pain001-mockbank/releases/latest",
           "error": null
@@ -4843,7 +4843,7 @@
       "install": {
         "github": "gh release download --repo sebastienrousseau/pain001-mockbank"
       },
-      "primary_version": "0.0.90",
+      "primary_version": "0.0.91",
       "primary_registry": "github-releases"
     },
     {
@@ -4857,7 +4857,7 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/pain001-plugin-template",
-          "version": "0.0.90",
+          "version": "0.0.91",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/pain001-plugin-template/releases/latest",
           "error": null
@@ -4866,7 +4866,7 @@
       "install": {
         "github": "gh release download --repo sebastienrousseau/pain001-plugin-template"
       },
-      "primary_version": "0.0.90",
+      "primary_version": "0.0.91",
       "primary_registry": "github-releases"
     },
     {
@@ -4880,7 +4880,7 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/pain001-sdk-cpp",
-          "version": "0.0.90",
+          "version": "0.0.91",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/pain001-sdk-cpp/releases/latest",
           "error": null
@@ -4889,7 +4889,7 @@
       "install": {
         "github": "gh release download --repo sebastienrousseau/pain001-sdk-cpp"
       },
-      "primary_version": "0.0.90",
+      "primary_version": "0.0.91",
       "primary_registry": "github-releases"
     },
     {
@@ -4903,7 +4903,7 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/pain001-sdk-dotnet",
-          "version": "0.0.90",
+          "version": "0.0.91",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/pain001-sdk-dotnet/releases/latest",
           "error": null
@@ -4912,7 +4912,7 @@
       "install": {
         "github": "gh release download --repo sebastienrousseau/pain001-sdk-dotnet"
       },
-      "primary_version": "0.0.90",
+      "primary_version": "0.0.91",
       "primary_registry": "github-releases"
     },
     {
@@ -4926,7 +4926,7 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/pain001-sdk-go",
-          "version": "0.0.90",
+          "version": "0.0.91",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/pain001-sdk-go/releases/latest",
           "error": null
@@ -4935,7 +4935,7 @@
       "install": {
         "github": "gh release download --repo sebastienrousseau/pain001-sdk-go"
       },
-      "primary_version": "0.0.90",
+      "primary_version": "0.0.91",
       "primary_registry": "github-releases"
     },
     {
@@ -4949,7 +4949,7 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/pain001-sdk-java",
-          "version": "0.0.90",
+          "version": "0.0.91",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/pain001-sdk-java/releases/latest",
           "error": null
@@ -4958,7 +4958,7 @@
       "install": {
         "github": "gh release download --repo sebastienrousseau/pain001-sdk-java"
       },
-      "primary_version": "0.0.90",
+      "primary_version": "0.0.91",
       "primary_registry": "github-releases"
     },
     {
@@ -4972,7 +4972,7 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/pain001-sdk-rust",
-          "version": "0.0.90",
+          "version": "0.0.91",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/pain001-sdk-rust/releases/latest",
           "error": null
@@ -4981,7 +4981,7 @@
       "install": {
         "github": "gh release download --repo sebastienrousseau/pain001-sdk-rust"
       },
-      "primary_version": "0.0.90",
+      "primary_version": "0.0.91",
       "primary_registry": "github-releases"
     },
     {
@@ -5133,7 +5133,7 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/sebastienrousseau",
-          "version": "0.0.17",
+          "version": "0.0.18",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/sebastienrousseau/releases/latest",
           "error": null
@@ -5142,7 +5142,7 @@
       "install": {
         "github": "gh release download --repo sebastienrousseau/sebastienrousseau"
       },
-      "primary_version": "0.0.17",
+      "primary_version": "0.0.18",
       "primary_registry": "github-releases"
     },
     {
@@ -5156,7 +5156,7 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/tunnelward",
-          "version": "0.0.14",
+          "version": "0.0.24",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/tunnelward/releases/latest",
           "error": null
@@ -5165,7 +5165,7 @@
       "install": {
         "github": "gh release download --repo sebastienrousseau/tunnelward"
       },
-      "primary_version": "0.0.14",
+      "primary_version": "0.0.24",
       "primary_registry": "github-releases"
     },
     {
@@ -5511,6 +5511,213 @@
         "github": "gh release download --repo sebastienrousseau/jspassgen.github.io"
       },
       "primary_version": "0.0.24",
+      "primary_registry": "github-releases"
+    },
+    {
+      "name": "corrallib.github.io",
+      "slug": "corrallib-github-io",
+      "category": "web",
+      "tagline": "Official website and documentation for Corral and corralctl (corrallib.com): CLI tool that clones, audits, and organises every repository you own into a pred...",
+      "repo": "sebastienrousseau/corrallib.github.io",
+      "archived": false,
+      "registries": [
+        {
+          "type": "github-releases",
+          "repo": "sebastienrousseau/corrallib.github.io",
+          "version": "0.0.56",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/corrallib.github.io/releases/latest",
+          "error": null
+        }
+      ],
+      "install": {
+        "github": "gh release view --repo sebastienrousseau/corrallib.github.io --web"
+      },
+      "primary_version": "0.0.56",
+      "primary_registry": "github-releases"
+    },
+    {
+      "name": "godev",
+      "slug": "godev",
+      "category": "cli",
+      "tagline": "Portable, disposable, hardened Go dev container — gopls, delve, staticcheck, gofumpt; your dotfiles + tmux; Docker & Podman",
+      "repo": "sebastienrousseau/godev",
+      "archived": false,
+      "registries": [
+        {
+          "type": "github-releases",
+          "repo": "sebastienrousseau/godev",
+          "version": "0.0.1",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/godev/releases/latest",
+          "error": null
+        }
+      ],
+      "install": {
+        "github": "gh release view --repo sebastienrousseau/godev --web"
+      },
+      "primary_version": "0.0.1",
+      "primary_registry": "github-releases"
+    },
+    {
+      "name": "javadev",
+      "slug": "javadev",
+      "category": "cli",
+      "tagline": "Portable, disposable, hardened Java dev container — OpenJDK 21, Maven, Gradle, JDT LS; your dotfiles + tmux; Docker & Podman",
+      "repo": "sebastienrousseau/javadev",
+      "archived": false,
+      "registries": [
+        {
+          "type": "github-releases",
+          "repo": "sebastienrousseau/javadev",
+          "version": "0.0.1",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/javadev/releases/latest",
+          "error": null
+        }
+      ],
+      "install": {
+        "github": "gh release view --repo sebastienrousseau/javadev --web"
+      },
+      "primary_version": "0.0.1",
+      "primary_registry": "github-releases"
+    },
+    {
+      "name": "kotlindev",
+      "slug": "kotlindev",
+      "category": "cli",
+      "tagline": "Portable, disposable Kotlin development container (langdev suite)",
+      "repo": "sebastienrousseau/kotlindev",
+      "archived": false,
+      "registries": [
+        {
+          "type": "github-releases",
+          "repo": "sebastienrousseau/kotlindev",
+          "version": "0.0.1",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/kotlindev/releases/latest",
+          "error": null
+        }
+      ],
+      "install": {
+        "github": "gh release view --repo sebastienrousseau/kotlindev --web"
+      },
+      "primary_version": "0.0.1",
+      "primary_registry": "github-releases"
+    },
+    {
+      "name": "langdev",
+      "slug": "langdev",
+      "category": "cli",
+      "tagline": "Shared hardened core for the langdev suite — portable, disposable, per-language development containers (Docker & Podman)",
+      "repo": "sebastienrousseau/langdev",
+      "archived": false,
+      "registries": [
+        {
+          "type": "github-releases",
+          "repo": "sebastienrousseau/langdev",
+          "version": "0.0.1",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/langdev/releases/latest",
+          "error": null
+        }
+      ],
+      "install": {
+        "github": "gh release view --repo sebastienrousseau/langdev --web"
+      },
+      "primary_version": "0.0.1",
+      "primary_registry": "github-releases"
+    },
+    {
+      "name": "petitcarnets",
+      "slug": "petitcarnets",
+      "category": "cli",
+      "tagline": "Terminal user interfaces in the Elm architecture for Rust, with no dependencies.",
+      "repo": "sebastienrousseau/petitcarnets",
+      "archived": false,
+      "registries": [
+        {
+          "type": "github-releases",
+          "repo": "sebastienrousseau/petitcarnets",
+          "version": "0.0.9",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/petitcarnets/releases/latest",
+          "error": null
+        }
+      ],
+      "install": {
+        "github": "gh release download --repo sebastienrousseau/petitcarnets"
+      },
+      "primary_version": "0.0.9",
+      "primary_registry": "github-releases"
+    },
+    {
+      "name": "pythondev",
+      "slug": "pythondev",
+      "category": "cli",
+      "tagline": "Portable, disposable, hardened Python dev container — CPython, uv, ruff, mypy, pytest; your dotfiles + tmux; Docker & Podman",
+      "repo": "sebastienrousseau/pythondev",
+      "archived": false,
+      "registries": [
+        {
+          "type": "github-releases",
+          "repo": "sebastienrousseau/pythondev",
+          "version": "0.0.1",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/pythondev/releases/latest",
+          "error": null
+        }
+      ],
+      "install": {
+        "github": "gh release view --repo sebastienrousseau/pythondev --web"
+      },
+      "primary_version": "0.0.1",
+      "primary_registry": "github-releases"
+    },
+    {
+      "name": "rustlogs.github.io",
+      "slug": "rustlogs-github-io",
+      "category": "ai",
+      "tagline": "Source of rustlogs.com, the website of rlg (RustLogs): near-lock-free structured logging for Rust with a ring buffer, 14 output formats, journald and os_log...",
+      "repo": "sebastienrousseau/rustlogs.github.io",
+      "archived": false,
+      "registries": [
+        {
+          "type": "github-releases",
+          "repo": "sebastienrousseau/rustlogs.github.io",
+          "version": "0.0.23",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/rustlogs.github.io/releases/latest",
+          "error": null
+        }
+      ],
+      "install": {
+        "github": "gh release view --repo sebastienrousseau/rustlogs.github.io --web"
+      },
+      "primary_version": "0.0.23",
+      "primary_registry": "github-releases"
+    },
+    {
+      "name": "swiftdev",
+      "slug": "swiftdev",
+      "category": "cli",
+      "tagline": "Portable, disposable, hardened Swift dev container — SourceKit-LSP, swift-format; your dotfiles + tmux; Docker & Podman",
+      "repo": "sebastienrousseau/swiftdev",
+      "archived": false,
+      "registries": [
+        {
+          "type": "github-releases",
+          "repo": "sebastienrousseau/swiftdev",
+          "version": "0.0.1",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/swiftdev/releases/latest",
+          "error": null
+        }
+      ],
+      "install": {
+        "github": "gh release view --repo sebastienrousseau/swiftdev --web"
+      },
+      "primary_version": "0.0.1",
       "primary_registry": "github-releases"
     }
   ]
