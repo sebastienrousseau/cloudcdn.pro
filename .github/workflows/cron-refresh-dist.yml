@@ -79,13 +79,8 @@ jobs:
         if: steps.diff.outputs.changed == 'true'
         id: release
         run: |
-          latest_tag="$(git tag -l 'v0.*' --sort=-version:refname | head -n 1)"
-          if [ -n "$latest_tag" ]; then
-            current="${latest_tag#v}"
-          else
-            current="$(node -p "require('./package.json').version")"
-          fi
-          version="$(node --input-type=module -e "import { nextVersion } from './scripts/release/next-version.mjs'; console.log(nextVersion(process.argv[1]));" "$current")"
+          current="$(node scripts/release/next-version.mjs --current)"
+          version="$(node scripts/release/next-version.mjs)"
           {
             echo "current=$current"
             echo "version=$version"

@@ -8,6 +8,29 @@ Versioning is calendar-based on the **`apiVersion`** field returned by
 every API envelope (currently `2026-04-01`). This file groups commits
 into the *sprints* used during development.
 
+## [0.0.11]
+
+### Security
+
+- Add top-level `permissions: contents: read` defaults to `deploy.yml` and
+  `release.yml` and grant `actions: read` on the OpenSSF Scorecard job so
+  every workflow enforces least-privilege `GITHUB_TOKEN` defaults
+  (`Token-Permissions` 10/10, clearing Scorecard alerts #79-#84).
+
+### Changed
+
+- Upgrade `vitest` and `@vitest/coverage-v8` in `mcp/` from `4.1.12` to
+  `5.1.1` (matching the root suite and removing 16 transitive packages from
+  `mcp/package-lock.json`) and update `wrangler` to `4.168.0`.
+- Align `.github/dependabot.yml` with the local 7-day `min-release-age`
+  policy (`cooldown: default-days: 7`) and group `vitest` + `@vitest/*`
+  across major, minor, and patch updates while excluding them from
+  `minor-and-patch`.
+- Unify tag-based iteration resolution in `scripts/release/next-version.mjs`
+  across `cron-refresh-dist.yml`, `compress-images.yml`, and
+  `generate-manifest.yml`, and warm `/api/search?q=logo` before post-deploy
+  `k6` smoke runs.
+
 ## [0.0.10]
 
 ### Security

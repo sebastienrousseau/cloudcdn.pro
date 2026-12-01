@@ -31,6 +31,9 @@ concurrency:
   group: release-${{ github.ref }}
   cancel-in-progress: false
 
+permissions:
+  contents: read
+
 jobs:
   publish-mcp:
     name: Publish @sebastienrousseau/cloudcdn-mcp

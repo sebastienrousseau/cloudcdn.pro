@@ -39,18 +39,21 @@ jobs:
           echo "deb [signed-by=/usr/share/keyrings/k6-archive-keyring.gpg] https://dl.k6.io/deb stable main" | sudo tee /etc/apt/sources.list.d/k6.list
           sudo apt-get update && sudo apt-get install -y k6
 
-      - name: Warm edge cache for probed assets
-        # A 10-second 2-VU smoke run makes ~37 asset requests, so p(95) is the
-        # second-slowest request. Prime the runner's edge POP once before k6
-        # starts so edge_ttfb measures cached delivery rather than cold fill.
+      - name: Warm edge cache and Worker isolate
+        # A 10-second 2-VU smoke run makes ~37 asset requests and ~20 API
+        # requests, so p(95) is the second-slowest asset request and the single
+        # slowest API request. Prime the runner's edge POP and the freshly
+        # deployed Pages Function isolate once before k6 starts so edge_ttfb
+        # and api_ttfb measure steady-state delivery rather than cold fill.
         run: |
-          for asset in \
+          for path in \
             /cloudcdn/v1/logos/cloudcdn.svg \
             /akande/v1/logos/akande.svg \
             /akande/v1/banners/banner-akande.svg \
             /audioanalyser/v1/banners/banner-audioanalyser.png \
-            /bankingonai/v1/logos/bankingonai.svg; do
-            curl -fsS -o /dev/null "https://cloudcdn.pro${asset}"
+            /bankingonai/v1/logos/bankingonai.svg \
+            "/api/search?q=logo"; do
+            curl -fsS -o /dev/null "https://cloudcdn.pro${path}"
           done
 
       - name: Run k6 smoke test (2 VUs, 10s)

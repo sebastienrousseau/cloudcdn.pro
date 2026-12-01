@@ -35,6 +35,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 1
+          fetch-tags: true
           persist-credentials: false
 
       - name: Build manifest + path types
@@ -61,7 +62,7 @@ jobs:
         if: steps.diff.outputs.changed == 'true'
         id: release
         run: |
-          current="$(node -p "require('./package.json').version")"
+          current="$(node scripts/release/next-version.mjs --current)"
           version="$(node scripts/release/next-version.mjs)"
           {
             echo "current=$current"
@@ -86,8 +87,6 @@ jobs:
           sign-commits: true
           title: 'feat: prepare v${{ steps.release.outputs.version }}'
           body: |
-            Hi Sebastien,
-
             This PR prepares CloudCDN v${{ steps.release.outputs.version }}.
 
             Asset metadata and generated path types now match the committed files.
@@ -109,7 +108,7 @@ jobs:
 
             ## Checksums
 
-            ```
+            ```text
             No release artifacts are produced by this workflow.
             ```
 
