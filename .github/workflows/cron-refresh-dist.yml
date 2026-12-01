@@ -35,6 +35,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 1
+          fetch-tags: true
           persist-credentials: false
 
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v6
@@ -78,8 +79,13 @@ jobs:
         if: steps.diff.outputs.changed == 'true'
         id: release
         run: |
-          current="$(node -p "require('./package.json').version")"
-          version="$(node scripts/release/next-version.mjs)"
+          latest_tag="$(git tag -l 'v0.*' --sort=-version:refname | head -n 1)"
+          if [ -n "$latest_tag" ]; then
+            current="${latest_tag#v}"
+          else
+            current="$(node -p "require('./package.json').version")"
+          fi
+          version="$(node --input-type=module -e "import { nextVersion } from './scripts/release/next-version.mjs'; console.log(nextVersion(process.argv[1]));" "$current")"
           {
             echo "current=$current"
             echo "version=$version"
@@ -101,8 +107,6 @@ jobs:
           sign-commits: true
           title: 'feat: prepare v${{ steps.release.outputs.version }}'
           body: |
-            Hi Sebastien,
-
             This PR prepares CloudCDN v${{ steps.release.outputs.version }}.
 
             The marketplace now reflects the latest published package and application releases.
@@ -124,7 +128,7 @@ jobs:
 
             ## Checksums
 
-            ```
+            ```text
             No release artifacts are produced by this workflow.
             ```
 
