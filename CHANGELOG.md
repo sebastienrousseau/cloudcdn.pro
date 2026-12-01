@@ -8,6 +8,20 @@ Versioning is calendar-based on the **`apiVersion`** field returned by
 every API envelope (currently `2026-04-01`). This file groups commits
 into the *sprints* used during development.
 
+## [0.0.12]
+
+### Security
+
+- Hold `minimatch` at `11.0.7` or later (`11.0.9` now resolves) for
+  GHSA-cf2h-pxjq-68xw (CVE-2026-140008, quadratic wildcard compilation in
+  `mergeRows`) and hold `ws` at `8.23.0` or later (`8.23.0` now resolves
+  and deduplicates `miniflare`'s copy) for GHSA-37g9-w4hg-h9qr (memory
+  exhaustion via unbounded automatic pong responses).
+
+### Changed
+
+- Dependencies: `@axe-core/playwright` `4.14.1`.
+
 ## [0.0.11]
 
 ### Security
