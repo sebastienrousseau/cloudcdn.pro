@@ -114,11 +114,13 @@ Returns `{ bindings: { ... }, checks: [...] }` with `configured`,
 ## Common rollout patterns
 
 **Adding a new admin via passkey** (after `ACCOUNT_KEY` is set):
+
 1. Sign in once with `DASHBOARD_PASSWORD` at `/dashboard/login`.
 2. You'll land on `/dashboard/setup-passkey` — register a passkey.
 3. Future logins use the passkey; password fallback remains.
 
 **Rotating the access key without downtime:**
+
 1. Add the new key to a header alias (briefly support both).
 2. Update clients.
 3. `wrangler pages secret put ACCESS_KEY` → enter new value.

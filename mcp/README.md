@@ -213,6 +213,7 @@ with a structured MCP error if a key required for the call is unset.
   }
 }
 ```
+
 </details>
 
 <details>
@@ -232,6 +233,7 @@ with a structured MCP error if a key required for the call is unset.
   }
 }
 ```
+
 </details>
 
 <details>
@@ -251,6 +253,7 @@ with a structured MCP error if a key required for the call is unset.
   }
 }
 ```
+
 </details>
 
 ---

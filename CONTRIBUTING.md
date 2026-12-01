@@ -1,3 +1,5 @@
+<!-- SPDX-License-Identifier: Apache-2.0 OR MIT -->
+
 # Contributing to CloudCDN
 
 Thanks for your interest in improving CloudCDN. This guide covers the workflow contributors need to know to land a change.
@@ -6,7 +8,7 @@ Thanks for your interest in improving CloudCDN. This guide covers the workflow c
 
 - Open or comment on an issue describing the change. For larger work, agreement on the approach up front saves wasted code.
 - Search the repo for similar prior work; many areas have established conventions.
-- Read [`ARCHITECTURE.md`](ARCHITECTURE.md) for the system layout, and [`SECURITY.md`](SECURITY.md) for the disclosure path if your change touches sensitive surfaces.
+- Read [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for the system layout, [`DEVELOPMENT.md`](DEVELOPMENT.md) for local tooling, [`AGENTS.md`](AGENTS.md) for repository invariants, and [`SECURITY.md`](SECURITY.md) for the disclosure path if your change touches sensitive surfaces.
 
 ## Local setup
 
@@ -30,34 +32,29 @@ A local Cloudflare runtime is available via `wrangler pages dev .` if you have `
 
 ## Branching and commits
 
-- Branch off `main`. Use a topical prefix: `feat/...`, `fix/...`, `chore/...`, `docs/...`.
+- All iteration work lands on the single release branch `feat/v<next-version>` (`0.0.1` above the latest `v0.*` git tag). Fold auxiliary fixes and dependency updates into that branch rather than opening multiple concurrent PRs against `main`.
 - Keep each commit a single logical unit. Mechanical refactors live in their own commit so `git blame` stays useful.
-- Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/) — `type(scope): subject`, optional body, optional footer.
-- **All commits must be cryptographically signed** (GPG or SSH). The deploy workflow rejects unsigned commits — see [`SECURITY.md`](SECURITY.md) for setup.
-- The global commit-msg hook auto-attaches an `Assisted-by:` trailer per the Linux kernel coding-assistants standard when an AI agent helped with the change. Do not edit this trailer by hand.
+- Commit messages follow `<type>: <subject>` (`<= 50` characters, imperative mood) with a body wrapped at `72` characters explaining WHAT and WHY.
+- **All commits must be cryptographically signed** (GPG or SSH). The deploy workflow rejects unsigned commits; see [`SECURITY.md`](SECURITY.md) for setup.
+- Commits assisted by an AI agent include an `Assisted-by: <agent>:<model> [<analysis tools>]` trailer.
 
 ## Tests
 
 - New behaviour ships with new tests in the same PR. No "tests in the next PR".
 - Unit tests live alongside their target under `scripts/tests/<area>.test.js`.
-- The files listed under `coverage.include` in `vitest.config.js` are gated at **100%** statements/branches/functions/lines. If you add a new endpoint to that list, you own the coverage debt.
-- For SSE or streaming responses, add a golden-file or shape assertion — drift is otherwise silent.
+- Run `make check` before opening or updating a pull request.
+- The files listed under `coverage.include` in `vitest.config.js` enforce 99% statements, 95% branches, 99% functions, and 100% lines (`mcp/` enforces 100% across all metrics).
+- For SSE or streaming responses, add a golden-file or shape assertion so schema drift cannot pass silently.
 
 ## Pull requests
 
-A good PR description includes:
+Pull request descriptions follow [`.github/pull_request_template.md`](.github/pull_request_template.md):
 
-```
-## Summary
-- One line per change, in plain English
+1. Open with a two-line BLUF (`This PR ...`, blank line, outcome sentence).
+2. Keep the required section order: `## Highlights ⭐️`, `## What's Changed`, `## Validation`, `## Checksums` (fenced `text` block), and `**Full Changelog**`.
+3. Never use em dashes in PR bodies or release notes.
 
-## Test plan
-- [ ] commands you ran, with results
-- [ ] new tests added or updated
-- [ ] manual verification steps for anything not covered by tests
-```
-
-Keep PRs small. If your change spans more than ~500 LOC, look for a way to split it.
+Keep PRs focused and reviewable.
 
 ## What we look for in review
 
@@ -76,7 +73,7 @@ Keep PRs small. If your change spans more than ~500 LOC, look for a way to split
 
 ## Adding a package to the `/dist/` marketplace
 
-The Setapp-style discovery surface at https://cloudcdn.pro/dist/ combines
+The Setapp-style discovery surface at <https://cloudcdn.pro/dist/> combines
 curated package metadata with the owner's published GitHub releases:
 
 - **Source of truth**:

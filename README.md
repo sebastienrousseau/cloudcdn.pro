@@ -1,3 +1,5 @@
+<!-- SPDX-License-Identifier: Apache-2.0 OR MIT -->
+
 <p align="center">
   <img src="https://cloudcdn.pro/cloudcdn/v1/logos/cloudcdn.svg" alt="CloudCDN logo" width="128" />
 </p>
@@ -5,160 +7,81 @@
 <h1 align="center">CloudCDN</h1>
 
 <p align="center">
-  <strong>A self-hosted, multi-tenant CDN and digital asset management (DAM) platform built on Cloudflare Workers and Pages. Agent-controllable over MCP, keyboard-accessible, light/dark themed, and covered by automated tests.</strong>
+  Self-hosted, multi-tenant CDN, digital asset management platform, and software marketplace on Cloudflare Workers and Pages, controllable over HTTP, CLI, and MCP.
 </p>
 
 <p align="center">
-  <a href="https://github.com/sebastienrousseau/cloudcdn.pro/actions"><img src="https://img.shields.io/github/actions/workflow/status/sebastienrousseau/cloudcdn.pro/deploy.yml?style=for-the-badge&logo=github" alt="Build" /></a>
-  <a href="https://cloudcdn.pro"><img src="https://img.shields.io/badge/edge-Cloudflare%20Global%20Network-6366f1?style=for-the-badge&logo=cloudflare" alt="Cloudflare global network" /></a>
-  <a href="https://cloudcdn.pro/api-reference"><img src="https://img.shields.io/badge/api-OpenAPI%203.1-34d399?style=for-the-badge&logo=openapiinitiative" alt="API" /></a>
-  <a href="#accessibility"><img src="https://img.shields.io/badge/axe-home%20%2B%20dashboard-4338ca?style=for-the-badge" alt="Accessibility checks" /></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0%20OR%20MIT-blue?style=for-the-badge" alt="License" /></a>
+  <a href="https://github.com/sebastienrousseau/cloudcdn.pro/actions"><img src="https://img.shields.io/github/actions/workflow/status/sebastienrousseau/cloudcdn.pro/test.yml?style=for-the-badge&logo=github" alt="Build" height="28" /></a>
+  <a href="https://www.npmjs.com/package/@sebastienrousseau/cloudcdn-mcp"><img src="https://img.shields.io/npm/v/@sebastienrousseau/cloudcdn-mcp?style=for-the-badge&color=fc8d62&logo=npm" alt="Registry" height="28" /></a>
+  <a href="https://cloudcdn.pro/api-reference"><img src="https://img.shields.io/badge/docs-OpenAPI%203.1-34d399?style=for-the-badge&labelColor=555555&logo=openapiinitiative" alt="Docs" height="28" /></a>
+  <a href="https://scorecard.dev/viewer/?uri=github.com/sebastienrousseau/cloudcdn.pro"><img src="https://img.shields.io/ossf-scorecard/github.com/sebastienrousseau/cloudcdn.pro?style=for-the-badge&label=OpenSSF%20Scorecard&logo=openssf" alt="OpenSSF Scorecard" height="28" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0%20OR%20MIT-blue.svg?style=for-the-badge" alt="License: Apache-2.0 OR MIT" height="28" /></a>
+  <a href="https://github.com/sebastienrousseau/cloudcdn.pro/blob/main/docs/POLICIES.md"><img src="https://img.shields.io/badge/Node.js-20%2B-93450a.svg?style=for-the-badge&logo=nodedotjs" alt="Node.js 20+" height="28" /></a>
+</p>
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/sebastienrousseau/cloudcdn.pro/main/.github/demo.gif" alt="CloudCDN manifest generation, Stratos CLI signed URL generation, and MCP server test suite demo" width="100%" />
 </p>
 
 ---
 
-## Why CloudCDN
+## Contents
 
-Most CDNs are a deploy target. CloudCDN is also a **product** — multi-tenant
-zones, isolated cache tags, per-asset analytics, AI vision and search, a
-passkey-protected dashboard, and an [MCP server](mcp/README.md) so AI agents
-can drive zones, transforms, and cache autonomously. It is self-hosted, has
-no SaaS dependency, and is available under your choice of Apache-2.0 or MIT.
+<!-- markdownlint-disable MD051 -->
 
-| What you usually get | What CloudCDN ships |
-| :--- | :--- |
-| A single zone serving a single site | **Multi-tenant** — isolated tenant zones, per-tenant Cache-Tags, per-asset analytics |
-| Basic file storage | **Digital asset management (DAM)** — versioned directory structures, auto-generated TypeScript manifests, and global stock libraries |
-| Image resizing | Resize **plus** AI alt-text, smart-crop (subject-aware gravity), background-remove, content moderation |
-| A purge button | URL purge, tag purge, full purge — plus 90-day audit records for control-plane mutations |
-| Search-by-filename | **Semantic search** (Vectorize) with day-bucketed edge cache and fuzzy fallback when AI quota is dry |
-| Static docs | **Interactive OpenAPI explorer** ([Scalar](https://scalar.com)) with Try-It console + four pre-built client libs |
-| A dashboard you log into with a password | Dashboard with **WebAuthn passkeys** + HMAC-session fallback |
-| Whatever theme the vendor picks | **Light/dark** [Skeletonic Stylus](https://github.com/sebastienrousseau/skeletonic-stylus) theme, per-user preference, zero-FOUC boot, and blocking axe checks for the homepage and dashboard |
-| "We have an SDK" | An **MCP server** — Claude Code, Claude Desktop, Cursor, Windsurf, and Cline can manage your CDN without code |
+**Getting started**
 
-## Overview
+- [Install](#install): source checkout, MCP server via `npx`, and Stratos CLI installer
+- [Requirements](#requirements): toolchain floor, platforms
+- [Quick Start](#quick-start): run the local Cloudflare Pages runtime, build manifests, and connect an AI agent
 
-CloudCDN is a self-hosted, multi-tenant CDN and digital asset management (DAM) platform built entirely on Cloudflare Workers, Pages, KV, Vectorize, and Workers AI. A single SVG upload scaffolds a complete project directory, and static assets are cached at the edge.
+**The CloudCDN ecosystem**
 
-- **Tenant-isolated zones** with versioned directory structures and shared asset libraries
-- **Generated asset manifest** with matching TypeScript path definitions
-- **OpenAPI 3.1 contract** across Storage, Core, Assets, Insights, Delivery, AI, Auth, and Webhooks
-- **Root and MCP test suites** with blocking coverage thresholds defined in version control
-- **Accessibility-gated** — the homepage and dashboard have blocking axe-core checks for serious and critical violations
-- **Light + dark theme** site-wide via `[data-theme]` + CSS native `light-dark()`, pre-paint boot to prevent FOUC
-- **Quota-resilient AI** — response cache, neuron budget, circuit breaker, and curated FAQ fallback keep `/api/search` and `/api/chat` answering when Workers AI is exhausted; vision endpoints share the same guard
-- **Agent-controllable** — [`@sebastienrousseau/cloudcdn-mcp`](mcp/README.md) exposes tools and resources for Claude Code, Cursor, Windsurf, Cline, Claude Desktop, and VS Code Copilot
-- **Signed commits** enforced end-to-end — from developer machine to edge deployment via the `verify-signatures` gate
+- [The CloudCDN ecosystem](#the-cloudcdn-ecosystem): edge runtime, `@sebastienrousseau/cloudcdn-mcp`, Stratos CLI, and `/dist/` marketplace
 
-## Architecture
+**Library reference**
 
-```mermaid
-graph TD
-    A[Developer] -->|signed commit| B{GitHub}
-    B -->|CI/CD| C[Cloudflare Pages]
-    C --> D[Edge Middleware]
-    D --> E[clients/]
-    D --> F[stocks/]
-    D --> G[cdn/]
-    D --> H[Edge Functions]
-    H --> I[Storage API]
-    H --> J[Core API]
-    H --> K[Assets API]
-    H --> L[Insights API]
-    H --> M[Delivery API]
-    H --> N[AI Services]
-```
+- [Capabilities at a glance](#capabilities-at-a-glance): the current surface by theme
+- [Ecosystem comparison](#ecosystem-comparison): short matrix; full table at [`docs/COMPARISON.md`](docs/COMPARISON.md)
+- [Benchmarks](#benchmarks): headline numbers; full table at [`docs/BENCHMARKS.md`](docs/BENCHMARKS.md)
+- [Features](#features): module-level capability list
+- [Configuration](#configuration): core options
+- [Examples](#examples): runnable example index
 
-```
-/
-├── clients/          Tenant asset directories and shared libraries
-├── stocks/           Global stock media (images, diagrams, videos)
-├── cdn/              Application layer (localized pages, dashboard, docs)
-│   ├── en/           English homepage (canonical)
-│   ├── fr/, de/...   27 more localized homepages
-│   ├── dashboard/    Asset dashboard UI
-│   ├── api-reference/ OpenAPI docs
-│   ├── content/      Markdown knowledge base
-│   └── shared/       theme.css, theme-boot.js, theme-toggle.js,
-│                     skeletonic vendor CSS, scalar-theme bridge
-├── scripts/          Build scripts, i18n, tests (not deployed as content)
-├── functions/        Cloudflare edge functions (middleware + 38 APIs)
-├── mcp/              Model Context Protocol server — agents drive the CDN
-├── manifest.json     Auto-generated asset registry
-└── wrangler.toml     Cloudflare bindings (AI, Vectorize, KV)
-```
+**Operational**
 
-### Routing model
+- [When not to use CloudCDN](#when-not-to-use-cloudcdn): limitations
+- [Development](#development): make targets, testing, CI
+- [Security](#security): guarantees and compliance
+- [Documentation](#documentation): all reference docs
+- [Stability guarantees](#stability-guarantees): SemVer axis, output stability, minimum toolchain discipline
+- [License](#license)
 
-Three physical pillars, mapped to clean public URLs by the edge middleware:
+<!-- markdownlint-enable MD051 -->
 
-| Public URL | Physical pillar | Notes |
-| :--- | :--- | :--- |
-| `/<project>/v1/...` | `clients/<project>/v1/...` | Per-tenant zones |
-| `/stocks/<path>` | `stocks/<path>` | Shared stock media (direct) |
-| `/`, `/<locale>/`, `/api-reference`, `/dist/`, `/dashboard/` | `cdn/<locale>/...` and `cdn/shared/...` | The application layer |
-
-Leaked physical paths (`/cdn/<locale>/...`, including old bookmarks and preview-deploy URLs) **301 to the canonical clean URL** with `Cache-Control: no-store` so browsers don't pin stale targets. The whole rule set has zero-redirect-loop tests covering both authenticated and unauthenticated paths.
-
-## Features
-
-| | |
-| :--- | :--- |
-| **Edge Delivery** | Static assets served through Cloudflare's global network with immutable 1-year cache headers and automatic CORS. |
-| **Image Transforms** | On-the-fly resize, format conversion, blur, and sharpen via `/api/transform`. Supports WebP, AVIF, PNG, JPEG. Auto-degrades quality + format on slow networks when `Save-Data` or `Sec-CH-Effective-Connection-Type` indicate a constrained client. |
-| **Format Negotiation** | `/api/auto` reads the browser `Accept` header and serves the optimal format (AVIF > WebP > PNG) automatically. Skips heavier decoders (JPEG XL / AVIF) on `Save-Data` or slow ECT clients. |
-| **AI Vision Endpoints** | `/api/ai/alt-text` generates accessibility descriptions, `/api/ai/smart-crop` returns a subject-aware `gravity` directive, `/api/ai/moderate` classifies images across five safety categories. All three use the shared Workers AI budget guard so a quota dip degrades to the cache, not to an error. |
-| **Progressive Placeholders** | `/api/lqip` returns a base64 data URI for an inline progressive placeholder; `/api/blurhash` returns a 40-char content hash + data URI pair for hash-deduped caching. Both via Cloudflare Image Resizing. |
-| **Per-Asset Analytics** | `/api/insights/asset?path=...` returns daily request counts and error roll-ups per individual asset — answers "how is this image performing" with no extra instrumentation. |
-| **Signed URLs** | HMAC-SHA256 time-limited URLs for protected assets with constant-time signature verification. |
-| **HLS Streaming** | Adaptive bitrate video delivery via HTTP Live Streaming playlists and byte-range segmentation. |
-| **Semantic Search** | Natural language asset search powered by Workers AI embeddings and Vectorize vector similarity. Day-bucketed edge cache, neuron budget, and fuzzy fallback keep results flowing when AI quota is exhausted — responses are annotated with `mode: vector \| fuzzy \| cached`. |
-| **AI Concierge** | RAG-powered chat assistant with SSE streaming, confidence scoring, and follow-up suggestions. Layered fallback: edge response cache → 30-entry curated FAQ → templated default. Failures never surface as HTTP errors; `metadata.source` is `ai \| cached \| curated`. |
-| **MCP Server** | [`@sebastienrousseau/cloudcdn-mcp`](mcp/README.md) exposes storage, zones, assets, insights, audit, transform, purge, signed URLs, HLS playlists, AI vision, placeholders, semantic search, scoped tokens, webhooks, and operational logs to AI agents. Drop-in compatible with Claude Code, Claude Desktop, Cursor, Windsurf, and Cline. |
-| **Audit Trail** | Control-plane mutations (token create/revoke, webhook register/delete, zone create, purge) emit 90-day audit records accessible via `/api/core/audit-logs`. Records carry IP, user-agent, trace ID, and action-specific metadata. |
-| **Asset Pipeline** | Upload a single SVG → automatic directory scaffold with PWA icons, banners, and favicon. |
-| **Zone Management** | Create, delete, and configure tenant zones via GitOps commits through the Core API. |
-| **Edge Analytics** | Real-time request tracking, bandwidth monitoring, cache ratio, geo distribution, and error tracking. |
-| **Cache Purge** | Instant invalidation by URL, surrogate tag (`Cache-Tag`), or full purge via the Cloudflare API. |
-| **Dashboard** | Protected asset browser with faceted search, transform builder, insights charts, and upload pipeline. |
-| **Passkey Auth** | WebAuthn / FIDO2 passkeys on the dashboard with HMAC-session fallback. Stateless signed challenges, 7-day rolling sessions, full audit trail. |
-| **Light + Dark Theme** | Site-wide `[data-theme]` system on every public page, locale page, dashboard view, login page, and the API explorer. Pre-paint synchronous boot prevents FOUC; toggle persists in `localStorage`; respects `prefers-color-scheme` on first visit. Powered by [Skeletonic Stylus](https://github.com/sebastienrousseau/skeletonic-stylus) + a thin theme.css layer. |
-| **Accessibility** | The homepage and dashboard have blocking axe-core checks for serious and critical violations. The interface includes keyboard navigation, `:focus-visible` rings, reduced-motion handling, and skip links. |
-| **OpenAPI explorer** | `/api-reference` ships the [Scalar](https://scalar.com) interactive console with Try-It requests, four pre-built client libraries (JS / TS / Python / cURL), and an `OpenAPI 3.1` spec download. The widget's `darkMode` is bridged to the site-wide theme toggle. |
-| **Edge canonicalisation** | `/cdn/<locale>/...` paths (deploy-internal) 301 to the clean URL with `Cache-Control: no-store`. Same fix for `/api-reference` (no slash) and the homepage `/`. Stops Pages' `index.html` → directory 308 from looping with the canonicalisation rule. The Pages default host `cloudcdn-pro.pages.dev` redirects to `https://cloudcdn.pro` (301 for GET/HEAD, 308 otherwise); preview hosts and custom domains are untouched. |
-
-## API
-
-Eight planes with strict authentication separation:
-
-| Plane | Prefix | Auth | Description |
-| :--- | :--- | :--- | :--- |
-| **Storage** | `/api/storage/` | AccessKey | Upload, download, delete, batch operations |
-| **Core** | `/api/core/` | AccountKey | Zones, domains, edge rules, statistics, audit log |
-| **Assets** | `/api/assets` | AccessKey | Paginated catalog, per-asset metadata |
-| **Insights** | `/api/insights/` | Any key | Summary, top assets, geography, errors, **per-asset** |
-| **Delivery** | `/api/transform` `/api/auto` `/api/signed` `/api/stream` `/api/purge` `/api/lqip` `/api/blurhash` `/api/pipeline` | Public + PurgeKey + AccountKey | Edge transforms, format negotiation, signed URLs, HLS, cache, placeholders, pipeline ingest |
-| **AI** | `/api/search` `/api/chat` `/api/ai/alt-text` `/api/ai/smart-crop` `/api/ai/moderate` `/api/ai/background-remove` | Public + `ai:read` scope | Semantic search, RAG concierge, vision endpoints |
-| **Auth** | `/api/passkeys/*` `/api/tokens` | Session / AccountKey | WebAuthn registration + authentication, scoped API token management |
-| **Webhooks** | `/api/webhooks` `/api/logs` | AccountKey | Webhook registration + dispatch log inspection |
-
-Interactive reference with Try-It console (interactive [Scalar](https://scalar.com)): **[cloudcdn.pro/api-reference](https://cloudcdn.pro/api-reference)**
+---
 
 ## Install
+
+### Self-hosted Cloudflare Pages & Workers checkout
 
 ```bash
 git clone https://github.com/sebastienrousseau/cloudcdn.pro.git
 cd cloudcdn.pro
-npm ci
+make install
 ```
 
-### Stratos CLI
+### As a Model Context Protocol (MCP) server
 
-The companion command-line client is **[Stratos](https://github.com/sebastienrousseau/stratos)**,
-maintained in its own MIT-licensed repository and distributed as a
-single Node ≥ 18 script. One-liner install:
+Run `@sebastienrousseau/cloudcdn-mcp` directly in Claude Code, Claude Desktop, Cursor, Windsurf, or Cline:
+
+```bash
+npx -y @sebastienrousseau/cloudcdn-mcp
+```
+
+### Companion Stratos CLI
+
+Install the single-file [Stratos](https://github.com/sebastienrousseau/stratos) command-line client (each installer verifies a pinned SHA-256 digest before placing `stratos` on `$PATH`):
 
 ```bash
 # macOS / Linux
@@ -168,222 +91,266 @@ curl -sL https://cloudcdn.pro/dist/stratos/install.sh | bash
 irm https://cloudcdn.pro/dist/stratos/install.ps1 | iex
 ```
 
-Each installer verifies a pinned SHA-256 before placing a `stratos`
-shim on `$PATH`. Then:
+---
+
+## Requirements
+
+- **Node.js `>= 20.0.0`** (`engines.node` in [`package.json`](package.json), enforced in [`.github/workflows/test.yml`](.github/workflows/test.yml)).
+- **`@sebastienrousseau/cloudcdn-mcp`** supports **Node.js `>= 18.0.0`** (`mcp/package.json`).
+- **Cloudflare account** with Pages, Workers KV, and (optionally) D1, Vectorize, Workers AI, Durable Objects, Queues, and Image Resizing for production edge deployments.
+
+### Minimum toolchain policy
+
+| Surface | Floor | Raised when | Recorded in |
+| :--- | :--- | :--- | :--- |
+| Root build, tests, and Wrangler (`cloudcdn.pro`) | Node.js `20+` | Active Node.js LTS line reaches upstream end-of-life | [`docs/POLICIES.md`](docs/POLICIES.md) & [`CHANGELOG.md`](CHANGELOG.md) |
+| MCP server (`@sebastienrousseau/cloudcdn-mcp`) | Node.js `18+` | Major SemVer release of `@sebastienrousseau/cloudcdn-mcp` | [`docs/POLICIES.md`](docs/POLICIES.md) & `mcp/package.json` |
+| Cloudflare Workers runtime | `2026-06-01` | Deliberate compatibility upgrade verified by `make check` | [`wrangler.toml`](wrangler.toml) |
+
+---
+
+## Quick Start
 
 ```bash
-stratos version
-stratos health --deep
-stratos purge https://cloudcdn.pro/akande/v1/logos/logo.svg
-stratos signed /clients/akande/private.pdf --expires 1700000000
-stratos assets --project=akande --format=svg
-```
-
-Configure via environment variables: `CLOUDCDN_URL`,
-`CLOUDCDN_ACCOUNT_KEY`, `CLOUDCDN_ACCESS_KEY`, `SIGNED_URL_SECRET`.
-See [SECRETS.md](./SECRETS.md) for the full reference and the
-[stratos repo](https://github.com/sebastienrousseau/stratos) for
-the complete command and exit-code documentation.
-
-## First 5 Minutes
-
-```bash
-# Start local development server
+# 1. Start the local Cloudflare Pages + Functions server on http://localhost:8788
 npx wrangler pages dev . --port 8788
 
-# Run the root test suite with enforced coverage thresholds
-npm test
-npm run test:coverage
-
-# Generate the asset manifest
+# 2. Rebuild the asset manifest and TypeScript path definitions
 npm run build:manifest
 
-# Build the dashboard CSS + Skeletonic vendor bundle
-npm run build:all
+# 3. Run the full validation gate (ESLint, README check, responsive variants, audits, coverage)
+make check
 ```
 
-<details>
-<summary><strong>Upload your first asset</strong></summary>
+Connect an MCP-capable coding agent to your deployment by adding `@sebastienrousseau/cloudcdn-mcp` to `.mcp.json`:
+
+```json
+{
+  "mcpServers": {
+    "cloudcdn": {
+      "command": "npx",
+      "args": ["-y", "@sebastienrousseau/cloudcdn-mcp"],
+      "env": {
+        "CLOUDCDN_URL": "https://cloudcdn.pro",
+        "CLOUDCDN_ACCOUNT_KEY": "your-account-key",
+        "CLOUDCDN_ACCESS_KEY": "your-access-key"
+      }
+    }
+  }
+}
+```
+
+---
+
+## The CloudCDN ecosystem
+
+CloudCDN pairs an allocation-free Cloudflare edge runtime with typed asset manifests, a 42-tool MCP server, and a companion CLI.
+
+| Component | Purpose | Use case |
+| :--- | :--- | :--- |
+| **`cloudcdn.pro` (`functions/`, `cdn/`)** | Edge middleware, 38+ API endpoints, localized UI (28 locales), passkey dashboard, and OpenAPI 3.1 console | Self-hosted multi-tenant CDN and digital asset management |
+| **[`@sebastienrousseau/cloudcdn-mcp`](mcp/README.md)** | Model Context Protocol server published to npm with OIDC sigstore provenance | AI agents manage zones, assets, transforms, purges, tokens, and analytics |
+| **[`stratos`](https://github.com/sebastienrousseau/stratos)** | Zero-dependency Node.js CLI distributed from `/dist/stratos/` | Terminal health checks, cache invalidation, asset queries, and HMAC signed URLs |
+| **Software Marketplace (`cdn/en/dist/`, `scripts/dist/`)** | Registry-synced package catalogue served at <https://cloudcdn.pro/dist/> | OS-aware install commands across npm, crates.io, PyPI, and GitHub Releases |
+| **TypeScript Asset Manifest (`cloudcdn-paths.d.ts`)** | Auto-generated path union types derived from `manifest.json` | Compile-time verification of every tenant and stock asset URL |
+
+---
+
+## Capabilities at a glance
+
+| Area | Capability | Status |
+| :--- | :--- | :--- |
+| **Multi-tenant delivery** | Isolated `clients/<project>/v1/...` zones, `Cache-Tag` headers, immutable 1-year edge caching, 301 canonicalisation | Production |
+| **Media transforms** | `/api/transform`, `/api/auto` (AVIF/WebP/PNG), `/api/lqip`, `/api/blurhash`, HLS `/api/stream`, `Save-Data` adaptation | Production |
+| **Access & auth** | HMAC-SHA256 signed URLs (`/api/signed`), WebAuthn/FIDO2 passkeys, scoped SHA-256 hashed API tokens (`/api/tokens`) | Production |
+| **AI & semantic search** | Vectorize `/api/search`, SSE RAG `/api/chat`, `/api/ai/{alt-text,smart-crop,moderate}` with KV neuron budget & curated fallback | Production |
+| **Control & audit** | Zone GitOps (`/api/core/zones`), instant URL/tag/full `/api/purge`, 90-day `/api/core/audit-logs`, HMAC webhooks | Production |
+| **Agent & API DX** | Interactive Scalar OpenAPI 3.1 explorer (`/api-reference`), 4 generated SDKs (JS/TS/Python/cURL), 42-tool MCP server | Production |
+| **Accessibility & theming** | Skeletonic Stylus light/dark `[data-theme]` with zero-FOUC boot and blocking `axe-core` WCAG 2.2 AA CI checks | Production |
+
+---
+
+## Ecosystem comparison
+
+CloudCDN combines self-hosted Cloudflare edge delivery with versioned DAM workflows, WebAuthn passkeys, quota-resilient AI endpoints, and first-party MCP control without external SaaS lock-in.
+
+| Project | Self-hosted data ownership | Built-in DAM + passkey UI | Native MCP agent server |
+| :--- | :---: | :---: | :---: |
+| **CloudCDN** | Yes (Cloudflare + Git) | Yes | Yes (`@sebastienrousseau/cloudcdn-mcp`) |
+| **Raw Cloudflare Pages / R2** | Yes | No | No |
+| **Commercial DAM SaaS** | No (vendor-hosted) | Yes | Third-party wrappers only |
+| **S3 + CloudFront DIY** | Yes (AWS) | No | No |
+
+See [`docs/COMPARISON.md`](docs/COMPARISON.md) for the evidence and complete matrix.
+
+---
+
+## Benchmarks
+
+Post-deploy and daily `k6` probes enforce production edge latency budgets, and local build/test pipelines execute against the 3,775-asset corpus in seconds.
+
+| Scenario | Result | Environment |
+| :--- | ---: | :--- |
+| Cached tenant asset TTFB (`edge_ttfb` SLO) | `p(95) < 200 ms` | Cloudflare Edge (`edge-load-smoke.yml`, 2 VUs) |
+| Dynamic Workers API TTFB (`api_ttfb` SLO) | `p(95) < 750 ms` | Cloudflare Edge (`scripts/tests/load.k6.js`) |
+| Manifest + TypeScript path codegen (3,775 assets) | `~195 ms` | Local Apple Silicon, Node.js 22 |
+| Root + MCP automated test suites (3,993 tests) | `~5.8 s` | Local Apple Silicon, Vitest 5 / 4 |
+
+See [`docs/BENCHMARKS.md`](docs/BENCHMARKS.md) for methodology and full results.
+
+---
+
+## Features
+
+### Architecture and three-pillar routing
+
+```mermaid
+graph TD
+    A["Developer (SSH-signed commit)"] -->|push / PR| B{"GitHub Actions"}
+    B -->|verify-signatures| C["Cloudflare Pages & Functions"]
+    C --> D["Edge Middleware (functions/_middleware.js)"]
+    D --> E["clients/<project>/v1/..."]
+    D --> F["stocks/..."]
+    D --> G["cdn/<locale>/... + /dashboard/ + /dist/"]
+    D --> H["8 API Planes (functions/api/*)"]
+```
+
+| Public URL | Physical pillar | Behaviour |
+| :--- | :--- | :--- |
+| `/<project>/v1/...` | `clients/<project>/v1/...` | Tenant-isolated static delivery with `Cache-Tag` and 1-year `immutable` caching |
+| `/stocks/<path>` | `stocks/<path>` | Global stock media with pre-generated `320`/`640`/`1200`/`1920` WebP variants |
+| `/`, `/<locale>/`, `/api-reference`, `/dist/`, `/dashboard/` | `cdn/<locale>/...` and `cdn/shared/...` | 28 localized homepages, Scalar OpenAPI explorer, marketplace, and passkey dashboard |
+
+Internal `/cdn/<locale>/...` paths and `cloudcdn-pro.pages.dev` requests canonicalise to `https://cloudcdn.pro` (`301` for `GET`/`HEAD` with `Cache-Control: no-store`, `308` for write methods).
+
+### Eight authenticated API planes
+
+| Plane | Prefix | Authentication | Capabilities |
+| :--- | :--- | :--- | :--- |
+| **Storage** | `/api/storage/` | `AccessKey` / `storage:*` | Single and batch asset upload, download, and deletion via signed GitOps commits |
+| **Core** | `/api/core/` | `AccountKey` | Tenant zones, custom domains, edge rules, global statistics, 90-day audit logs |
+| **Assets** | `/api/assets` | `AccessKey` / `assets:read` | Paginated asset catalog and per-asset metadata |
+| **Insights** | `/api/insights/` | Any control-plane key | Summary, top assets, geography, errors, cache-explain, per-asset daily rollups |
+| **Delivery** | `/api/transform`, `/api/auto`, `/api/signed`, `/api/stream`, `/api/purge`, `/api/lqip`, `/api/blurhash`, `/api/pipeline` | Public + `PurgeKey` + `AccountKey` | On-the-fly resize/AVIF/WebP, format negotiation, HMAC URLs, HLS, cache purge, SVG scaffold |
+| **AI** | `/api/search`, `/api/chat`, `/api/ai/{alt-text,smart-crop,moderate,background-remove}` | Public + `ai:read` | Vectorize semantic search, SSE RAG concierge, and vision endpoints with quota fallback |
+| **Auth** | `/api/auth/*`, `/api/passkeys/*`, `/api/tokens` | Session / `AccountKey` | WebAuthn passkeys, OAuth/email flows, rolling HMAC sessions, scoped API tokens |
+| **Webhooks** | `/api/webhooks`, `/api/logs` | `AccountKey` | HMAC-signed webhook registration, queue consumer backoff, and structured log tailing |
+
+---
+
+## Configuration
+
+Runtime secrets and bindings are configured in [`wrangler.toml`](wrangler.toml) and Cloudflare Pages secrets. The complete operator reference lives in [`SECRETS.md`](SECRETS.md).
+
+| Variable / Binding | Purpose |
+| :--- | :--- |
+| `ACCOUNT_KEY` | Admin authentication for Core, Tokens, Webhooks, and Pipeline APIs |
+| `ACCESS_KEY` | Read/transform key for `/api/assets`, `/api/insights/*`, `/api/transform`, and `/api/ai/*` |
+| `STORAGE_KEY` | Write authentication for `/api/storage/*` |
+| `SIGNED_URL_SECRET` | HMAC-SHA256 signing secret for `/api/signed` |
+| `DASHBOARD_PASSWORD` | Password fallback alongside WebAuthn passkey login |
+| `WEBHOOK_SECRET_KEY` | Encrypts webhook signing secrets at rest |
+| `GITHUB_TOKEN` / `GITHUB_REPO` | GitOps storage mutations and pipeline scaffolding |
+| `CLOUDFLARE_API_TOKEN` / `CLOUDFLARE_ZONE_ID` | Instant URL, `Cache-Tag`, and full zone cache invalidation |
+| `AI_DAILY_BUDGET` / `AI_CB_TTL_SEC` | Daily Workers AI neuron soft cap (default `9000`) and circuit-breaker cooldown (`60` seconds) |
+
+---
+
+## Examples
+
+### Upload and scaffold a tenant zone
 
 ```bash
-# Upload via the Storage API
-curl -X PUT -H "AccessKey: YOUR_KEY" \
+# Upload a single SVG to a tenant zone
+curl -X PUT -H "AccessKey: YOUR_STORAGE_KEY" \
   -H "Content-Type: image/svg+xml" \
   -T ./logo.svg \
   https://cloudcdn.pro/api/storage/clients/myproject/v1/logos/logo.svg
 
-# Or use the Asset Pipeline to scaffold a full directory
-curl -X POST -H "AccountKey: YOUR_KEY" \
+# Or scaffold a complete tenant directory (PWA icons, banners, favicon) from one base64 SVG
+curl -X POST -H "AccountKey: YOUR_ACCOUNT_KEY" \
   -H "Content-Type: application/json" \
-  -d '{ "mode": "client", "name": "myproject", "svg": "<base64>" }' \
+  -d '{"mode":"client","name":"myproject","svg":"<base64-svg>"}' \
   https://cloudcdn.pro/api/pipeline
 ```
 
-</details>
-
-<details>
-<summary><strong>Transform an image on the fly</strong></summary>
+### Transform images and negotiate formats at the edge
 
 ```bash
 # Resize to 400px WebP
-curl 'https://cloudcdn.pro/api/transform?url=/myproject/v1/logos/logo.svg&w=400&format=webp'
+curl -I 'https://cloudcdn.pro/api/transform?url=/cloudcdn/v1/logos/cloudcdn.svg&w=400&format=webp'
 
-# Generate a blur placeholder
-curl 'https://cloudcdn.pro/api/transform?url=/myproject/v1/logos/logo.svg&w=32&q=1&blur=20'
-
-# Auto-negotiate format (no auth needed)
-curl 'https://cloudcdn.pro/api/auto?path=/myproject/v1/logos/logo'
+# Auto-negotiate AVIF > WebP > PNG based on the client Accept header
+curl -I -H 'Accept: image/avif,image/webp,*/*' \
+  'https://cloudcdn.pro/api/auto?path=/cloudcdn/v1/logos/cloudcdn'
 ```
 
-</details>
-
-## Environment Variables
-
-A short list of the most common variables is below. The full reference —
-every env var, secret, and binding the runtime consumes, with the
-`wrangler` command to set each — lives in
-[`SECRETS.md`](./SECRETS.md).
-
-| Variable | Description |
-| :--- | :--- |
-| `ACCOUNT_KEY` | Core API authentication (admin) |
-| `ACCESS_KEY` | Public-read AccessKey for `/api/assets`, `/api/insights/*`, `/api/transform`, `/api/ai/*` |
-| `STORAGE_KEY` | Storage API authentication (files) |
-| `DASHBOARD_PASSWORD` | Dashboard login (password fallback) |
-| `WEBHOOK_SECRET_KEY` | Encrypts webhook signing secrets in Pages and the optional queue consumer |
-| `GITHUB_TOKEN` | GitOps mutations (upload/delete) |
-| `GITHUB_REPO` | Repository for Git-based storage |
-| `CLOUDFLARE_API_TOKEN` | Cache purge, domains |
-| `CLOUDFLARE_ZONE_ID` | Cache invalidation |
-| `SIGNED_URL_SECRET` | HMAC signed URL generation |
-| `AI_DAILY_BUDGET` | Workers AI neuron soft cap per UTC day (default `9000`). When tripped, `/api/search` and `/api/chat` switch to cached + fuzzy / curated answers. |
-| `AI_CB_TTL_SEC` | Circuit-breaker open duration in seconds after a quota error (default `60`). |
-
-### Operator health check
-
-`GET /api/health` returns the binding-presence summary cheaply. Pass
-`?deep=1` to actually exercise each binding (ASSETS manifest fetch,
-KV probe, AI/Vectorize/Durable-Object/WAE/Queue shape checks) and get
-per-binding latency + healthy/unhealthy state. Status is `200 ok` when
-required bindings are reachable; `503 degraded` otherwise.
-
-## Testing
+### Drive CloudCDN from Stratos CLI
 
 ```bash
-npm test                # 3,806 tests across 91 suites
-npm run test:coverage   # Enforces the repository coverage thresholds
-npm run test:visual     # Playwright visual regression
-npm run test:load       # k6 smoke against production
-npm run test:audit      # npm dependency security audit
+stratos health --deep
+stratos purge https://cloudcdn.pro/akande/v1/logos/akande.svg
+stratos signed /clients/akande/v1/logos/akande.svg --expires 1893456000
+stratos assets --project=akande --format=svg
 ```
 
-The Vitest configuration gates the Cloudflare endpoints, middleware, build scripts, Stratos CLI, theme system, and Skeletonic integration. Its current thresholds are 99% statements, 95% branches, 99% functions, and 100% lines. CI fails on any threshold drop or test error; the accessibility audit on the homepage and dashboard is a blocking gate on every pull request.
+---
 
-The MCP package (`mcp/`) carries its own vitest suite with the same 100% gate — see [`mcp/README.md#testing`](mcp/README.md#testing).
+## When not to use CloudCDN
 
-<details>
-<summary><strong>Test suite breakdown</strong></summary>
+- **Multi-gigabyte raw media lakes or user-generated video uploads**: Canonical assets live in Git alongside Cloudflare Pages static delivery. Use Cloudflare R2 or S3 directly when storing terabytes of mutable binary blobs.
+- **Live video transcoding**: CloudCDN serves pre-segmented HLS playlists (`/api/stream`, `scripts/generate-hls.mjs`); it does not transcode arbitrary raw video uploads in Workers.
+- **Non-Cloudflare runtimes**: Middleware, Cache API tags, KV, D1, Vectorize, and Workers AI target the Cloudflare Workers runtime rather than generic Node.js HTTP servers.
 
-| Category | Suites | Approx. tests |
-| :--- | :--- | :--- |
-| Endpoint unit tests (36 API endpoints) | 24 | 1,500+ |
-| Domain regression (Data / Control / Edge) | 13 | 320+ |
-| Cross-cutting (auth, CORS, pagination, streaming, signed URLs, passkeys) | 14 | 370+ |
-| OpenAPI spec validation | 2 | 500+ |
-| Infrastructure (manifest, client libs, Skeletonic vendor) | 9 | 420+ |
-| AI fallback (cache, budget, breaker, curated, vector) | 5 | 40+ |
-| Theme system (theme-boot, theme-toggle, scalar-theme via happy-dom) | 3 | 24 |
-| Stratos CLI | 2 | 30+ |
-| **Total** | **91** | **3,806** |
+---
 
-</details>
+## Development
 
-## Accessibility
+```bash
+make install     # deterministic npm ci in root and mcp/
+make check       # single gate: lint, README template, responsive stocks, audits, root + MCP coverage
+make test        # fast unit and integration run (root + mcp/)
+make build       # regenerate social cards, manifest.json, 28 locales, Tailwind CSS, Skeletonic CSS
+make docs-lint   # scripts/readme-check.sh + markdownlint-cli2
+make demo        # re-render .github/demo.gif from .github/demo.tape via VHS
+```
 
-The homepage and dashboard are audited for serious and critical axe-core violations. Concrete interface commitments:
+Vitest enforces **99% statements, 95% branches, 99% functions, and 100% lines** across the root endpoint and utility surface ([`vitest.config.js`](vitest.config.js)), and **100%** across `@sebastienrousseau/cloudcdn-mcp` (`mcp/`). ESLint enforces per-function complexity ceilings (`McCabe <= 10`, `cognitive <= 15`, `Halstead difficulty <= 30`, `<= 60` lines per function, `<= 500` lines per file). See [`DEVELOPMENT.md`](DEVELOPMENT.md) and [`AGENTS.md`](AGENTS.md) for the complete contributor workflow.
 
-- **WCAG 2.2 AA** contrast on every interactive (headings use `--accent-text` for AA-passing tinting; the primary CTA uses `#4f46e5` because the brand `--accent #6366f1` lands at 4.46:1 against white, just below the 4.5 threshold)
-- **Keyboard-first** — every focusable element has a `:focus-visible` ring; the skip-link is screen-reader-visible only when focused
-- **Reduced motion** — `prefers-reduced-motion: reduce` disables every transition and animation site-wide
-- **Form labels** — every input/select carries an associated `<label for>` or `aria-label`
-- **Blocking CI gate** — `.github/workflows/test.yml` runs `axe-core/playwright` against the homepage and dashboard on every PR; the build fails on a serious/critical regression
-
-Third-party widgets (Scalar API explorer on `/api-reference`) carry their own a11y issues we can't fix without forking; those are surfaced in the audit output but don't gate the build.
+---
 
 ## Security
 
-- **Timing-safe HMAC** — XOR-based constant-time comparison on all signature verifications (sessions, signed URLs, passkey challenges, webhook signing)
-- **Fail-closed auth** — production endpoints deny access when secrets are not configured (no default-allow)
-- **Path traversal hardened** — URL decoding, null byte rejection, `.git` blocking, SSRF guards on `/api/auto` and `/api/transform`
-- **Per-route CSP** — public pages serve `script-src 'self'` (no inline, no third-party). Dashboard, dist, and `/api-reference` get tighter overrides where needed. CSP is asserted by middleware unit tests.
-- **Passkey + session** — WebAuthn for the dashboard with HMAC-signed 7-day sessions, stateless signed challenges (no KV round-trip), constant-time signature verification, audit trail on every register/auth/revoke
-- **Scoped API tokens** — `/api/tokens` lets account admins mint per-scope tokens (`storage:read`, `assets:read`, `purge:write`, …). SHA-256 hashed at rest, 8-char prefix only in list output, last-used timestamps for staleness audit
-- **Cache hardening on redirects** — every `/cdn/<locale>/...` 301 ships `Cache-Control: no-store` so future rule iterations can't poison browser caches
-- **HSTS preload** — `Strict-Transport-Security: max-age=31536000; includeSubDomains; preload`
-- **SHA-pinned Actions** — every GitHub Action pinned by full commit hash; `verify-signatures` job blocks deploy on any unsigned commit
-- **Signed commits enforced end-to-end** — developer machine → GitHub → edge deploy. The deploy workflow fails closed if any commit on the push is unverified.
+- **Private vulnerability disclosure**: Do not open public issues for security findings; report privately via GitHub Security Advisories as documented in [`SECURITY.md`](SECURITY.md).
+- **Cryptographic verification**: Constant-time XOR HMAC comparison across sessions, signed URLs, passkey challenges, and webhooks; fail-closed authentication whenever production secrets are unset.
+- **Path and SSRF hardening**: Multi-pass URL decoding, null-byte rejection, `.git` segment blocking, unquoted SVG script-URI stripping, and origin allowlists on `/api/auto` and `/api/transform`.
+- **Strict per-route CSP and HSTS preload**: Public pages enforce `script-src 'self'` without unsafe-inline hashes, paired with `Strict-Transport-Security: max-age=31536000; includeSubDomains; preload` and daily live edge-header checks (`.github/workflows/edge-headers.yml`).
+- **End-to-end supply chain controls**: Full 40-char SHA-pinned GitHub Actions, SSH commit-signature verification before every edge deploy (`deploy.yml`), CycloneDX SBOM generation, CodeQL analysis, OpenSSF Scorecard, and dual `npm audit` gates.
 
-Full responsible-disclosure policy in [`SECURITY.md`](SECURITY.md). Coordinated disclosure: 90-day window, no bounty programme but security researchers get public credit on request.
+Report vulnerabilities according to [`SECURITY.md`](SECURITY.md).
 
-## Resilience — AI quota fallback
+---
 
-`/api/search` and `/api/chat` depend on Cloudflare Workers AI and Vectorize, both of which have daily quotas. To keep users error-free when those exhaust, both endpoints run three layered fallbacks (see `functions/api/_shared.js`):
+## Documentation
 
-1. **Edge response cache** — Workers Cache API, day-bucketed key path. Hot queries replay instantly with zero AI cost. Search TTL 1h, chat TTL 24h.
-2. **Neuron budget + circuit breaker** — per-day usage counter in KV (`ai:neurons:YYYY-MM-DD`) against `AI_DAILY_BUDGET`. Quota-shaped errors (429, codes 3040/7006/9001, or `quota|capacity|too many|rate limit|exceeded` substrings) flip `ai:cb:open` for `AI_CB_TTL_SEC`, short-circuiting subsequent AI calls.
-3. **Curated fallback for chat** — 30-entry FAQ at `functions/api/chat-fallback.json` (seeded from `cdn/en/content/{faq,pricing,limits}.md`). Token-Jaccard match against question variants; replay through the same SSE event sequence (`metadata`/`token`/`done`) so the client only needs `metadata.source` (`ai | cached | curated`) and `metadata.degraded` to render.
+- **User & API reference**: [Interactive OpenAPI 3.1 Explorer (`cloudcdn.pro/api-reference`)](https://cloudcdn.pro/api-reference)
+- **Architecture**: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
+- **Developer guide**: [`DEVELOPMENT.md`](DEVELOPMENT.md) and [`CONTRIBUTING.md`](CONTRIBUTING.md)
+- **Policies & stability**: [`docs/POLICIES.md`](docs/POLICIES.md) and [`SECRETS.md`](SECRETS.md)
+- **Comparison & benchmarks**: [`docs/COMPARISON.md`](docs/COMPARISON.md) and [`docs/BENCHMARKS.md`](docs/BENCHMARKS.md)
+- **Subsystem guides**: [`docs/mcp.md`](docs/mcp.md) · [`docs/cli.md`](docs/cli.md) · [`docs/theming.md`](docs/theming.md) · [`docs/accessibility.md`](docs/accessibility.md) · [`docs/observability.md`](docs/observability.md) · [`docs/pipeline-setup.md`](docs/pipeline-setup.md) · [`docs/cloudflare-zone.md`](docs/cloudflare-zone.md) · [`docs/seo.md`](docs/seo.md) · [`docs/STATUS.md`](docs/STATUS.md)
 
-Search annotates its mode (`vector | fuzzy | cached`) on every response. AI failures never surface as 5xx — chat falls back to the curated answer, search falls back to fuzzy.
+---
 
-## Scripts
+## Stability guarantees
 
-| Command | Description |
-| :--- | :--- |
-| `npm run build:manifest` | Rebuild `manifest.json` + TypeScript definitions |
-| `npm run build:css` | Rebuild dashboard Tailwind CSS |
-| `node scripts/prune-icons.mjs` | Remove legacy icon variants |
-| `node scripts/prune-formats.mjs` | Keep single source per image |
-| `node scripts/generate-client-libs.mjs` | Generate API client libraries (JS, TS, Python, cURL) |
-| `node scripts/index-assets.mjs` | Build Vectorize embeddings for semantic search |
-| `node scripts/patch-openapi.mjs` | Patch OpenAPI spec with missing response codes |
+- **HTTP API (`X-API-Version: 2026-04-01`)**: Date-versioned envelope. Previous API versions remain supported for **at least 12 months**, with RFC 8594 `Deprecation` and `Sunset` response headers emitted **at least 90 days** before retirement.
+- **Asset URL & manifest stability**: Versioned `/<project>/v1/...` asset paths are immutable (`max-age=31536000, immutable`). Incompatible path changes require a new `/v2/` prefix, and `manifest.json` / `cloudcdn-paths.d.ts` output shapes are pinned by automated tests.
+- **MCP package (`@sebastienrousseau/cloudcdn-mcp`)**: Follows Semantic Versioning; breaking changes to tool schemas or client exports ship only in major releases.
+- **Minimum toolchain floor**: Node.js `>= 20` raises only when an active LTS line reaches end-of-life, recorded in [`docs/POLICIES.md`](docs/POLICIES.md) and [`CHANGELOG.md`](CHANGELOG.md).
 
-## Deployment
-
-Pushes to `main` trigger automatic deployment via Cloudflare Pages:
-
-1. **Verify signatures** — every commit must be cryptographically signed
-2. **Deploy to edge** — `wrangler pages deploy` to Cloudflare's global network
-3. **Compress images** — auto-generate WebP/AVIF from new PNGs (signed commit)
-4. **Regenerate manifest** — update asset registry via GitHub API (signed commit)
-
-## Versioning and deprecation
-
-The HTTP API is versioned by date. The current version is surfaced on every response as `X-API-Version` (currently `2026-04-01`). When a new version ships, the previous version is supported for **at least 12 months**. Sunset dates are announced via the `Deprecation` and `Sunset` response headers (RFC 8594) at least 90 days in advance.
-
-The npm package (`@sebastienrousseau/cloudcdn-mcp`) follows semantic versioning. Breaking changes ship in major versions only.
-
-## Contributing and security
-
-- [`CONTRIBUTING.md`](CONTRIBUTING.md) — how to set up the project, send a PR, and meet the commit-signing requirement.
-- [`SECURITY.md`](SECURITY.md) — responsible disclosure + the full security architecture (CSP profiles, signed URLs, HMAC sessions, passkeys, rate limiting, supply chain).
-- [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) — Contributor Covenant 2.1.
-- [`ARCHITECTURE.md`](ARCHITECTURE.md) — system layout, request flow, and the AI fallback design.
-
-### Deep docs
-
-- [`docs/theming.md`](docs/theming.md) — the light/dark token system, how to add a new page, why explicit `[data-theme]` overrides instead of relying on `color-scheme` inheritance, and the full token table.
-- [`docs/accessibility.md`](docs/accessibility.md) — WCAG 2.2 AA commitments, the axe-core CI gate, past contrast regressions, and how to audit locally.
-- [`docs/mcp.md`](docs/mcp.md) — the MCP tools and resources, what each plane covers, example agent prompts, and how to add a new tool.
-- [`docs/cli.md`](docs/cli.md) — Stratos CLI install, configuration, command reference, and exit codes.
-- [`docs/STATUS.md`](docs/STATUS.md) — operator transparency: the live `/api/health` endpoints, internal SLO targets, and how to read an incident.
-- [`docs/seo.md`](docs/seo.md) — sitemap registration and the branded and
-  category search measurement cadence.
+---
 
 ## License
 
-The project is dual-licensed under your choice of the
-[Apache License 2.0](LICENSE-APACHE) or [MIT license](LICENSE-MIT).
-
-## Acknowledgements
-
-Built by [Sebastien Rousseau](https://github.com/sebastienrousseau) on [Cloudflare Workers](https://workers.cloudflare.com/), [Pages](https://pages.cloudflare.com/), [KV](https://developers.cloudflare.com/kv/), [Vectorize](https://developers.cloudflare.com/vectorize/), and [Workers AI](https://developers.cloudflare.com/workers-ai/).
+The project is dual-licensed under your choice of the [Apache License 2.0](LICENSE-APACHE) or [MIT license](LICENSE-MIT).

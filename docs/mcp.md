@@ -116,7 +116,7 @@ Project-scoped `.vscode/mcp.json`:
 
 Things that work today, end-to-end, with the tools above:
 
-- *"Create a zone called `newbrand`, upload `logo.svg` (base64 below), and confirm the homepage embed works at https://cloudcdn.pro/newbrand/v1/logos/newbrand.svg."*
+- *"Create a zone called `newbrand`, upload `logo.svg` (base64 below), and confirm the homepage embed works at <https://cloudcdn.pro/newbrand/v1/logos/newbrand.svg>."*
   → uses `zone_create`, `storage_upload` (or `pipeline_ingest` for the full scaffold), `health_check`.
 - *"Which assets in the akande zone got more than 1,000 requests yesterday? Generate alt text for any that don't have it."*
   → uses `assets_list`, `insights_top_assets`, `insights_asset`, `generate_alt_text`, `asset_metadata_get`.
@@ -170,6 +170,7 @@ npm test
 ```
 
 91 unit tests cover:
+
 - The server constructs without error
 - Every expected tool name is registered
 - Every expected resource URI is registered

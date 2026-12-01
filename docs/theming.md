@@ -13,7 +13,7 @@ persists the user's choice in `localStorage`, and respects
 
 ## How the cascade works
 
-```
+```text
 [data-theme] on <html>                 ← set pre-paint
    ↓
 :root             { color-scheme: light dark; --bg: light-dark(...); ... }

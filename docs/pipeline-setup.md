@@ -4,7 +4,7 @@ The `/api/pipeline` endpoint accepts a generated SVG, emits SVG logo, icon, and 
 
 The endpoint is dormant by default. It returns:
 
-```
+```text
 501 Not Configured
 Pipeline requires GITHUB_TOKEN and GITHUB_REPO environment variables.
 Configure these in your Cloudflare Pages project settings.
