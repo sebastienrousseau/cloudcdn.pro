@@ -1,7 +1,11 @@
+# SPDX-License-Identifier: Apache-2.0 OR MIT
+# cooldown matches the seven-day minimum release age enforced by local npm;
+# security advisory updates bypass cooldown automatically.
+
 version: 2
 
 updates:
-  # Node.js dependencies
+  # Root Node.js dependencies
   - package-ecosystem: npm
     directory: "/"
     schedule:
@@ -9,14 +13,23 @@ updates:
       day: monday
       time: "09:00"
       timezone: "UTC"
+    cooldown:
+      default-days: 7
     open-pull-requests-limit: 10
     groups:
-      # vitest and @vitest/* peer-pin each other exactly; bump them together.
+      # vitest and @vitest/* peer-pin each other; bump them together across all semver levels.
       vitest:
         patterns:
           - "vitest"
           - "@vitest/*"
+        update-types:
+          - major
+          - minor
+          - patch
       minor-and-patch:
+        exclude-patterns:
+          - "vitest"
+          - "@vitest/*"
         update-types:
           - minor
           - patch
@@ -34,13 +47,22 @@ updates:
       day: monday
       time: "09:00"
       timezone: "UTC"
+    cooldown:
+      default-days: 7
     open-pull-requests-limit: 5
     groups:
       vitest:
         patterns:
           - "vitest"
           - "@vitest/*"
+        update-types:
+          - major
+          - minor
+          - patch
       minor-and-patch:
+        exclude-patterns:
+          - "vitest"
+          - "@vitest/*"
         update-types:
           - minor
           - patch
@@ -58,6 +80,8 @@ updates:
       day: monday
       time: "09:00"
       timezone: "UTC"
+    cooldown:
+      default-days: 7
     open-pull-requests-limit: 5
     labels:
       - "dependencies"
