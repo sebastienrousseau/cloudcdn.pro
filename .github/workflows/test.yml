@@ -123,6 +123,20 @@ jobs:
         working-directory: mcp
         run: npm run test:coverage
 
+      - name: Replay security parser fuzz corpus and verify completions
+        run: |
+          npm run test:fuzz
+          node mcp/index.js --completions bash > /dev/null
+          node mcp/index.js --completions zsh > /dev/null
+          node mcp/index.js --completions fish > /dev/null
+
+      - name: Build and smoke-test container image
+        if: matrix.os == 'ubuntu-latest' && matrix.node-version == '24'
+        run: |
+          docker build --file Dockerfile --tag cloudcdn-mcp:ci .
+          test "$(docker run --rm cloudcdn-mcp:ci --version)" = "$(node -p "require('./mcp/package.json').version")"
+          docker run --rm cloudcdn-mcp:ci --completions bash > /dev/null
+
   sbom:
     runs-on: ubuntu-latest
     timeout-minutes: 5

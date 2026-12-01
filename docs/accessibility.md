@@ -69,7 +69,7 @@ waiting for upstream.
 
 The Scalar widget's dark mode is bridged to the site-wide
 `[data-theme]` via `/shared/scalar-theme.js` (see
-[`mcp/README.md`](../mcp/README.md) for the bridge pattern) so the
+[`mcp/README.md`](https://github.com/sebastienrousseau/cloudcdn.pro/blob/main/mcp/README.md) for the bridge pattern) so the
 page chrome at least flips with the user's preference.
 
 ## How a11y violations get caught

@@ -8,6 +8,25 @@ Versioning is calendar-based on the **`apiVersion`** field returned by
 every API envelope (currently `2026-04-01`). This file groups commits
 into the *sprints* used during development.
 
+## [0.0.13]
+
+### Added
+
+- Add `--help`, `--version`, and `--completions <bash|zsh|fish>` CLI options to
+  `@sebastienrousseau/cloudcdn-mcp` (`0.1.2`), plus a digest-pinned non-root
+  `Dockerfile`, `.dockerignore`, and `docs/packaging.md`.
+- Add `mkdocs.yml`, `docs/index.md`, hash-pinned `docs/requirements.txt`, and a
+  blocking `mkdocs build --strict` job in `.github/workflows/docs-lint.yml`
+  (advancing portfolio compliance to `L2`).
+- Add deterministic security parser corpus and mutation replay under `fuzz/`
+  (`npm run test:fuzz`) covering `sanitizeSvg`, `parseCookies`, and
+  `hmacVerify`.
+
+### Changed
+
+- Update `stocks/documents/2026-banking-architecture-whitepaper.pdf` to the
+  expanded 16-page edition from `feat/whitepaper-pdf`.
+
 ## [0.0.12]
 
 ### Security

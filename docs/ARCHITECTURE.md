@@ -167,7 +167,7 @@ The `createTrace(request)` helper emits a W3C-compatible trace ID and span ID pe
 
 ## Security model
 
-A short list of the load-bearing controls — the long form lives in [`SECURITY.md`](../SECURITY.md).
+A short list of the load-bearing controls — the long form lives in [`SECURITY.md`](https://github.com/sebastienrousseau/cloudcdn.pro/blob/main/SECURITY.md).
 
 - Signed commits enforced before deploy. The `verify-signatures` job in `deploy.yml` queries the GitHub API for each commit's verification status and fails the deploy if any commit in the push range is unverified.
 - SLSA provenance attestation on every build.

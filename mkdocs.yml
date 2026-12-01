@@ -1,0 +1,79 @@
+# SPDX-License-Identifier: Apache-2.0 OR MIT
+
+site_name: CloudCDN
+site_description: Edge-first multi-tenant CDN, digital asset management platform, and MCP server on Cloudflare Pages and Workers.
+site_url: https://cloudcdn.pro/
+copyright: '&copy; 2026 <a href="https://sebastienrousseau.com/" rel="author">Sebastien Rousseau</a>'
+repo_url: https://github.com/sebastienrousseau/cloudcdn.pro
+repo_name: sebastienrousseau/cloudcdn.pro
+edit_uri: edit/main/docs/
+docs_dir: docs
+site_dir: site
+strict: true
+
+theme:
+  name: material
+  features:
+    - navigation.sections
+    - navigation.top
+    - content.code.copy
+    - content.action.edit
+    - search.suggest
+    - search.highlight
+  palette:
+    - media: "(prefers-color-scheme)"
+      toggle:
+        icon: material/brightness-auto
+        name: Follow the system
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light
+
+markdown_extensions:
+  - admonition
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.superfences
+  - pymdownx.highlight
+
+nav:
+  - Home: index.md
+  - Architecture & Standards:
+      - Architecture: ARCHITECTURE.md
+      - Policies & Stability: POLICIES.md
+      - Ecosystem Comparison: COMPARISON.md
+      - Benchmarks: BENCHMARKS.md
+  - Developer & Agent Surfaces:
+      - MCP Server: mcp.md
+      - CLI Reference: cli.md
+      - Packaging & Distribution: packaging.md
+      - Pipeline Setup: pipeline-setup.md
+  - Operations & Experience:
+      - Accessibility: accessibility.md
+      - Theming: theming.md
+      - Observability: observability.md
+      - SEO & Metadata: seo.md
+      - Cloudflare Zone: cloudflare-zone.md
+      - Service Status: STATUS.md
+  - Releases:
+      - 0.0.13: releases/v0.0.13.md
+      - 0.0.12: releases/v0.0.12.md
+      - 0.0.11: releases/v0.0.11.md
+      - 0.0.10: releases/v0.0.10.md
+      - 0.0.9: releases/v0.0.9.md
+      - 0.0.8: releases/v0.0.8.md
+      - 0.0.7: releases/v0.0.7.md
+      - 0.0.6: releases/v0.0.6.md
+      - 0.0.5: releases/v0.0.5.md
+      - 0.0.4: releases/v0.0.4.md
+      - 0.0.3: releases/v0.0.3.md
+      - 0.0.2: releases/v0.0.2.md
+      - 0.0.1: releases/v0.0.1.md

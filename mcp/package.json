@@ -1,6 +1,6 @@
 {
   "name": "@sebastienrousseau/cloudcdn-mcp",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "MCP server for CloudCDN \u2014 lets AI agents autonomously manage digital assets, zones, image transforms, cache, and edge analytics.",
   "type": "module",
   "main": "./index.js",
@@ -8,6 +8,7 @@
     ".": "./index.js",
     "./server": "./server.js",
     "./api-client": "./lib/api-client.js",
+    "./cli": "./lib/cli.js",
     "./package.json": "./package.json"
   },
   "bin": {
@@ -23,6 +24,7 @@
   ],
   "scripts": {
     "start": "node index.js",
+    "completions": "node index.js --completions",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage"

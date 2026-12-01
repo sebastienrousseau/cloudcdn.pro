@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: Apache-2.0 OR MIT
+# Restrict build context to @sebastienrousseau/cloudcdn-mcp runtime files.
+*
+!mcp/
+mcp/*
+!mcp/package.json
+!mcp/package-lock.json
+!mcp/vendor/
+!mcp/vendor/**
+!mcp/index.js
+!mcp/server.js
+!mcp/lib/
+!mcp/lib/**
+!mcp/README.md
+!mcp/LICENSE-APACHE
+!mcp/LICENSE-MIT

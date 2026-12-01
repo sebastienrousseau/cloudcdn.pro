@@ -73,10 +73,20 @@ make install
 
 ### As a Model Context Protocol (MCP) server
 
-Run `@sebastienrousseau/cloudcdn-mcp` directly in Claude Code, Claude Desktop, Cursor, Windsurf, or Cline:
+Run `@sebastienrousseau/cloudcdn-mcp` directly in Claude Code, Claude Desktop, Cursor, Windsurf, or Cline, or generate shell completions (`bash`, `zsh`, `fish`):
 
 ```bash
 npx -y @sebastienrousseau/cloudcdn-mcp
+npx -y @sebastienrousseau/cloudcdn-mcp --completions zsh > ~/.zfunc/_cloudcdn-mcp
+```
+
+### Container image & downstream distributions
+
+Build and run the digest-pinned non-root container image ([`Dockerfile`](Dockerfile)), or inspect downstream package availability via [Repology (`cloudcdn-mcp`)](https://repology.org/project/cloudcdn-mcp/versions) and [`docs/packaging.md`](docs/packaging.md):
+
+```bash
+docker build --file Dockerfile --tag cloudcdn-mcp:local .
+docker run --rm -i -e CLOUDCDN_URL="https://cloudcdn.pro" cloudcdn-mcp:local
 ```
 
 ### Companion Stratos CLI
@@ -307,12 +317,14 @@ stratos assets --project=akande --format=svg
 ## Development
 
 ```bash
-make install     # deterministic npm ci in root and mcp/
-make check       # single gate: lint, README template, responsive stocks, audits, root + MCP coverage
-make test        # fast unit and integration run (root + mcp/)
-make build       # regenerate social cards, manifest.json, 28 locales, Tailwind CSS, Skeletonic CSS
-make docs-lint   # scripts/readme-check.sh + markdownlint-cli2
-make demo        # re-render .github/demo.gif from .github/demo.tape via VHS
+make install      # deterministic npm ci in root and mcp/
+make check        # single gate: lint, README template, responsive stocks, fuzz, audits, coverage
+make test         # fast unit and integration run (root + mcp/)
+make fuzz         # replay security parser corpus and deterministic fuzz mutations
+make completions  # generate bash, zsh, and fish completions for cloudcdn-mcp
+make build        # regenerate social cards, manifest.json, 28 locales, Tailwind CSS, Skeletonic CSS
+make docs-lint    # scripts/readme-check.sh + markdownlint-cli2 + strict MkDocs build
+make demo         # re-render .github/demo.gif from .github/demo.tape via VHS
 ```
 
 Vitest enforces **99% statements, 95% branches, 99% functions, and 100% lines** across the root endpoint and utility surface ([`vitest.config.js`](vitest.config.js)), and **100%** across `@sebastienrousseau/cloudcdn-mcp` (`mcp/`). ESLint enforces per-function complexity ceilings (`McCabe <= 10`, `cognitive <= 15`, `Halstead difficulty <= 30`, `<= 60` lines per function, `<= 500` lines per file). See [`DEVELOPMENT.md`](DEVELOPMENT.md) and [`AGENTS.md`](AGENTS.md) for the complete contributor workflow.
@@ -338,7 +350,7 @@ Report vulnerabilities according to [`SECURITY.md`](SECURITY.md).
 - **Developer guide**: [`DEVELOPMENT.md`](DEVELOPMENT.md) and [`CONTRIBUTING.md`](CONTRIBUTING.md)
 - **Policies & stability**: [`docs/POLICIES.md`](docs/POLICIES.md) and [`SECRETS.md`](SECRETS.md)
 - **Comparison & benchmarks**: [`docs/COMPARISON.md`](docs/COMPARISON.md) and [`docs/BENCHMARKS.md`](docs/BENCHMARKS.md)
-- **Subsystem guides**: [`docs/mcp.md`](docs/mcp.md) · [`docs/cli.md`](docs/cli.md) · [`docs/theming.md`](docs/theming.md) · [`docs/accessibility.md`](docs/accessibility.md) · [`docs/observability.md`](docs/observability.md) · [`docs/pipeline-setup.md`](docs/pipeline-setup.md) · [`docs/cloudflare-zone.md`](docs/cloudflare-zone.md) · [`docs/seo.md`](docs/seo.md) · [`docs/STATUS.md`](docs/STATUS.md)
+- **Subsystem guides**: [`docs/index.md`](docs/index.md) · [`docs/mcp.md`](docs/mcp.md) · [`docs/cli.md`](docs/cli.md) · [`docs/packaging.md`](docs/packaging.md) · [`docs/theming.md`](docs/theming.md) · [`docs/accessibility.md`](docs/accessibility.md) · [`docs/observability.md`](docs/observability.md) · [`docs/pipeline-setup.md`](docs/pipeline-setup.md) · [`docs/cloudflare-zone.md`](docs/cloudflare-zone.md) · [`docs/seo.md`](docs/seo.md) · [`docs/STATUS.md`](docs/STATUS.md)
 
 ---
 
