@@ -47,7 +47,7 @@
     "zod": "4.6.7"
   },
   "devDependencies": {
-    "@vitest/coverage-v8": "4.1.12",
+    "@vitest/coverage-v8": "5.1.2",
     "cross-spawn": "file:vendor/cross-spawn-7.1.2.tgz",
     "vitest": "4.1.12"
   },
