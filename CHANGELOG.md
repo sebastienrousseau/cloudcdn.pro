@@ -8,6 +8,23 @@ Versioning is calendar-based on the **`apiVersion`** field returned by
 every API envelope (currently `2026-04-01`). This file groups commits
 into the *sprints* used during development.
 
+## [0.0.14]
+
+### Added
+
+- Advance portfolio compliance to `L3` (`23/23` applicable signals, `100%`) in
+  `.compliance.yml`.
+- Add `--manpage` (`cloudcdn-mcp(1)` derived from CLI definitions) to
+  `@sebastienrousseau/cloudcdn-mcp` (`0.1.3`), `GNUmakefile` (`PREFIX`/`DESTDIR`
+  FHS install contract and `make install-smoke`), generated Homebrew/AUR/Nix
+  recipes under `pkg/` (`scripts/generate-pkg.mjs`), and `pkg/VERIFY.md`.
+- Add Architecture Decision Records (`docs/adr/0001` through `0004`),
+  `MIGRATION.md`, Markdown file-and-anchor verification
+  (`scripts/link-check.mjs`), and OpenAPI + MCP SemVer/JSDoc verification
+  (`scripts/semver-check.mjs`).
+- Add `KEYS.asc` (OpenSSH allowed-signers verified offline in CI),
+  `CITATION.cff`, and a digest-pinned `.devcontainer/` configuration.
+
 ## [0.0.13]
 
 ### Added

@@ -52,9 +52,10 @@ npm install @sebastienrousseau/cloudcdn-mcp
 # yarn add @sebastienrousseau/cloudcdn-mcp
 # pnpm add @sebastienrousseau/cloudcdn-mcp
 
-# CLI flags and shell completions (bash, zsh, fish)
+# CLI flags, generated manpage, and shell completions (bash, zsh, fish)
 cloudcdn-mcp --help
 cloudcdn-mcp --version
+cloudcdn-mcp --manpage > cloudcdn-mcp.1
 cloudcdn-mcp --completions zsh > ~/.zfunc/_cloudcdn-mcp
 ```
 

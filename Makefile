@@ -6,14 +6,18 @@
 
 .DEFAULT_GOAL := help
 
-.PHONY: help install check test coverage mcp-test fuzz completions lint docs-lint audit build visual demo clean
+.PHONY: help deps install check test coverage mcp-test fuzz completions lint docs-lint audit build visual demo clean
 
 help: ## Show available developer targets
 	@awk 'BEGIN {FS = ":.*##"; printf "\nUsage:\n  make <target>\n\nTargets:\n"} /^[a-zA-Z0-9_-]+:.*##/ { printf "  %-14s %s\n", $$1, $$2 } END { printf "\n" }' $(MAKEFILE_LIST)
 
-install: ## Install deterministic root and MCP dependencies
+deps: ## Install deterministic root and MCP dependencies
 	npm ci
 	npm --prefix mcp ci
+
+ifndef GNUMAKEFILE_FHS
+install: deps ## Alias for deps when invoked via Makefile
+endif
 
 check: ## Run the full local validation gate (lint, README, variants, audits, coverage)
 	npm run check
@@ -41,8 +45,9 @@ completions: ## Generate bash, zsh, and fish completions for cloudcdn-mcp
 lint: ## Run ESLint with per-function complexity and Halstead ceilings
 	npm run lint
 
-docs-lint: ## Validate canonical README template, Markdown lint, and MkDocs manual
+docs-lint: ## Validate canonical README template, links, Markdown lint, and MkDocs manual
 	bash scripts/readme-check.sh
+	node scripts/link-check.mjs
 	npx --yes markdownlint-cli2
 	@if command -v mkdocs >/dev/null 2>&1; then \
 		NO_MKDOCS_2_WARNING=1 mkdocs build --strict --site-dir /tmp/cloudcdn-mkdocs && rm -rf /tmp/cloudcdn-mkdocs; \

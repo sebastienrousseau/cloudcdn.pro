@@ -73,16 +73,17 @@ make install
 
 ### As a Model Context Protocol (MCP) server
 
-Run `@sebastienrousseau/cloudcdn-mcp` directly in Claude Code, Claude Desktop, Cursor, Windsurf, or Cline, or generate shell completions (`bash`, `zsh`, `fish`):
+Run `@sebastienrousseau/cloudcdn-mcp` directly in Claude Code, Claude Desktop, Cursor, Windsurf, or Cline, or generate its `cloudcdn-mcp(1)` manpage and shell completions (`bash`, `zsh`, `fish`):
 
 ```bash
 npx -y @sebastienrousseau/cloudcdn-mcp
+npx -y @sebastienrousseau/cloudcdn-mcp --manpage > /usr/local/share/man/man1/cloudcdn-mcp.1
 npx -y @sebastienrousseau/cloudcdn-mcp --completions zsh > ~/.zfunc/_cloudcdn-mcp
 ```
 
 ### Container image & downstream distributions
 
-Build and run the digest-pinned non-root container image ([`Dockerfile`](Dockerfile)), or inspect downstream package availability via [Repology (`cloudcdn-mcp`)](https://repology.org/project/cloudcdn-mcp/versions) and [`docs/packaging.md`](docs/packaging.md):
+Build and run the digest-pinned `musl` Alpine non-root container image ([`Dockerfile`](Dockerfile)), stage a Unix FHS install via `make DESTDIR=/tmp/stage install` ([`GNUmakefile`](GNUmakefile)), or inspect generated Homebrew/AUR/Nix manifests (`pkg/`), [Repology (`cloudcdn-mcp`)](https://repology.org/project/cloudcdn-mcp/versions), and [`docs/packaging.md`](docs/packaging.md):
 
 ```bash
 docker build --file Dockerfile --tag cloudcdn-mcp:local .
@@ -346,8 +347,8 @@ Report vulnerabilities according to [`SECURITY.md`](SECURITY.md).
 ## Documentation
 
 - **User & API reference**: [Interactive OpenAPI 3.1 Explorer (`cloudcdn.pro/api-reference`)](https://cloudcdn.pro/api-reference)
-- **Architecture**: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
-- **Developer guide**: [`DEVELOPMENT.md`](DEVELOPMENT.md) and [`CONTRIBUTING.md`](CONTRIBUTING.md)
+- **Architecture**: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) and [`docs/adr/README.md`](docs/adr/README.md)
+- **Developer & migration guides**: [`DEVELOPMENT.md`](DEVELOPMENT.md), [`CONTRIBUTING.md`](CONTRIBUTING.md), [`MIGRATION.md`](MIGRATION.md), and [`pkg/VERIFY.md`](pkg/VERIFY.md)
 - **Policies & stability**: [`docs/POLICIES.md`](docs/POLICIES.md) and [`SECRETS.md`](SECRETS.md)
 - **Comparison & benchmarks**: [`docs/COMPARISON.md`](docs/COMPARISON.md) and [`docs/BENCHMARKS.md`](docs/BENCHMARKS.md)
 - **Subsystem guides**: [`docs/index.md`](docs/index.md) · [`docs/mcp.md`](docs/mcp.md) · [`docs/cli.md`](docs/cli.md) · [`docs/packaging.md`](docs/packaging.md) · [`docs/theming.md`](docs/theming.md) · [`docs/accessibility.md`](docs/accessibility.md) · [`docs/observability.md`](docs/observability.md) · [`docs/pipeline-setup.md`](docs/pipeline-setup.md) · [`docs/cloudflare-zone.md`](docs/cloudflare-zone.md) · [`docs/seo.md`](docs/seo.md) · [`docs/STATUS.md`](docs/STATUS.md)
