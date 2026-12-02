@@ -24,12 +24,15 @@ npm audit signatures
 curl -fsSL https://registry.npmjs.org/-/npm/v1/attestations/@sebastienrousseau%2fcloudcdn-mcp@0.1.2 | jq .
 ```
 
-## 3. Verify GitHub Release Checksums and SBOM
+## 3. Verify GitHub Release Checksums, Detached Signatures, and SBOM
 
-Download the release assets from <https://github.com/sebastienrousseau/cloudcdn.pro/releases/latest> and compare `shasum -a 256` against the `## Checksums` block in the signed release notes:
+Download the release assets and `.sig` detached OpenSSH signatures from <https://github.com/sebastienrousseau/cloudcdn.pro/releases/latest>, compare `shasum -a 256` against the `## Checksums` block in the signed release notes, and verify each `.sig` offline against [`KEYS.asc`](../KEYS.asc):
 
 ```bash
 shasum -a 256 _dist.json cloudcdn-paths.d.ts manifest.json tailwind.css
+for f in _dist.json cloudcdn-paths.d.ts manifest.json tailwind.css; do
+  ssh-keygen -Y verify -f KEYS.asc -I sebastienrousseau@users.noreply.github.com -n file -s "${f}.sig" < "$f"
+done
 ```
 
 ## 4. Verify Deterministic Tarball Reproducibility

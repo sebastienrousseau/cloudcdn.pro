@@ -89,7 +89,6 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      deployments: write
       id-token: write
       attestations: write
     steps:
