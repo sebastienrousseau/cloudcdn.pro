@@ -1,4 +1,5 @@
 <!-- SPDX-License-Identifier: Apache-2.0 OR MIT -->
+<!-- SPDX-FileCopyrightText: 2026 Sebastien Rousseau -->
 
 # Contributing to CloudCDN
 
@@ -169,6 +170,15 @@ To add a category, append to `categories[]` in `packages-catalogue.json`. The ma
 ### Featuring a package on the hero
 
 Set `"featured": "<slug>"` at the top of `packages-catalogue.json`. Whatever you pick is rendered as the big hero card above the category grids.
+
+## Starter tasks for new contributors
+
+Self-contained entry points suitable for first-time contributors are tagged with the [`good first issue`](https://github.com/sebastienrousseau/cloudcdn.pro/labels/good%20first%20issue) and [`help wanted`](https://github.com/sebastienrousseau/cloudcdn.pro/labels/help%20wanted) labels on the issue tracker, and fall into four well-scoped areas:
+
+- **Parser fuzz seeds (`fuzz/`)**: Adding edge-case SVG, cookie, or HMAC corpus entries in `fuzz/replay.mjs` with deterministic assertions.
+- **Locale copy refinements (`scripts/i18n/`)**: Improving phrasing in one of the 28 localized homepage dictionaries and regenerating via `npm run build:locales`.
+- **Complexity baseline pruning (`eslint-suppressions.json`)**: Refactoring one legacy helper below the McCabe (`<= 10`) or function-length (`<= 60` lines) ceiling and running `npm run lint:prune`.
+- **Marketplace entries (`scripts/dist/packages-catalogue.json`)**: Adding or refreshing package metadata following the 5-minute flow above.
 
 ## Code of conduct
 
