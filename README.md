@@ -338,7 +338,7 @@ Vitest enforces **99% statements, 95% branches, 99% functions, and 100% lines** 
 - **Cryptographic verification**: Constant-time XOR HMAC comparison across sessions, signed URLs, passkey challenges, and webhooks; fail-closed authentication whenever production secrets are unset.
 - **Path and SSRF hardening**: Multi-pass URL decoding, null-byte rejection, `.git` segment blocking, unquoted SVG script-URI stripping, and origin allowlists on `/api/auto` and `/api/transform`.
 - **Strict per-route CSP and HSTS preload**: Public pages enforce `script-src 'self'` without unsafe-inline hashes, paired with `Strict-Transport-Security: max-age=31536000; includeSubDomains; preload` and daily live edge-header checks (`.github/workflows/edge-headers.yml`).
-- **End-to-end supply chain controls**: Full 40-char SHA-pinned GitHub Actions, SSH commit-signature verification before every edge deploy (`deploy.yml`), CycloneDX SBOM generation, CodeQL analysis, OpenSSF Scorecard, and dual `npm audit` gates.
+- **End-to-end supply chain controls**: Full 40-char SHA-pinned GitHub Actions, SSH commit-signature verification before every edge deploy (`deploy.yml`), detached OpenSSH `.sig` release signatures, CycloneDX SBOM generation, CodeQL analysis, ClusterFuzzLite parser fuzzing, [OpenSSF Best Practices (`Passing`)](https://www.bestpractices.dev/projects/17392), OpenSSF Scorecard, and dual `npm audit` gates.
 
 Report vulnerabilities according to [`SECURITY.md`](SECURITY.md).
 

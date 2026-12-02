@@ -8,6 +8,19 @@ Versioning is calendar-based on the **`apiVersion`** field returned by
 every API envelope (currently `2026-04-01`). This file groups commits
 into the *sprints* used during development.
 
+## [0.0.16]
+
+### Security
+
+- Add digest-pinned ClusterFuzzLite integration (`.clusterfuzzlite/Dockerfile`,
+  `.clusterfuzzlite/build.sh`, `.clusterfuzzlite/project.yaml`) executing the
+  deterministic `sanitizeSvg`, `parseCookies`, and `hmacVerify` parser fuzz
+  harness for OpenSSF Scorecard `Fuzzing` compliance.
+- Enforce offline OpenSSH detached `.sig` signature verification against
+  `KEYS.asc` in `scripts/release/preflight.mjs` (`verifyArtifactSignature`) and
+  document verification in `pkg/VERIFY.md` for OpenSSF Scorecard
+  `Signed-Releases` compliance.
+
 ## [0.0.15]
 
 ### Added

@@ -9,7 +9,7 @@
  * and `hmacVerify` on every CI push.
  */
 
-import { readFileSync } from 'node:fs';
+import { readFileSync, realpathSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { hmacSign, hmacVerify, parseCookies } from '../functions/api/_shared.js';
 import { sanitizeSvg } from '../functions/api/pipeline.js';
@@ -137,7 +137,7 @@ export async function runFuzzReplay(options = {}) {
   };
 }
 
-if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+if (process.argv[1] && realpathSync(fileURLToPath(import.meta.url)) === realpathSync(process.argv[1])) {
   const summary = await runFuzzReplay();
   process.stdout.write(
     `fuzz replay passed: ${summary.svgCases} svg + ${summary.cookieCases} cookie + ${summary.hmacCases} hmac seeds, ${summary.mutations} mutations\n`,
