@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Sebastien Rousseau
+// SPDX-License-Identifier: Apache-2.0 OR MIT
+
 /**
  * GET /api/auth/oauth/<provider>/callback
  * POST /api/auth/oauth/apple/callback  (Apple uses response_mode=form_post)

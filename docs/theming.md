@@ -1,3 +1,6 @@
+<!-- SPDX-License-Identifier: Apache-2.0 OR MIT -->
+<!-- SPDX-FileCopyrightText: 2026 Sebastien Rousseau -->
+
 # Theming — light / dark site-wide
 
 CloudCDN ships a single shared theme system that every page (homepage, 28

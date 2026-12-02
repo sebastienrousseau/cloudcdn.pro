@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Sebastien Rousseau
+// SPDX-License-Identifier: Apache-2.0 OR MIT
+
 /**
  * Asset-catalog MCP tools — browse, fetch metadata, and search the
  * read-side asset index. AccessKey auth on every call.

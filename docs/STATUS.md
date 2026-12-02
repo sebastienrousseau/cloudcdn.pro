@@ -1,3 +1,6 @@
+<!-- SPDX-License-Identifier: Apache-2.0 OR MIT -->
+<!-- SPDX-FileCopyrightText: 2026 Sebastien Rousseau -->
+
 # CloudCDN status
 
 CloudCDN doesn't run a separate status page — the edge runtime exposes its own

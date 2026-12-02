@@ -1,3 +1,5 @@
+-- SPDX-FileCopyrightText: 2026 Sebastien Rousseau
+-- SPDX-License-Identifier: Apache-2.0 OR MIT
 -- account_zones — per-account zone metadata provisioned via the
 -- onboarding wizard. Separate from the GitOps zones in
 -- functions/api/core/zones.js (which are admin-bootstrapped tenant

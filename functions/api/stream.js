@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Sebastien Rousseau
+// SPDX-License-Identifier: Apache-2.0 OR MIT
+
 import { legacyErrorJson, headFromGet } from './_shared.js';
 
 export const SEGMENT_DURATION = 10;

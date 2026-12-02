@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Sebastien Rousseau
+// SPDX-License-Identifier: Apache-2.0 OR MIT
+
 import { statSync, mkdirSync, writeFileSync, readdirSync } from 'node:fs';
 import { join, basename, extname } from 'node:path';
 

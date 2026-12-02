@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Sebastien Rousseau
+// SPDX-License-Identifier: Apache-2.0 OR MIT
+
 /**
  * Unit tests for functions/api/auth/_lib.js — the pure helpers used by
  * every auth endpoint. D1, Turnstile, and the auth-hasher Worker are

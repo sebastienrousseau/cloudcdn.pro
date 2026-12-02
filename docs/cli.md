@@ -1,3 +1,6 @@
+<!-- SPDX-License-Identifier: Apache-2.0 OR MIT -->
+<!-- SPDX-FileCopyrightText: 2026 Sebastien Rousseau -->
+
 # Stratos — the CloudCDN CLI
 
 [Stratos](https://github.com/sebastienrousseau/stratos) is the

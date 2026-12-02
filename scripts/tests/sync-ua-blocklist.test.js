@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Sebastien Rousseau
+// SPDX-License-Identifier: Apache-2.0 OR MIT
+
 /**
  * Unit tests for the pure helper in scripts/sync-ua-blocklist.mjs.
  * The fetch/CLI path is intentionally not unit-tested (v8-ignored in

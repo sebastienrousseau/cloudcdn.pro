@@ -1,3 +1,4 @@
+# SPDX-FileCopyrightText: 2026 Sebastien Rousseau
 # SPDX-License-Identifier: Apache-2.0 OR MIT
 #
 # Developer task runner for cloudcdn.pro (see DEVELOPMENT.md and AGENTS.md).
@@ -6,7 +7,7 @@
 
 .DEFAULT_GOAL := help
 
-.PHONY: help deps install check test coverage mcp-test fuzz completions lint docs-lint audit build visual demo clean
+.PHONY: help deps install check test coverage mcp-test fuzz completions lint spdx-check docs-lint audit build visual demo clean
 
 help: ## Show available developer targets
 	@awk 'BEGIN {FS = ":.*##"; printf "\nUsage:\n  make <target>\n\nTargets:\n"} /^[a-zA-Z0-9_-]+:.*##/ { printf "  %-14s %s\n", $$1, $$2 } END { printf "\n" }' $(MAKEFILE_LIST)
@@ -44,6 +45,9 @@ completions: ## Generate bash, zsh, and fish completions for cloudcdn-mcp
 
 lint: ## Run ESLint with per-function complexity and Halstead ceilings
 	npm run lint
+
+spdx-check: ## Verify per-file SPDX copyright and license headers across source files
+	npm run lint:spdx
 
 docs-lint: ## Validate canonical README template, links, Markdown lint, and MkDocs manual
 	bash scripts/readme-check.sh

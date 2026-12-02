@@ -1,3 +1,6 @@
+<!-- SPDX-License-Identifier: Apache-2.0 OR MIT -->
+<!-- SPDX-FileCopyrightText: 2026 Sebastien Rousseau -->
+
 # Pipeline setup (`/api/pipeline`)
 
 The `/api/pipeline` endpoint accepts a generated SVG, emits SVG logo, icon, and favicon assets plus optional directory scaffolding, commits them into the repo via the GitHub Git Database API, and optionally purges the matching Cloudflare cache entries. It does not rasterize SVG bytes into PNG or ICO files.

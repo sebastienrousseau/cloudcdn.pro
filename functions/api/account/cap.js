@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Sebastien Rousseau
+// SPDX-License-Identifier: Apache-2.0 OR MIT
+
 /**
  * Session-gated monthly spend cap management — the headline
  * "no-surprise billing" lever from the 2026 research. The cap value

@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Sebastien Rousseau
+// SPDX-License-Identifier: Apache-2.0 OR MIT
+
 import { readFileSync } from 'node:fs';
 import { describe, it, expect, vi, beforeAll } from 'vitest';
 

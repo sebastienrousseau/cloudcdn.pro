@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Sebastien Rousseau
+// SPDX-License-Identifier: Apache-2.0 OR MIT
 // Module-worker entry for the cloudcdn-usage-meter Worker.
 //
 // Sole purpose: host the UsageMeterDO Durable Object class so the

@@ -1,3 +1,6 @@
+<!-- SPDX-License-Identifier: Apache-2.0 OR MIT -->
+<!-- SPDX-FileCopyrightText: 2026 Sebastien Rousseau -->
+
 # Observability
 
 CloudCDN emits one Workers Analytics Engine data point per instrumented request via `recordMetric()` in `functions/api/_shared.js`. The dataset is `cloudcdn_analytics`, bound on production as `env.METRICS`.

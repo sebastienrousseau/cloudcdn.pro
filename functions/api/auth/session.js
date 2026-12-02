@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Sebastien Rousseau
+// SPDX-License-Identifier: Apache-2.0 OR MIT
+
 /**
  * GET    /api/auth/session  — introspect the current session
  * DELETE /api/auth/session  — log out (revoke session + clear cookies)

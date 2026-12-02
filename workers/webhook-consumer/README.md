@@ -1,3 +1,6 @@
+<!-- SPDX-License-Identifier: Apache-2.0 OR MIT -->
+<!-- SPDX-FileCopyrightText: 2026 Sebastien Rousseau -->
+
 # cloudcdn-webhook-consumer
 
 Deferred Cloudflare Worker implementation for consuming the

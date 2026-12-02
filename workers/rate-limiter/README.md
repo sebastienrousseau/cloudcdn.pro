@@ -1,3 +1,6 @@
+<!-- SPDX-License-Identifier: Apache-2.0 OR MIT -->
+<!-- SPDX-FileCopyrightText: 2026 Sebastien Rousseau -->
+
 # cloudcdn-rate-limiter
 
 Standalone Cloudflare Worker that hosts the `RateLimiterDO` Durable Object class for the `cloudcdn-pro` Pages project.

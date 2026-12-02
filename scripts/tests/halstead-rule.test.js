@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Sebastien Rousseau
+// SPDX-License-Identifier: Apache-2.0 OR MIT
+
 import { describe, it, expect } from 'vitest';
 import { Linter, RuleTester } from 'eslint';
 import halstead, { halsteadDifficulty } from '../../eslint-rules/halstead.js';

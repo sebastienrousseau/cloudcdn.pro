@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Sebastien Rousseau
+// SPDX-License-Identifier: Apache-2.0 OR MIT
+
 /**
  * OAuth 2.0 helpers shared by /api/auth/oauth/<provider>/{begin,callback}.
  *
