@@ -8,6 +8,19 @@ Versioning is calendar-based on the **`apiVersion`** field returned by
 every API envelope (currently `2026-04-01`). This file groups commits
 into the *sprints* used during development.
 
+## [0.0.15]
+
+### Added
+
+- Add 6 original coastal and countryside landscape photographs by Sebastien
+  Rousseau (`sebastien-rousseau-*.webp`) and 17 curated Unsplash License
+  editorial photographs (`*-unsplash.webp`) across `stocks/images/`, together
+  with all 92 pre-generated `-320`, `-640`, `-1200`, and `-1920` responsive WebP
+  variants (115 WebP assets total) supporting `sebastienrousseau.com`,
+  `Banking On AI`, `Banking On Quantum`, and `Banking On Cloud Native`.
+- Regenerate `manifest.json` and `cloudcdn-paths.d.ts` with the expanded
+  `stocks/images/` catalogue.
+
 ## [0.0.14]
 
 ### Added
