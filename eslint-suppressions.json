@@ -474,20 +474,6 @@
       "count": 1
     }
   },
-  "functions/api/search.js": {
-    "complexity": {
-      "count": 2
-    },
-    "local/halstead-difficulty": {
-      "count": 3
-    },
-    "max-lines-per-function": {
-      "count": 1
-    },
-    "sonarjs/cognitive-complexity": {
-      "count": 2
-    }
-  },
   "functions/api/signed.js": {
     "complexity": {
       "count": 1

@@ -11,6 +11,21 @@ Versioning is calendar-based on the **`apiVersion`** field returned by
 every API envelope (currently `2026-04-01`). This file groups commits
 into the *sprints* used during development.
 
+## [0.0.20]
+
+### Fixed
+
+- Cache non-degraded fuzzy fallback responses in `functions/api/search.js` when
+  `AI.run` and `VECTOR_INDEX.query` complete with zero vector matches above
+  `0.5`, preventing repeated queries (such as `q=quantum`) from re-running
+  Workers AI embeddings and charging neurons on every request.
+
+### Changed
+
+- Refactor `functions/api/search.js` within all McCabe, SonarJS cognitive,
+  Halstead difficulty, and function-length ceilings and prune its legacy entry
+  from `eslint-suppressions.json`.
+
 ## [0.0.19]
 
 ### Fixed
