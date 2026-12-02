@@ -16,13 +16,14 @@ Recorded 2026-11-01. Plan: Free.
 | Scrape Shield → Hotlink Protection | Off | When on, any `.png`/`.jpg`/`.gif`/`.ico` requested with a foreign `Referer` gets a 403 HTML page. |
 | Security → Bots → Bot Fight Mode | Off | Cannot be skipped per path on Free; challenges image proxies and server-side fetchers. |
 | Security → Bots → JavaScript Detections | Off | When on, the edge injects an inline script into every HTML page, which the strict `script-src 'self'` CSP in `functions/_middleware.js` would block. |
+| Security → Security rules → Custom WAF ("Block non-GET/HEAD/OPTIONS and sensitive paths") | Exclude `/api/*` and `/dashboard/*` from the non-`GET`/`HEAD`/`OPTIONS` block: `(http.request.uri.path contains "/.git" or http.request.uri.path contains "/.env" or http.request.uri.path contains "/.aws") or (not http.request.method in {"GET" "HEAD" "OPTIONS"} and not starts_with(http.request.uri.path, "/api/") and not starts_with(http.request.uri.path, "/dashboard/"))` | Blocking `POST` zone-wide intercepts WebAuthn passkey sign-in (`POST /api/passkeys/auth/begin`), password login (`POST /dashboard/login`), and authenticated write API routes with a Cloudflare 403 HTML challenge before Pages Functions execute. |
 | Rate limiting rule | GET/HEAD, 100 per 10 s per IP, **excluding** `/stocks/`, `/clients/`, `/cdn/` | Cached assets cost nothing; offices behind one NAT would otherwise get broken images. |
 | SSL/TLS mode | Full (strict) | Origin is `cloudcdn-pro.pages.dev`, which has a valid certificate. |
 | DNSSEC | Active | Registrar is Cloudflare; the DS record is published automatically. |
 
 ## Other zone rules (not header-affecting)
 
-- Custom WAF rule: block methods other than GET/HEAD/OPTIONS, and `/.git`, `/.env`, `/.aws`.
+- Custom WAF rule: blocks `/.git`, `/.env`, `/.aws` across all paths and blocks methods other than `GET`/`HEAD`/`OPTIONS` outside `/api/*` and `/dashboard/*` (see table above).
 - Cache rule "Cache Static Assets": edge TTL 30 days, browser TTL 7 days, by file extension.
 - Compression rule: zstd, Brotli, gzip for text, JSON, fonts, SVG and icons.
 - Redirect rule: `www.cloudcdn.pro` → `cloudcdn.pro` (301).

@@ -42,6 +42,12 @@ export const CHECKS = [
     headers: { 'x-frame-options': 'DENY', 'x-content-type-options': 'nosniff' },
     present: ['content-security-policy', 'strict-transport-security'],
   },
+  {
+    path: '/api/passkeys/auth/begin',
+    method: 'POST',
+    type: 'application/json',
+    headers: { 'access-control-allow-origin': '*' },
+  },
 ];
 
 /** Returns a list of human-readable problems for one response. */
@@ -63,9 +69,11 @@ export function evaluate(check, status, headers) {
 export async function runChecks(base, fetchImpl = fetch) {
   const results = [];
   for (const check of CHECKS) {
+    const method = check.method ?? 'GET';
     const url = `${base}${check.path}?edge-check=${Date.now()}`;
-    const res = await fetchImpl(url, { headers: CROSS_SITE_REQUEST, redirect: 'manual' });
-    results.push({ path: check.path, problems: evaluate(check, res.status, res.headers) });
+    const res = await fetchImpl(url, { method, headers: CROSS_SITE_REQUEST, redirect: 'manual' });
+    const label = check.method ? `${check.method} ${check.path}` : check.path;
+    results.push({ path: label, problems: evaluate(check, res.status, res.headers) });
   }
   return results;
 }
