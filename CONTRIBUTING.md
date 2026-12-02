@@ -8,7 +8,7 @@ Thanks for your interest in improving CloudCDN. This guide covers the workflow c
 
 - Open or comment on an issue describing the change. For larger work, agreement on the approach up front saves wasted code.
 - Search the repo for similar prior work; many areas have established conventions.
-- Read [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for the system layout, [`DEVELOPMENT.md`](DEVELOPMENT.md) for local tooling, [`AGENTS.md`](AGENTS.md) for repository invariants, and [`SECURITY.md`](SECURITY.md) for the disclosure path if your change touches sensitive surfaces.
+- Read [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for the system layout, [`DEVELOPMENT.md`](DEVELOPMENT.md) for local tooling, [`GOVERNANCE.md`](GOVERNANCE.md) and [`ROADMAP.md`](ROADMAP.md) for scope and decision-making, [`AGENTS.md`](AGENTS.md) for repository invariants, and [`SECURITY.md`](SECURITY.md) for the disclosure path if your change touches sensitive surfaces.
 
 ## Local setup
 
@@ -36,7 +36,18 @@ A local Cloudflare runtime is available via `wrangler pages dev .` if you have `
 - Keep each commit a single logical unit. Mechanical refactors live in their own commit so `git blame` stays useful.
 - Commit messages follow `<type>: <subject>` (`<= 50` characters, imperative mood) with a body wrapped at `72` characters explaining WHAT and WHY.
 - **All commits must be cryptographically signed** (GPG or SSH). The deploy workflow rejects unsigned commits; see [`SECURITY.md`](SECURITY.md) for setup.
+- Every commit must carry a Developer Certificate of Origin (`Signed-off-by:`) trailer (see below).
 - Commits assisted by an AI agent include an `Assisted-by: <agent>:<model> [<analysis tools>]` trailer.
+
+### Developer Certificate of Origin (DCO)
+
+Every contribution is accepted under the [Developer Certificate of Origin v1.1](https://developercertificate.org/) alongside the repository's dual [`Apache-2.0`](LICENSE-APACHE) OR [`MIT`](LICENSE-MIT) license. Certify each commit with `git commit -s` (`format.signoff = true`) so it carries:
+
+```text
+Signed-off-by: Your Name <you@example.com>
+```
+
+By adding `Signed-off-by:`, you attest that you wrote the contribution or otherwise have the legal right to submit it under the project's open-source licenses. AI agents must never forge `Signed-off-by:` on a human's behalf (`AGENTS.md`).
 
 ## Tests
 

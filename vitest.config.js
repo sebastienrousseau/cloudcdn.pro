@@ -76,6 +76,7 @@ export default defineConfig({
         'cdn/shared/theme-boot.js',
         'cdn/shared/theme-toggle.js',
         'cdn/shared/scalar-theme.js',
+        'cdn/en/dashboard/_login.js',
         'scripts/build-skeletonic.mjs',
       ],
       all: false,

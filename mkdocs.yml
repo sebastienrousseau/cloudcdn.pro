@@ -48,6 +48,7 @@ nav:
   - Home: index.md
   - Architecture & Standards:
       - Architecture: ARCHITECTURE.md
+      - Security Assurance Case: ASSURANCE-CASE.md
       - Decision Records:
           - Index: adr/README.md
           - 0001 Edge-First Pages and Workers: adr/0001-edge-first-cloudflare-pages-and-workers.md
@@ -70,6 +71,7 @@ nav:
       - Cloudflare Zone: cloudflare-zone.md
       - Service Status: STATUS.md
   - Releases:
+      - 0.0.17: releases/v0.0.17.md
       - 0.0.16: releases/v0.0.16.md
       - 0.0.15: releases/v0.0.15.md
       - 0.0.14: releases/v0.0.14.md

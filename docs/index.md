@@ -11,6 +11,7 @@ Interactive REST API endpoints are also documented via the live [Scalar OpenAPI 
 | Document | Scope |
 | :--- | :--- |
 | [Architecture](ARCHITECTURE.md) | Request lifecycle, Cloudflare bindings, multi-tenant storage, and security boundaries |
+| [Security Assurance Case](ASSURANCE-CASE.md) | Trust boundaries, threat model, claims with evidence, secure design principles, and CWE countermeasures |
 | [Decision Records (`adr/`)](adr/README.md) | Load-bearing architectural decisions (`0001` through `0004`) |
 | [Policies & Stability](POLICIES.md) | HTTP API versioning, deprecation windows, and minimum toolchain guarantees |
 | [Ecosystem Comparison](COMPARISON.md) | Feature matrix against commercial CDNs and self-hosted asset servers |

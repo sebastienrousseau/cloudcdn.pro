@@ -8,6 +8,24 @@ Versioning is calendar-based on the **`apiVersion`** field returned by
 every API envelope (currently `2026-04-01`). This file groups commits
 into the *sprints* used during development.
 
+## [0.0.17]
+
+### Fixed
+
+- Surface explicit HTTP/WAF and JSON error diagnostics in `cdn/en/dashboard/_login.js`
+  instead of reporting `No passkeys registered.` when `POST /api/passkeys/auth/begin`
+  is blocked at the edge, and only report `No passkeys registered.` when
+  `allowCredentials` returns empty.
+- Add `POST /api/passkeys/auth/begin` verification to `scripts/check-edge-headers.mjs`
+  and document the `/api/*` and `/dashboard/*` Cloudflare Custom WAF exclusion in
+  `docs/cloudflare-zone.md`.
+
+### Added
+
+- Add `GOVERNANCE.md`, `MAINTAINERS.md`, `SUPPORT.md`, `ROADMAP.md`,
+  `docs/ASSURANCE-CASE.md`, and Developer Certificate of Origin (`Signed-off-by:`)
+  documentation in `CONTRIBUTING.md` for OpenSSF Best Practices Silver alignment.
+
 ## [0.0.16]
 
 ### Security
