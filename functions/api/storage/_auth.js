@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Sebastien Rousseau
+// SPDX-License-Identifier: Apache-2.0 OR MIT
+
 import { authenticateAccess } from '../_shared.js';
 import { authenticateWithScope } from '../tokens.js';
 import { getDB } from '../auth/_lib.js';

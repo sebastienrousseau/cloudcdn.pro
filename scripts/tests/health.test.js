@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Sebastien Rousseau
+// SPDX-License-Identifier: Apache-2.0 OR MIT
+
 import { describe, it, expect, vi } from 'vitest';
 
 const { onRequestGet, onRequestHead, onRequestOptions } = await import('../../functions/api/health.js');

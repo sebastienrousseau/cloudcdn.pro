@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Sebastien Rousseau
+// SPDX-License-Identifier: Apache-2.0 OR MIT
+
 /**
  * Chat (Concierge) endpoint — RAG over Vectorize + Workers AI with
  * cached/curated fallbacks so users never see a hard error when AI

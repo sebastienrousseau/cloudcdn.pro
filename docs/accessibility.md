@@ -1,3 +1,6 @@
+<!-- SPDX-License-Identifier: Apache-2.0 OR MIT -->
+<!-- SPDX-FileCopyrightText: 2026 Sebastien Rousseau -->
+
 # Accessibility
 
 CloudCDN is built to WCAG 2.2 AA. Every page we own is **zero serious

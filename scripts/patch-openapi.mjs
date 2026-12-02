@@ -1,4 +1,7 @@
 #!/usr/bin/env node
+// SPDX-FileCopyrightText: 2026 Sebastien Rousseau
+// SPDX-License-Identifier: Apache-2.0 OR MIT
+
 /**
  * Patch OpenAPI spec to achieve 100% Scalar DX coverage:
  * - Add missing 400/401/429/500 responses to every endpoint

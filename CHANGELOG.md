@@ -1,3 +1,6 @@
+<!-- SPDX-License-Identifier: Apache-2.0 OR MIT -->
+<!-- SPDX-FileCopyrightText: 2026 Sebastien Rousseau -->
+
 # Changelog
 
 All notable changes to CloudCDN are documented here. Format inspired by
@@ -7,6 +10,19 @@ lives in `git log`.
 Versioning is calendar-based on the **`apiVersion`** field returned by
 every API envelope (currently `2026-04-01`). This file groups commits
 into the *sprints* used during development.
+
+## [0.0.18]
+
+### Added
+
+- Add machine-readable `SPDX-FileCopyrightText: 2026 Sebastien Rousseau` and
+  `SPDX-License-Identifier: Apache-2.0 OR MIT` headers across all 357 source
+  files (`functions/`, `scripts/`, `mcp/`, `workers/`, `cdn/`, `docs/`, `pkg/`,
+  and workflows), enforced by `scripts/spdx-check.mjs` (`npm run lint:spdx` /
+  `make spdx-check`) for OpenSSF Best Practices Gold `copyright_per_file` and
+  `license_per_file` compliance.
+- Document starter contributor tasks and `good first issue` / `help wanted`
+  entry points in `CONTRIBUTING.md`.
 
 ## [0.0.17]
 

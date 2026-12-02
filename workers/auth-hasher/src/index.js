@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Sebastien Rousseau
+// SPDX-License-Identifier: Apache-2.0 OR MIT
 // Module-worker entry for the cloudcdn-auth-hasher Worker.
 //
 // Sole purpose: run Argon2id (OWASP 2026 params: m=64 MiB, t=3, p=1)

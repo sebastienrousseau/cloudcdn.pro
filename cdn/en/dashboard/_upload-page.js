@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Sebastien Rousseau
+// SPDX-License-Identifier: Apache-2.0 OR MIT
+
 /**
  * Dashboard upload page — drag/drop SVG, sign in via session, post to /api/pipeline.
  *

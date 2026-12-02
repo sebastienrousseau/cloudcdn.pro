@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Sebastien Rousseau
+// SPDX-License-Identifier: Apache-2.0 OR MIT
+
 /**
  * Tests for the session-gated account API key endpoint
  * (functions/api/account/api-keys.js) and its dispatch from

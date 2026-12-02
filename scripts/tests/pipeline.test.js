@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Sebastien Rousseau
+// SPDX-License-Identifier: Apache-2.0 OR MIT
+
 import { describe, it, expect, vi, afterEach } from 'vitest';
 
 const { onRequestPost, onRequestOptions, sanitizeSvg } = await import('../../functions/api/pipeline.js');

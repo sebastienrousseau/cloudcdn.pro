@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Sebastien Rousseau
+// SPDX-License-Identifier: Apache-2.0 OR MIT
+
 /**
  * Audit log reader — GET /api/core/audit-logs?days=7&action=token.create&limit=500
  *

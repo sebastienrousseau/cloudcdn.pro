@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Sebastien Rousseau
+// SPDX-License-Identifier: Apache-2.0 OR MIT
+
 /**
  * AI / search MCP tools — semantic search, RAG concierge, vision
  * endpoints, and placeholder generators. All are public-access.

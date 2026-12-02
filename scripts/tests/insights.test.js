@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Sebastien Rousseau
+// SPDX-License-Identifier: Apache-2.0 OR MIT
+
 import { describe, it, expect, vi } from 'vitest';
 
 const summaryMod = await import('../../functions/api/insights/summary.js');

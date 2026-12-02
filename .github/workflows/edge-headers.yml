@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Sebastien Rousseau
+# SPDX-License-Identifier: Apache-2.0 OR MIT
+
 name: Edge header check
 
 # Requests live cloudcdn.pro assets as a cross-site browser would and fails

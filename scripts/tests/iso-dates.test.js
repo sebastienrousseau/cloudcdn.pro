@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Sebastien Rousseau
+// SPDX-License-Identifier: Apache-2.0 OR MIT
+
 /**
  * ISO 8601 contract — verifies all date fields match ISO 8601 pattern
  * and timestamps are within 5 seconds of current time.

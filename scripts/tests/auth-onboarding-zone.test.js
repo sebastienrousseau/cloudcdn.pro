@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Sebastien Rousseau
+// SPDX-License-Identifier: Apache-2.0 OR MIT
+
 /**
  * Tests for POST /api/auth/onboarding/zone — the server-side
  * replacement for the wizard's old client-side HEAD probe.

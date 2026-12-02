@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Sebastien Rousseau
+// SPDX-License-Identifier: Apache-2.0 OR MIT
+
 /**
  * Scoped-API-token MCP tools — list, create, and revoke tokens. Secrets
  * are SHA-256 hashed at rest and returned to the caller exactly once at

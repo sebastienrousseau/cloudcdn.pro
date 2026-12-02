@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Sebastien Rousseau
+// SPDX-License-Identifier: Apache-2.0 OR MIT
+
 /**
  * Tests for POST /api/assets/process — the AI-asset pipeline that
  * chains moderate + alt-text + smart-crop + transform + signed-url.

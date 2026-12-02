@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Sebastien Rousseau
+// SPDX-License-Identifier: Apache-2.0 OR MIT
+
 /**
  * Core control-plane MCP tools — zones, domains, edge rules, account stats.
  * AccountKey auth on every call.

@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Sebastien Rousseau
+// SPDX-License-Identifier: Apache-2.0 OR MIT
+
 /*
  * Theme toggle: dark / light, persisted in localStorage, falls back to
  * prefers-color-scheme on first visit. Designed to coexist with Skeletonic's

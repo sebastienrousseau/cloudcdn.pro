@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Sebastien Rousseau
+// SPDX-License-Identifier: Apache-2.0 OR MIT
+
 /**
  * Tests for the D1-backed passkey auth endpoints under
  * /api/auth/passkey/{register,auth}/{begin,complete}.

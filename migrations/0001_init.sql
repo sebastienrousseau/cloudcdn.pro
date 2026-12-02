@@ -1,3 +1,5 @@
+-- SPDX-FileCopyrightText: 2026 Sebastien Rousseau
+-- SPDX-License-Identifier: Apache-2.0 OR MIT
 -- Phase 0 initial schema for the cloudcdn-pro-accounts D1 database.
 --
 -- One source of truth for users, accounts, sessions, OAuth identities,

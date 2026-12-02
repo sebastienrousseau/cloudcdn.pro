@@ -1,6 +1,6 @@
 {
   "name": "cloudcdn.pro",
-  "version": "0.0.17",
+  "version": "0.0.18",
   "private": true,
   "type": "module",
   "scripts": {
@@ -33,12 +33,13 @@
     "lint": "eslint .",
     "lint:prune": "eslint . --prune-suppressions",
     "lint:readme": "bash scripts/readme-check.sh",
+    "lint:spdx": "node scripts/spdx-check.mjs",
     "lint:links": "node scripts/link-check.mjs",
     "check:semver": "node scripts/semver-check.mjs",
     "check:pkg": "node scripts/generate-pkg.mjs --check",
     "test:fuzz": "node fuzz/replay.mjs",
     "check:edge": "node scripts/check-edge-headers.mjs",
-    "check": "npm run lint && npm run lint:readme && npm run lint:links && npm run check:semver && npm run check:pkg && npm run dist:responsive:check && npm run test:fuzz && npm run test:audit && npm --prefix mcp audit --audit-level=high && npm run test:coverage && npm --prefix mcp run test:coverage"
+    "check": "npm run lint && npm run lint:spdx && npm run lint:readme && npm run lint:links && npm run check:semver && npm run check:pkg && npm run dist:responsive:check && npm run test:fuzz && npm run test:audit && npm --prefix mcp audit --audit-level=high && npm run test:coverage && npm --prefix mcp run test:coverage"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",

@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Sebastien Rousseau
+# SPDX-License-Identifier: Apache-2.0 OR MIT
+
 name: Edge load smoke
 
 # k6 smoke test (2 VUs, 10s) against the live cloudcdn.pro edge. It runs

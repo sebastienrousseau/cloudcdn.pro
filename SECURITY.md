@@ -1,3 +1,6 @@
+<!-- SPDX-License-Identifier: Apache-2.0 OR MIT -->
+<!-- SPDX-FileCopyrightText: 2026 Sebastien Rousseau -->
+
 # Security Policy
 
 CloudCDN takes the integrity of the assets we deliver and the systems we run very seriously. This document explains how to report vulnerabilities responsibly and what to expect in response.

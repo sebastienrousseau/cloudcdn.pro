@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Sebastien Rousseau
+// SPDX-License-Identifier: Apache-2.0 OR MIT
+
 /*
  * Synchronous theme bootstrap — must run before paint to avoid FOUC.
  * Sets [data-theme] on <html> from localStorage, falling back to

@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Sebastien Rousseau
+// SPDX-License-Identifier: Apache-2.0 OR MIT
+
 /**
  * Insights / analytics MCP tools — summary, top assets, geography, errors,
  * per-asset roll-ups, and the long-retention audit log.

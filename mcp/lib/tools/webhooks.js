@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Sebastien Rousseau
+// SPDX-License-Identifier: Apache-2.0 OR MIT
+
 /**
  * Webhook MCP tools — list, create, and delete webhook subscriptions.
  * Deliveries are HMAC-SHA256 signed; the consumer Worker takes care of

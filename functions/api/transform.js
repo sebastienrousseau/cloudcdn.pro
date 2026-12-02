@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Sebastien Rousseau
+// SPDX-License-Identifier: Apache-2.0 OR MIT
+
 import { legacyErrorJson, checkRateLimit, authenticateAny, headFromGet } from './_shared.js';
 import { hasAccountsDB, getCurrentSession } from './auth/_lib.js';
 import { addUsageIfBelow } from './usage_meter_do.js';

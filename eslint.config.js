@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Sebastien Rousseau
+// SPDX-License-Identifier: Apache-2.0 OR MIT
 // ESLint flat config.
 //
 // Complexity ceilings per function (see ~/Code/AGENTS.md §0): cyclomatic 10,

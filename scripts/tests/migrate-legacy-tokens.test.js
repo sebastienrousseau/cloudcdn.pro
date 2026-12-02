@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Sebastien Rousseau
+// SPDX-License-Identifier: Apache-2.0 OR MIT
+
 /**
  * Unit tests for the pure transforms in
  * scripts/migrate-legacy-tokens-to-d1.mjs. The IO layer (execSync

@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Sebastien Rousseau
+// SPDX-License-Identifier: Apache-2.0 OR MIT
+
 /**
  * Unit tests for cdn/en/dist/stratos/stratos.mjs — the Stratos CLI.
  *
