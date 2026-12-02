@@ -51,9 +51,14 @@ npm install -g @sebastienrousseau/cloudcdn-mcp
 npm install @sebastienrousseau/cloudcdn-mcp
 # yarn add @sebastienrousseau/cloudcdn-mcp
 # pnpm add @sebastienrousseau/cloudcdn-mcp
+
+# CLI flags and shell completions (bash, zsh, fish)
+cloudcdn-mcp --help
+cloudcdn-mcp --version
+cloudcdn-mcp --completions zsh > ~/.zfunc/_cloudcdn-mcp
 ```
 
-**Minimum runtime:** Node.js >= 18 (ESM-only).
+**Minimum runtime:** Node.js >= 18 (ESM-only). Container builds are also supported via the repository root [`Dockerfile`](https://github.com/sebastienrousseau/cloudcdn.pro/blob/main/Dockerfile).
 
 ---
 

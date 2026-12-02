@@ -1,0 +1,21 @@
+{
+  "description": "Seed and edge-case regression corpus for parseCookies and hmacVerify (functions/api/_shared.js)",
+  "cookies": [
+    "",
+    ";;;",
+    "=value-without-key; valid=ok",
+    "cdn_session=abc=def=ghi; theme = dark ; empty=",
+    "no-equals-at-all",
+    "a=1;b=2;c=3;a=override"
+  ],
+  "hmac": [
+    {
+      "secret": "fuzz-secret-key-01",
+      "data": "/clients/cloudcdn/v1/logos/cloudcdn.svg:1893456000"
+    },
+    {
+      "secret": "unicode-secret-éàü",
+      "data": ""
+    }
+  ]
+}

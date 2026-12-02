@@ -1,0 +1,40 @@
+{
+  "description": "Seed and fixed-bug regression corpus for sanitizeSvg (functions/api/pipeline.js)",
+  "cases": [
+    {
+      "id": "seed-valid-svg",
+      "input": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"10\"/></svg>",
+      "mustKeep": ["<circle cx=\"12\" cy=\"12\" r=\"10\"/>"]
+    },
+    {
+      "id": "seed-safe-raster-data-uri",
+      "input": "<svg><image href=\"data:image/png;base64,iVBORw0KGgo=\" /></svg>",
+      "mustKeep": ["data:image/png;base64,iVBORw0KGgo="]
+    },
+    {
+      "id": "reg-ghsa-83v7-unquoted-javascript-uri",
+      "input": "<svg><a href=javascript:alert(1)><text>x</text></a></svg>",
+      "mustNotContain": ["javascript:"]
+    },
+    {
+      "id": "reg-nested-script-tag",
+      "input": "<svg><scr<script>alert(1)</script>ipt>boom()</script   ></svg>",
+      "mustNotContain": ["<script", "alert(1)"]
+    },
+    {
+      "id": "reg-mixed-case-event-handlers",
+      "input": "<svg oNlOaD=alert(1)><rect ONCLICK=\"evil()\" onmouseover = 'x()'/></svg>",
+      "mustNotContain": ["onload", "onclick", "onmouseover", "evil()"]
+    },
+    {
+      "id": "reg-xlink-vbscript-and-svg-data-uri",
+      "input": "<svg><a xlink:href=\"  vbscript:msgbox(1)\"></a><image src=\"data:image/svg+xml,<svg onload=1>\"/></svg>",
+      "mustNotContain": ["vbscript:", "data:image/svg+xml"]
+    },
+    {
+      "id": "reg-foreignobject-iframe-embed",
+      "input": "<svg><foreignObject><iframe src=\"javascript:1\"></iframe><embed src=\"x\"/><object data=\"y\"/></foreignObject></svg>",
+      "mustNotContain": ["<foreignobject", "<iframe", "<embed", "<object", "javascript:"]
+    }
+  ]
+}

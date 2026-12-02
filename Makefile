@@ -6,7 +6,7 @@
 
 .DEFAULT_GOAL := help
 
-.PHONY: help install check test coverage mcp-test lint docs-lint audit build visual demo clean
+.PHONY: help install check test coverage mcp-test fuzz completions lint docs-lint audit build visual demo clean
 
 help: ## Show available developer targets
 	@awk 'BEGIN {FS = ":.*##"; printf "\nUsage:\n  make <target>\n\nTargets:\n"} /^[a-zA-Z0-9_-]+:.*##/ { printf "  %-14s %s\n", $$1, $$2 } END { printf "\n" }' $(MAKEFILE_LIST)
@@ -29,12 +29,24 @@ coverage: ## Run root and MCP suites with enforced V8 coverage thresholds
 mcp-test: ## Run MCP server test suite with coverage gate
 	npm --prefix mcp run test:coverage
 
+fuzz: ## Replay security parser corpus and deterministic fuzz mutations
+	npm run test:fuzz
+
+completions: ## Generate bash, zsh, and fish completions for cloudcdn-mcp
+	@mkdir -p /tmp/cloudcdn-completions
+	node mcp/index.js --completions bash > /tmp/cloudcdn-completions/cloudcdn-mcp.bash
+	node mcp/index.js --completions zsh  > /tmp/cloudcdn-completions/_cloudcdn-mcp
+	node mcp/index.js --completions fish > /tmp/cloudcdn-completions/cloudcdn-mcp.fish
+
 lint: ## Run ESLint with per-function complexity and Halstead ceilings
 	npm run lint
 
-docs-lint: ## Validate canonical README template and Markdown lint rules
+docs-lint: ## Validate canonical README template, Markdown lint, and MkDocs manual
 	bash scripts/readme-check.sh
 	npx --yes markdownlint-cli2
+	@if command -v mkdocs >/dev/null 2>&1; then \
+		NO_MKDOCS_2_WARNING=1 mkdocs build --strict --site-dir /tmp/cloudcdn-mkdocs && rm -rf /tmp/cloudcdn-mkdocs; \
+	fi
 
 audit: ## Run npm security audits across root and MCP lockfiles
 	npm run test:audit

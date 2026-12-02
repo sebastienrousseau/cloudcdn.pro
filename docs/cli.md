@@ -36,7 +36,7 @@ export CLOUDCDN_PURGE_KEY="pk_live_..."           # Cache purge
 export SIGNED_URL_SECRET="..."                    # For local URL signing
 ```
 
-See [SECRETS.md](../SECRETS.md) for the full reference.
+See [SECRETS.md](https://github.com/sebastienrousseau/cloudcdn.pro/blob/main/SECRETS.md) for the full reference.
 
 ## Commands
 

@@ -15,12 +15,12 @@ read-only resources** across 9 planes.
 | Zero-config auth — env vars, no per-agent secret routing | Each agent re-implements auth |
 
 You can still hit the REST API directly — the MCP server is a wrapper
-over the same HTTP surface, and the [OpenAPI spec](../cdn/en/api-reference/openapi.json)
+over the same HTTP surface, and the [OpenAPI spec](https://github.com/sebastienrousseau/cloudcdn.pro/blob/main/cdn/en/api-reference/openapi.json)
 is the contract.
 
 ## Full inventory
 
-Tools across the service planes — see [`mcp/README.md`](../mcp/README.md) for
+Tools across the service planes — see [`mcp/README.md`](https://github.com/sebastienrousseau/cloudcdn.pro/blob/main/mcp/README.md) for
 the full table with auth requirements. Summary by plane:
 
 | Plane | Tools | What |

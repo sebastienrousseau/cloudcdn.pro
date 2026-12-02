@@ -44,7 +44,7 @@ below.
 | Edge TTFB for cached assets | < 100 ms at p95 globally | Cloudflare Analytics + load-test (`npm run test:load`) |
 | `GET /api/health` | < 50 ms at p95 | Synthetic from `npm run health` (operator-driven) |
 | Control-plane API (`/api/core/*`, `/api/storage/*`) | < 500 ms at p95 | Per-endpoint vitest histograms (gated in CI) |
-| AI endpoints (`/api/search`, `/api/chat`) | Best-effort; **never error** | Three-layer fallback (cache → curated → fuzzy). See [AI quota fallback](../README.md#resilience--ai-quota-fallback). |
+| AI endpoints (`/api/search`, `/api/chat`) | Best-effort; **never error** | Three-layer fallback (cache → curated → fuzzy). See [Features in `README.md`](https://github.com/sebastienrousseau/cloudcdn.pro/blob/main/README.md#features). |
 | Deploy → edge propagation | < 90 s on signed commit to `main` | GitHub Actions `Deploy` workflow |
 
 The numbers above are *targets*, not guarantees — CloudCDN is open source and
@@ -54,7 +54,7 @@ inherits Cloudflare's underlying SLAs. For platform incidents, see
 ## Resilience built into the runtime
 
 The two AI endpoints carry the bulk of the user-visible fallback logic
-(documented in [`README.md`](../README.md#resilience--ai-quota-fallback)):
+(documented in [`README.md`](https://github.com/sebastienrousseau/cloudcdn.pro/blob/main/README.md#features)):
 
 1. **Workers Cache API** — day-bucketed responses, search TTL 1 h, chat TTL 24 h
 2. **Neuron budget + circuit breaker** — `ai:neurons:YYYY-MM-DD` counter against
@@ -83,7 +83,7 @@ Operators can then:
 
 ## Incident communication
 
-This repository's CHANGELOG (see [`CHANGELOG.md`](../CHANGELOG.md)) is the
+This repository's CHANGELOG (see [`CHANGELOG.md`](https://github.com/sebastienrousseau/cloudcdn.pro/blob/main/CHANGELOG.md)) is the
 authoritative record of behaviour changes per sprint. Material incidents will
 also be summarised under a `### Incident` heading in the affected sprint entry.
 
@@ -91,7 +91,7 @@ For ad-hoc questions or alerts:
 
 - File a [GitHub Issue](https://github.com/sebastienrousseau/cloudcdn.pro/issues/new)
   with the `/api/health?deep=1` output attached.
-- For coordinated security disclosure, see [`SECURITY.md`](../SECURITY.md) —
+- For coordinated security disclosure, see [`SECURITY.md`](https://github.com/sebastienrousseau/cloudcdn.pro/blob/main/SECURITY.md) —
   90-day window, no bounty programme but credit on request.
 
 ---
