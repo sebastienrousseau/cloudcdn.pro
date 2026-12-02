@@ -7,6 +7,7 @@
   "globs": [
     "*.md",
     "docs/**/*.md",
+    "pkg/**/*.md",
     "mcp/README.md"
   ],
   "ignores": [

@@ -1,0 +1,27 @@
+# SPDX-FileCopyrightText: 2026 Sebastien Rousseau <sebastian.rousseau@gmail.com>
+# SPDX-License-Identifier: Apache-2.0 OR MIT
+
+cff-version: 1.2.0
+title: "CloudCDN: edge-first multi-tenant CDN, digital asset management platform, and MCP server"
+message: "If you use this software, please cite it using these metadata."
+type: software
+authors:
+  - family-names: Rousseau
+    given-names: Sebastien
+    email: sebastian.rousseau@gmail.com
+    website: "https://sebastienrousseau.com"
+repository-code: "https://github.com/sebastienrousseau/cloudcdn.pro"
+url: "https://cloudcdn.pro"
+abstract: >-
+  CloudCDN is a self-hosted, multi-tenant content delivery network, digital
+  asset management platform, software distribution marketplace, and 50-tool
+  Model Context Protocol (MCP) server built on Cloudflare Pages, Workers, KV,
+  D1, Vectorize, and Workers AI.
+keywords:
+  - cdn
+  - cloudflare-workers
+  - digital-asset-management
+  - model-context-protocol
+  - mcp
+  - edge-computing
+license: Apache-2.0 OR MIT

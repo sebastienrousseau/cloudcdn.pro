@@ -1,6 +1,6 @@
 import { createRequire } from 'node:module';
 import { describe, it, expect } from 'vitest';
-import { renderCompletion, renderHelp, runCli } from '../lib/cli.js';
+import { renderCompletion, renderHelp, renderManpage, runCli } from '../lib/cli.js';
 
 const { version } = createRequire(import.meta.url)('../package.json');
 
@@ -28,6 +28,7 @@ describe('cli helpers', () => {
     expect(runCli([flag], io)).toEqual({ handled: true, exitCode: 0 });
     expect(io.out).toBe(renderHelp());
     expect(io.out).toContain(`cloudcdn-mcp ${version}`);
+    expect(io.out).toContain('--manpage');
     expect(io.out).toContain('--completions <shell>');
   });
 
@@ -37,10 +38,20 @@ describe('cli helpers', () => {
     expect(io.out).toBe(`${version}\n`);
   });
 
+  it('emits roff man(1) manual page for --manpage', () => {
+    const io = makeIo();
+    expect(runCli(['--manpage'], io)).toEqual({ handled: true, exitCode: 0 });
+    expect(io.out).toBe(renderManpage());
+    expect(io.out).toContain('.TH CLOUDCDN-MCP 1');
+    expect(io.out).toContain('.SH OPTIONS');
+    expect(io.out).toContain('CLOUDCDN_ACCOUNT_KEY');
+  });
+
   it.each(['bash', 'zsh', 'fish'])('renders %s completions via two-arg and = syntax', (shell) => {
     const twoArg = makeIo();
     expect(runCli(['--completions', shell], twoArg)).toEqual({ handled: true, exitCode: 0 });
     expect(twoArg.out).toContain('cloudcdn-mcp');
+    expect(twoArg.out).toContain('manpage');
     expect(twoArg.out).toBe(renderCompletion(shell));
 
     const eqArg = makeIo();

@@ -126,9 +126,28 @@ jobs:
       - name: Replay security parser fuzz corpus and verify completions
         run: |
           npm run test:fuzz
+          npm run check:semver
+          npm run check:pkg
+          node mcp/index.js --manpage > /dev/null
           node mcp/index.js --completions bash > /dev/null
           node mcp/index.js --completions zsh > /dev/null
           node mcp/index.js --completions fish > /dev/null
+
+      - name: Verify FHS install contract, devcontainer, KEYS.asc, and reproducible pack
+        if: matrix.os == 'ubuntu-latest' && matrix.node-version == '24'
+        run: |
+          make -f GNUmakefile install-smoke
+          test -f .devcontainer/devcontainer.json && test -x .devcontainer/post-create.sh
+          node -e "const d = JSON.parse(require('fs').readFileSync('.devcontainer/devcontainer.json','utf8')); if (!d.image.includes('@sha256:')) process.exit(1);"
+          git fetch --tags --depth=1 origin refs/tags/v0.0.13:refs/tags/v0.0.13
+          git -c gpg.ssh.allowedSignersFile=KEYS.asc verify-tag v0.0.13
+          mkdir -p /tmp/repro-a /tmp/repro-b
+          (cd mcp && SOURCE_DATE_EPOCH=1700000000 npm pack --pack-destination /tmp/repro-a >/dev/null)
+          (cd mcp && SOURCE_DATE_EPOCH=1700000000 npm pack --pack-destination /tmp/repro-b >/dev/null)
+          if ! cmp -s /tmp/repro-a/*.tgz /tmp/repro-b/*.tgz; then
+            echo "::error::non-reproducible tarball build detected (run diffoscope locally)"
+            exit 1
+          fi
 
       - name: Build and smoke-test container image
         if: matrix.os == 'ubuntu-latest' && matrix.node-version == '24'

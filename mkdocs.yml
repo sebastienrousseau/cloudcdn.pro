@@ -48,6 +48,12 @@ nav:
   - Home: index.md
   - Architecture & Standards:
       - Architecture: ARCHITECTURE.md
+      - Decision Records:
+          - Index: adr/README.md
+          - 0001 Edge-First Pages and Workers: adr/0001-edge-first-cloudflare-pages-and-workers.md
+          - 0002 Dual-Plane Constant-Time Auth: adr/0002-dual-plane-constant-time-authentication.md
+          - 0003 Workers AI Budgets and Fallbacks: adr/0003-workers-ai-budget-and-three-layer-fallback.md
+          - 0004 Tag-Scoped OIDC Trusted Publishing: adr/0004-tag-scoped-mcp-trusted-publishing.md
       - Policies & Stability: POLICIES.md
       - Ecosystem Comparison: COMPARISON.md
       - Benchmarks: BENCHMARKS.md
@@ -64,6 +70,7 @@ nav:
       - Cloudflare Zone: cloudflare-zone.md
       - Service Status: STATUS.md
   - Releases:
+      - 0.0.14: releases/v0.0.14.md
       - 0.0.13: releases/v0.0.13.md
       - 0.0.12: releases/v0.0.12.md
       - 0.0.11: releases/v0.0.11.md

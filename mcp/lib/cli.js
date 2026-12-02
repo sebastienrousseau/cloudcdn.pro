@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: Apache-2.0 OR MIT
 
 /**
- * Command-line option handling and shell completion scripts for `cloudcdn-mcp`.
+ * Command-line option handling, generated manpage, and shell completions for
+ * `cloudcdn-mcp`.
  *
- * When invoked with no flags (the normal MCP host path), `runCli` returns
- * `{ handled: false, exitCode: 0 }` so `index.js` boots `StdioServerTransport`.
- * When invoked with `--help`, `--version`, or `--completions <bash|zsh|fish>`,
- * it writes directly to the supplied output stream and signals completion.
+ * `CLI_OPTIONS` and `CLI_ENV_VARS` are the single source of truth from which
+ * `--help`, `--manpage` (`troff` `man(7)`), and `--completions <bash|zsh|fish>`
+ * are derived, preventing flag drift.
  *
  * @module @sebastienrousseau/cloudcdn-mcp/cli
  */
@@ -14,6 +14,21 @@
 import { createRequire } from 'node:module';
 
 const { version } = createRequire(import.meta.url)('../package.json');
+
+export const CLI_OPTIONS = Object.freeze([
+  { short: '-h', long: '--help', arg: '', summary: 'Show usage and environment variables' },
+  { short: '-V', long: '--version', arg: '', summary: 'Print package version and exit' },
+  { short: '', long: '--manpage', arg: '', summary: 'Emit roff man(1) manual page to stdout' },
+  { short: '', long: '--completions', arg: '<shell>', summary: 'Emit completion script (bash, zsh, fish)' },
+]);
+
+export const CLI_ENV_VARS = Object.freeze([
+  { name: 'CLOUDCDN_URL', summary: 'Base URL (default: https://cloudcdn.pro)' },
+  { name: 'CLOUDCDN_ACCOUNT_KEY', summary: 'Control-plane AccountKey secret' },
+  { name: 'CLOUDCDN_ACCESS_KEY', summary: 'Storage-plane AccessKey secret' },
+]);
+
+const BASH_WORDS = CLI_OPTIONS.flatMap((o) => [o.short, o.long]).filter(Boolean).join(' ');
 
 const COMPLETION_SCRIPTS = Object.freeze({
   bash: [
@@ -26,7 +41,7 @@ const COMPLETION_SCRIPTS = Object.freeze({
     '    COMPREPLY=( $(compgen -W "bash zsh fish" -- "$cur") )',
     '    return 0',
     '  fi',
-    '  COMPREPLY=( $(compgen -W "-h --help -V --version --completions" -- "$cur") )',
+    `  COMPREPLY=( $(compgen -W "${BASH_WORDS}" -- "$cur") )`,
     '}',
     'complete -F _cloudcdn_mcp_completions cloudcdn-mcp',
     '',
@@ -36,8 +51,9 @@ const COMPLETION_SCRIPTS = Object.freeze({
     '_cloudcdn_mcp() {',
     '  _arguments \\',
     "    '(-h --help)'{-h,--help}'[Show usage and environment variables]' \\",
-    "    '(-V --version)'{-V,--version}'[Print package version]' \\",
-    "    '--completions=[Generate shell completion script]:shell:(bash zsh fish)'",
+    "    '(-V --version)'{-V,--version}'[Print package version and exit]' \\",
+    "    '--manpage[Emit roff man(1) manual page to stdout]' \\",
+    "    '--completions=[Emit completion script (bash, zsh, fish)]:shell:(bash zsh fish)'",
     '}',
     '_cloudcdn_mcp "$@"',
     '',
@@ -45,18 +61,27 @@ const COMPLETION_SCRIPTS = Object.freeze({
   fish: [
     '# fish completions for cloudcdn-mcp',
     "complete -c cloudcdn-mcp -s h -l help -d 'Show usage and environment variables'",
-    "complete -c cloudcdn-mcp -s V -l version -d 'Print package version'",
-    "complete -c cloudcdn-mcp -l completions -x -a 'bash zsh fish' -d 'Generate shell completion script'",
+    "complete -c cloudcdn-mcp -s V -l version -d 'Print package version and exit'",
+    "complete -c cloudcdn-mcp -l manpage -d 'Emit roff man(1) manual page to stdout'",
+    "complete -c cloudcdn-mcp -l completions -x -a 'bash zsh fish' -d 'Emit completion script (bash, zsh, fish)'",
     '',
   ].join('\n'),
 });
 
+function formatHelpOption(opt) {
+  const left = opt.short ? `${opt.short}, ${opt.long}` : `    ${opt.long}`;
+  const withArg = opt.arg ? `${left} ${opt.arg}` : left;
+  return `  ${withArg.padEnd(25)}${opt.summary}`;
+}
+
 /**
- * Render the `--help` banner for `cloudcdn-mcp`.
+ * Render the `--help` banner derived from `CLI_OPTIONS` and `CLI_ENV_VARS`.
  *
  * @returns {string} Formatted help text with trailing newline.
  */
 export function renderHelp() {
+  const optLines = CLI_OPTIONS.map(formatHelpOption);
+  const envLines = CLI_ENV_VARS.map((e) => `  ${e.name.padEnd(25)}${e.summary}`);
   return [
     `cloudcdn-mcp ${version}`,
     'Model Context Protocol (MCP) server for CloudCDN (stdio transport).',
@@ -65,14 +90,51 @@ export function renderHelp() {
     '  cloudcdn-mcp [options]',
     '',
     'Options:',
-    '  -h, --help                 Show this help message and exit',
-    '  -V, --version              Print version and exit',
-    '      --completions <shell>  Generate completion script (bash, zsh, fish)',
+    ...optLines,
     '',
     'Environment:',
-    '  CLOUDCDN_URL               Base URL (default: https://cloudcdn.pro)',
-    '  CLOUDCDN_ACCOUNT_KEY       Control-plane AccountKey secret',
-    '  CLOUDCDN_ACCESS_KEY        Storage-plane AccessKey secret',
+    ...envLines,
+    '',
+  ].join('\n');
+}
+
+function escapeRoff(text) {
+  return text.replace(/\\/g, '\\\\').replace(/-/g, '\\-');
+}
+
+/**
+ * Generate the `cloudcdn-mcp(1)` roff manual page from `CLI_OPTIONS` and `CLI_ENV_VARS`.
+ *
+ * @returns {string} Valid `man(7)` roff source with trailing newline.
+ */
+export function renderManpage() {
+  const optBlocks = CLI_OPTIONS.flatMap((opt) => {
+    const sig = [opt.short, opt.long].filter(Boolean).join(', ') + (opt.arg ? ` ${opt.arg}` : '');
+    return ['.TP', `.B ${escapeRoff(sig)}`, escapeRoff(opt.summary)];
+  });
+  const envBlocks = CLI_ENV_VARS.flatMap((env) => [
+    '.TP',
+    `.B ${escapeRoff(env.name)}`,
+    escapeRoff(env.summary),
+  ]);
+  return [
+    `.TH CLOUDCDN-MCP 1 "2026" "cloudcdn-mcp ${escapeRoff(version)}" "User Commands"`,
+    '.SH NAME',
+    'cloudcdn\\-mcp \\- Model Context Protocol (MCP) server for CloudCDN',
+    '.SH SYNOPSIS',
+    '.B cloudcdn\\-mcp',
+    '[\\fIOPTIONS\\fR]',
+    '.SH DESCRIPTION',
+    '.B cloudcdn\\-mcp',
+    'exposes CloudCDN storage, zone, asset, transform, purge, AI, webhook, token, and analytics operations over MCP stdio transport.',
+    '.SH OPTIONS',
+    ...optBlocks,
+    '.SH ENVIRONMENT',
+    ...envBlocks,
+    '.SH AUTHOR',
+    'Sebastien Rousseau <https://sebastienrousseau.com/>',
+    '.SH LICENSE',
+    'Apache\\-2.0 OR MIT',
     '',
   ].join('\n');
 }
@@ -87,13 +149,6 @@ export function renderCompletion(shell) {
   return Object.hasOwn(COMPLETION_SCRIPTS, shell) ? COMPLETION_SCRIPTS[shell] : null;
 }
 
-/**
- * Emit a shell completion script or report an invalid shell argument.
- *
- * @param {string | undefined} shell Requested shell name.
- * @param {{ stdout: { write: (s: string) => unknown }, stderr: { write: (s: string) => unknown } }} io Streams.
- * @returns {{ handled: true, exitCode: number }}
- */
 function handleCompletions(shell, io) {
   const script = shell ? renderCompletion(shell) : null;
   if (!script) {
@@ -104,6 +159,14 @@ function handleCompletions(shell, io) {
   io.stdout.write(script);
   return { handled: true, exitCode: 0 };
 }
+
+const DIRECT_FLAGS = Object.freeze({
+  '-h': renderHelp,
+  '--help': renderHelp,
+  '-V': () => `${version}\n`,
+  '--version': () => `${version}\n`,
+  '--manpage': renderManpage,
+});
 
 /**
  * Handle CLI flags before starting the MCP stdio server.
@@ -117,12 +180,8 @@ export function runCli(argv, io) {
     return { handled: false, exitCode: 0 };
   }
   const first = argv[0];
-  if (first === '-h' || first === '--help') {
-    io.stdout.write(renderHelp());
-    return { handled: true, exitCode: 0 };
-  }
-  if (first === '-V' || first === '--version') {
-    io.stdout.write(`${version}\n`);
+  if (Object.hasOwn(DIRECT_FLAGS, first)) {
+    io.stdout.write(DIRECT_FLAGS[first]());
     return { handled: true, exitCode: 0 };
   }
   if (first === '--completions') {
