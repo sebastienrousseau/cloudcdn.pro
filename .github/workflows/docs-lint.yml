@@ -83,9 +83,6 @@ jobs:
         with:
           node-version: '24'
 
-      - name: Install MCP dependencies for strict API JSDoc check
-        run: npm --prefix mcp ci --ignore-scripts
-
       - name: Deny missing_docs warnings and build strict MkDocs manual
         env:
           NO_MKDOCS_2_WARNING: '1'

@@ -4,35 +4,51 @@
 /**
  * Public API SemVer breakage & strict JSDoc checker (`check:semver`).
  *
+ * Uses only Node.js built-ins (no `mcp/node_modules` imports) so it runs in
+ * root-only CI workflows (`node-ci.yml`) as well as full MCP jobs:
  * 1. Compares `cdn/en/api-reference/openapi.json` routes and HTTP methods
- *    against the latest `v0.0.*` Git tag (when present), failing if any route
- *    or operation disappears without an API version bump.
+ *    against the latest `v0.0.*` Git tag (when present).
  * 2. Compares `@sebastienrousseau/cloudcdn-mcp` exports, CLI flags, tools, and
- *    resources against `mcp/api-surface.json`.
+ *    resource URIs against `mcp/api-surface.json`.
  * 3. Verifies every `export function` in `mcp/`'s public entry modules carries
  *    a preceding `/** ... *\/` JSDoc block (`missing_docs` warnings denied).
  */
 
 import { execFileSync } from 'node:child_process';
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CLI_OPTIONS } from '../mcp/lib/cli.js';
-import { createServer } from '../mcp/server.js';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const SURFACE_PATH = join(ROOT, 'mcp', 'api-surface.json');
 const HTTP_METHODS = ['get', 'post', 'put', 'patch', 'delete', 'head', 'options'];
+const TOOL_CALL_RE = /\bserver\.tool\(\s*['"]([^'"]+)['"]/g;
+const RESOURCE_URI_RE = /\bserver\.resource\(\s*['"][^'"]+['"]\s*,\s*['"]([^'"]+)['"]/g;
+const EXPORT_FN_LINE_RE = /^export\s+(?:async\s+)?function\s+([A-Za-z0-9_]+)/;
+
+function extractMatchesInDir(dir, regex) {
+  const found = [];
+  for (const name of readdirSync(dir)) {
+    if (!name.endsWith('.js')) continue;
+    const text = readFileSync(join(dir, name), 'utf8');
+    for (const match of text.matchAll(regex)) {
+      found.push(match[1]);
+    }
+  }
+  return found.sort();
+}
 
 export function collectMcpSurface(repoRoot = ROOT) {
   const pkg = JSON.parse(readFileSync(join(repoRoot, 'mcp', 'package.json'), 'utf8'));
-  const server = createServer();
+  const toolsDir = join(repoRoot, 'mcp', 'lib', 'tools');
+  const resourcesDir = join(repoRoot, 'mcp', 'lib', 'resources');
   return {
     exports: Object.keys(pkg.exports || {}).sort(),
     bin: Object.keys(pkg.bin || {}).sort(),
     cliFlags: CLI_OPTIONS.flatMap((o) => [o.short, o.long]).filter(Boolean).sort(),
-    tools: Object.keys(server._registeredTools || {}).sort(),
-    resources: Object.keys(server._registeredResources || {}).sort(),
+    tools: extractMatchesInDir(toolsDir, TOOL_CALL_RE),
+    resources: extractMatchesInDir(resourcesDir, RESOURCE_URI_RE),
   };
 }
 
@@ -63,11 +79,15 @@ export function diffSurfaces(baseline, current) {
 
 export function checkJsDocExports(sourceText, label) {
   const warnings = [];
-  const exportRe = /(?:\/\*\*[\s\S]*?\*\/\s*)?export\s+(?:async\s+)?function\s+([A-Za-z0-9_]+)/g;
-  for (const match of sourceText.matchAll(exportRe)) {
-    if (!match[0].trimStart().startsWith('/**')) {
+  const lines = sourceText.split('\n');
+  let prevNonEmpty = '';
+  for (const line of lines) {
+    const trimmed = line.trim();
+    const match = EXPORT_FN_LINE_RE.exec(trimmed);
+    if (match && !prevNonEmpty.endsWith('*/')) {
       warnings.push(`${label}: missing_docs on exported function "${match[1]}"`);
     }
+    if (trimmed) prevNonEmpty = trimmed;
   }
   return warnings;
 }

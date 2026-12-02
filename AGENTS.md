@@ -6,11 +6,11 @@ Invariants and guidelines for AI-assisted contributors working in `cloudcdn.pro`
 
 This repository strictly conforms to the global standards defined in:
 
-- [`/Users/seb/Code/AGENTS.md`](/Users/seb/Code/AGENTS.md) (Code Repositories Standard)
-- [`/Users/seb/Code/PR-TEMPLATE.md`](/Users/seb/Code/PR-TEMPLATE.md) (PR Description Specification)
-- [`/Users/seb/Code/README-TEMPLATE.md`](/Users/seb/Code/README-TEMPLATE.md) (Canonical README Specification)
-- [`/Users/seb/Code/REPO-STANDARD.md`](/Users/seb/Code/REPO-STANDARD.md) (Repository Gold Standard)
-- [`/Users/seb/Code/CLOUDFLARE-STANDARD.md`](/Users/seb/Code/CLOUDFLARE-STANDARD.md) (Cloudflare + Edge Gold Standard)
+- `~/Code/AGENTS.md` (Code Repositories Standard)
+- `~/Code/PR-TEMPLATE.md` (PR Description Specification)
+- `~/Code/README-TEMPLATE.md` (Canonical README Specification)
+- `~/Code/REPO-STANDARD.md` (Repository Gold Standard)
+- `~/Code/CLOUDFLARE-STANDARD.md` (Cloudflare + Edge Gold Standard)
 
 Read this whole file before modifying any code.
 
