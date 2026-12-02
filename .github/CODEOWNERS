@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0 OR MIT
+#
+# Every path in cloudcdn.pro has an explicit accountable owner.
+* @sebastienrousseau

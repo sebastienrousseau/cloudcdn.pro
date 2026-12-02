@@ -3,25 +3,7 @@ name: Tests
 on:
   push:
     branches: [main]
-    # paths-ignore (not paths) — branch protection on `main` requires
-    # the 7 contexts produced by this workflow. An allowlist filter
-    # silently strands any PR whose changes don't match (PR #117 stuck
-    # on docs; PR #119 stuck on a generated .d.ts at repo root). Inverting
-    # to a small denylist guarantees every functional change triggers
-    # CI by default — and the few paths below truly cannot affect runtime.
-    paths-ignore:
-      - 'LICENSE'
-      - '.gitignore'
-      - '.editorconfig'
-      - '.vscode/**'
-      - '.idea/**'
   pull_request:
-    paths-ignore:
-      - 'LICENSE'
-      - '.gitignore'
-      - '.editorconfig'
-      - '.vscode/**'
-      - '.idea/**'
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
