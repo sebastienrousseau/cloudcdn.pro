@@ -45,9 +45,9 @@ jobs:
       - name: Warm edge cache and Worker isolate
         # A 10-second 2-VU smoke run makes ~37 asset requests and ~20 API
         # requests, so p(95) is the second-slowest asset request and the single
-        # slowest API request. Prime the runner's edge POP and the freshly
-        # deployed Pages Function isolate once before k6 starts so edge_ttfb
-        # and api_ttfb measure steady-state delivery rather than cold fill.
+        # slowest API request. Prime the runner's edge POP and the exact five
+        # `normalizeQuery(q)|10` search cache keys exercised by load.k6.js so
+        # steady-state delivery is measured without cold Workers AI inference.
         run: |
           for path in \
             /cloudcdn/v1/logos/cloudcdn.svg \
@@ -55,7 +55,11 @@ jobs:
             /akande/v1/banners/banner-akande.svg \
             /audioanalyser/v1/banners/banner-audioanalyser.png \
             /bankingonai/v1/logos/bankingonai.svg \
-            "/api/search?q=logo"; do
+            "/api/search?q=banner%20blue&limit=10" \
+            "/api/search?q=logo%20dark&limit=10" \
+            "/api/search?q=icon%20svg&limit=10" \
+            "/api/search?q=banking&limit=10" \
+            "/api/search?q=quantum&limit=10"; do
             curl -fsS -o /dev/null "https://cloudcdn.pro${path}"
           done
 
