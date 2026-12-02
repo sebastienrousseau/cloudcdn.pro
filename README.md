@@ -347,8 +347,8 @@ Report vulnerabilities according to [`SECURITY.md`](SECURITY.md).
 ## Documentation
 
 - **User & API reference**: [Interactive OpenAPI 3.1 Explorer (`cloudcdn.pro/api-reference`)](https://cloudcdn.pro/api-reference)
-- **Architecture**: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) and [`docs/adr/README.md`](docs/adr/README.md)
-- **Developer & migration guides**: [`DEVELOPMENT.md`](DEVELOPMENT.md), [`CONTRIBUTING.md`](CONTRIBUTING.md), [`MIGRATION.md`](MIGRATION.md), and [`pkg/VERIFY.md`](pkg/VERIFY.md)
+- **Architecture & assurance**: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md), [`docs/ASSURANCE-CASE.md`](docs/ASSURANCE-CASE.md), and [`docs/adr/README.md`](docs/adr/README.md)
+- **Developer, governance & support guides**: [`DEVELOPMENT.md`](DEVELOPMENT.md), [`CONTRIBUTING.md`](CONTRIBUTING.md), [`GOVERNANCE.md`](GOVERNANCE.md), [`MAINTAINERS.md`](MAINTAINERS.md), [`SUPPORT.md`](SUPPORT.md), [`ROADMAP.md`](ROADMAP.md), [`MIGRATION.md`](MIGRATION.md), and [`pkg/VERIFY.md`](pkg/VERIFY.md)
 - **Policies & stability**: [`docs/POLICIES.md`](docs/POLICIES.md) and [`SECRETS.md`](SECRETS.md)
 - **Comparison & benchmarks**: [`docs/COMPARISON.md`](docs/COMPARISON.md) and [`docs/BENCHMARKS.md`](docs/BENCHMARKS.md)
 - **Subsystem guides**: [`docs/index.md`](docs/index.md) · [`docs/mcp.md`](docs/mcp.md) · [`docs/cli.md`](docs/cli.md) · [`docs/packaging.md`](docs/packaging.md) · [`docs/theming.md`](docs/theming.md) · [`docs/accessibility.md`](docs/accessibility.md) · [`docs/observability.md`](docs/observability.md) · [`docs/pipeline-setup.md`](docs/pipeline-setup.md) · [`docs/cloudflare-zone.md`](docs/cloudflare-zone.md) · [`docs/seo.md`](docs/seo.md) · [`docs/STATUS.md`](docs/STATUS.md)
