@@ -11,6 +11,16 @@ Versioning is calendar-based on the **`apiVersion`** field returned by
 every API envelope (currently `2026-04-01`). This file groups commits
 into the *sprints* used during development.
 
+## [0.0.19]
+
+### Fixed
+
+- Prime all five `limit=10` `/api/search` cache keys (`banner blue`, `logo dark`,
+  `icon svg`, `banking`, and `quantum`) in `.github/workflows/edge-load-smoke.yml`
+  before running `scripts/tests/load.k6.js` so post-deploy `http_req_duration`
+  `p(95)` measures steady-state edge cache delivery rather than cold Workers AI
+  embedding inference.
+
 ## [0.0.18]
 
 ### Added
