@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2026 Sebastien Rousseau <sebastian.rousseau@gmail.com>
+# SPDX-FileCopyrightText: 2026 Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>
 # SPDX-License-Identifier: Apache-2.0 OR MIT
 
 cff-version: 1.2.0
@@ -8,7 +8,7 @@ type: software
 authors:
   - family-names: Rousseau
     given-names: Sebastien
-    email: sebastian.rousseau@gmail.com
+    email: sebastienrousseau@users.noreply.github.com
     website: "https://sebastienrousseau.com"
 repository-code: "https://github.com/sebastienrousseau/cloudcdn.pro"
 url: "https://cloudcdn.pro"
