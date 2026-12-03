@@ -50,7 +50,7 @@
     "@vitest/coverage-v8": "5.1.1",
     "cross-spawn": "file:vendor/cross-spawn-7.1.2.tgz",
     "eslint": "10.15.0",
-    "eslint-plugin-sonarjs": "4.2.2",
+    "eslint-plugin-sonarjs": "4.2.3",
     "globals": "17.14.0",
     "happy-dom": "21.0.4",
     "husky": "9.1.7",
