@@ -55,7 +55,7 @@
     "happy-dom": "21.0.4",
     "husky": "9.1.7",
     "tailwindcss": "4.3.5",
-    "vitest": "5.1.1",
+    "vitest": "5.1.2",
     "wrangler": "4.168.0"
   },
   "dependencies": {
