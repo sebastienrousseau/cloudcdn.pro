@@ -1,0 +1,35 @@
+{
+  "$schema": "https://glama.ai/api/mcp/v1/schemas/glama.json",
+  "maintainers": ["sebastienrousseau"],
+  "title": "cloudcdn.pro",
+  "display_name": "CloudCDN MCP",
+  "description": "Model Context Protocol server for CloudCDN, the self-hosted multi-tenant CDN and digital asset management platform on Cloudflare Workers and Pages. Lets AI agents manage storage, zones, domains and edge rules, search and inspect assets, transform and crop images, purge caches, sign URLs, issue and revoke tokens, manage webhooks, and read edge analytics, audit logs and request logs. Exposes 50 tools over stdio. Starts without credentials: the CLOUDCDN_BASE_URL and CLOUDCDN_*_KEY variables are read per request, and a call that needs a missing key is refused by the API. Published to npm with OIDC sigstore provenance.",
+  "version": "0.1.3",
+  "repository": "https://github.com/sebastienrousseau/cloudcdn.pro",
+  "homepage": "https://cloudcdn.pro",
+  "license": "Apache-2.0 OR MIT",
+  "language": "JavaScript",
+  "runtime": "node",
+  "categories": ["developer-tools"],
+  "tags": [
+    "cdn",
+    "cloudflare",
+    "cloudflare-workers",
+    "digital-asset-management",
+    "image-transformation",
+    "cache-purge",
+    "signed-urls",
+    "edge-analytics",
+    "vectorize",
+    "workers-ai"
+  ],
+  "mcpServers": {
+    "cloudcdn": {
+      "command": "npx",
+      "args": ["-y", "@sebastienrousseau/cloudcdn-mcp"]
+    }
+  },
+  "installation": {
+    "npm": "npm install -g @sebastienrousseau/cloudcdn-mcp"
+  }
+}

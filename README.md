@@ -18,6 +18,7 @@
   <a href="https://scorecard.dev/viewer/?uri=github.com/sebastienrousseau/cloudcdn.pro"><img src="https://img.shields.io/ossf-scorecard/github.com/sebastienrousseau/cloudcdn.pro?style=for-the-badge&label=OpenSSF%20Scorecard&logo=openssf" alt="OpenSSF Scorecard" height="28" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0%20OR%20MIT-blue.svg?style=for-the-badge" alt="License: Apache-2.0 OR MIT" height="28" /></a>
   <a href="https://github.com/sebastienrousseau/cloudcdn.pro/blob/main/docs/POLICIES.md"><img src="https://img.shields.io/badge/Node.js-20%2B-93450a.svg?style=for-the-badge&logo=nodedotjs" alt="Node.js 20+" height="28" /></a>
+  <a href="https://glama.ai/mcp/servers/sebastienrousseau/cloudcdn.pro"><img src="https://glama.ai/mcp/servers/sebastienrousseau/cloudcdn.pro/badges/score.svg" alt="Glama MCP server score" height="28" /></a>
 </p>
 
 <p align="center">
