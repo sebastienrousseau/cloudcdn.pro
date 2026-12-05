@@ -11,6 +11,18 @@ Versioning is calendar-based on the **`apiVersion`** field returned by
 every API envelope (currently `2026-04-01`). This file groups commits
 into the *sprints* used during development.
 
+## [Unreleased]
+
+### Changed
+
+- **nanoid comes from npm again.** The `nanoid@^3.3.0` override resolves to upstream 3.3.20 instead of the vendored `vendor/nanoid-3.3.18.tgz`, which is removed. Dependabot's npm updater copies only the manifests, so it could not find the tarball behind the `file:` override and failed on every run. 3.3.20 passes `npm audit --audit-level=high`.
+- **cross-spawn comes from npm as well.** The root and `mcp/` dev dependency is upstream `cross-spawn` 7.1.2 instead of the in-house `vendor/cross-spawn` rewrite, which is removed with its tarballs and test; the dev tree gains `isexe`, `path-key`, `shebang-command`, `shebang-regex` and `which`. The MCP image no longer copies `mcp/vendor`.
+- **minimatch is held at 11.0.10 or later**, clearing the low-severity cache-key advisory on 11.0.6 to 11.0.9. `npm audit` now reports nothing in the root or `mcp/`.
+
+### Added
+
+- **crypto-service package logos** at `clients/crypto-service/v1/logos/<package>.svg` for the 14 packages that have one (crypto-api to crypto-wasm), so the package READMEs and docs.crypto-service.co can load them from the CDN instead of raw.githubusercontent.com.
+
 ## [0.0.20]
 
 ### Fixed

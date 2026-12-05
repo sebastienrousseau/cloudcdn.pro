@@ -8,7 +8,7 @@ This document states what `cloudcdn.pro` and `@sebastienrousseau/cloudcdn-mcp` i
 ## Guiding constraints
 
 1. **Zero external SaaS in the request path**: Static delivery, API endpoints, search, and AI fallbacks run natively on Cloudflare Pages, Workers, KV, D1, Vectorize, and Workers AI ([`docs/adr/0001-edge-first-cloudflare-pages-and-workers.md`](docs/adr/0001-edge-first-cloudflare-pages-and-workers.md)).
-2. **Strict minimum dependencies**: Zero npm dependencies inside edge Functions; one offline build-time image dependency (`sharp`) in root; small audited replacements in `vendor/`.
+2. **Strict minimum dependencies**: Zero npm dependencies inside edge Functions; one offline build-time image dependency (`sharp`) in root.
 3. **Incremental `0.0.1` release cadence**: Every iteration ships through a single `feat/v<next-version>` pull request with signed commits, signed tags, detached OpenSSH `.sig` artifacts, CycloneDX SBOMs, and immutable GitHub releases (`docs/POLICIES.md`).
 
 ## Planned work (next 12 months)

@@ -57,7 +57,7 @@ Before starting any feature, fix, or release work:
 - **Release branch**: All iteration work belongs on `feat/v<next-version>`.
 - **Single active release PR**: At most ONE open pull request may target `main` at any time, and it MUST be `feat/v<next-version>`.
 - **Branch funneling**: Fold Dependabot updates, marketplace refreshes, security fixes, and documentation changes into `feat/v<next-version>` as commits on that branch, then close superseded standalone PRs with a comment linking the release PR.
-- **No new dependencies**: Do not add third-party runtime, dev, test, or CI dependencies without explicit maintainer approval by name. Prefer small, tested in-house implementations (`vendor/nanoid`, `vendor/cross-spawn`).
+- **No new dependencies**: Do not add third-party runtime, dev, test, or CI dependencies without explicit maintainer approval by name.
 
 ---
 
