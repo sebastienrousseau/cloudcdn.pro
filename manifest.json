@@ -4448,6 +4448,86 @@
     "size": 33267
   },
   {
+    "name": "crypto-api.svg",
+    "path": "crypto-service/v1/logos/crypto-api.svg",
+    "project": "crypto-service",
+    "category": "logos",
+    "format": "svg",
+    "size": 12313
+  },
+  {
+    "name": "crypto-cli.svg",
+    "path": "crypto-service/v1/logos/crypto-cli.svg",
+    "project": "crypto-service",
+    "category": "logos",
+    "format": "svg",
+    "size": 12492
+  },
+  {
+    "name": "crypto-edge.svg",
+    "path": "crypto-service/v1/logos/crypto-edge.svg",
+    "project": "crypto-service",
+    "category": "logos",
+    "format": "svg",
+    "size": 2772
+  },
+  {
+    "name": "crypto-kms.svg",
+    "path": "crypto-service/v1/logos/crypto-kms.svg",
+    "project": "crypto-service",
+    "category": "logos",
+    "format": "svg",
+    "size": 2771
+  },
+  {
+    "name": "crypto-lib.svg",
+    "path": "crypto-service/v1/logos/crypto-lib.svg",
+    "project": "crypto-service",
+    "category": "logos",
+    "format": "svg",
+    "size": 2770
+  },
+  {
+    "name": "crypto-middleware.svg",
+    "path": "crypto-service/v1/logos/crypto-middleware.svg",
+    "project": "crypto-service",
+    "category": "logos",
+    "format": "svg",
+    "size": 2778
+  },
+  {
+    "name": "crypto-prisma.svg",
+    "path": "crypto-service/v1/logos/crypto-prisma.svg",
+    "project": "crypto-service",
+    "category": "logos",
+    "format": "svg",
+    "size": 2774
+  },
+  {
+    "name": "crypto-react.svg",
+    "path": "crypto-service/v1/logos/crypto-react.svg",
+    "project": "crypto-service",
+    "category": "logos",
+    "format": "svg",
+    "size": 2773
+  },
+  {
+    "name": "crypto-sdk.svg",
+    "path": "crypto-service/v1/logos/crypto-sdk.svg",
+    "project": "crypto-service",
+    "category": "logos",
+    "format": "svg",
+    "size": 2771
+  },
+  {
+    "name": "crypto-server.svg",
+    "path": "crypto-service/v1/logos/crypto-server.svg",
+    "project": "crypto-service",
+    "category": "logos",
+    "format": "svg",
+    "size": 2781
+  },
+  {
     "name": "crypto-service.png",
     "path": "crypto-service/v1/logos/crypto-service.png",
     "project": "crypto-service",
@@ -4462,6 +4542,38 @@
     "category": "logos",
     "format": "svg",
     "size": 3998
+  },
+  {
+    "name": "crypto-testing.svg",
+    "path": "crypto-service/v1/logos/crypto-testing.svg",
+    "project": "crypto-service",
+    "category": "logos",
+    "format": "svg",
+    "size": 2775
+  },
+  {
+    "name": "crypto-typeorm.svg",
+    "path": "crypto-service/v1/logos/crypto-typeorm.svg",
+    "project": "crypto-service",
+    "category": "logos",
+    "format": "svg",
+    "size": 2775
+  },
+  {
+    "name": "crypto-vue.svg",
+    "path": "crypto-service/v1/logos/crypto-vue.svg",
+    "project": "crypto-service",
+    "category": "logos",
+    "format": "svg",
+    "size": 2771
+  },
+  {
+    "name": "crypto-wasm.svg",
+    "path": "crypto-service/v1/logos/crypto-wasm.svg",
+    "project": "crypto-service",
+    "category": "logos",
+    "format": "svg",
+    "size": 2772
   },
   {
     "name": "title-crypto-api.svg",

@@ -11,6 +11,12 @@ Versioning is calendar-based on the **`apiVersion`** field returned by
 every API envelope (currently `2026-04-01`). This file groups commits
 into the *sprints* used during development.
 
+## [Unreleased]
+
+### Added
+
+- **crypto-service package logos** at `clients/crypto-service/v1/logos/<package>.svg` for the 14 packages that have one (crypto-api to crypto-wasm), so the package READMEs and docs.crypto-service.co can load them from the CDN instead of raw.githubusercontent.com.
+
 ## [0.0.20]
 
 ### Fixed
