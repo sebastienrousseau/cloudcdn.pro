@@ -5,8 +5,6 @@
 mcp/*
 !mcp/package.json
 !mcp/package-lock.json
-!mcp/vendor/
-!mcp/vendor/**
 !mcp/index.js
 !mcp/server.js
 !mcp/lib/

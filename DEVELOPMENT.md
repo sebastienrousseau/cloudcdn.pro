@@ -70,7 +70,6 @@ cloudcdn.pro/
 ├── migrations/           Cloudflare D1 schema migrations
 ├── scripts/              Asset manifest, i18n, OpenAPI client generators, release preflight, and 96+ test suites
 ├── stocks/               Shared stock media with pre-generated 320/640/1200/1920 WebP responsive variants
-├── vendor/               Minimal audited in-house replacements (cross-spawn)
 └── workers/              Standalone Worker entry points (for example queue consumers)
 ```
 

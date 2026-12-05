@@ -13,12 +13,12 @@ All source code, CLI entry points, shell completions, and documentation in this 
 
 | Artifact | Runtime floor | Build inputs |
 | :--- | :--- | :--- |
-| `@sebastienrousseau/cloudcdn-mcp` (`mcp/`) | Node.js `>= 18.0.0` | `mcp/package.json`, `mcp/package-lock.json`, `mcp/vendor/` |
+| `@sebastienrousseau/cloudcdn-mcp` (`mcp/`) | Node.js `>= 18.0.0` | `mcp/package.json`, `mcp/package-lock.json` |
 | `cloudcdn.pro` edge functions & tooling | Node.js `>= 20.0.0` | `package.json`, `package-lock.json`, `vendor/` |
 
 ## Dependency pin model and offline builds
 
-Both `package-lock.json` and `mcp/package-lock.json` are committed and verified in CI with `npm ci --ignore-scripts`. In-house replacements (`vendor/cross-spawn-7.1.2.tgz`, `mcp/vendor/cross-spawn-7.1.2.tgz`) are vendored inside the repository so offline builds require no external tarball fetches beyond the lockfile graph.
+Both `package-lock.json` and `mcp/package-lock.json` are committed and verified in CI with `npm ci --ignore-scripts`.
 
 Generate the `cloudcdn-mcp(1)` roff man page and shell completions during packaging without starting the stdio server (or stage the complete FHS hierarchy via `make DESTDIR=/tmp/stage install` in [`GNUmakefile`](https://github.com/sebastienrousseau/cloudcdn.pro/blob/main/GNUmakefile)):
 

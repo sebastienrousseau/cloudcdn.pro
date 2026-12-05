@@ -15,7 +15,6 @@ LABEL org.opencontainers.image.title="cloudcdn-mcp" \
 WORKDIR /app
 
 COPY mcp/package.json mcp/package-lock.json ./
-COPY mcp/vendor ./vendor
 
 RUN npm ci --omit=dev --ignore-scripts \
  && npm cache clean --force
