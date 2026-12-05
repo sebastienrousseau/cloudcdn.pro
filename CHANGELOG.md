@@ -13,6 +13,10 @@ into the *sprints* used during development.
 
 ## [Unreleased]
 
+### Changed
+
+- **nanoid comes from npm again.** The `nanoid@^3.3.0` override resolves to upstream 3.3.20 instead of the vendored `vendor/nanoid-3.3.18.tgz`, which is removed. Dependabot's npm updater copies only the manifests, so it could not find the tarball behind the `file:` override and failed on every run. 3.3.20 passes `npm audit --audit-level=high`.
+
 ### Added
 
 - **crypto-service package logos** at `clients/crypto-service/v1/logos/<package>.svg` for the 14 packages that have one (crypto-api to crypto-wasm), so the package READMEs and docs.crypto-service.co can load them from the CDN instead of raw.githubusercontent.com.

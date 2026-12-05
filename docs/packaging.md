@@ -18,7 +18,7 @@ All source code, CLI entry points, shell completions, and documentation in this 
 
 ## Dependency pin model and offline builds
 
-Both `package-lock.json` and `mcp/package-lock.json` are committed and verified in CI with `npm ci --ignore-scripts`. In-house replacements (`vendor/nanoid-3.3.18.tgz`, `vendor/cross-spawn-7.1.2.tgz`, `mcp/vendor/cross-spawn-7.1.2.tgz`) are vendored inside the repository so offline builds require no external tarball fetches beyond the lockfile graph.
+Both `package-lock.json` and `mcp/package-lock.json` are committed and verified in CI with `npm ci --ignore-scripts`. In-house replacements (`vendor/cross-spawn-7.1.2.tgz`, `mcp/vendor/cross-spawn-7.1.2.tgz`) are vendored inside the repository so offline builds require no external tarball fetches beyond the lockfile graph.
 
 Generate the `cloudcdn-mcp(1)` roff man page and shell completions during packaging without starting the stdio server (or stage the complete FHS hierarchy via `make DESTDIR=/tmp/stage install` in [`GNUmakefile`](https://github.com/sebastienrousseau/cloudcdn.pro/blob/main/GNUmakefile)):
 
