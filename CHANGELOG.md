@@ -31,6 +31,8 @@ into the *sprints* used during development.
 
 ### Security
 
+- **A signed URL can no longer be valid for decades.** `GET /api/signed` refuses a correctly signed URL whose `expires` lies further ahead than `SIGNED_URL_MAX_TTL_SECONDS` (default 365 days; an unset or unusable value means the default, so a typo cannot lift the cap). A leaked URL now stops working within a year at most. **Breaking for long-lived URLs:** any URL already issued with an expiry more than 365 days ahead is refused from this release; set `SIGNED_URL_MAX_TTL_SECONDS` higher before deploying if such URLs must keep working. The README example now signs for one day instead of until 2030, and `SECURITY.md` describes the endpoint as it behaves (403 on every refusal, the `expires` parameter).
+
 - **A signed URL can no longer be stretched to another path or a longer life.** `GET /api/signed` verifies the HMAC of `${path}:${expires}` but read `expires` with `parseInt`, which ignores trailing text. A URL signed for a path holding `:<digits>`, such as `/files/a:4102444800-notes.txt`, also verified as path `/files/a` with expires `4102444800-notes.txt:<exp>`, valid until 2100. `expires` must now be plain decimal digits. A percent-encoded dot (`%2e`) in the path is refused as well, since `new URL()` decoded `%2e%2e` into a `..` segment after the traversal check. Correctly formed signed URLs are unaffected. `scripts/tests/signed-forgery.test.js` reproduces both and fails on the old handler.
 
 ## [0.0.20]

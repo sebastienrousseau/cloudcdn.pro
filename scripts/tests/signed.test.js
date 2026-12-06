@@ -60,7 +60,8 @@ describe('GET /api/signed', () => {
   // --- Invalid signature → 403 ---
   it('returns 403 when signature is altered by one character', async () => {
     const path = '/protected/report.pdf';
-    const expires = '9999999999';
+    // Inside the maximum lifetime, so the signature check is what refuses it.
+    const expires = String(Math.floor(Date.now() / 1000) + 3600);
     const validSig = makeSignature(TEST_SECRET, path, expires);
     // Alter the last character
     const alteredSig = validSig.slice(0, -1) + (validSig.slice(-1) === 'a' ? 'b' : 'a');
