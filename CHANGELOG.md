@@ -13,6 +13,8 @@ into the *sprints* used during development.
 
 ## [Unreleased]
 
+## [0.0.21]
+
 ### Changed
 
 - **nanoid comes from npm again.** The `nanoid@^3.3.0` override resolves to upstream 3.3.20 instead of the vendored `vendor/nanoid-3.3.18.tgz`, which is removed. Dependabot's npm updater copies only the manifests, so it could not find the tarball behind the `file:` override and failed on every run. 3.3.20 passes `npm audit --audit-level=high`.
