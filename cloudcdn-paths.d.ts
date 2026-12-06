@@ -3886,6 +3886,36 @@ export type CdnPath =
   | "talkwave/v1/icons/512x512.png"
   | "talkwave/v1/logos/talkwave.svg"
   | "talkwave/v1/titles/title-talkwave.svg"
+  | "tunnelward/favicon.ico"
+  | "tunnelward/v1/banners/banner-tunnelward.svg"
+  | "tunnelward/v1/favicon.ico"
+  | "tunnelward/v1/icons/180x180.png"
+  | "tunnelward/v1/icons/192x192.png"
+  | "tunnelward/v1/icons/512x512.png"
+  | "tunnelward/v1/logos/tunnelward.svg"
+  | "tunnelward/v1/og/404.png"
+  | "tunnelward/v1/og/about.png"
+  | "tunnelward/v1/og/accessibility.png"
+  | "tunnelward/v1/og/architecture.png"
+  | "tunnelward/v1/og/benchmarks.png"
+  | "tunnelward/v1/og/changelog.png"
+  | "tunnelward/v1/og/comparisons.png"
+  | "tunnelward/v1/og/compliance.png"
+  | "tunnelward/v1/og/contact.png"
+  | "tunnelward/v1/og/contributing.png"
+  | "tunnelward/v1/og/documentation.png"
+  | "tunnelward/v1/og/examples.png"
+  | "tunnelward/v1/og/faqs.png"
+  | "tunnelward/v1/og/features.png"
+  | "tunnelward/v1/og/getting-started.png"
+  | "tunnelward/v1/og/home.png"
+  | "tunnelward/v1/og/library.png"
+  | "tunnelward/v1/og/made-with-ssg.png"
+  | "tunnelward/v1/og/privacy.png"
+  | "tunnelward/v1/og/roadmap.png"
+  | "tunnelward/v1/og/security.png"
+  | "tunnelward/v1/og/terms.png"
+  | "tunnelward/v1/titles/title-tunnelward.svg"
   | "vrd/favicon.ico"
   | "vrd/v1/banners/banner-vrd.svg"
   | "vrd/v1/favicon.ico"
@@ -3914,7 +3944,7 @@ export type CdnPath =
   | "xtasks/v1/titles/title-xtasks.svg";
 
 /** All project namespaces */
-export type CdnProject = "acmt001" | "agtmls" | "akande" | "alienstudio" | "audioanalyser" | "audiotextpro" | "audiowave" | "bankingonai" | "bankingoncloudnative" | "bankingonquantum" | "bankstatementparser" | "beonux" | "camt053" | "cloudcdn" | "cmn" | "common" | "crypto-service" | "cs50x" | "dotfiles" | "dtt" | "euxis" | "frontmatter-gen" | "hsh" | "html-generator" | "http-handle" | "inclusio" | "kaishi" | "kyberlib" | "l90s" | "langweave" | "libmake" | "libyml" | "llamadev" | "maccfg" | "mdx-gen" | "metadata-gen" | "mini-functions" | "nalufx" | "neferankh" | "noyalib" | "nucleusflow" | "pacs008" | "pain001" | "password-generator-pro" | "pipelines" | "pm2md" | "publications" | "pythondev" | "qrc" | "raidhos" | "rlg" | "routefinder" | "rssgen" | "rustdev" | "sebastienrousseau" | "serde_yml" | "shokunin" | "sinewavegenerator" | "sitemap-gen" | "skeletonic" | "static-site-generator" | "staticdatagen" | "staticrux" | "staticweaver" | "stocks" | "stratos" | "talkwave" | "vrd" | "wiserone" | "xtasks";
+export type CdnProject = "acmt001" | "agtmls" | "akande" | "alienstudio" | "audioanalyser" | "audiotextpro" | "audiowave" | "bankingonai" | "bankingoncloudnative" | "bankingonquantum" | "bankstatementparser" | "beonux" | "camt053" | "cloudcdn" | "cmn" | "common" | "crypto-service" | "cs50x" | "dotfiles" | "dtt" | "euxis" | "frontmatter-gen" | "hsh" | "html-generator" | "http-handle" | "inclusio" | "kaishi" | "kyberlib" | "l90s" | "langweave" | "libmake" | "libyml" | "llamadev" | "maccfg" | "mdx-gen" | "metadata-gen" | "mini-functions" | "nalufx" | "neferankh" | "noyalib" | "nucleusflow" | "pacs008" | "pain001" | "password-generator-pro" | "pipelines" | "pm2md" | "publications" | "pythondev" | "qrc" | "raidhos" | "rlg" | "routefinder" | "rssgen" | "rustdev" | "sebastienrousseau" | "serde_yml" | "shokunin" | "sinewavegenerator" | "sitemap-gen" | "skeletonic" | "static-site-generator" | "staticdatagen" | "staticrux" | "staticweaver" | "stocks" | "stratos" | "talkwave" | "tunnelward" | "vrd" | "wiserone" | "xtasks";
 
 /** All available formats */
 export type CdnFormat = "avif" | "ico" | "png" | "svg" | "webp";
