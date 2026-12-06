@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="2048" viewBox="0 0 2048 2048" role="img" aria-labelledby="t">
+  <title id="t">Tunnelward</title>
+  <defs>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3aa0ff"/>
+      <stop offset="1" stop-color="#5b3df5"/>
+    </linearGradient>
+    <radialGradient id="exit" cx="0.5" cy="0.62" r="0.5">
+      <stop offset="0" stop-color="#e9f6ff"/>
+      <stop offset="0.45" stop-color="#7fd0ff"/>
+      <stop offset="1" stop-color="#2a6fdb"/>
+    </radialGradient>
+    <clipPath id="mouth">
+      <path d="M424 1700V1124a600 600 0 0 1 1200 0v576z"/>
+    </clipPath>
+  </defs>
+  <!-- ward ring, opened at the base where the road leaves -->
+  <path d="M676 1880A900 900 0 1 1 1372 1880" fill="none" stroke="url(#ring)" stroke-width="120" stroke-linecap="round"/>
+  <!-- portal -->
+  <path d="M344 1700V1124a680 680 0 0 1 1360 0v576h-160V1124a520 520 0 0 0-1040 0v576z" fill="url(#ring)"/>
+  <!-- tunnel interior -->
+  <path d="M504 1700V1124a520 520 0 0 1 1040 0v576z" fill="#0b1226"/>
+  <g clip-path="url(#mouth)">
+    <!-- far exit -->
+    <path d="M884 1260v-60a140 140 0 0 1 280 0v60z" fill="url(#exit)"/>
+    <!-- road converging on the exit -->
+    <path d="M884 1260h280l380 440H504z" fill="#16213f"/>
+    <path d="M1004 1300h40l36 120h-112zM948 1480h152l40 220H908z" fill="#e9f6ff"/>
+    <path d="M904 1260 574 1700h-60l360-440zM1144 1260l330 440h60l-360-440z" fill="#3aa0ff"/>
+  </g>
+  <!-- ground -->
+  <path d="M264 1700h1520" stroke="#4a6cf7" stroke-width="80" stroke-linecap="round"/>
+</svg>
