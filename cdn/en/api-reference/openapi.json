@@ -5485,7 +5485,7 @@
             "name": "expires",
             "in": "query",
             "required": true,
-            "description": "Expiration timestamp (Unix seconds)",
+            "description": "Expiration timestamp (Unix seconds, plain digits). Must be in the future and no further ahead than SIGNED_URL_MAX_TTL_SECONDS (default 365 days), or the request is refused with 403.",
             "schema": {
               "type": "integer"
             },

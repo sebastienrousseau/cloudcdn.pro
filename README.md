@@ -261,6 +261,7 @@ Runtime secrets and bindings are configured in [`wrangler.toml`](wrangler.toml) 
 | `ACCESS_KEY` | Read/transform key for `/api/assets`, `/api/insights/*`, `/api/transform`, and `/api/ai/*` |
 | `STORAGE_KEY` | Write authentication for `/api/storage/*` |
 | `SIGNED_URL_SECRET` | HMAC-SHA256 signing secret for `/api/signed` |
+| `SIGNED_URL_MAX_TTL_SECONDS` | Longest lifetime `/api/signed` accepts, in seconds (default 31536000, 365 days) |
 | `DASHBOARD_PASSWORD` | Password fallback alongside WebAuthn passkey login |
 | `WEBHOOK_SECRET_KEY` | Encrypts webhook signing secrets at rest |
 | `GITHUB_TOKEN` / `GITHUB_REPO` | GitOps storage mutations and pipeline scaffolding |
@@ -303,7 +304,7 @@ curl -I -H 'Accept: image/avif,image/webp,*/*' \
 ```bash
 stratos health --deep
 stratos purge https://cloudcdn.pro/akande/v1/logos/akande.svg
-stratos signed /clients/akande/v1/logos/akande.svg --expires 1893456000
+stratos signed /clients/akande/v1/logos/akande.svg --expires "$(( $(date +%s) + 86400 ))"
 stratos assets --project=akande --format=svg
 ```
 

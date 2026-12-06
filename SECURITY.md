@@ -96,7 +96,7 @@ The dashboard (`/dashboard/*`) authenticates via **WebAuthn passkeys** with an H
 
 ### Signed URLs
 
-`/api/signed` mints HMAC-SHA256 time-limited URLs for protected assets. Format: `path?sig={hex}&exp={unix-seconds}`. The edge verifies the signature with constant-time comparison and the expiry against the current time. Past-expired URLs return 410 Gone (not 403) so caches don't accidentally hold them. The HMAC secret is `SIGNED_URL_SECRET` — rotate it to invalidate every outstanding URL simultaneously.
+`/api/signed` serves protected assets through HMAC-SHA256 time-limited URLs: `/api/signed?path={path}&expires={unix-seconds}&sig={hex}`, where `sig` is the HMAC of `{path}:{expires}`. The edge requires `expires` to be plain digits, refuses a URL that has expired or that expires further ahead than `SIGNED_URL_MAX_TTL_SECONDS` (default 365 days), and checks the signature with a constant-time comparison; every refusal is a 403. The HMAC secret is `SIGNED_URL_SECRET`; rotate it to invalidate every outstanding URL at once.
 
 ### Webhook signing secrets
 

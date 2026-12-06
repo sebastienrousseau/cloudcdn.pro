@@ -51,6 +51,22 @@ async function hmacHex(secret, message) {
   return bufferToHex(sig);
 }
 
+/** Longest lifetime a signed URL may have unless configured: 365 days. */
+export const DEFAULT_MAX_TTL_SECONDS = 365 * 24 * 60 * 60;
+
+/**
+ * Maximum lifetime, in seconds, from `SIGNED_URL_MAX_TTL_SECONDS`; a
+ * missing or unusable value (not a positive whole number) means the
+ * default, so a typo can never lift the cap.
+ *
+ * @param {Record<string, unknown>} env - Worker environment bindings
+ * @returns {number}
+ */
+export function maxTtlSeconds(env) {
+  const raw = String(env?.SIGNED_URL_MAX_TTL_SECONDS ?? '');
+  return /^[1-9]\d{0,9}$/.test(raw) ? Number(raw) : DEFAULT_MAX_TTL_SECONDS;
+}
+
 /**
  * Generate a signed URL object. Useful for server-side code or scripts.
  *
@@ -155,10 +171,18 @@ export async function onRequestGet(context) {
   }
   const expiresNum = Number(expires);
 
-  // Check expiration
-  if (Date.now() / 1000 > expiresNum) {
+  // Check expiration, and refuse lifetimes past the configured maximum:
+  // a leaked URL must not stay good for decades.
+  const nowSec = Date.now() / 1000;
+  if (nowSec > expiresNum) {
     return Response.json(
       { error: 'URL expired' },
+      { status: 403, headers: CORS_HEADERS }
+    );
+  }
+  if (expiresNum - nowSec > maxTtlSeconds(context.env)) {
+    return Response.json(
+      { error: 'Expiry too far in the future' },
       { status: 403, headers: CORS_HEADERS }
     );
   }
