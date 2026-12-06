@@ -133,21 +133,27 @@ export async function onRequestGet(context) {
     );
   }
 
-  // Path validation — must start with / and not contain traversal sequences
-  if (!path.startsWith('/') || path.includes('..') || path.includes('\0') || path.includes('//')) {
+  // Path validation — must start with / and not contain traversal sequences.
+  // A percent-encoded dot (%2e) is refused too: new URL() below decodes
+  // "%2e%2e" into a ".." segment after the check above has passed.
+  if (!path.startsWith('/') || path.includes('..') || path.includes('\0') || path.includes('//') || /%2e/i.test(path)) {
     return Response.json(
       { error: 'Invalid path format' },
       { status: 403, headers: CORS_HEADERS }
     );
   }
 
-  const expiresNum = parseInt(expires, 10);
-  if (isNaN(expiresNum)) {
+  // expires must be plain decimal digits. The signed message is
+  // `${path}:${expires}`, so if trailing text were accepted (parseInt
+  // ignores it) a URL signed for "/a:4102444800-x" would also verify as
+  // path "/a" with expires "4102444800-x:<exp>", a forged lifetime.
+  if (!/^\d{1,15}$/.test(expires)) {
     return Response.json(
       { error: 'Invalid expires parameter' },
       { status: 403, headers: CORS_HEADERS }
     );
   }
+  const expiresNum = Number(expires);
 
   // Check expiration
   if (Date.now() / 1000 > expiresNum) {

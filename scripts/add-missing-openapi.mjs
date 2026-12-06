@@ -47,33 +47,49 @@ const paths = {
       operationId: 'getLogs',
       summary: 'Stream or fetch operational logs',
       description:
-        'Returns the worker request log buffered in KV. Use `?stream=1` for SSE; otherwise a JSON page is returned. Useful for live debugging and post-incident analysis.',
+        'Returns log entries buffered in KV: a JSON snapshot of the last `days` days, newest first, or with `?tail=true` a Server-Sent Events stream of new entries for up to 5 minutes.',
       tags: ['Operations'],
       security: [{ AccountKey: [] }],
       parameters: [
-        { name: 'stream', in: 'query', required: false, schema: { type: 'boolean' },
-          description: 'When `true`, returns Server-Sent Events instead of a JSON snapshot.' },
-        { name: 'limit',  in: 'query', required: false, schema: { type: 'integer', minimum: 1, maximum: 500, default: 100 },
-          description: 'Max records to return (JSON mode only).' },
-        { name: 'since',  in: 'query', required: false, schema: { type: 'string', format: 'date-time' },
-          description: 'Filter to records emitted at or after this ISO-8601 timestamp.' },
+        { name: 'tail',  in: 'query', required: false, schema: { type: 'boolean' },
+          description: 'When `true`, returns Server-Sent Events (`event: log`, one JSON entry per event, plus heartbeat comments) instead of a JSON snapshot.' },
+        { name: 'days',  in: 'query', required: false, schema: { type: 'integer', minimum: 1, maximum: 7, default: 1 },
+          description: 'Look-back window in UTC days, clamped to 1..7 (JSON mode only).' },
+        { name: 'level', in: 'query', required: false, schema: { type: 'string', enum: ['error', 'warn', 'info'] },
+          description: 'Only entries at this level (JSON mode only).' },
+        { name: 'limit', in: 'query', required: false, schema: { type: 'integer', minimum: 1, maximum: 500, default: 100 },
+          description: 'Max entries to return (JSON mode only).' },
       ],
       responses: {
         200: {
-          description: 'JSON log page (or SSE stream).',
+          description: 'JSON log snapshot (or SSE stream with `tail=true`).',
           content: {
             'application/json': {
               schema: {
                 type: 'object',
                 properties: {
-                  records: { type: 'array', items: { type: 'object' } },
-                  count:   { type: 'integer' },
-                  cursor:  { type: 'string', nullable: true },
+                  Period: { type: 'object', properties: { Days: { type: 'integer' }, Level: { type: ['string', 'null'] } } },
+                  Entries: {
+                    type: 'array',
+                    items: {
+                      type: 'object',
+                      properties: {
+                        timestamp: { type: 'string', format: 'date-time' },
+                        level: { type: 'string' },
+                        code: { type: 'string' },
+                        message: { type: 'string' },
+                      },
+                      additionalProperties: true,
+                    },
+                    description: 'Log entries, newest first.',
+                  },
+                  Count: { type: 'integer' },
+                  DateFetched: { type: 'string', format: 'date-time' },
                 },
               },
             },
             'text/event-stream': {
-              schema: { type: 'string', description: 'SSE: each line is a JSON log record.' },
+              schema: { type: 'string', description: 'SSE: `event: connected`, then `event: log` frames whose data is one JSON log entry, and `:heartbeat` comments every 2 seconds.' },
             },
           },
         },

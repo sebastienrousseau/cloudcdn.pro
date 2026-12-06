@@ -13,6 +13,8 @@ into the *sprints* used during development.
 
 ## [Unreleased]
 
+## [0.0.21]
+
 ### Changed
 
 - **nanoid comes from npm again.** The `nanoid@^3.3.0` override resolves to upstream 3.3.20 instead of the vendored `vendor/nanoid-3.3.18.tgz`, which is removed. Dependabot's npm updater copies only the manifests, so it could not find the tarball behind the `file:` override and failed on every run. 3.3.20 passes `npm audit --audit-level=high`.
@@ -22,6 +24,14 @@ into the *sprints* used during development.
 ### Added
 
 - **crypto-service package logos** at `clients/crypto-service/v1/logos/<package>.svg` for the 14 packages that have one (crypto-api to crypto-wasm), so the package READMEs and docs.crypto-service.co can load them from the CDN instead of raw.githubusercontent.com.
+
+### Fixed
+
+- **The OpenAPI description of `GET /api/logs` matches the handler.** It documented `stream`, `since` and a `{records, count, cursor}` body, but `functions/api/logs.js` reads `tail`, `days`, `level` and `limit` and answers `{Period, Entries, Count, DateFetched}`, so clients built from the spec (the generated TypeScript `GetLogsQuery`, for one) sent parameters the API ignores and looked for fields it never sends. The spec, the one-shot `scripts/add-missing-openapi.mjs` that first wrote it, and the generated clients in `cdn/en/api-reference/clients/` now describe what the handler does, and `scripts/tests/logs.test.js` fails if they drift again. Regenerating the clients also picks up the `POST /api/pipeline` description the Python client had missed.
+
+### Security
+
+- **A signed URL can no longer be stretched to another path or a longer life.** `GET /api/signed` verifies the HMAC of `${path}:${expires}` but read `expires` with `parseInt`, which ignores trailing text. A URL signed for a path holding `:<digits>`, such as `/files/a:4102444800-notes.txt`, also verified as path `/files/a` with expires `4102444800-notes.txt:<exp>`, valid until 2100. `expires` must now be plain decimal digits. A percent-encoded dot (`%2e`) in the path is refused as well, since `new URL()` decoded `%2e%2e` into a `..` segment after the traversal check. Correctly formed signed URLs are unaffected. `scripts/tests/signed-forgery.test.js` reproduces both and fails on the old handler.
 
 ## [0.0.20]
 
