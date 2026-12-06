@@ -164,9 +164,10 @@ export interface InsightsAssetQuery {
 }
 
 export interface GetLogsQuery {
-  stream?: boolean;
+  tail?: boolean;
+  days?: number;
+  level?: "error" | "warn" | "info";
   limit?: number;
-  since?: string;
 }
 
 export interface DeleteWebhookQuery {
@@ -772,7 +773,7 @@ export class CloudCDNClient {
   /**
    * Stream or fetch operational logs — [GET /api/logs]
    *
-   * Returns the worker request log buffered in KV. Use `?stream=1` for SSE; otherwise a JSON page is returned. Useful for live debugging and post-incident analysis.
+   * Returns log entries buffered in KV: a JSON snapshot of the last `days` days, newest first, or with `?tail=true` a Server-Sent Events stream of new entries for up to 5 minutes.
    *
    * @throws {CloudCDNError}
    */

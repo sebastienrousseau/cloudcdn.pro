@@ -23,6 +23,10 @@ into the *sprints* used during development.
 
 - **crypto-service package logos** at `clients/crypto-service/v1/logos/<package>.svg` for the 14 packages that have one (crypto-api to crypto-wasm), so the package READMEs and docs.crypto-service.co can load them from the CDN instead of raw.githubusercontent.com.
 
+### Fixed
+
+- **The OpenAPI description of `GET /api/logs` matches the handler.** It documented `stream`, `since` and a `{records, count, cursor}` body, but `functions/api/logs.js` reads `tail`, `days`, `level` and `limit` and answers `{Period, Entries, Count, DateFetched}`, so clients built from the spec (the generated TypeScript `GetLogsQuery`, for one) sent parameters the API ignores and looked for fields it never sends. The spec, the one-shot `scripts/add-missing-openapi.mjs` that first wrote it, and the generated clients in `cdn/en/api-reference/clients/` now describe what the handler does, and `scripts/tests/logs.test.js` fails if they drift again. Regenerating the clients also picks up the `POST /api/pipeline` description the Python client had missed.
+
 ## [0.0.20]
 
 ### Fixed

@@ -703,7 +703,7 @@ class CloudCDNClient:
     def pipeline_ingest(self, *, body: Optional[dict] = None, timeout: Optional[float] = None) -> Any:
         """Scaffold a zone or stock asset from a single SVG -- [POST /api/pipeline].
 
-        Single-SVG ingest. Generates the full directory tree (logos, banners, icons, favicon, PWA manifest) and commits it via the GitHub API. Two modes: `client` creates a new tenant zone; `stock` adds to the shared stock pool.
+        Single-SVG ingest. Generates SVG logo, icon, and favicon assets plus client directory scaffolding, then commits them via the GitHub API. Account-scoped tokens may write only registered zones; shared stock ingestion requires AccountKey administration.
 
         Args:
             body: Request body (JSON-serialised).
@@ -895,7 +895,7 @@ class CloudCDNClient:
     def get_logs(self, *, query: Optional[dict] = None, timeout: Optional[float] = None) -> Any:
         """Stream or fetch operational logs -- [GET /api/logs].
 
-        Returns the worker request log buffered in KV. Use `?stream=1` for SSE; otherwise a JSON page is returned. Useful for live debugging and post-incident analysis.
+        Returns log entries buffered in KV: a JSON snapshot of the last `days` days, newest first, or with `?tail=true` a Server-Sent Events stream of new entries for up to 5 minutes.
 
         Args:
             query: Query parameters.

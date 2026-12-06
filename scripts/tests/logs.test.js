@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: Apache-2.0 OR MIT
 
 import { describe, it, expect, vi } from 'vitest';
+import fs from 'node:fs';
+import path from 'node:path';
 
 const { onRequestGet, onRequestOptions, appendLog } = await import('../../functions/api/logs.js');
 
@@ -243,6 +245,22 @@ describe('Logs API', () => {
       expect(kv.put).toHaveBeenCalled();
       const [keyArg] = kv.put.mock.calls[0];
       expect(keyArg).toBe(`logs:${today}`);
+    });
+  });
+
+  describe('OpenAPI description matches the handler', () => {
+    const spec = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'cdn', 'en', 'api-reference', 'openapi.json'), 'utf-8'));
+    const op = spec.paths['/api/logs'].get;
+
+    it('documents the query parameters the handler reads', () => {
+      expect(op.parameters.map((p) => p.name).sort()).toEqual(['days', 'level', 'limit', 'tail']);
+    });
+
+    it('documents the JSON body the handler returns', async () => {
+      const res = await onRequestGet(makeCtx('?days=1', { key: 'admin-key' }));
+      const body = await res.json();
+      const schema = op.responses['200'].content['application/json'].schema;
+      expect(Object.keys(schema.properties).sort()).toEqual(Object.keys(body).sort());
     });
   });
 });
