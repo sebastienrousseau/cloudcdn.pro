@@ -13,6 +13,10 @@ into the *sprints* used during development.
 
 ## [Unreleased]
 
+### Fixed
+
+- **Short-lived 404s**: a missing path outside `/api/` now answers with `Cache-Control: public, max-age=60` instead of inheriting a long lifetime. Before, an asset requested before it was uploaded stayed 404 at the edge for days after deploy, including for crates.io, docs.rs and GitHub's image proxy. The zone cache rule "Cache Static Assets" also needs a 60 s status TTL for 404s and must respect the origin browser TTL; that change is applied in the Cloudflare zone, not in this repository.
+
 ### Added
 
 - **Tunnelward brand assets** at `clients/tunnelward/v1/`: the logo (`logos/tunnelward.svg`), the title and banner, the 180, 192 and 512 px icons and the favicon, so tunnelward.com and the Tunnelward READMEs load every image from the CDN. The logo is an original vector drawing made for this release, with no third-party artwork.

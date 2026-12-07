@@ -269,6 +269,24 @@ function canonicalHostRedirect(request) {
   });
 }
 
+// A 404 outside /api/ is cached for one minute only. A long-lived 404
+// would keep an asset missing at the edge for days after it is deployed,
+// including for crates.io, docs.rs and GitHub's image proxy.
+const NOT_FOUND_CACHE_CONTROL = "public, max-age=60";
+
+function shortCacheNotFound(response, rawUrl) {
+  if (response.status !== 404 || new URL(rawUrl).pathname.startsWith("/api/")) {
+    return response;
+  }
+  const headers = new Headers(response.headers);
+  headers.set("Cache-Control", NOT_FOUND_CACHE_CONTROL);
+  return new Response(response.body, {
+    status: 404,
+    statusText: response.statusText,
+    headers,
+  });
+}
+
 export async function onRequest(context) {
   // Runs before anything else, including the /api/* fast exit, so the
   // duplicate host never serves content or reaches a handler.
@@ -290,7 +308,7 @@ export async function onRequest(context) {
     }
   } catch { /* immutable request — fall back to context.data only */ }
 
-  const response = await routeRequest(context);
+  const response = shortCacheNotFound(await routeRequest(context), context.request.url);
   // Emit one WAE data point per request. No-op when the METRICS binding
   // is absent (the default until the user uncomments the stanza in
   // wrangler.toml), so this is safe to call unconditionally.
