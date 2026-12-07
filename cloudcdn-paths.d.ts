@@ -542,6 +542,10 @@ export type CdnPath =
   | "common/images/shields/made-with-python.svg"
   | "common/images/shields/made-with-rust.svg"
   | "common/images/shields/view-documentation.svg"
+  | "corral/favicon.ico"
+  | "corral/v1/favicon.ico"
+  | "corral/v1/logos/corral.svg"
+  | "corral/v1/og/home.png"
   | "crypto-service/favicon.ico"
   | "crypto-service/v1/banners/banner-crypto-api.svg"
   | "crypto-service/v1/banners/banner-crypto-cli.svg"
@@ -837,6 +841,8 @@ export type CdnPath =
   | "inclusio/v1/logos/inclusio.svg"
   | "inclusio/v1/logos/inclusio.webp"
   | "inclusio/v1/titles/title-inclusio.svg"
+  | "jspassgen/v1/logos/jspassgen.svg"
+  | "jspassgen/v1/og/home.png"
   | "kaishi/favicon.ico"
   | "kaishi/v1/banners/banner-kaishi.svg"
   | "kaishi/v1/favicon.ico"
@@ -1052,6 +1058,10 @@ export type CdnPath =
   | "nucleusflow/v1/icons/512x512.png"
   | "nucleusflow/v1/logos/nucleusflow.svg"
   | "nucleusflow/v1/titles/title-nucleusflow.svg"
+  | "oxml/favicon.ico"
+  | "oxml/v1/favicon.ico"
+  | "oxml/v1/images/demo.webp"
+  | "oxml/v1/logos/oxml.svg"
   | "pacs008/favicon.ico"
   | "pacs008/v1/favicon.ico"
   | "pacs008/v1/github/github-pacs008.avif"
@@ -3944,7 +3954,7 @@ export type CdnPath =
   | "xtasks/v1/titles/title-xtasks.svg";
 
 /** All project namespaces */
-export type CdnProject = "acmt001" | "agtmls" | "akande" | "alienstudio" | "audioanalyser" | "audiotextpro" | "audiowave" | "bankingonai" | "bankingoncloudnative" | "bankingonquantum" | "bankstatementparser" | "beonux" | "camt053" | "cloudcdn" | "cmn" | "common" | "crypto-service" | "cs50x" | "dotfiles" | "dtt" | "euxis" | "frontmatter-gen" | "hsh" | "html-generator" | "http-handle" | "inclusio" | "kaishi" | "kyberlib" | "l90s" | "langweave" | "libmake" | "libyml" | "llamadev" | "maccfg" | "mdx-gen" | "metadata-gen" | "mini-functions" | "nalufx" | "neferankh" | "noyalib" | "nucleusflow" | "pacs008" | "pain001" | "password-generator-pro" | "pipelines" | "pm2md" | "publications" | "pythondev" | "qrc" | "raidhos" | "rlg" | "routefinder" | "rssgen" | "rustdev" | "sebastienrousseau" | "serde_yml" | "shokunin" | "sinewavegenerator" | "sitemap-gen" | "skeletonic" | "static-site-generator" | "staticdatagen" | "staticrux" | "staticweaver" | "stocks" | "stratos" | "talkwave" | "tunnelward" | "vrd" | "wiserone" | "xtasks";
+export type CdnProject = "acmt001" | "agtmls" | "akande" | "alienstudio" | "audioanalyser" | "audiotextpro" | "audiowave" | "bankingonai" | "bankingoncloudnative" | "bankingonquantum" | "bankstatementparser" | "beonux" | "camt053" | "cloudcdn" | "cmn" | "common" | "corral" | "crypto-service" | "cs50x" | "dotfiles" | "dtt" | "euxis" | "frontmatter-gen" | "hsh" | "html-generator" | "http-handle" | "inclusio" | "jspassgen" | "kaishi" | "kyberlib" | "l90s" | "langweave" | "libmake" | "libyml" | "llamadev" | "maccfg" | "mdx-gen" | "metadata-gen" | "mini-functions" | "nalufx" | "neferankh" | "noyalib" | "nucleusflow" | "oxml" | "pacs008" | "pain001" | "password-generator-pro" | "pipelines" | "pm2md" | "publications" | "pythondev" | "qrc" | "raidhos" | "rlg" | "routefinder" | "rssgen" | "rustdev" | "sebastienrousseau" | "serde_yml" | "shokunin" | "sinewavegenerator" | "sitemap-gen" | "skeletonic" | "static-site-generator" | "staticdatagen" | "staticrux" | "staticweaver" | "stocks" | "stratos" | "talkwave" | "tunnelward" | "vrd" | "wiserone" | "xtasks";
 
 /** All available formats */
 export type CdnFormat = "avif" | "ico" | "png" | "svg" | "webp";

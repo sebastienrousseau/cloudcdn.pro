@@ -4273,6 +4273,38 @@
   },
   {
     "name": "favicon.ico",
+    "path": "corral/favicon.ico",
+    "project": "corral",
+    "category": "general",
+    "format": "ico",
+    "size": 32038
+  },
+  {
+    "name": "favicon.ico",
+    "path": "corral/v1/favicon.ico",
+    "project": "corral",
+    "category": "favicon.ico",
+    "format": "ico",
+    "size": 32038
+  },
+  {
+    "name": "corral.svg",
+    "path": "corral/v1/logos/corral.svg",
+    "project": "corral",
+    "category": "logos",
+    "format": "svg",
+    "size": 60677
+  },
+  {
+    "name": "home.png",
+    "path": "corral/v1/og/home.png",
+    "project": "corral",
+    "category": "og",
+    "format": "png",
+    "size": 170592
+  },
+  {
+    "name": "favicon.ico",
     "path": "crypto-service/favicon.ico",
     "project": "crypto-service",
     "category": "general",
@@ -6632,6 +6664,22 @@
     "size": 357
   },
   {
+    "name": "jspassgen.svg",
+    "path": "jspassgen/v1/logos/jspassgen.svg",
+    "project": "jspassgen",
+    "category": "logos",
+    "format": "svg",
+    "size": 2116
+  },
+  {
+    "name": "home.png",
+    "path": "jspassgen/v1/og/home.png",
+    "project": "jspassgen",
+    "category": "og",
+    "format": "png",
+    "size": 137648
+  },
+  {
     "name": "favicon.ico",
     "path": "kaishi/favicon.ico",
     "project": "kaishi",
@@ -8350,6 +8398,38 @@
     "category": "titles",
     "format": "svg",
     "size": 314
+  },
+  {
+    "name": "favicon.ico",
+    "path": "oxml/favicon.ico",
+    "project": "oxml",
+    "category": "general",
+    "format": "ico",
+    "size": 15086
+  },
+  {
+    "name": "favicon.ico",
+    "path": "oxml/v1/favicon.ico",
+    "project": "oxml",
+    "category": "favicon.ico",
+    "format": "ico",
+    "size": 15086
+  },
+  {
+    "name": "demo.webp",
+    "path": "oxml/v1/images/demo.webp",
+    "project": "oxml",
+    "category": "images",
+    "format": "webp",
+    "size": 171360
+  },
+  {
+    "name": "oxml.svg",
+    "path": "oxml/v1/logos/oxml.svg",
+    "project": "oxml",
+    "category": "logos",
+    "format": "svg",
+    "size": 258
   },
   {
     "name": "favicon.ico",
