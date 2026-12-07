@@ -16,6 +16,10 @@ into the *sprints* used during development.
 ### Added
 
 - **Tunnelward brand assets** at `clients/tunnelward/v1/`: the logo (`logos/tunnelward.svg`), the title and banner, the 180, 192 and 512 px icons and the favicon, so tunnelward.com and the Tunnelward READMEs load every image from the CDN. The logo is an original vector drawing made for this release, with no third-party artwork.
+- **oxml, jspassgen and corral images** so each project loads its images from the CDN only:
+  - `clients/oxml/v1/`: the logo (`logos/oxml.svg`, same bytes as the oxmllib.com copy), a 16, 32 and 48 px favicon drawn from it, and the README demo as an animated WebP (`images/demo.webp`, converted losslessly from the repo's `demo.gif` because GIF is not a served asset type).
+  - `clients/jspassgen/v1/`: the logo (`logos/jspassgen.svg`) and a new 1200x630 social card (`og/home.png`) for docs.jspassgen.com.
+  - `clients/corral/v1/`: the logo (`logos/corral.svg`), the docs favicon and a new 1500x1000 social card (`og/home.png`) for corralctl.
 
 ## [0.0.21]
 
