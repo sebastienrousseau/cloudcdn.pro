@@ -48,7 +48,7 @@
     "@sebastienrousseau/skeletonic-stylus": "3.0.0",
     "@tailwindcss/cli": "4.3.5",
     "@vitest/coverage-v8": "5.1.2",
-    "cross-spawn": "7.1.2",
+    "cross-spawn": "8.0.0",
     "eslint": "10.15.0",
     "eslint-plugin-sonarjs": "4.2.3",
     "globals": "17.14.0",
