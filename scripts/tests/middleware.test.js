@@ -536,6 +536,46 @@ describe('Middleware: onRequest', () => {
     });
   });
 
+  // --- 404s must not be cached for long: an asset requested before it
+  // is uploaded would otherwise stay missing at the edge after deploy ---
+  describe('not-found cache lifetime', () => {
+    it('gives a missing asset a short Cache-Control', async () => {
+      const ctx = makeContext('/newproject/v1/logos/newproject.svg', {
+        assetsFetchResponse: new Response('not found', { status: 404 }),
+        nextResponse: new Response('not found', {
+          status: 404,
+          headers: { 'Cache-Control': 'public, max-age=31536000, immutable' },
+        }),
+      });
+      const res = await onRequest(ctx);
+      expect(res.status).toBe(404);
+      expect(res.headers.get('Cache-Control')).toBe('public, max-age=60');
+    });
+
+    it('keeps the long immutable Cache-Control on a found asset', async () => {
+      const ctx = makeContext('/project/v1/logos/project.svg', {
+        assetsFetchResponse: new Response('<svg/>', {
+          status: 200,
+          headers: { 'Cache-Control': 'public, max-age=31536000, immutable' },
+        }),
+      });
+      const res = await onRequest(ctx);
+      expect(res.status).toBe(200);
+      expect(res.headers.get('Cache-Control')).toBe('public, max-age=31536000, immutable');
+    });
+
+    it('leaves API 404 Cache-Control to the handler', async () => {
+      const ctx = makeContext('/api/missing', {
+        nextResponse: new Response('{}', {
+          status: 404,
+          headers: { 'Cache-Control': 'no-store' },
+        }),
+      });
+      const res = await onRequest(ctx);
+      expect(res.headers.get('Cache-Control')).toBe('no-store');
+    });
+  });
+
   // --- Client rewrite + analytics ---
   describe('client tenant rewrite', () => {
     it('rewrites tenant paths to /clients/ and tracks analytics', async () => {

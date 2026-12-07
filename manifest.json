@@ -4296,12 +4296,28 @@
     "size": 60677
   },
   {
+    "name": "home.avif",
+    "path": "corral/v1/og/home.avif",
+    "project": "corral",
+    "category": "og",
+    "format": "avif",
+    "size": 20350
+  },
+  {
     "name": "home.png",
     "path": "corral/v1/og/home.png",
     "project": "corral",
     "category": "og",
     "format": "png",
     "size": 170592
+  },
+  {
+    "name": "home.webp",
+    "path": "corral/v1/og/home.webp",
+    "project": "corral",
+    "category": "og",
+    "format": "webp",
+    "size": 31166
   },
   {
     "name": "favicon.ico",
@@ -6672,12 +6688,28 @@
     "size": 2116
   },
   {
+    "name": "home.avif",
+    "path": "jspassgen/v1/og/home.avif",
+    "project": "jspassgen",
+    "category": "og",
+    "format": "avif",
+    "size": 18459
+  },
+  {
     "name": "home.png",
     "path": "jspassgen/v1/og/home.png",
     "project": "jspassgen",
     "category": "og",
     "format": "png",
     "size": 137648
+  },
+  {
+    "name": "home.webp",
+    "path": "jspassgen/v1/og/home.webp",
+    "project": "jspassgen",
+    "category": "og",
+    "format": "webp",
+    "size": 23236
   },
   {
     "name": "favicon.ico",
