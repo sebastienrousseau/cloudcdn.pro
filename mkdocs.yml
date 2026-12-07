@@ -56,6 +56,7 @@ nav:
           - 0002 Dual-Plane Constant-Time Auth: adr/0002-dual-plane-constant-time-authentication.md
           - 0003 Workers AI Budgets and Fallbacks: adr/0003-workers-ai-budget-and-three-layer-fallback.md
           - 0004 Tag-Scoped OIDC Trusted Publishing: adr/0004-tag-scoped-mcp-trusted-publishing.md
+          - 0005 Pages to Workers Static Assets: adr/0005-migrate-pages-to-workers-static-assets.md
       - Policies & Stability: POLICIES.md
       - Ecosystem Comparison: COMPARISON.md
       - Benchmarks: BENCHMARKS.md

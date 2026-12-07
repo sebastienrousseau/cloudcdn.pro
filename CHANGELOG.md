@@ -15,6 +15,14 @@ into the *sprints* used during development.
 
 ### Fixed
 
+- **Bots no longer reopen shipped releases**: `scripts/release/next-version.mjs` takes the current version from the highest of the latest `v0.0.*` tag and the newest merged `feat/v0.0.*` release PR, so merged-but-untagged releases (v0.0.21 to v0.0.24) are never targeted again. The compress-images, generate-manifest and marketplace-refresh workflows open no PR while a release PR is open; they leave a warning to fold the change in instead of resetting the open branch.
+
+### Added
+
+- **ADR 0005 (Proposed)**: plan to move cloudcdn.pro from Cloudflare Pages to Workers static assets, with the route-based cutover, the `workers.dev` preview, the zone changes, decommissioning and rollback.
+
+### Fixed
+
 - **Short-lived 404s**: a missing path outside `/api/` now answers with `Cache-Control: public, max-age=60` instead of inheriting a long lifetime. Before, an asset requested before it was uploaded stayed 404 at the edge for days after deploy, including for crates.io, docs.rs and GitHub's image proxy. The zone cache rule "Cache Static Assets" also needs a 60 s status TTL for 404s and must respect the origin browser TTL; that change is applied in the Cloudflare zone, not in this repository.
 
 ### Added
