@@ -4163,6 +4163,23 @@
       "install": {
         "github": "gh release view --repo sebastienrousseau/swiftdev --web"
       }
+    },
+    {
+      "name": "oxmllib.github.io",
+      "slug": "oxmllib-github-io",
+      "category": "web",
+      "tagline": "Official documentation website for oxml (oxmllib.com): pure-Rust XML 1.0, Namespaces 1.0, XPath 1.0, and Canonical XML (C14N) parser and serializer toolkit.",
+      "repo": "sebastienrousseau/oxmllib.github.io",
+      "archived": false,
+      "registries": [
+        {
+          "type": "github-releases",
+          "repo": "sebastienrousseau/oxmllib.github.io"
+        }
+      ],
+      "install": {
+        "github": "gh release download --repo sebastienrousseau/oxmllib.github.io"
+      }
     }
   ]
 }
