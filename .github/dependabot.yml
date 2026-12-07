@@ -34,6 +34,11 @@ updates:
         update-types:
           - minor
           - patch
+    # cross-spawn 8 is ESM-only and needs Node >= 22.13; it is pinned
+    # through overrides onto eslint and the MCP SDK, which want ^7.
+    ignore:
+      - dependency-name: "cross-spawn"
+        update-types: ["version-update:semver-major"]
     labels:
       - "dependencies"
       - "javascript"
@@ -67,6 +72,11 @@ updates:
         update-types:
           - minor
           - patch
+    # cross-spawn 8 is ESM-only and needs Node >= 22.13; it is pinned
+    # through overrides onto eslint and the MCP SDK, which want ^7.
+    ignore:
+      - dependency-name: "cross-spawn"
+        update-types: ["version-update:semver-major"]
     labels:
       - "dependencies"
       - "javascript"
