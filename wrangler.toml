@@ -2,7 +2,9 @@
 # SPDX-License-Identifier: Apache-2.0 OR MIT
 
 name = "cloudcdn-pro"
-pages_build_output_dir = "."
+# Only the allowlist staged by `npm run build:public` is served;
+# Functions still build from the root functions/ directory.
+pages_build_output_dir = "public"
 compatibility_date = "2026-04-01"
 
 # Vars baked into the deploy. Distinct from `wrangler pages secret put`

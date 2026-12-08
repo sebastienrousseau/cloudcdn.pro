@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Sebastien Rousseau
 // SPDX-License-Identifier: Apache-2.0 OR MIT
 
-import { log, cdnOrigin } from '../../_shared.js';
+import { log, cdnOrigin, authenticateAccount as authenticate } from '../../_shared.js';
 
 /**
  * Core API — Zone detail, delete, and domain management.
@@ -18,11 +18,6 @@ const CORS = {
   'Content-Type': 'application/json',
 };
 
-function authenticate(request, env) {
-  const key = request.headers.get('AccountKey');
-  if (!env.ACCOUNT_KEY) return env.STRICT_AUTH !== '1' && env.STRICT_AUTH !== 'true';
-  return key === env.ACCOUNT_KEY;
-}
 
 function ghHeaders(token) {
   return { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json', 'User-Agent': 'CloudCDN-Core' };

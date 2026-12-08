@@ -13,6 +13,7 @@
 
 import { fetchWithTimeout, log, cdnOrigin } from '../_shared.js';
 import { authenticateStorage, accountOwnsStoragePath } from './_auth.js';
+import { resolveStoragePath } from './_path.js';
 
 const CORS_HEADERS = {
   'Access-Control-Allow-Origin': '*',
@@ -30,23 +31,12 @@ const STORAGE_ROOTS = new Set(['clients', 'stocks']);
  * repository directories that form the public storage hierarchy.
  */
 export function normalizeStoragePath(path) {
-  if (typeof path !== 'string' || path.length === 0) return null;
-  if (path.includes('\\') || path.includes('\0')) return null;
-
-  let decoded;
-  try {
-    decoded = decodeURIComponent(path);
-  } catch {
-    return null;
-  }
-
-  if (decoded.startsWith('/') || decoded.endsWith('/')) return null;
-  const segments = decoded.split('/');
-  if (segments.length < 2 || segments.some(segment => !segment || segment === '.' || segment === '..')) return null;
-  if (!STORAGE_ROOTS.has(segments[0])) return null;
-  // eslint-disable-next-line no-control-regex -- rejects control characters in path segments
-  if (segments.some(segment => /[\u0000-\u001f\u007f]/.test(segment))) return null;
-  return segments.join('/');
+  if (typeof path !== 'string' || path === '' || path.startsWith('/') || path.endsWith('/')) return null;
+  const resolved = resolveStoragePath(path.split('/'));
+  if (!resolved) return null;
+  const segments = resolved.split('/');
+  if (segments.length < 2 || !STORAGE_ROOTS.has(segments[0])) return null;
+  return resolved;
 }
 
 function ghHeaders(token) {

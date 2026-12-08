@@ -1,6 +1,9 @@
 // SPDX-FileCopyrightText: 2026 Sebastien Rousseau
 // SPDX-License-Identifier: Apache-2.0 OR MIT
 
+import { safeEqual } from './_secrets.js';
+import { parseAdminSession } from './_session.js';
+
 /**
  * Shared utilities — performance-critical path.
  *
@@ -213,23 +216,14 @@ function strictAuth(env) {
 
 export async function authenticateAccess(request, env) {
   const accessKey = request.headers?.get?.('AccessKey');
-  if (accessKey && env.STORAGE_KEY && accessKey === env.STORAGE_KEY) return true;
+  if (safeEqual(accessKey, env.STORAGE_KEY)) return true;
 
   const secret = env.DASHBOARD_SECRET || env.DASHBOARD_PASSWORD;
   if (secret) {
     const cookies = parseCookies(request.headers?.get?.('Cookie'));
     const session = cookies[SESSION_COOKIE];
-    if (session) {
-      const dot = session.lastIndexOf('.');
-      if (dot > 0) {
-        const token = session.slice(0, dot);
-        const sig = session.slice(dot + 1);
-        if (token && sig) {
-          const valid = await hmacVerifyCached(secret, token, sig);
-          if (valid && parseInt(token, 10) > Date.now() / 1000) return true;
-        }
-      }
-    }
+    const parsed = parseAdminSession(session);
+    if (parsed && await hmacVerifyCached(secret, parsed.token, parsed.sig)) return true;
   }
 
   if (!env.STORAGE_KEY && !env.DASHBOARD_SECRET && !env.DASHBOARD_PASSWORD) {
@@ -241,7 +235,7 @@ export async function authenticateAccess(request, env) {
 export function authenticateAccount(request, env) {
   const key = request.headers?.get?.('AccountKey');
   if (!env?.ACCOUNT_KEY) return !strictAuth(env);
-  return key === env.ACCOUNT_KEY;
+  return safeEqual(key, env.ACCOUNT_KEY);
 }
 
 export async function authenticateAny(request, env) {
@@ -657,7 +651,7 @@ export const log = {
 //   blobs:    [endpoint, status, source(ai|cached|curated|fuzzy), trace]
 //   doubles:  [durationMs]
 //   indexes:  [endpoint]   — high-cardinality index for filtering
-export function recordMetric(env, { endpoint, status, source, durationMs, traceId }) {
+export function recordMetric(env, { endpoint, status, source, durationMs, traceId, country, bytes }) {
   const wae = env?.METRICS;
   if (!wae || typeof wae.writeDataPoint !== 'function') return;
   try {
@@ -667,8 +661,9 @@ export function recordMetric(env, { endpoint, status, source, durationMs, traceI
         String(status ?? 0),
         String(source || ''),
         String(traceId || ''),
+        String(country || ''),
       ],
-      doubles: [Number.isFinite(durationMs) ? durationMs : 0],
+      doubles: [Number.isFinite(durationMs) ? durationMs : 0, Number.isFinite(bytes) ? bytes : 0],
       indexes: [String(endpoint || 'unknown')],
     });
   } catch { /* WAE write failures must never affect the user response */ }

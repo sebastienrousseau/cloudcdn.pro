@@ -29,7 +29,7 @@ npm run build:manifest  # regenerate manifest.json + path typedefs
 npm run build:css       # rebuild dashboard Tailwind output
 ```
 
-A local Cloudflare runtime is available via `wrangler pages dev .` if you have `wrangler` installed.
+A local Cloudflare runtime is available via `npm run build:public && wrangler pages dev public` if you have `wrangler` installed.
 
 ## Branching and commits
 

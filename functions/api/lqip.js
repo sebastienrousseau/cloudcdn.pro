@@ -27,6 +27,7 @@
 
 import { checkRateLimit, errorResponse, log, rateLimitHeaders, headFromGet } from './_shared.js';
 import { matchedBotUa, isAllowedReferer } from './transform.js';
+import { sameOriginAssetUrl } from './_urls.js';
 
 const CORS_HEADERS = {
   'Access-Control-Allow-Origin': '*',
@@ -87,7 +88,8 @@ export async function onRequestGet(context) {
   const size = clampSize(url.searchParams.get('size'));
   const blur = clampSize(url.searchParams.get('blur') || '30');
 
-  const originUrl = new URL(assetUrl, url.origin).toString();
+  const originUrl = sameOriginAssetUrl(assetUrl, url.origin);
+  if (!originUrl) return errorResponse(400, 'InvalidUrl', 'The "url" parameter must be a path on this site, such as /clients/<zone>/v1/logos/logo.svg.');
   const imageOpts = {
     width: size,
     quality: 30,

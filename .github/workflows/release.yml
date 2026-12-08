@@ -52,12 +52,22 @@ jobs:
     steps:
       - name: Resolve tag
         id: tag
+        # The dispatch input reaches the shell only through env, and the
+        # tag must look like mcp/vX.Y.Z before any later step uses it.
+        env:
+          INPUT_TAG: ${{ inputs.tag }}
         run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            echo "ref=${{ inputs.tag }}" >> "$GITHUB_OUTPUT"
+          set -euo pipefail
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
+            ref="$INPUT_TAG"
           else
-            echo "ref=${GITHUB_REF#refs/tags/}" >> "$GITHUB_OUTPUT"
+            ref="${GITHUB_REF#refs/tags/}"
           fi
+          if [[ ! "$ref" =~ ^mcp/v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::not an mcp release tag"
+            exit 1
+          fi
+          echo "ref=$ref" >> "$GITHUB_OUTPUT"
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -85,9 +95,11 @@ jobs:
 
       - name: Verify mcp version matches tag
         working-directory: mcp
+        env:
+          TAG: ${{ steps.tag.outputs.ref }}
         run: |
+          set -euo pipefail
           PKG_VERSION="v$(node -p "require('./package.json').version")"
-          TAG="${{ steps.tag.outputs.ref }}"
           TAG_VERSION="${TAG#mcp/}"
           if [ "$PKG_VERSION" != "$TAG_VERSION" ]; then
             echo "::error::package.json version ($PKG_VERSION) does not match tag ($TAG)"
@@ -114,11 +126,13 @@ jobs:
           fi
 
       - name: Summary
+        env:
+          TAG: ${{ steps.tag.outputs.ref }}
         run: |
           {
-            echo "## :package: Published @sebastienrousseau/cloudcdn-mcp@${{ steps.tag.outputs.ref }}";
+            echo "## :package: Published @sebastienrousseau/cloudcdn-mcp@${TAG}";
             echo "";
             echo "- Registry: https://www.npmjs.com/package/@sebastienrousseau/cloudcdn-mcp";
             echo "- Provenance: attached via sigstore (Settings → Provenance on the package page)";
-            echo "- Tag: \`${{ steps.tag.outputs.ref }}\`";
+            echo "- Tag: \`${TAG}\`";
           } >> "$GITHUB_STEP_SUMMARY"

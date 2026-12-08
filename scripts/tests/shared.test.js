@@ -945,8 +945,8 @@ describe('Shared utilities', () => {
       });
       expect(writeDataPoint).toHaveBeenCalledTimes(1);
       const dp = writeDataPoint.mock.calls[0][0];
-      expect(dp.blobs).toEqual(['/api/search', '200', 'vector', 'abc123']);
-      expect(dp.doubles).toEqual([42.5]);
+      expect(dp.blobs).toEqual(['/api/search', '200', 'vector', 'abc123', '']);
+      expect(dp.doubles).toEqual([42.5, 0]);
       expect(dp.indexes).toEqual(['/api/search']);
     });
 
@@ -954,8 +954,8 @@ describe('Shared utilities', () => {
       const writeDataPoint = vi.fn();
       recordMetric({ METRICS: { writeDataPoint } }, {});
       const dp = writeDataPoint.mock.calls[0][0];
-      expect(dp.blobs).toEqual(['unknown', '0', '', '']);
-      expect(dp.doubles).toEqual([0]);
+      expect(dp.blobs).toEqual(['unknown', '0', '', '', '']);
+      expect(dp.doubles).toEqual([0, 0]);
       expect(dp.indexes).toEqual(['unknown']);
     });
 
@@ -983,7 +983,7 @@ describe('Shared utilities', () => {
       // negative paths (missing/invalid cookie); this covers the happy path.
       const { authenticateAccess, hmacSign } = await import('../../functions/api/_shared.js');
       const expires = Math.floor(Date.now() / 1000) + 3600;
-      const nonce = 'abc123';
+      const nonce = 'ab'.repeat(16);
       const token = `${expires}.${nonce}`;
       const sig = await hmacSign('test-secret-access', token);
       const cookie = `cdn_session=${token}.${sig}`;

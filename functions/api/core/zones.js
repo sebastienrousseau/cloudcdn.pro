@@ -10,7 +10,7 @@
  * Auth: AccountKey header (env.ACCOUNT_KEY) — separated from StorageKey.
  */
 
-import { checkRateLimit, errorResponse, fetchWithTimeout, log, cdnOrigin, appendAuditLog, rateLimitHeaders } from '../_shared.js';
+import { checkRateLimit, errorResponse, fetchWithTimeout, log, cdnOrigin, appendAuditLog, rateLimitHeaders, authenticateAccount as authenticate } from '../_shared.js';
 
 const CORS = {
   'Access-Control-Allow-Origin': '*',
@@ -23,11 +23,6 @@ const STANDARD_DIRS = ['banners', 'github', 'icons', 'logos', 'titles'];
 
 const RESERVED_NAMES = new Set(['stocks', 'shared', 'cdn', 'functions', 'api', 'dashboard', 'dist', 'content', 'global', 'clients', 'node_modules', '.git', '.github', 'scripts', 'mcp']);
 
-function authenticate(request, env) {
-  const key = request.headers.get('AccountKey');
-  if (!env.ACCOUNT_KEY) return env.STRICT_AUTH !== '1' && env.STRICT_AUTH !== 'true';
-  return key === env.ACCOUNT_KEY;
-}
 
 function ghHeaders(token) {
   return { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json', 'User-Agent': 'CloudCDN-Core' };

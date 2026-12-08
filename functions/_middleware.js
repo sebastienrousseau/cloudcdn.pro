@@ -11,7 +11,6 @@
  * Logical:   cloudcdn.pro/akande/..., /stocks/..., /dashboard/...
  */
 
-import { trackRequest } from "./api/analytics.js";
 import { createTrace, recordMetric } from "./api/_shared.js";
 
 // ── Canonical host ──
@@ -85,7 +84,7 @@ function getSegment(path, index) {
  *
  * The if-falsy branches below (`!project`, `!type`, `!ext`, plus the
  * `(tag ? ", " : "")` else-arms when `tag` is still empty) are
- * effectively dead in production: tagAndTrack only runs against asset
+ * effectively dead in production: tagAsset only runs against asset
  * paths that survived routing through the clients pillar or the stocks
  * pillar, both of which guarantee a project segment and an asset
  * extension. The branches stay as guards so a future routing change
@@ -309,20 +308,26 @@ export async function onRequest(context) {
   } catch { /* immutable request — fall back to context.data only */ }
 
   const response = shortCacheNotFound(await routeRequest(context), context.request.url);
-  // Emit one WAE data point per request. No-op when the METRICS binding
-  // is absent (the default until the user uncomments the stanza in
-  // wrangler.toml), so this is safe to call unconditionally.
+  emitRequestMetric(context, response, trace);
+  return applyResponseEnvelope(response, trace);
+}
+
+// One Analytics Engine data point per request: the only per-request
+// counter (KV is never written on the request path). No-op when the
+// METRICS binding is absent.
+function emitRequestMetric(context, response, trace) {
   try {
-    const url = new URL(context.request.url);
+    const { request } = context;
     recordMetric(context.env, {
-      endpoint: url.pathname,
+      endpoint: new URL(request.url).pathname,
       status: response.status,
       source: response.headers.get('x-mode') || '',
       durationMs: Date.now() - trace.startTime,
       traceId: trace.traceId,
+      country: request.cf?.country || request.headers?.get?.('cf-ipcountry') || '',
+      bytes: Number(response.headers.get('content-length')) || 0,
     });
   } catch { /* metric emit must never affect the response */ }
-  return applyResponseEnvelope(response, trace);
 }
 
 async function routeRequest(context) {
@@ -527,7 +532,7 @@ async function routeRequest(context) {
   }
 
   if (isAssetPath(path)) {
-    const tagged = tagAndTrack(context, env, request, path, response);
+    const tagged = tagAsset(path, response);
     return tagged;
   }
   return response;
@@ -542,20 +547,19 @@ function rewriteFetch(env, request, rawUrl, pathStart, newPath) {
 }
 
 /**
- * Tag response with Cache-Tag and fire analytics (non-blocking).
+ * Tag response with Cache-Tag. Counting happens once per request in
+ * Analytics Engine (recordMetric), never in KV.
  */
-function tagAndTrack(context, env, request, path, response) {
-  const tag = buildCacheTag(path);
+function tagAsset(path, response) {
   const newResponse = new Response(response.body, response);
-  newResponse.headers.set("Cache-Tag", tag);
-  try { context.waitUntil(trackRequest(env, request, newResponse, path)); } catch { /* best-effort: analytics must never fail the response */ }
+  newResponse.headers.set("Cache-Tag", buildCacheTag(path));
   return newResponse;
 }
 
 async function serveAsset(context, env, request, path) {
   const response = await context.next();
   if (isAssetPath(path)) {
-    return tagAndTrack(context, env, request, path, response);
+    return tagAsset(path, response);
   }
   return response;
 }

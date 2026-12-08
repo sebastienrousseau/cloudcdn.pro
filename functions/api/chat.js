@@ -17,13 +17,21 @@
 import {
   AI_COST, aiBudgetState, aiBudgetCharge, aiBudgetTrip, isAiQuotaError,
   normalizeQuery, hashString, buildCacheKey, cacheGet, cacheSet,
-  errorResponse,
+  errorResponse, checkRateLimit,
 } from './_shared.js';
 import { addUsageIfBelow } from './usage_meter_do.js';
 import { matchedBotUa } from './transform.js';
 import fallbackData from './chat-fallback.json';
 
 const MONTHLY_LIMIT = 1000;
+// Per-client limits: the monthly quota is global, so one address must
+// not be able to spend it, and the model gets bounded, user-shaped input.
+const PER_IP_LIMIT = 10;
+const PER_IP_WINDOW_SEC = 60;
+const MAX_MESSAGE_CHARS = 1000;
+const MAX_TURN_CHARS = 2000;
+const MAX_HISTORY_TURNS = 5;
+const HISTORY_ROLES = new Set(['user', 'assistant']);
 const CHAT_CACHE_TTL_SEC = 86400;
 const CHAT_MIN_TEXT_FOR_CACHE = 40;
 const SSE_HEADERS = {
@@ -181,6 +189,56 @@ function curatedResponse(message, remaining) {
 
 // ── Main handler ──
 
+/**
+ * Parse and bound the request body. History keeps only user and
+ * assistant turns (a caller-supplied "system" turn is dropped) and the
+ * last MAX_HISTORY_TURNS of them; oversized text is refused.
+ */
+async function readChatBody(request) {
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return { error: errorResponse(400, 'InvalidJson', 'Invalid JSON body') };
+  }
+  const message = body?.message;
+  if (typeof message !== 'string' || message.trim().length === 0) {
+    return { error: errorResponse(400, 'MessageRequired', 'Message is required') };
+  }
+  if (message.length > MAX_MESSAGE_CHARS) {
+    return { error: errorResponse(400, 'MessageTooLong', `Message is limited to ${MAX_MESSAGE_CHARS} characters.`) };
+  }
+  const history = cleanHistory(body.history);
+  if (!history) {
+    return { error: errorResponse(400, 'HistoryTooLong', `Each history turn is limited to ${MAX_TURN_CHARS} characters.`) };
+  }
+  return { message, history };
+}
+
+function isTurn(m) {
+  return m && typeof m === 'object' && HISTORY_ROLES.has(m.role) && typeof m.content === 'string';
+}
+
+function cleanHistory(raw) {
+  const turns = (Array.isArray(raw) ? raw : []).filter(isTurn).slice(-MAX_HISTORY_TURNS);
+  if (turns.some((m) => m.content.length > MAX_TURN_CHARS)) return null;
+  return turns.map((m) => ({ role: m.role, content: m.content }));
+}
+
+/**
+ * Count one query against the global monthly cap (UsageMeterDO).
+ * Degrades open when the meter is not bound (local dev).
+ */
+async function chargeMonthly(env, meter) {
+  if (!meter) return { remaining: null };
+  const result = await addUsageIfBelow(env, 'global-chat', 1, MONTHLY_LIMIT);
+  if (result && !result.accepted) {
+    return { error: errorResponse(429, 'limit_reached', 'Monthly query limit reached. The Concierge will be back next month.') };
+  }
+  const used = result ? Number(result.units) || 0 : 0;
+  return { remaining: Math.max(MONTHLY_LIMIT - used, 0) };
+}
+
 export async function onRequestPost(context) {
   const { AI, VECTOR_INDEX, USAGE_METER, METRICS } = context.env;
 
@@ -195,68 +253,37 @@ export async function onRequestPost(context) {
     return errorResponse(403, 'bot_blocked', `User-Agent "${botMatch}" is blocked from this endpoint.`);
   }
 
-  // --- Atomic monthly soft limit via UsageMeterDO ---
-  //
-  // Previously a hand-rolled `RATE_KV.get → check → put` pattern (two
-  // KV writes per chat call). UsageMeterDO.addIfBelow serialises the
-  // check-and-increment in a single RPC hop with zero KV writes.
-  //
-  // Degrades open when USAGE_METER isn't bound (local dev / pre-deploy).
-  // The previous KV fallback is intentionally NOT preserved — that
-  // path is ADR-11 banned.
-  let monthCount = 0;
-  if (USAGE_METER) {
-    const result = await addUsageIfBelow(context.env, 'global-chat', 1, MONTHLY_LIMIT);
-    if (result && !result.accepted) {
-      return errorResponse(429, 'limit_reached', 'Monthly query limit reached. The Concierge will be back next month.');
-    }
-    monthCount = result ? Number(result.units) || 0 : 0;
+  const ip = context.request.headers?.get?.('cf-connecting-ip') || 'unknown';
+  const rl = await checkRateLimit(context.env, `rl:chat:${ip}`, PER_IP_LIMIT, PER_IP_WINDOW_SEC);
+  if (!rl.allowed) {
+    return errorResponse(429, 'rate_limited', 'Too many questions from this address. Try again in a minute.');
   }
 
-  // Observability-only daily counter — fire-and-forget to Analytics
-  // Engine so dashboards can still answer "how many queries today?"
-  // without a KV write per call. METRICS quota is effectively
-  // unlimited (high-cardinality, low-cost). adr: ADR-12.
+  const parsed = await readChatBody(context.request);
+  if (parsed.error) return parsed.error;
+  const { message, history } = parsed;
+
+  // --- Response cache lookup (Layer 1) ---
+  // Keyed on the message and the content of the recent turns, so a
+  // cached answer is only replayed for the same conversation. Cached
+  // replays do not count against the monthly quota.
+  const historyKey = history.map((m) => `${m.role}:${m.content}`).join('\u0000');
+  const cacheHash = await hashString(`${normalizeQuery(message)}|${await hashString(historyKey)}`);
+  const cacheKey = buildCacheKey('chat', cacheHash);
+  const cached = await cacheGet(cacheKey);
+  if (cached?.text) {
+    return buildReplayResponse({ ...cached, source: 'cached', remaining: null });
+  }
+
+  const charge = await chargeMonthly(context.env, USAGE_METER);
+  if (charge.error) return charge.error;
+  const { remaining } = charge;
+
+  // Observability-only counter in Analytics Engine (no KV write).
   if (METRICS) {
     try {
       METRICS.writeDataPoint({ indexes: ['chat-query'], blobs: ['chat'], doubles: [1] });
     } catch { /* metrics never block the user request */ }
-  }
-
-  let message, history;
-  try {
-    const body = await context.request.json();
-    message = body.message;
-    history = body.history || [];
-  } catch {
-    return errorResponse(400, 'InvalidJson', 'Invalid JSON body');
-  }
-
-  if (!message || typeof message !== 'string' || message.trim().length === 0) {
-    return errorResponse(400, 'MessageRequired', 'Message is required');
-  }
-
-  // history is untrusted user input — drop anything that isn't shaped like a turn.
-  /* v8 ignore next 3 -- defensive shape coercion; tests cover the array path */
-  history = Array.isArray(history)
-    ? history.filter((m) => m && typeof m === 'object' && typeof m.role === 'string' && typeof m.content === 'string')
-    : [];
-
-  const remaining = USAGE_METER ? Math.max(MONTHLY_LIMIT - monthCount, 0) : null;
-
-  // --- Response cache lookup (Layer 1) ---
-  // Cache key includes the message and an opaque shape-hash of recent history
-  // so follow-up turns on the same conversation get fresh answers, while
-  // identical first-turn questions reuse a prior answer.
-  // history was already shape-filtered above, so m.role/m.content are always
-  // strings here. The optional chains stay as a belt-and-suspenders guard.
-  /* v8 ignore next -- filter above guarantees role/content are strings */
-  const historyShape = history.slice(-5).map((m) => `${m?.role || ''}:${(m?.content || '').length}`).join('|');
-  const cacheHash = await hashString(`${normalizeQuery(message)}|${historyShape}`);
-  const cacheKey = buildCacheKey('chat', cacheHash);
-  const cached = await cacheGet(cacheKey);
-  if (cached?.text) {
-    return buildReplayResponse({ ...cached, source: 'cached', remaining });
   }
 
   // --- Budget / circuit breaker check (Layer 2) ---

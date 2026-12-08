@@ -18,9 +18,15 @@
  */
 
 import { hmacSign, hmacVerifyCached, parseCookies } from '../_shared.js';
+import { safeEqual } from '../_secrets.js';
+import { parseAdminSession } from '../_session.js';
 
 // Stateless challenge TTL — matches the legacy KV expirationTtl.
 const CHALLENGE_TTL_SECONDS = 300;
+
+// Prefix MAC'd into every challenge so a challenge signature can never
+// equal a session signature made with the same key.
+const CHALLENGE_DOMAIN = 'chal|';
 
 /**
  * Issue a stateless, signed challenge for either 'auth' or 'register'.
@@ -43,7 +49,7 @@ export async function issueChallenge(secret, type) {
   const nonce = bufferToBase64url(crypto.getRandomValues(new Uint8Array(32)));
   const expires = Math.floor(Date.now() / 1000) + CHALLENGE_TTL_SECONDS;
   const payload = `${nonce}.${expires}.${type}`;
-  const sig = await hmacSign(secret, payload);
+  const sig = await hmacSign(secret, `${CHALLENGE_DOMAIN}${payload}`);
   const blob = `${payload}.${sig}`;
   return bufferToBase64url(new TextEncoder().encode(blob));
 }
@@ -62,7 +68,7 @@ export async function verifyChallenge(secret, signedChallenge, expectedType) {
     if (type !== expectedType) return false;
     const expires = parseInt(expiresStr, 10);
     if (!Number.isFinite(expires) || expires < Math.floor(Date.now() / 1000)) return false;
-    const expectedSig = await hmacSign(secret, `${nonce}.${expiresStr}.${type}`);
+    const expectedSig = await hmacSign(secret, `${CHALLENGE_DOMAIN}${nonce}.${expiresStr}.${type}`);
     // Constant-time hex compare; both are 64-char lowercase hex strings.
     if (sigHex.length !== expectedSig.length) return false;
     let diff = 0;
@@ -232,25 +238,15 @@ const SESSION_COOKIE = 'cdn_session';
 async function authenticateAdmin(request, env) {
   // Check AccountKey header
   const key = request.headers.get('AccountKey');
-  if (env.ACCOUNT_KEY && key === env.ACCOUNT_KEY) return true;
+  if (safeEqual(key, env.ACCOUNT_KEY)) return true;
 
   // Check dashboard session cookie
   const secret = env.DASHBOARD_SECRET || env.DASHBOARD_PASSWORD;
   if (secret) {
     const cookies = parseCookies(request.headers.get('Cookie'));
     const session = cookies[SESSION_COOKIE];
-    if (session) {
-      const dot = session.lastIndexOf('.');
-      if (dot > 0) {
-        const token = session.slice(0, dot);
-        const sig = session.slice(dot + 1);
-        if (token && sig) {
-          const valid = await hmacVerifyCached(secret, token, sig);
-          const expires = parseInt(token, 10);
-          if (valid && expires > Date.now() / 1000) return true;
-        }
-      }
-    }
+    const parsed = parseAdminSession(session);
+    if (parsed && await hmacVerifyCached(secret, parsed.token, parsed.sig)) return true;
   }
 
   return false;
@@ -291,6 +287,20 @@ async function getCredentials(kv) {
 
 async function saveCredentials(kv, creds) {
   await kv.put(PASSKEYS_KEY, JSON.stringify(creds));
+}
+
+/**
+ * Record a successful login against the stored credential list as it is
+ * now, not as it was when the login started, so a passkey deleted in the
+ * meantime is never written back.
+ */
+export async function recordPasskeyUse(kv, credentialId) {
+  const current = await getCredentials(kv);
+  const live = current.find(c => c.credentialId === credentialId);
+  if (!live) return;
+  live.lastUsedAt = new Date().toISOString();
+  live.signCount = (live.signCount || 0) + 1;
+  await saveCredentials(kv, current);
 }
 
 function jsonError(message, status, extra = {}) {
@@ -503,11 +513,9 @@ async function authComplete(request, env) {
   // replay defense, but failing the login because KV is over quota is a
   // worse outcome than skipping a counter update. We surface the failure
   // via a response header so operators can see it in logs.
-  cred.lastUsedAt = new Date().toISOString();
-  cred.signCount++;
   let saveError = null;
   try {
-    await saveCredentials(kv, creds);
+    await recordPasskeyUse(kv, credentialId);
   } catch (err) {
     saveError = err?.message || String(err);
   }

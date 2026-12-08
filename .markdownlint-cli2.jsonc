@@ -13,6 +13,7 @@
   ],
   "ignores": [
     "node_modules/**",
+    "public/**",
     "mcp/node_modules/**",
     "cdn/**",
     "clients/**",

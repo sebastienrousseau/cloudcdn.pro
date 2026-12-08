@@ -4,22 +4,21 @@
 /**
  * Edge analytics tracking and reporting endpoint.
  *
- * GET /api/analytics?days=7  — reporting (api-key protected)
- * POST /api/analytics        — record a hit (called by trackRequest helper)
+ * GET /api/analytics?days=7  — reporting (AccountKey or ANALYTICS_KEY)
+ *
+ * Per-request counting moved to Analytics Engine (recordMetric in the
+ * root middleware); the KV counters read here are no longer written and
+ * will be replaced by an Analytics Engine query.
  */
 
-import { legacyErrorJson, checkRateLimit } from './_shared.js';
+import { legacyErrorJson, checkRateLimit, authenticateAccount } from './_shared.js';
+import { safeEqual } from './_secrets.js';
 
 const CORS_HEADERS = {
   "Access-Control-Allow-Origin": "*",
   "Content-Type": "application/json",
 };
 
-const KV_TTL = 60 * 60 * 24 * 35; // 35 days
-
-function today() {
-  return new Date().toISOString().slice(0, 10);
-}
 
 function formatBytes(bytes) {
   if (bytes === 0) return "0 B";
@@ -32,106 +31,15 @@ function formatBytes(bytes) {
  * Increment a numeric counter stored in KV.
  * KV doesn't have atomic increment, so we read-then-write.
  */
-async function incrementCounter(kv, key, amount = 1) {
-  const current = parseInt(await kv.get(key) || "0", 10);
-  const next = current + amount;
-  await kv.put(key, String(next), { expirationTtl: KV_TTL });
-  return next;
-}
-
 /**
- * Increment a field inside a JSON object stored in KV.
- * Keeps only the top `limit` entries by value.
- *
- * Optimized: only triggers eviction when size exceeds limit * 1.5
- * (amortized O(1) per request instead of O(n log n) sort every time).
+ * ANALYTICS_KEY in x-api-key, or the AccountKey. A configured
+ * ANALYTICS_KEY is a gate of its own: without an ACCOUNT_KEY to check,
+ * the development-mode allowance in authenticateAccount does not apply.
  */
-async function incrementJsonField(kv, key, field, amount = 1, limit = 0) {
-  const raw = await kv.get(key);
-  const obj = raw ? JSON.parse(raw) : {};
-  obj[field] = (obj[field] || 0) + amount;
-
-  let result = obj;
-  // Defer sorting — only evict when object grows 50% past the limit.
-  // This amortizes the O(n log n) sort across many requests.
-  if (limit > 0) {
-    const keys = Object.keys(obj);
-    if (keys.length > limit + (limit >> 1)) {
-      // Eviction needed — sort and trim
-      const sorted = keys
-        .map(k => [k, obj[k]])
-        .sort((a, b) => b[1] - a[1])
-        .slice(0, limit);
-      result = {};
-      for (let i = 0; i < sorted.length; i++) result[sorted[i][0]] = sorted[i][1];
-    }
-  }
-
-  await kv.put(key, JSON.stringify(result), { expirationTtl: KV_TTL });
-  return result;
-}
-
-/**
- * Track a single request. Exported so middleware/other functions can call it.
- *
- * @param {object} env       - context.env with RATE_KV binding
- * @param {Request} request  - the inbound request
- * @param {Response} response - the outbound response (used for cache status & content-length)
- */
-/**
- * @param {object} env
- * @param {Request} request
- * @param {Response} response
- * @param {string} [pathname] - pre-extracted pathname (avoids new URL() allocation)
- */
-export async function trackRequest(env, request, response, pathname) {
-  const kv = env.RATE_KV;
-  if (!kv) return;
-
-  const date = today();
-  // Use pre-extracted pathname if available — avoids 50µs URL parse
-  const path = pathname || new URL(request.url).pathname;
-  const country = request.cf?.country || request.headers.get("cf-ipcountry") || "XX";
-  const bytes = parseInt(response.headers.get("content-length") || "0", 10);
-  const cacheStatus = (request.cf?.cacheStatus || response.headers.get("cf-cache-status") || "MISS").toUpperCase();
-  const isHit = cacheStatus === "HIT" ? "hit" : "miss";
-
-  const tasks = [
-    incrementCounter(kv, `analytics:hits:${date}`),
-    incrementCounter(kv, `analytics:bandwidth:${date}`, bytes),
-    incrementJsonField(kv, `analytics:top:${date}`, path, 1, 100),
-    incrementJsonField(kv, `analytics:geo:${date}`, country),
-    incrementJsonField(kv, `analytics:cache:${date}`, isHit),
-  ];
-
-  // Track errors (4xx/5xx) for the insights/errors endpoint
-  const status = response.status;
-  if (status >= 400) {
-    tasks.push(trackError(kv, date, status, path));
-  }
-
-  await Promise.all(tasks);
-}
-
-/**
- * Track an error response in KV.
- * Schema: analytics:errors:{date} → { "404": { "count": N, "paths": { "/path": N } } }
- */
-async function trackError(kv, date, status, path) {
-  const key = `analytics:errors:${date}`;
-  const raw = await kv.get(key);
-  const errors = raw ? JSON.parse(raw) : {};
-  const code = String(status);
-
-  if (!errors[code]) errors[code] = { count: 0, paths: {} };
-  errors[code].count++;
-  errors[code].paths[path] = (errors[code].paths[path] || 0) + 1;
-
-  // Keep only top 50 paths per status code
-  const sorted = Object.entries(errors[code].paths).sort((a, b) => b[1] - a[1]).slice(0, 50);
-  errors[code].paths = Object.fromEntries(sorted);
-
-  await kv.put(key, JSON.stringify(errors), { expirationTtl: KV_TTL });
+function analyticsAuthorized(request, env) {
+  if (safeEqual(request.headers.get("x-api-key"), env.ANALYTICS_KEY)) return true;
+  if (env.ANALYTICS_KEY && !env.ACCOUNT_KEY) return false;
+  return authenticateAccount(request, env);
 }
 
 /**
@@ -156,12 +64,8 @@ export async function onRequestGet(context) {
     "X-RateLimit-Remaining": String(rl.remaining ?? 0),
   } : {};
 
-  // Auth check
-  if (env.ANALYTICS_KEY) {
-    const key = request.headers.get("x-api-key");
-    if (key !== env.ANALYTICS_KEY) {
-      return legacyErrorJson(401, "Unauthorized");
-    }
+  if (!analyticsAuthorized(request, env)) {
+    return legacyErrorJson(401, "Unauthorized");
   }
 
   const url = new URL(request.url);
@@ -209,41 +113,25 @@ export async function onRequestGet(context) {
 }
 
 /**
- * POST /api/analytics — programmatic tracking endpoint.
- * Body: { "path": "/img/foo.webp", "bytes": 12345, "country": "US", "cache": "HIT" }
+ * POST /api/analytics — deprecated, accepted and discarded.
+ *
+ * It took unauthenticated writes into KV, sharing the daily write quota
+ * with login and token state. Per-request counting now happens in
+ * Analytics Engine, so the body is ignored. The response is unchanged
+ * for the 90-day notice docs/POLICIES.md requires, announced with RFC
+ * 9745 Deprecation and RFC 8594 Sunset headers.
  */
-export async function onRequestPost(context) {
-  const { env, request } = context;
+export const ANALYTICS_POST_DEPRECATED_AT = '2026-12-08T00:00:00Z';
+export const ANALYTICS_POST_SUNSET = 'Mon, 08 Mar 2027 00:00:00 GMT';
 
-  // Auth check — prevent analytics data pollution
-  if (env.ANALYTICS_KEY) {
-    const key = request.headers.get("x-api-key");
-    if (key !== env.ANALYTICS_KEY) {
-      return legacyErrorJson(401, "Unauthorized");
-    }
-  }
-
-  try {
-    const body = await request.json();
-    const date = today();
-    const kv = env.RATE_KV;
-    const path = body.path || "/";
-    const bytes = parseInt(body.bytes || "0", 10);
-    const country = body.country || "XX";
-    const isHit = (body.cache || "MISS").toUpperCase() === "HIT" ? "hit" : "miss";
-
-    await Promise.all([
-      incrementCounter(kv, `analytics:hits:${date}`),
-      incrementCounter(kv, `analytics:bandwidth:${date}`, bytes),
-      incrementJsonField(kv, `analytics:top:${date}`, path, 1, 100),
-      incrementJsonField(kv, `analytics:geo:${date}`, country),
-      incrementJsonField(kv, `analytics:cache:${date}`, isHit),
-    ]);
-
-    return new Response(JSON.stringify({ ok: true }), { headers: CORS_HEADERS });
-  } catch {
-    return legacyErrorJson(400, "Invalid request body");
-  }
+export async function onRequestPost() {
+  return new Response(JSON.stringify({ ok: true, deprecated: true }), {
+    headers: {
+      ...CORS_HEADERS,
+      Deprecation: `@${Date.parse(ANALYTICS_POST_DEPRECATED_AT) / 1000}`,
+      Sunset: ANALYTICS_POST_SUNSET,
+    },
+  });
 }
 
 export async function onRequestOptions() {

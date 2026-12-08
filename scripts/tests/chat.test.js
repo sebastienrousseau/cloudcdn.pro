@@ -389,7 +389,7 @@ describe('POST /api/chat', () => {
             ],
           }),
         },
-        RATE_KV: { get: vi.fn().mockResolvedValue('10'), put: vi.fn() },
+        RATE_KV: { get: vi.fn(async (k) => (k.startsWith('rl:') ? null : '10')), put: vi.fn() },
       },
     });
 
@@ -791,7 +791,7 @@ describe('POST /api/chat', () => {
             .mockResolvedValueOnce(stream),
         },
         VECTOR_INDEX: { query: vi.fn().mockResolvedValue({ matches: [] }) },
-        RATE_KV: { get: vi.fn().mockResolvedValue('99'), put: vi.fn() },
+        RATE_KV: { get: vi.fn(async (k) => (k.startsWith('rl:') ? null : '99')), put: vi.fn() },
       },
     });
     const res = await onRequestPost(ctx);

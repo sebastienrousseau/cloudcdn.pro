@@ -7,7 +7,8 @@
  * Reads configuration from environment variables (the MCP host populates
  * them via the `env` block in its config file):
  *
- *   CLOUDCDN_BASE_URL       — API base URL (default: https://cloudcdn.pro)
+ *   CLOUDCDN_BASE_URL       — API base URL (default: https://cloudcdn.pro;
+ *                             CLOUDCDN_URL is accepted as an alias)
  *   CLOUDCDN_ACCESS_KEY     — AccessKey header (storage, assets, insights)
  *   CLOUDCDN_ACCOUNT_KEY    — AccountKey header (core, pipeline, audit, …)
  *   CLOUDCDN_PURGE_KEY      — x-api-key header (cache purge)
@@ -30,7 +31,18 @@
  * @module @sebastienrousseau/cloudcdn-mcp/api-client
  */
 
-const BASE_URL = process.env.CLOUDCDN_BASE_URL || 'https://cloudcdn.pro';
+/**
+ * Pick the API base URL. CLOUDCDN_URL (the name the stratos CLI and
+ * older docs use) is accepted as an alias; CLOUDCDN_BASE_URL wins.
+ *
+ * @param {Record<string, string | undefined>} env
+ * @returns {string}
+ */
+export function resolveBaseUrl(env) {
+  return env.CLOUDCDN_BASE_URL || env.CLOUDCDN_URL || 'https://cloudcdn.pro';
+}
+
+const BASE_URL = resolveBaseUrl(process.env);
 
 /**
  * Resolves the auth headers for a request, based on which auth name the

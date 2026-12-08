@@ -17,6 +17,7 @@
 
 import { fetchWithTimeout, log, cdnOrigin } from '../_shared.js';
 import { authenticateStorage, accountOwnsStoragePath, accountStorageSlugs } from './_auth.js';
+import { resolveStoragePath, githubContentsUrl } from './_path.js';
 import { dispatchWebhook } from '../webhooks.js';
 
 const CORS_HEADERS = {
@@ -43,26 +44,21 @@ function forbidden() {
   });
 }
 
-// ── Path resolution ──
+// ── Encoding ──
 
-function resolveStoragePath(pathSegments) {
-  // /api/storage/clients/akande/v1/logos/logo.svg → clients/akande/v1/logos/logo.svg
-  let joined = pathSegments.join('/');
-  // Decode URL-encoded sequences first
-  try { joined = decodeURIComponent(joined); } catch { return null; }
-  // Normalize backslashes to forward slashes
-  joined = joined.replace(/\\/g, '/');
-  // Reject null bytes
-  if (joined.includes('\0')) return null;
-  // Prevent path traversal and double slashes
-  if (joined.includes('..') || joined.includes('//')) return null;
-  // Block access to internal directories
-  const segments = joined.split('/');
-  for (const seg of segments) {
-    if (seg === '.git' || seg === '.github' || seg === 'node_modules') return null;
+// Spreading a large Uint8Array into String.fromCharCode overflows the
+// call stack (about 120 KB in V8), so encode in fixed-size chunks.
+const BASE64_CHUNK = 0x8000;
+
+function bytesToBase64(bytes) {
+  let binary = '';
+  for (let i = 0; i < bytes.length; i += BASE64_CHUNK) {
+    binary += String.fromCharCode.apply(null, bytes.subarray(i, i + BASE64_CHUNK));
   }
-  return joined;
+  return btoa(binary);
 }
+
+// ── Path resolution ──
 
 function isDirectory(path) {
   return !path || path.endsWith('/') || !path.includes('.') || path.split('/').pop().indexOf('.') === -1;
@@ -326,13 +322,13 @@ export async function onRequestPut(context) {
   // Upload via GitHub API if configured
   if (env.GITHUB_TOKEN && env.GITHUB_REPO) {
     try {
-      const base64Content = btoa(String.fromCharCode(...new Uint8Array(body)));
+      const base64Content = bytesToBase64(new Uint8Array(body));
 
       // Check if file exists (for update vs create)
       let sha;
       try {
         const existing = await fetchWithTimeout(
-          `https://api.github.com/repos/${env.GITHUB_REPO}/contents/${physicalPath}`,
+          githubContentsUrl(env.GITHUB_REPO, physicalPath),
           { headers: { Authorization: `Bearer ${env.GITHUB_TOKEN}`, 'User-Agent': 'CloudCDN' } }
         );
         if (existing.ok) {
@@ -349,7 +345,7 @@ export async function onRequestPut(context) {
       if (sha) payload.sha = sha;
 
       const res = await fetchWithTimeout(
-        `https://api.github.com/repos/${env.GITHUB_REPO}/contents/${physicalPath}`,
+        githubContentsUrl(env.GITHUB_REPO, physicalPath),
         {
           method: 'PUT',
           headers: {
@@ -445,7 +441,7 @@ export async function onRequestDelete(context) {
   try {
     // Get file SHA (required for GitHub delete)
     const existing = await fetchWithTimeout(
-      `https://api.github.com/repos/${env.GITHUB_REPO}/contents/${physicalPath}`,
+      githubContentsUrl(env.GITHUB_REPO, physicalPath),
       { headers: { Authorization: `Bearer ${env.GITHUB_TOKEN}`, 'User-Agent': 'CloudCDN' } }
     );
 
@@ -458,7 +454,7 @@ export async function onRequestDelete(context) {
     const { sha } = await existing.json();
 
     const res = await fetchWithTimeout(
-      `https://api.github.com/repos/${env.GITHUB_REPO}/contents/${physicalPath}`,
+      githubContentsUrl(env.GITHUB_REPO, physicalPath),
       {
         method: 'DELETE',
         headers: {

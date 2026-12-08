@@ -20,7 +20,7 @@ Replace `@cloudcdn/mcp-server` with `@sebastienrousseau/cloudcdn-mcp`:
       "command": "npx",
       "args": ["-y", "@sebastienrousseau/cloudcdn-mcp"],
       "env": {
-        "CLOUDCDN_URL": "https://cloudcdn.pro",
+        "CLOUDCDN_BASE_URL": "https://cloudcdn.pro",
         "CLOUDCDN_ACCESS_KEY": "sk_live_...",
         "CLOUDCDN_ACCOUNT_KEY": "ak_live_..."
       }

@@ -4,6 +4,10 @@
 name = "cloudcdn-auth-hasher"
 main = "src/index.js"
 
+# Reached only through bindings: no public workers.dev or preview URL.
+workers_dev = false
+preview_urls = false
+
 # Match the Pages project's date so behaviour is identical across the
 # cross-script service binding.
 compatibility_date = "2026-04-01"

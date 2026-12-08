@@ -783,7 +783,7 @@ class CloudCDNClient:
     def get_analytics(self, *, query: Optional[dict] = None, timeout: Optional[float] = None) -> Any:
         """Get analytics report -- [GET /api/analytics].
 
-        Returns daily analytics data including hits, bandwidth, top assets, geographic distribution, and cache ratios. Auth: x-api-key header (ANALYTICS_KEY). Data retained for 35 days in KV.
+        Returns daily analytics data including hits, bandwidth, top assets, geographic distribution, and cache ratios. Auth: x-api-key header (ANALYTICS_KEY) or the AccountKey header; refused without one. These KV counters are no longer written; an Analytics Engine-backed report will replace them.
 
         Args:
             query: Query parameters.
@@ -879,7 +879,7 @@ class CloudCDNClient:
     def track_analytics(self, *, body: Optional[dict] = None, timeout: Optional[float] = None) -> Any:
         """Record analytics hit -- [POST /api/analytics].
 
-        Programmatic endpoint for recording a request hit. Called by the trackRequest middleware helper. Increments daily counters for hits, bandwidth, top assets, geo, and cache status. Public endpoint (no auth) -- intended for internal use by edge middleware.
+        Deprecated: accepted and discarded since v0.0.31, retired on 2027-03-08 (Sunset header). Per-request counting happens in Workers Analytics Engine; the request body is ignored and nothing is stored.
 
         Args:
             body: Request body (JSON-serialised).

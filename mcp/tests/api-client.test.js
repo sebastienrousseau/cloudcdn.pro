@@ -212,3 +212,12 @@ describe('api-client', () => {
     expect(res.data.contentType).toBe('');
   });
 });
+
+describe('resolveBaseUrl', () => {
+  it('prefers CLOUDCDN_BASE_URL, accepts CLOUDCDN_URL, defaults to production', async () => {
+    const { resolveBaseUrl } = await import('../lib/api-client.js');
+    expect(resolveBaseUrl({ CLOUDCDN_BASE_URL: 'https://a', CLOUDCDN_URL: 'https://b' })).toBe('https://a');
+    expect(resolveBaseUrl({ CLOUDCDN_URL: 'https://b' })).toBe('https://b');
+    expect(resolveBaseUrl({})).toBe('https://cloudcdn.pro');
+  });
+});

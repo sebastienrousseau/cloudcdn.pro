@@ -40,6 +40,7 @@ import {
   authenticateAny,
 } from '../_shared.js';
 import { authorizeWithScope } from '../tokens.js';
+import { sameOriginAssetUrl } from '../_urls.js';
 
 const CORS_HEADERS = {
   'Access-Control-Allow-Origin': '*',
@@ -163,7 +164,8 @@ async function handle(context, url) {
   }
 
   const reqUrl = new URL(request.url);
-  const originUrl = new URL(url, reqUrl.origin).toString();
+  const originUrl = sameOriginAssetUrl(url, reqUrl.origin);
+  if (!originUrl) return errorResponse(400, 'InvalidUrl', 'The "url" parameter must be a path on this site, such as /clients/<zone>/v1/logos/logo.svg.');
   let imageBytes;
   try {
     imageBytes = await fetchImageBytes(originUrl);

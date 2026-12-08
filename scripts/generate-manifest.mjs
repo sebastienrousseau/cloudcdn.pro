@@ -4,7 +4,7 @@
 import fs from 'fs';
 import path from 'path';
 
-const SKIP = new Set(['.git', '.github', '.husky', '.claude', 'cdn', 'functions', 'scripts', 'mcp', 'coverage', 'node_modules']);
+const SKIP = new Set(['.git', '.github', '.husky', '.claude', 'cdn', 'functions', 'scripts', 'mcp', 'coverage', 'node_modules', 'public']);
 const EXTS = new Set(['.png', '.webp', '.avif', '.jxl', '.svg', '.ico']);
 
 export const getFiles = (dir, baseCwd = dir) => {

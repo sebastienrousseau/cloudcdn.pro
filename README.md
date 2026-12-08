@@ -89,7 +89,7 @@ Build and run the digest-pinned `musl` Alpine non-root container image ([`Docker
 
 ```bash
 docker build --file Dockerfile --tag cloudcdn-mcp:local .
-docker run --rm -i -e CLOUDCDN_URL="https://cloudcdn.pro" cloudcdn-mcp:local
+docker run --rm -i -e CLOUDCDN_BASE_URL="https://cloudcdn.pro" cloudcdn-mcp:local
 ```
 
 ### Companion Stratos CLI
@@ -126,7 +126,7 @@ irm https://cloudcdn.pro/dist/stratos/install.ps1 | iex
 
 ```bash
 # 1. Start the local Cloudflare Pages + Functions server on http://localhost:8788
-npx wrangler pages dev . --port 8788
+npm run build:public && npx wrangler pages dev public --port 8788
 
 # 2. Rebuild the asset manifest and TypeScript path definitions
 npm run build:manifest
@@ -144,7 +144,7 @@ Connect an MCP-capable coding agent to your deployment by adding `@sebastienrous
       "command": "npx",
       "args": ["-y", "@sebastienrousseau/cloudcdn-mcp"],
       "env": {
-        "CLOUDCDN_URL": "https://cloudcdn.pro",
+        "CLOUDCDN_BASE_URL": "https://cloudcdn.pro",
         "CLOUDCDN_ACCOUNT_KEY": "your-account-key",
         "CLOUDCDN_ACCESS_KEY": "your-access-key"
       }

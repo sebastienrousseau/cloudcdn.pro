@@ -15,7 +15,7 @@ Single entry point for contributors and maintainers working on `cloudcdn.pro` an
 | **npm** | `>= 10` | Deterministic `package-lock.json` installs (`npm ci`) and advisory audits |
 | **Git + SSH signing** | Git `>= 2.34` | Cryptographic commit and tag signing (`commit.gpgsign=true`, `gpg.format=ssh`) |
 | **Playwright** *(optional)* | Chromium | Local visual regression (`npm run test:visual`) and `axe-core` WCAG 2.2 AA audits |
-| **Wrangler** *(devDependency)* | `4.x` | Local Cloudflare Pages + Workers emulation (`npx wrangler pages dev . --port 8788`) |
+| **Wrangler** *(devDependency)* | `4.x` | Local Cloudflare Pages + Workers emulation (`npm run build:public && npx wrangler pages dev public --port 8788`) |
 | **VHS** *(optional)* | `vhs` | Regenerating `.github/demo.gif` from `.github/demo.tape` (`make demo`) |
 | **k6** *(optional)* | `k6` | Running local edge load profiles (`scripts/tests/load.k6.js`) |
 
@@ -34,7 +34,7 @@ make install
 To start a local Cloudflare Pages + Workers runtime on `http://localhost:8788`:
 
 ```bash
-npx wrangler pages dev . --port 8788
+npm run build:public && npx wrangler pages dev public --port 8788
 ```
 
 ---

@@ -10,6 +10,7 @@
  */
 
 import { hmacSign, hmacVerify, hmacVerifyCached, parseCookies } from '../api/_shared.js';
+import { parseAdminSession } from '../api/_session.js';
 
 const SESSION_COOKIE = 'cdn_session';
 const SESSION_TTL = 60 * 60 * 24 * 7; // 7 days
@@ -244,18 +245,8 @@ async function handleRequest(context) {
     const cookies = parseCookies(request.headers.get('Cookie'));
     const session = cookies[SESSION_COOKIE];
     let authenticated = false;
-    if (session) {
-      const lastDot = session.lastIndexOf('.');
-      if (lastDot > 0) {
-        const token = session.slice(0, lastDot);
-        const sig = session.slice(lastDot + 1);
-        if (token && sig) {
-          const valid = await hmacVerifyCached(secret, token, sig);
-          const expires = parseInt(token, 10);
-          if (valid && expires > Date.now() / 1000) authenticated = true;
-        }
-      }
-    }
+    const parsed = parseAdminSession(session);
+    if (parsed && await hmacVerifyCached(secret, parsed.token, parsed.sig)) authenticated = true;
     if (!authenticated) return Response.redirect(new URL('/dashboard/login', url.origin).toString(), 302);
 
     return new Response(SETUP_PASSKEY_HTML, {
@@ -294,29 +285,19 @@ async function handleRequest(context) {
   const cookies = parseCookies(request.headers.get('Cookie'));
   const session = cookies[SESSION_COOKIE];
 
-  if (session) {
-    const lastDot = session.lastIndexOf('.');
-    if (lastDot > 0) {
-      const token = session.slice(0, lastDot);
-      const sig = session.slice(lastDot + 1);
-      if (token && sig) {
-        const valid = await hmacVerifyCached(secret, token, sig);
-        const expires = parseInt(token, 10);
-        if (valid && expires > Date.now() / 1000) {
-          // Rewrite /dashboard/* to /cdn/en/dashboard/* for static asset
-          // serving. Keep the trailing slash for directory paths — do NOT
-          // append index.html. Pages' asset binding 308-redirects explicit
-          // index.html paths to the directory form, and that 308 would
-          // bounce the browser to /cdn/en/dashboard/, where the public
-          // middleware's /cdn/<locale>/... canonicalisation would 301 it
-          // back to /dashboard/, looping for authenticated users. Asking
-          // for the directory makes env.ASSETS serve the index directly.
-          const rewrittenUrl = new URL(request.url);
-          rewrittenUrl.pathname = '/cdn/en' + url.pathname;
-          return env.ASSETS.fetch(new Request(rewrittenUrl.toString(), request));
-        }
-      }
-    }
+  const parsed = parseAdminSession(session);
+  if (parsed && await hmacVerifyCached(secret, parsed.token, parsed.sig)) {
+    // Rewrite /dashboard/* to /cdn/en/dashboard/* for static asset
+    // serving. Keep the trailing slash for directory paths — do NOT
+    // append index.html. Pages' asset binding 308-redirects explicit
+    // index.html paths to the directory form, and that 308 would
+    // bounce the browser to /cdn/en/dashboard/, where the public
+    // middleware's /cdn/<locale>/... canonicalisation would 301 it
+    // back to /dashboard/, looping for authenticated users. Asking
+    // for the directory makes env.ASSETS serve the index directly.
+    const rewrittenUrl = new URL(request.url);
+    rewrittenUrl.pathname = '/cdn/en' + url.pathname;
+    return env.ASSETS.fetch(new Request(rewrittenUrl.toString(), request));
   }
 
   // Not authenticated — redirect to login
