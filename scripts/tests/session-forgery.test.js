@@ -22,12 +22,12 @@ const env = () => ({
 async function forgedCookie() {
   // What an attacker gets back from /api/passkeys/auth/begin, re-framed.
   const token = '1999999999AbC-_x.1999999999.auth';
-  return `cdn_session=${token}.${await hmacSign(SECRET, token)}`;
+  return `__Host-cdn_admin=${token}.${await hmacSign(SECRET, token)}`;
 }
 
 async function realCookie() {
   const token = `${Math.floor(Date.now() / 1000) + 3600}.${'ab'.repeat(16)}`;
-  return `cdn_session=${token}.${await hmacSign(SECRET, token)}`;
+  return `__Host-cdn_admin=${token}.${await hmacSign(SECRET, token)}`;
 }
 
 function ctx(url, cookie) {

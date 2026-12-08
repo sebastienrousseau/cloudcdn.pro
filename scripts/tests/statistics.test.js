@@ -1,11 +1,18 @@
 // SPDX-FileCopyrightText: 2026 Sebastien Rousseau
 // SPDX-License-Identifier: Apache-2.0 OR MIT
 
-import { describe, it, expect, vi } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import { AE_ENV, stubAnalytics, fromKvSeed } from './support/fake-analytics.js';
+
+// No test reaches the network: an empty dataset unless a test seeds one.
+beforeEach(() => stubAnalytics());
+afterEach(() => vi.unstubAllGlobals());
 
 const { onRequestGet, onRequestOptions } = await import('../../functions/api/core/statistics.js');
 
+// The seed drives the Analytics Engine fake; the KV only rate-limits.
 function makeKV(data = {}) {
+  stubAnalytics(fromKvSeed(data));
   return {
     get: vi.fn().mockImplementation(key => {
       for (const [pattern, val] of Object.entries(data)) {
@@ -27,6 +34,7 @@ function makeCtx(query = '', options = {}) {
       headers: h,
     },
     env: {
+      ...(options.noAnalytics ? {} : AE_ENV),
       ACCOUNT_KEY: options.envAccountKey ?? 'acct-123',
       RATE_KV: options.kv ?? makeKV({
         hits: '150',
@@ -82,9 +90,9 @@ describe('Core Statistics API', () => {
     expect(json.Period.Days).toBeLessThanOrEqual(90);
   });
 
-  it('returns 503 when KV unavailable', async () => {
+  it('returns 503 when Analytics Engine SQL is not configured', async () => {
     const ctx = makeCtx('', { accountKey: 'acct-123' });
-    ctx.env.RATE_KV = null;
+    delete ctx.env.CLOUDFLARE_ACCOUNT_ID;
     const res = await onRequestGet(ctx);
     expect(res.status).toBe(503);
   });

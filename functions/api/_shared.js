@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0 OR MIT
 
 import { safeEqual } from './_secrets.js';
-import { parseAdminSession } from './_session.js';
+import { parseAdminSession, ADMIN_SESSION_COOKIE } from './_session.js';
 
 /**
  * Shared utilities — performance-critical path.
@@ -122,7 +122,6 @@ function timingSafeEqual(a, b) {
 
 // ── Auth ──
 
-const SESSION_COOKIE = 'cdn_session';
 
 export function parseCookies(header) {
   if (!header) return {};
@@ -223,7 +222,7 @@ export async function authenticateAccess(request, env) {
   const secret = env.DASHBOARD_SECRET || env.DASHBOARD_PASSWORD;
   if (secret) {
     const cookies = parseCookies(request.headers?.get?.('Cookie'));
-    const session = cookies[SESSION_COOKIE];
+    const session = cookies[ADMIN_SESSION_COOKIE];
     const parsed = parseAdminSession(session);
     if (parsed && await hmacVerifyCached(secret, parsed.token, parsed.sig)) return true;
   }
@@ -513,11 +512,15 @@ export const log = {
 // case in tests and local dev — this function is a no-op. That keeps the
 // hot path zero-overhead and means no caller has to gate on env shape.
 //
-// WAE schema (12 indexes max, ~20 blobs max, 1 double):
-//   blobs:    [endpoint, status, source(ai|cached|curated|fuzzy), trace]
-//   doubles:  [durationMs]
-//   indexes:  [endpoint]   — high-cardinality index for filtering
-export function recordMetric(env, { endpoint, status, source, durationMs, traceId, country, bytes }) {
+// Schema (docs/observability.md; read back by _analytics_sql.js):
+//   indexes:  [tenant]  — project slug of a served asset, 'api' or 'site'
+//             (bounded: only deployed projects), the sampling key
+//   blobs:    [endpoint, status, source, traceId, country, kind]
+//   doubles:  [durationMs, bytes]
+// blob6 (kind) is 'request' for the middleware's per-request row, so
+// insights count requests only, not event rows such as 'csp' reports or
+// the usage rows _quota.js writes.
+export function recordMetric(env, { endpoint, status, source, durationMs, traceId, country, bytes, tenant, kind = 'request' }) {
   const wae = env?.METRICS;
   if (!wae || typeof wae.writeDataPoint !== 'function') return;
   try {
@@ -528,59 +531,17 @@ export function recordMetric(env, { endpoint, status, source, durationMs, traceI
         String(source || ''),
         String(traceId || ''),
         String(country || ''),
+        String(kind),
       ],
       doubles: [Number.isFinite(durationMs) ? durationMs : 0, Number.isFinite(bytes) ? bytes : 0],
-      indexes: [String(endpoint || 'unknown')],
+      indexes: [String(tenant || 'site')],
     });
   } catch { /* WAE write failures must never affect the user response */ }
 }
 
 // ── Request Tracing ──
 
-/**
- * Lightweight request tracing compatible with W3C Trace Context.
- * Generates trace/span IDs and measures duration for structured logging.
- */
-export function createTrace(request) {
-  const traceId = crypto.randomUUID().replace(/-/g, '');
-  const spanId = crypto.randomUUID().replace(/-/g, '').slice(0, 16);
-  const startTime = Date.now();
-
-  return {
-    traceId,
-    spanId,
-    startTime,
-    /** Create a child span for sub-operations (AI, Vectorize, GitHub API) */
-    child(name) {
-      const childSpanId = crypto.randomUUID().replace(/-/g, '').slice(0, 16);
-      const childStart = Date.now();
-      return {
-        name,
-        spanId: childSpanId,
-        parentSpanId: spanId,
-        traceId,
-        end() {
-          return { name, spanId: childSpanId, parentSpanId: spanId, traceId, durationMs: Date.now() - childStart };
-        },
-      };
-    },
-    /** Finalize the root span with duration */
-    end(status = 200) {
-      return {
-        traceId,
-        spanId,
-        durationMs: Date.now() - startTime,
-        status,
-        url: request?.url,
-        method: request?.method,
-      };
-    },
-    /** W3C traceparent header value */
-    get traceparent() {
-      return `00-${traceId}-${spanId}-01`;
-    },
-  };
-}
+export { parseTraceparent, createTrace } from './_trace.js';
 
 // ── Formatting ──
 

@@ -26,7 +26,7 @@
  *     apiKey: { prefix, fullKey, scopes },   // fullKey shown ONCE
  *     redirectTo: "/onboarding"
  *   }
- *   Set-Cookie: cdn_session=…
+ *   Set-Cookie: __Host-cdn_session=…
  *
  * Error codes:
  *   400 invalid_input              — missing/malformed fields

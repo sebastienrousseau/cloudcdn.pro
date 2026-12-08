@@ -4,122 +4,69 @@
 /**
  * Spec-to-implementation sync — reads openapi.json and scans functions/api/ directory.
  *
- * Tests: every .js file has a spec path, every spec path has a file,
- * every operationId is unique, every tag exists, x-tagGroups covers all tags.
+ * Tests: every exported handler under functions/api/ is documented and
+ * every documented operation has a handler (100%, both ways), every
+ * operationId is unique, every tag exists, x-tagGroups covers all tags.
  */
 import { describe, it, expect } from 'vitest';
 import fs from 'fs';
 import path from 'path';
+import {
+  scanRoutes, specOperations, documentedFor, isImplemented, routeMatchesPath, routeLabel,
+} from './support/api-routes.js';
 
 const specPath = path.join(process.cwd(), 'cdn', 'en', 'api-reference', 'openapi.json');
 const spec = JSON.parse(fs.readFileSync(specPath, 'utf-8'));
 
 const functionsDir = path.join(process.cwd(), 'functions', 'api');
 
-/**
- * Recursively scan directory for .js files, returning their route paths.
- */
-function scanApiFiles(dir, prefix = '') {
-  const results = [];
-  if (!fs.existsSync(dir)) return results;
-  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-    if (entry.name.startsWith('_')) continue; // skip _shared.js etc.
-    const fullPath = path.join(dir, entry.name);
-    if (entry.isDirectory()) {
-      results.push(...scanApiFiles(fullPath, prefix + '/' + entry.name));
-    } else if (entry.name.endsWith('.js')) {
-      const content = fs.readFileSync(fullPath, 'utf-8');
-      const methods = [];
-      if (content.includes('onRequestGet')) methods.push('get');
-      if (content.includes('onRequestPost')) methods.push('post');
-      if (content.includes('onRequestPut')) methods.push('put');
-      if (content.includes('onRequestDelete')) methods.push('delete');
-      if (content.includes('onRequestHead')) methods.push('head');
-
-      let route = prefix;
-      const name = entry.name.replace('.js', '');
-      if (name.startsWith('[[')) {
-        route += '/{' + name.replace(/\[|\]/g, '') + '}';
-      } else if (name !== 'index') {
-        route += '/' + name;
-      }
-
-      for (const m of methods) {
-        results.push({ method: m.toUpperCase(), route: `/api${route}`, file: fullPath });
-      }
-    }
-  }
-  return results;
-}
-
-const implEndpoints = scanApiFiles(functionsDir);
-
+const routes = scanRoutes(functionsDir);
+const specOps = specOperations(spec);
 const specEndpoints = [];
 for (const [p, methods] of Object.entries(spec.paths)) {
   for (const [method, op] of Object.entries(methods)) {
-    if (method === 'options') continue;
-    specEndpoints.push({ method: method.toUpperCase(), path: p, op });
+    if (method !== 'options') specEndpoints.push({ method: method.toUpperCase(), path: p, op });
   }
 }
 
-describe('Spec Sync — Every .js file in functions/api/ has at least one path in spec', () => {
-  // Get unique files from implementation
-  const implFiles = [...new Set(implEndpoints.map(e => e.file))];
-
-  it('has implementation files to test', () => {
-    expect(implFiles.length).toBeGreaterThan(0);
+describe('Spec Sync — the spec and functions/api/ match in both directions', () => {
+  it('finds the routes', () => {
+    expect(routes.length).toBeGreaterThan(50);
   });
 
-  it('every implementation file has at least one spec endpoint', () => {
-    const specPaths = new Set(Object.keys(spec.paths).map(p => p.replace(/\{[^}]+\}/g, '{param}')));
-    const unmapped = [];
-    for (const ep of implEndpoints) {
-      const normalized = ep.route.replace(/\{[^}]+\}/g, '{param}');
-      if (!specPaths.has(normalized)) {
-        unmapped.push(ep.route);
-      }
-    }
-    // Allow some flexibility — catch-all routes may map to parent paths
-    // But at minimum, we should have most endpoints covered
-    const coverage = 1 - (unmapped.length / implEndpoints.length);
-    expect(coverage).toBeGreaterThan(0.5);
+  // Every exported handler is documented: same method, a path it serves.
+  // Catch-all routes are documented through the sub-paths they serve.
+  it('every implemented operation is documented', () => {
+    const undocumented = routes.filter((r) => documentedFor(r, specOps).length === 0).map(routeLabel);
+    expect(undocumented).toEqual([]);
+  });
+
+  it('every documented operation is implemented', () => {
+    const ghosts = specOps.filter((op) => !isImplemented(op, routes)).map((op) => `${op.method} ${op.path}`);
+    expect(ghosts).toEqual([]);
   });
 });
 
-describe('Spec Sync — Every path in spec has a corresponding file', () => {
-  it('every spec path maps to an existing function file', () => {
-    for (const [p] of Object.entries(spec.paths)) {
-      const filePath = p.replace(/^\/api/, 'functions/api')
-        .replace(/\{[^}]+\}/g, '[[param]]');
+describe('Spec Sync — route matching', () => {
+  const lit = (name) => ({ kind: 'lit', name });
+  const route = (method, ...segments) => ({ method, segments: [lit('api'), ...segments] });
 
-      const candidates = [
-        filePath + '.js',
-        filePath.replace(/\/\[\[param\]\]$/, '/[[path]].js'),
-        filePath.replace(/\/\[\[param\]\]$/, '/[[id]].js'),
-        filePath + '/index.js',
-        // Parent directory match
-        filePath.replace(/\/[^/]+$/, '.js'),
-      ];
+  it('matches literal, parameter and catch-all segments', () => {
+    expect(routeMatchesPath(route('GET', lit('a')), '/api/a')).toBe(true);
+    expect(routeMatchesPath(route('GET', lit('a')), '/api/a/b')).toBe(false);
+    expect(routeMatchesPath(route('GET', lit('a')), '/api/b')).toBe(false);
+    expect(routeMatchesPath(route('GET', { kind: 'param', name: 'p' }, lit('x')), '/api/{provider}/x')).toBe(true);
+    expect(routeMatchesPath(route('GET', { kind: 'param', name: 'p' }), '/api')).toBe(false);
+    expect(routeMatchesPath(route('GET', lit('z'), { kind: 'rest', name: 'id' }), '/api/z/{id}/domains')).toBe(true);
+  });
 
-      let exists = candidates.some(c => fs.existsSync(path.join(process.cwd(), c)));
-
-      // Walk up to find catch-all handler at any ancestor level
-      if (!exists) {
-        let dir = filePath;
-        while (dir.includes('/')) {
-          dir = dir.replace(/\/[^/]+$/, '');
-          const catchAlls = [
-            dir + '/[[path]].js',
-            dir + '/[[id]].js',
-          ];
-          if (catchAlls.some(c => fs.existsSync(path.join(process.cwd(), c)))) {
-            exists = true;
-            break;
-          }
-        }
-        expect(exists).toBe(true);
-      }
-    }
+  it('accounts for HEAD with a documented GET, and ANY with any method', () => {
+    const ops = [{ method: 'GET', path: '/api/a' }];
+    expect(documentedFor(route('HEAD', lit('a')), ops)).toHaveLength(1);
+    expect(documentedFor(route('ANY', lit('a')), ops)).toHaveLength(1);
+    expect(documentedFor(route('POST', lit('a')), ops)).toHaveLength(0);
+    expect(isImplemented({ method: 'HEAD', path: '/api/a' }, [route('GET', lit('a'))])).toBe(false);
+    expect(routeLabel(route('GET', { kind: 'param', name: 'p' }))).toBe('GET /api/{p}');
   });
 });
 

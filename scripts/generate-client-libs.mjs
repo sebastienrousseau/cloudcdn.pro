@@ -48,12 +48,16 @@ const AUTH_OPTION = {
   BearerToken: "bearerToken",
 };
 
-/** Gather every operation from the spec into a flat, generator-friendly list. */
+/**
+ * Gather every operation from the spec into a flat, generator-friendly list.
+ * Operations marked `x-client-libs: false` (browser redirect steps such as
+ * the OAuth begin and callback) are documented but get no wrapper.
+ */
 function collectOperations(spec) {
   const ops = [];
   for (const [pathTemplate, methods] of Object.entries(spec.paths)) {
     for (const [method, op] of Object.entries(methods)) {
-      if (!op.operationId) continue;
+      if (!op.operationId || op["x-client-libs"] === false) continue;
       const params = op.parameters || [];
       const pathParams = params.filter((p) => p.in === "path");
       const queryParams = params.filter((p) => p.in === "query");
@@ -322,7 +326,8 @@ function generateJavaScript(spec, ops) {
   w("    if (opts.raw) return res;");
   w("    if (!res.ok) {");
   w("      const body = await res.json().catch(() => ({ error: res.statusText }));");
-  w("      const message = body?.Message || body?.error || `${method} ${path} → HTTP ${res.status}`;");
+  w("      // RFC 9457 Problem Details: `detail` first, then the legacy members.");
+  w("      const message = body?.detail || body?.Message || body?.error?.message || body?.error || `${method} ${path} → HTTP ${res.status}`;");
   w("      throw new CloudCDNError(message, { status: res.status, body, url: url.toString() });");
   w("    }");
   w("    const ct = res.headers.get('content-type') || '';");
@@ -412,12 +417,10 @@ function generateJavaScript(spec, ops) {
     if (op.authOption) clientOpts.push(`${op.authOption}: opts.${op.authOption}`);
     const callArgs = [...op.pathParams.map((p) => p.name), "opts"];
 
+    // One line per wrapper keeps the single-file client under the
+    // 500-line ceiling as the API grows.
     w(`/** ${op.summary || op.operationId} [${op.method} ${op.pathTemplate}] */`);
-    w(`export async function ${jsOpName}(${params.join(", ")}) {`);
-    w(`  const c = new CloudCDNClient({ ${clientOpts.join(", ")} });`);
-    w(`  return c.${jsOpName}(${callArgs.join(", ")});`);
-    w(`}`);
-    w("");
+    w(`export async function ${jsOpName}(${params.join(", ")}) { return new CloudCDNClient({ ${clientOpts.join(", ")} }).${jsOpName}(${callArgs.join(", ")}); }`);
   }
 
   return out.join("\n");
@@ -599,7 +602,10 @@ function generateTypeScript(spec, ops) {
   w("    if (opts.raw) return res;");
   w("    if (!res.ok) {");
   w("      const body = await res.json().catch(() => ({ error: res.statusText })) as Record<string, unknown>;");
-  w("      const message = (body.Message as string | undefined)");
+  w("      // RFC 9457 Problem Details: `detail` first, then the legacy members.");
+  w("      const message = (body.detail as string | undefined)");
+  w("        ?? (body.Message as string | undefined)");
+  w("        ?? ((body.error as { message?: string } | undefined)?.message)");
   w("        ?? (body.error as string | undefined)");
   w("        ?? `${method} ${path} → HTTP ${res.status}`;");
   w("      throw new CloudCDNError(message, { status: res.status, body, url: url.toString() });");
@@ -849,7 +855,10 @@ function generatePython(spec, ops) {
   w("                body = resp.json()");
   w("            except Exception:  # noqa: BLE001 — body may be non-JSON");
   w("                body = {'error': resp.reason}");
-  w("            msg = body.get('Message') or body.get('error') or f'{method} {path} -> HTTP {resp.status_code}'");
+  w("            # RFC 9457 Problem Details: `detail` first, then the legacy members.");
+  w("            err = body.get('error')");
+  w("            err_msg = err.get('message') if isinstance(err, dict) else err");
+  w("            msg = body.get('detail') or body.get('Message') or err_msg or f'{method} {path} -> HTTP {resp.status_code}'");
   w("            raise CloudCDNError(msg, status=resp.status_code, body=body, url=url)");
   w("        if raw:");
   w("            return resp");

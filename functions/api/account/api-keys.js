@@ -13,7 +13,7 @@
  *                                          plaintext after).
  * DELETE /api/account/api-keys?id=...   — revoke
  *
- * Auth: D1 session cookie (cdn_session) — any session member of the
+ * Auth: D1 session cookie (__Host-cdn_session) — any session member of the
  * account can list/create/revoke.
  *
  * Phase 1 complement to functions/api/tokens.js (which kept the

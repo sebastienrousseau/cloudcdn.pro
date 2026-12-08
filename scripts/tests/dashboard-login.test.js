@@ -73,6 +73,14 @@ describe('dashboard passkey login handler (_login.js)', () => {
       'Challenge secret not configured.'
     );
 
+    const problem401 = new Response(JSON.stringify({
+      type: 'about:blank', title: 'Unauthorized', status: 401,
+      detail: 'Assertion verification failed. (counter went backwards)', error: 'Assertion verification failed.',
+    }), { status: 401, headers: { 'content-type': 'application/problem+json' } });
+    expect(await api.readPasskeyError(problem401, 'Passkey authentication failed')).toBe(
+      'Assertion verification failed. (counter went backwards)'
+    );
+
     const badJson500 = {
       status: 500,
       headers: new Headers({ 'content-type': 'application/json' }),
@@ -138,6 +146,8 @@ describe('dashboard passkey login handler (_login.js)', () => {
     vi.stubGlobal('navigator', {
       credentials: {
         get: vi.fn(async () => ({
+          id: 'cred-1',
+          type: 'public-key',
           rawId: new Uint8Array([1, 2, 3]).buffer,
           response: {
             authenticatorData: new Uint8Array([4, 5]).buffer,
@@ -170,6 +180,12 @@ describe('dashboard passkey login handler (_login.js)', () => {
 
     await api.loginWithPasskey();
     expect(win.location.href).toBe('/dashboard/');
+    // The server gets the PublicKeyCredential JSON, not loose fields.
+    const sent = JSON.parse(fetch.mock.calls[1][1].body);
+    expect(sent).toEqual({ response: {
+      id: 'cred-1', rawId: 'AQID', type: 'public-key', clientExtensionResults: {},
+      response: { authenticatorData: 'BAU', signature: 'Bgc', clientDataJSON: 'CAk' },
+    } });
 
     completeStatus = 400;
     await api.loginWithPasskey();

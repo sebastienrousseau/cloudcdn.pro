@@ -39,21 +39,28 @@ export async function pkceChallenge(verifier) {
   return bufferToBase64url(new Uint8Array(digest));
 }
 
-// Returns { state, codeChallenge }. codeChallenge is null when the
-// provider does not take PKCE (pkce: false in PROVIDERS).
+// Providers that sign us an OpenID id_token. Apple takes no PKCE, so a
+// one-time nonce, stored with the state and required in the id_token,
+// is what ties the code back to this flow.
+const ID_TOKEN_PROVIDERS = new Set(["apple"]);
+
+// Returns { state, codeChallenge, nonce }. codeChallenge is null when
+// the provider does not take PKCE (pkce: false in PROVIDERS); nonce is
+// null when it returns no id_token.
 export async function issueState(env, provider, { pkce = false } = {}) {
   if (!env.RATE_KV) throw new Error("RATE_KV binding required for OAuth state");
   const state = randomToken(24);
   // 32 random bytes → 43 base64url chars, inside RFC 7636's 43..128.
   const codeVerifier = pkce ? randomToken(32) : null;
+  const nonce = ID_TOKEN_PROVIDERS.has(provider) ? randomToken(32) : null;
   // adr: ADR-09 — OAuth CSRF state, 1 write per attempt, KV is the right
   // tier here (we need it readable by the callback PoP, not just hot
   // analytics; AE doesn't support lookups; DO is heavier than warranted).
-  await env.RATE_KV.put(`oauth:state:${state}`, JSON.stringify({ provider, createdAt: Date.now(), codeVerifier }), {
+  await env.RATE_KV.put(`oauth:state:${state}`, JSON.stringify({ provider, createdAt: Date.now(), codeVerifier, nonce }), {
     expirationTtl: STATE_TTL_SECONDS,
   });
   const codeChallenge = codeVerifier ? await pkceChallenge(codeVerifier) : null;
-  return { state, codeChallenge };
+  return { state, codeChallenge, nonce };
 }
 
 export async function consumeState(env, state) {

@@ -233,7 +233,7 @@ export async function onRequestGet(context) {
   //
   // /api/transform is no longer a public endpoint. Two ways to
   // authenticate:
-  //   1. cdn_session cookie — set by /api/auth/* (passkey, OAuth,
+  //   1. __Host-cdn_session cookie — set by /api/auth/* (passkey, OAuth,
   //      email+password). Browser users signed into cloudcdn.pro
   //      (including the dashboard) get this for free.
   //   2. AccountKey or AccessKey header — programmatic API users
@@ -246,7 +246,7 @@ export async function onRequestGet(context) {
   // Playground, which already runs behind a session.
   //
   // Behaviour:
-  //   - With cdn_session cookie OR AccountKey/AccessKey: proceed.
+  //   - With __Host-cdn_session cookie OR AccountKey/AccessKey: proceed.
   //   - Without either: 401 unauthenticated.
   //
   // This kills the entire bot-attack class for /api/transform: a
@@ -259,7 +259,7 @@ export async function onRequestGet(context) {
   }
   if (!authed) {
     return legacyErrorJson(401, 'unauthenticated', {
-      extra: { message: 'Sign in (cdn_session cookie) or supply an AccountKey/AccessKey header. Public pages should use the pre-generated /stocks/.../-{320,640,1200,1920}.webp variants instead — see /api-reference/.' },
+      extra: { message: 'Sign in (__Host-cdn_session cookie) or supply an AccountKey/AccessKey header. Public pages should use the pre-generated /stocks/.../-{320,640,1200,1920}.webp variants instead — see /api-reference/.' },
     });
   }
 

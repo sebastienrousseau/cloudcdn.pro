@@ -37,6 +37,10 @@ export interface ErrorMeta {
   url: string;
 }
 
+export interface RevokeAccountApiKeyQuery {
+  id: string;
+}
+
 export interface AltTextGetQuery {
   url: string;
 }
@@ -136,16 +140,22 @@ export interface VerifySignedUrlQuery {
   sig: string;
 }
 
+export interface ExplainCacheQuery {
+  url: string;
+}
+
 export interface GetAnalyticsQuery {
   days?: number;
 }
 
 export interface GetErrorsQuery {
   days?: number;
+  zone?: string;
 }
 
 export interface GetGeographyQuery {
   days?: number;
+  zone?: string;
 }
 
 export interface GetInsightsSummaryQuery {
@@ -156,11 +166,13 @@ export interface GetInsightsSummaryQuery {
 export interface GetTopAssetsQuery {
   days?: number;
   limit?: number;
+  zone?: string;
 }
 
 export interface InsightsAssetQuery {
   path: string;
   days?: number;
+  zone?: string;
 }
 
 export interface GetLogsQuery {
@@ -286,7 +298,10 @@ export class CloudCDNClient {
     if (opts.raw) return res;
     if (!res.ok) {
       const body = await res.json().catch(() => ({ error: res.statusText })) as Record<string, unknown>;
-      const message = (body.Message as string | undefined)
+      // RFC 9457 Problem Details: `detail` first, then the legacy members.
+      const message = (body.detail as string | undefined)
+        ?? (body.Message as string | undefined)
+        ?? ((body.error as { message?: string } | undefined)?.message)
         ?? (body.error as string | undefined)
         ?? `${method} ${path} → HTTP ${res.status}`;
       throw new CloudCDNError(message, { status: res.status, body, url: url.toString() });
@@ -294,6 +309,61 @@ export class CloudCDNClient {
     const ct = res.headers.get('content-type') || '';
     if (ct.includes('application/json')) return res.json();
     return res;
+  }
+
+  /**
+   * Create an API key — [POST /api/account/api-keys]
+   *
+   * Creates a scoped key. The full secret is in this response only; store it now. At most 50 active keys per account. Without `scopes` the key gets `read` and `write`.
+   *
+   * @throws {CloudCDNError}
+   */
+  async createAccountApiKey(opts: { body?: Record<string, unknown>; signal?: AbortSignal; timeoutMs?: number } = {}): Promise<unknown> {
+    return this._request('POST', `/api/account/api-keys`, { scheme: 'SessionCookie', body: opts.body, signal: opts.signal, timeoutMs: opts.timeoutMs }) as Promise<unknown>;
+  }
+
+  /**
+   * Read the monthly spend cap — [GET /api/account/cap]
+   *
+   * The account's cap in US dollars. `0` means degrade-only: past the free allowance requests get 402 and nothing is ever billed.
+   *
+   * @throws {CloudCDNError}
+   */
+  async getAccountSpendCap(opts: { signal?: AbortSignal; timeoutMs?: number } = {}): Promise<unknown> {
+    return this._request('GET', `/api/account/cap`, { scheme: 'SessionCookie', signal: opts.signal, timeoutMs: opts.timeoutMs }) as Promise<unknown>;
+  }
+
+  /**
+   * List the account's API keys — [GET /api/account/api-keys]
+   *
+   * Every key of the account, newest first, revoked ones included. Secrets are never returned: only the prefix.
+   *
+   * @throws {CloudCDNError}
+   */
+  async listAccountApiKeys(opts: { signal?: AbortSignal; timeoutMs?: number } = {}): Promise<unknown> {
+    return this._request('GET', `/api/account/api-keys`, { scheme: 'SessionCookie', signal: opts.signal, timeoutMs: opts.timeoutMs }) as Promise<unknown>;
+  }
+
+  /**
+   * Revoke an API key — [DELETE /api/account/api-keys]
+   *
+   * Revokes the key at once. Idempotent: revoking an unknown or already revoked key of this account also answers 200.
+   *
+   * @throws {CloudCDNError}
+   */
+  async revokeAccountApiKey(opts: { query?: RevokeAccountApiKeyQuery; signal?: AbortSignal; timeoutMs?: number } = {}): Promise<unknown> {
+    return this._request('DELETE', `/api/account/api-keys`, { scheme: 'SessionCookie', query: opts.query as Record<string, string | number | boolean | undefined>, signal: opts.signal, timeoutMs: opts.timeoutMs }) as Promise<unknown>;
+  }
+
+  /**
+   * Set the monthly spend cap — [PATCH /api/account/cap]
+   *
+   * Sets the cap (a whole number of US dollars, 0 to 1,000,000) and records the change in the audit log.
+   *
+   * @throws {CloudCDNError}
+   */
+  async setAccountSpendCap(opts: { body?: Record<string, unknown>; signal?: AbortSignal; timeoutMs?: number } = {}): Promise<unknown> {
+    return this._request('PATCH', `/api/account/cap`, { scheme: 'SessionCookie', body: opts.body, signal: opts.signal, timeoutMs: opts.timeoutMs }) as Promise<unknown>;
   }
 
   /**
@@ -424,6 +494,62 @@ export class CloudCDNClient {
   }
 
   /**
+   * Run the asset pipeline on one image — [POST /api/assets/process]
+   *
+   * @throws {CloudCDNError}
+   */
+  async processAsset(opts: { body?: Record<string, unknown>; signal?: AbortSignal; timeoutMs?: number } = {}): Promise<unknown> {
+    return this._request('POST', `/api/assets/process`, { scheme: 'SessionCookie', body: opts.body, signal: opts.signal, timeoutMs: opts.timeoutMs }) as Promise<unknown>;
+  }
+
+  /**
+   * Start a passkey sign-in — [POST /api/auth/passkey/auth/begin]
+   *
+   * @throws {CloudCDNError}
+   */
+  async accountPasskeyAuthBegin(opts: { body?: Record<string, unknown>; signal?: AbortSignal; timeoutMs?: number } = {}): Promise<unknown> {
+    return this._request('POST', `/api/auth/passkey/auth/begin`, { body: opts.body, signal: opts.signal, timeoutMs: opts.timeoutMs }) as Promise<unknown>;
+  }
+
+  /**
+   * Finish a passkey sign-in — [POST /api/auth/passkey/auth/complete]
+   *
+   * @throws {CloudCDNError}
+   */
+  async accountPasskeyAuthComplete(opts: { body?: Record<string, unknown>; signal?: AbortSignal; timeoutMs?: number } = {}): Promise<unknown> {
+    return this._request('POST', `/api/auth/passkey/auth/complete`, { body: opts.body, signal: opts.signal, timeoutMs: opts.timeoutMs }) as Promise<unknown>;
+  }
+
+  /**
+   * Start a passkey registration — [POST /api/auth/passkey/register/begin]
+   *
+   * @throws {CloudCDNError}
+   */
+  async accountPasskeyRegisterBegin(opts: { body?: Record<string, unknown>; signal?: AbortSignal; timeoutMs?: number } = {}): Promise<unknown> {
+    return this._request('POST', `/api/auth/passkey/register/begin`, { body: opts.body, signal: opts.signal, timeoutMs: opts.timeoutMs }) as Promise<unknown>;
+  }
+
+  /**
+   * Finish a passkey registration — [POST /api/auth/passkey/register/complete]
+   *
+   * @throws {CloudCDNError}
+   */
+  async accountPasskeyRegisterComplete(opts: { body?: Record<string, unknown>; signal?: AbortSignal; timeoutMs?: number } = {}): Promise<unknown> {
+    return this._request('POST', `/api/auth/passkey/register/complete`, { body: opts.body, signal: opts.signal, timeoutMs: opts.timeoutMs }) as Promise<unknown>;
+  }
+
+  /**
+   * Create a zone — [POST /api/auth/onboarding/zone]
+   *
+   * Creates a zone for the account with a unique slug derived from `name`, and probes `originUrl` once to report `originStatus`. The zone is not live until it is activated.
+   *
+   * @throws {CloudCDNError}
+   */
+  async createOnboardingZone(opts: { body?: Record<string, unknown>; signal?: AbortSignal; timeoutMs?: number } = {}): Promise<unknown> {
+    return this._request('POST', `/api/auth/onboarding/zone`, { scheme: 'SessionCookie', body: opts.body, signal: opts.signal, timeoutMs: opts.timeoutMs }) as Promise<unknown>;
+  }
+
+  /**
    * Create a scoped API token — [POST /api/tokens]
    *
    * Mints a new API token with the given scopes. The plaintext token is returned **once** in the response — store it; it cannot be retrieved again. SHA-256 hashed at rest.
@@ -435,6 +561,39 @@ export class CloudCDNClient {
   }
 
   /**
+   * Sign out — [DELETE /api/auth/session]
+   *
+   * Revokes the session in D1 and clears the session and indicator cookies. Idempotent: signing out without a session also answers 200.
+   *
+   * @throws {CloudCDNError}
+   */
+  async deleteAuthSession(opts: { signal?: AbortSignal; timeoutMs?: number } = {}): Promise<unknown> {
+    return this._request('DELETE', `/api/auth/session`, { signal: opts.signal, timeoutMs: opts.timeoutMs }) as Promise<unknown>;
+  }
+
+  /**
+   * Read the current session — [GET /api/auth/session]
+   *
+   * Returns who the `__Host-cdn_session` cookie belongs to. Always 200: without a valid session the body is `{ "authenticated": false }`, so the sign-in pages can call it without handling an error.
+   *
+   * @throws {CloudCDNError}
+   */
+  async getAuthSession(opts: { signal?: AbortSignal; timeoutMs?: number } = {}): Promise<unknown> {
+    return this._request('GET', `/api/auth/session`, { signal: opts.signal, timeoutMs: opts.timeoutMs }) as Promise<unknown>;
+  }
+
+  /**
+   * List the account's zones — [GET /api/auth/onboarding/zone]
+   *
+   * The zones made by the onboarding wizard, oldest first.
+   *
+   * @throws {CloudCDNError}
+   */
+  async listOnboardingZones(opts: { signal?: AbortSignal; timeoutMs?: number } = {}): Promise<unknown> {
+    return this._request('GET', `/api/auth/onboarding/zone`, { scheme: 'SessionCookie', signal: opts.signal, timeoutMs: opts.timeoutMs }) as Promise<unknown>;
+  }
+
+  /**
    * List registered passkeys — [GET /api/passkeys]
    *
    * Returns metadata for every registered passkey for the authenticated user. Credential IDs are exposed; the raw public keys are not.
@@ -442,7 +601,7 @@ export class CloudCDNClient {
    * @throws {CloudCDNError}
    */
   async listPasskeys(opts: { signal?: AbortSignal; timeoutMs?: number } = {}): Promise<unknown> {
-    return this._request('GET', `/api/passkeys`, { scheme: 'SessionCookie', signal: opts.signal, timeoutMs: opts.timeoutMs }) as Promise<unknown>;
+    return this._request('GET', `/api/passkeys`, { scheme: 'AdminSessionCookie', signal: opts.signal, timeoutMs: opts.timeoutMs }) as Promise<unknown>;
   }
 
   /**
@@ -470,8 +629,6 @@ export class CloudCDNClient {
   /**
    * Complete passkey authentication — [POST /api/passkeys/auth/complete]
    *
-   * Verifies the assertion. On success, sets the `cdn_session` cookie (HMAC-signed, HttpOnly, Secure, 7-day TTL).
-   *
    * @throws {CloudCDNError}
    */
   async passkeyAuthComplete(opts: { body?: Record<string, unknown>; signal?: AbortSignal; timeoutMs?: number } = {}): Promise<unknown> {
@@ -486,18 +643,36 @@ export class CloudCDNClient {
    * @throws {CloudCDNError}
    */
   async passkeyRegisterBegin(opts: { signal?: AbortSignal; timeoutMs?: number } = {}): Promise<unknown> {
-    return this._request('POST', `/api/passkeys/register/begin`, { scheme: 'SessionCookie', signal: opts.signal, timeoutMs: opts.timeoutMs }) as Promise<unknown>;
+    return this._request('POST', `/api/passkeys/register/begin`, { scheme: 'AdminSessionCookie', signal: opts.signal, timeoutMs: opts.timeoutMs }) as Promise<unknown>;
   }
 
   /**
    * Complete passkey registration — [POST /api/passkeys/register/complete]
    *
-   * Verifies the WebAuthn attestation, stores the credential, and returns the persisted passkey metadata.
-   *
    * @throws {CloudCDNError}
    */
   async passkeyRegisterComplete(opts: { body?: Record<string, unknown>; signal?: AbortSignal; timeoutMs?: number } = {}): Promise<unknown> {
-    return this._request('POST', `/api/passkeys/register/complete`, { scheme: 'SessionCookie', body: opts.body, signal: opts.signal, timeoutMs: opts.timeoutMs }) as Promise<unknown>;
+    return this._request('POST', `/api/passkeys/register/complete`, { scheme: 'AdminSessionCookie', body: opts.body, signal: opts.signal, timeoutMs: opts.timeoutMs }) as Promise<unknown>;
+  }
+
+  /**
+   * Sign in with email and password — [POST /api/auth/password/login]
+   *
+   * @throws {CloudCDNError}
+   */
+  async passwordLogin(opts: { body?: Record<string, unknown>; signal?: AbortSignal; timeoutMs?: number } = {}): Promise<unknown> {
+    return this._request('POST', `/api/auth/password/login`, { body: opts.body, signal: opts.signal, timeoutMs: opts.timeoutMs }) as Promise<unknown>;
+  }
+
+  /**
+   * Reveal the sign-up API key once — [POST /api/auth/signup/reveal]
+   *
+   * Returns the full secret of the API key made at sign-up, then clears the signed `cdn_signup_reveal` cookie, so a second call answers 404. Needs the new session.
+   *
+   * @throws {CloudCDNError}
+   */
+  async revealSignupApiKey(opts: { signal?: AbortSignal; timeoutMs?: number } = {}): Promise<unknown> {
+    return this._request('POST', `/api/auth/signup/reveal`, { scheme: 'SessionCookie', signal: opts.signal, timeoutMs: opts.timeoutMs }) as Promise<unknown>;
   }
 
   /**
@@ -508,7 +683,7 @@ export class CloudCDNClient {
    * @throws {CloudCDNError}
    */
   async revokePasskey(opts: { query?: RevokePasskeyQuery; signal?: AbortSignal; timeoutMs?: number } = {}): Promise<unknown> {
-    return this._request('DELETE', `/api/passkeys`, { scheme: 'SessionCookie', query: opts.query as Record<string, string | number | boolean | undefined>, signal: opts.signal, timeoutMs: opts.timeoutMs }) as Promise<unknown>;
+    return this._request('DELETE', `/api/passkeys`, { scheme: 'AdminSessionCookie', query: opts.query as Record<string, string | number | boolean | undefined>, signal: opts.signal, timeoutMs: opts.timeoutMs }) as Promise<unknown>;
   }
 
   /**
@@ -520,6 +695,37 @@ export class CloudCDNClient {
    */
   async revokeToken(opts: { query?: RevokeTokenQuery; signal?: AbortSignal; timeoutMs?: number } = {}): Promise<unknown> {
     return this._request('DELETE', `/api/tokens`, { scheme: 'AccountKey', query: opts.query as Record<string, string | number | boolean | undefined>, signal: opts.signal, timeoutMs: opts.timeoutMs }) as Promise<unknown>;
+  }
+
+  /**
+   * Email a one-time code — [POST /api/auth/email/otp/send]
+   *
+   * Stores a hashed 6-digit code for 10 minutes and emails it through Resend. Limited per IP and per address.
+   *
+   * @throws {CloudCDNError}
+   */
+  async sendEmailOtp(opts: { body?: Record<string, unknown>; signal?: AbortSignal; timeoutMs?: number } = {}): Promise<unknown> {
+    return this._request('POST', `/api/auth/email/otp/send`, { body: opts.body, signal: opts.signal, timeoutMs: opts.timeoutMs }) as Promise<unknown>;
+  }
+
+  /**
+   * Create an account with email and password — [POST /api/auth/signup]
+   *
+   * @throws {CloudCDNError}
+   */
+  async signUp(opts: { body?: Record<string, unknown>; signal?: AbortSignal; timeoutMs?: number } = {}): Promise<unknown> {
+    return this._request('POST', `/api/auth/signup`, { body: opts.body, signal: opts.signal, timeoutMs: opts.timeoutMs }) as Promise<unknown>;
+  }
+
+  /**
+   * Verify a one-time code — [POST /api/auth/email/otp/verify]
+   *
+   * Checks the code against the latest unexpired one for the address and marks the address verified. Each code allows a few attempts before it is spent.
+   *
+   * @throws {CloudCDNError}
+   */
+  async verifyEmailOtp(opts: { body?: Record<string, unknown>; signal?: AbortSignal; timeoutMs?: number } = {}): Promise<unknown> {
+    return this._request('POST', `/api/auth/email/otp/verify`, { body: opts.body, signal: opts.signal, timeoutMs: opts.timeoutMs }) as Promise<unknown>;
   }
 
   /**
@@ -579,8 +785,6 @@ export class CloudCDNClient {
 
   /**
    * Get edge statistics — [GET /api/core/statistics]
-   *
-   * Returns bandwidth, requests, cache ratios, geographic distribution, and top assets from the analytics KV store. Optionally filtered by zone. Data retained for up to 90 days.
    *
    * @throws {CloudCDNError}
    */
@@ -703,6 +907,15 @@ export class CloudCDNClient {
   }
 
   /**
+   * Explain a URL's cache result — [GET /api/insights/cache-explain]
+   *
+   * @throws {CloudCDNError}
+   */
+  async explainCache(opts: { query?: ExplainCacheQuery; signal?: AbortSignal; timeoutMs?: number } = {}): Promise<unknown> {
+    return this._request('GET', `/api/insights/cache-explain`, { scheme: 'SessionCookie', query: opts.query as Record<string, string | number | boolean | undefined>, signal: opts.signal, timeoutMs: opts.timeoutMs }) as Promise<unknown>;
+  }
+
+  /**
    * Get analytics report — [GET /api/analytics]
    *
    * @throws {CloudCDNError}
@@ -714,8 +927,6 @@ export class CloudCDNClient {
   /**
    * Error tracking — [GET /api/insights/errors]
    *
-   * Returns 4xx/5xx error counts grouped by status code with the top 10 paths per code. Error data populates automatically from middleware analytics. Accepts either AccountKey or AccessKey.
-   *
    * @throws {CloudCDNError}
    */
   async getErrors(opts: { query?: GetErrorsQuery; signal?: AbortSignal; timeoutMs?: number } = {}): Promise<unknown> {
@@ -724,8 +935,6 @@ export class CloudCDNClient {
 
   /**
    * Geographic distribution — [GET /api/insights/geography]
-   *
-   * Returns request counts by country (ISO 3166-1 alpha-2 codes), sorted descending by volume. Accepts either AccountKey or AccessKey.
    *
    * @throws {CloudCDNError}
    */
@@ -736,8 +945,6 @@ export class CloudCDNClient {
   /**
    * Analytics summary — [GET /api/insights/summary]
    *
-   * Aggregate analytics summary: total requests, bandwidth, cache hit rate, and unique countries. Accepts either AccountKey or AccessKey for authentication.
-   *
    * @throws {CloudCDNError}
    */
   async getInsightsSummary(opts: { query?: GetInsightsSummaryQuery; signal?: AbortSignal; timeoutMs?: number } = {}): Promise<unknown> {
@@ -746,8 +953,6 @@ export class CloudCDNClient {
 
   /**
    * Top requested assets — [GET /api/insights/top-assets]
-   *
-   * Returns the most-requested assets over the specified period, ranked by request count. Accepts either AccountKey or AccessKey.
    *
    * @throws {CloudCDNError}
    */
@@ -791,6 +996,15 @@ export class CloudCDNClient {
    */
   async getLogs(opts: { query?: GetLogsQuery; signal?: AbortSignal; timeoutMs?: number } = {}): Promise<unknown> {
     return this._request('GET', `/api/logs`, { scheme: 'AccountKey', query: opts.query as Record<string, string | number | boolean | undefined>, signal: opts.signal, timeoutMs: opts.timeoutMs }) as Promise<unknown>;
+  }
+
+  /**
+   * Receive Content-Security-Policy violation reports — [POST /api/csp-report]
+   *
+   * @throws {CloudCDNError}
+   */
+  async reportCspViolation(opts: { body?: Record<string, unknown>; signal?: AbortSignal; timeoutMs?: number } = {}): Promise<unknown> {
+    return this._request('POST', `/api/csp-report`, { body: opts.body, signal: opts.signal, timeoutMs: opts.timeoutMs }) as Promise<unknown>;
   }
 
   /**
@@ -892,6 +1106,36 @@ export class CloudCDNClient {
 // Module-level convenience wrappers
 // ---------------------------------------------------------------------------
 
+/** Create an API key [POST /api/account/api-keys] */
+export async function createAccountApiKey(opts: { baseUrl?: string; body?: Record<string, unknown>; signal?: AbortSignal; timeoutMs?: number } = {}): Promise<unknown> {
+  const c = new CloudCDNClient({ baseUrl: opts.baseUrl });
+  return c.createAccountApiKey(opts);
+}
+
+/** Read the monthly spend cap [GET /api/account/cap] */
+export async function getAccountSpendCap(opts: { baseUrl?: string; signal?: AbortSignal; timeoutMs?: number } = {}): Promise<unknown> {
+  const c = new CloudCDNClient({ baseUrl: opts.baseUrl });
+  return c.getAccountSpendCap(opts);
+}
+
+/** List the account's API keys [GET /api/account/api-keys] */
+export async function listAccountApiKeys(opts: { baseUrl?: string; signal?: AbortSignal; timeoutMs?: number } = {}): Promise<unknown> {
+  const c = new CloudCDNClient({ baseUrl: opts.baseUrl });
+  return c.listAccountApiKeys(opts);
+}
+
+/** Revoke an API key [DELETE /api/account/api-keys] */
+export async function revokeAccountApiKey(opts: { baseUrl?: string; query?: RevokeAccountApiKeyQuery; signal?: AbortSignal; timeoutMs?: number } = {}): Promise<unknown> {
+  const c = new CloudCDNClient({ baseUrl: opts.baseUrl });
+  return c.revokeAccountApiKey(opts);
+}
+
+/** Set the monthly spend cap [PATCH /api/account/cap] */
+export async function setAccountSpendCap(opts: { baseUrl?: string; body?: Record<string, unknown>; signal?: AbortSignal; timeoutMs?: number } = {}): Promise<unknown> {
+  const c = new CloudCDNClient({ baseUrl: opts.baseUrl });
+  return c.setAccountSpendCap(opts);
+}
+
 /** Generate alt text (GET) [GET /api/ai/alt-text] */
 export async function altTextGet(opts: { baseUrl?: string; accountKey?: string; query?: AltTextGetQuery; signal?: AbortSignal; timeoutMs?: number } = {}): Promise<unknown> {
   const c = new CloudCDNClient({ baseUrl: opts.baseUrl, accountKey: opts.accountKey });
@@ -970,10 +1214,64 @@ export async function listAssets(opts: { baseUrl?: string; accessKey?: string; q
   return c.listAssets(opts);
 }
 
+/** Run the asset pipeline on one image [POST /api/assets/process] */
+export async function processAsset(opts: { baseUrl?: string; body?: Record<string, unknown>; signal?: AbortSignal; timeoutMs?: number } = {}): Promise<unknown> {
+  const c = new CloudCDNClient({ baseUrl: opts.baseUrl });
+  return c.processAsset(opts);
+}
+
+/** Start a passkey sign-in [POST /api/auth/passkey/auth/begin] */
+export async function accountPasskeyAuthBegin(opts: { baseUrl?: string; body?: Record<string, unknown>; signal?: AbortSignal; timeoutMs?: number } = {}): Promise<unknown> {
+  const c = new CloudCDNClient({ baseUrl: opts.baseUrl });
+  return c.accountPasskeyAuthBegin(opts);
+}
+
+/** Finish a passkey sign-in [POST /api/auth/passkey/auth/complete] */
+export async function accountPasskeyAuthComplete(opts: { baseUrl?: string; body?: Record<string, unknown>; signal?: AbortSignal; timeoutMs?: number } = {}): Promise<unknown> {
+  const c = new CloudCDNClient({ baseUrl: opts.baseUrl });
+  return c.accountPasskeyAuthComplete(opts);
+}
+
+/** Start a passkey registration [POST /api/auth/passkey/register/begin] */
+export async function accountPasskeyRegisterBegin(opts: { baseUrl?: string; body?: Record<string, unknown>; signal?: AbortSignal; timeoutMs?: number } = {}): Promise<unknown> {
+  const c = new CloudCDNClient({ baseUrl: opts.baseUrl });
+  return c.accountPasskeyRegisterBegin(opts);
+}
+
+/** Finish a passkey registration [POST /api/auth/passkey/register/complete] */
+export async function accountPasskeyRegisterComplete(opts: { baseUrl?: string; body?: Record<string, unknown>; signal?: AbortSignal; timeoutMs?: number } = {}): Promise<unknown> {
+  const c = new CloudCDNClient({ baseUrl: opts.baseUrl });
+  return c.accountPasskeyRegisterComplete(opts);
+}
+
+/** Create a zone [POST /api/auth/onboarding/zone] */
+export async function createOnboardingZone(opts: { baseUrl?: string; body?: Record<string, unknown>; signal?: AbortSignal; timeoutMs?: number } = {}): Promise<unknown> {
+  const c = new CloudCDNClient({ baseUrl: opts.baseUrl });
+  return c.createOnboardingZone(opts);
+}
+
 /** Create a scoped API token [POST /api/tokens] */
 export async function createToken(opts: { baseUrl?: string; accountKey?: string; body?: Record<string, unknown>; signal?: AbortSignal; timeoutMs?: number } = {}): Promise<unknown> {
   const c = new CloudCDNClient({ baseUrl: opts.baseUrl, accountKey: opts.accountKey });
   return c.createToken(opts);
+}
+
+/** Sign out [DELETE /api/auth/session] */
+export async function deleteAuthSession(opts: { baseUrl?: string; signal?: AbortSignal; timeoutMs?: number } = {}): Promise<unknown> {
+  const c = new CloudCDNClient({ baseUrl: opts.baseUrl });
+  return c.deleteAuthSession(opts);
+}
+
+/** Read the current session [GET /api/auth/session] */
+export async function getAuthSession(opts: { baseUrl?: string; signal?: AbortSignal; timeoutMs?: number } = {}): Promise<unknown> {
+  const c = new CloudCDNClient({ baseUrl: opts.baseUrl });
+  return c.getAuthSession(opts);
+}
+
+/** List the account's zones [GET /api/auth/onboarding/zone] */
+export async function listOnboardingZones(opts: { baseUrl?: string; signal?: AbortSignal; timeoutMs?: number } = {}): Promise<unknown> {
+  const c = new CloudCDNClient({ baseUrl: opts.baseUrl });
+  return c.listOnboardingZones(opts);
 }
 
 /** List registered passkeys [GET /api/passkeys] */
@@ -1012,6 +1310,18 @@ export async function passkeyRegisterComplete(opts: { baseUrl?: string; body?: R
   return c.passkeyRegisterComplete(opts);
 }
 
+/** Sign in with email and password [POST /api/auth/password/login] */
+export async function passwordLogin(opts: { baseUrl?: string; body?: Record<string, unknown>; signal?: AbortSignal; timeoutMs?: number } = {}): Promise<unknown> {
+  const c = new CloudCDNClient({ baseUrl: opts.baseUrl });
+  return c.passwordLogin(opts);
+}
+
+/** Reveal the sign-up API key once [POST /api/auth/signup/reveal] */
+export async function revealSignupApiKey(opts: { baseUrl?: string; signal?: AbortSignal; timeoutMs?: number } = {}): Promise<unknown> {
+  const c = new CloudCDNClient({ baseUrl: opts.baseUrl });
+  return c.revealSignupApiKey(opts);
+}
+
 /** Revoke a passkey [DELETE /api/passkeys] */
 export async function revokePasskey(opts: { baseUrl?: string; query?: RevokePasskeyQuery; signal?: AbortSignal; timeoutMs?: number } = {}): Promise<unknown> {
   const c = new CloudCDNClient({ baseUrl: opts.baseUrl });
@@ -1022,6 +1332,24 @@ export async function revokePasskey(opts: { baseUrl?: string; query?: RevokePass
 export async function revokeToken(opts: { baseUrl?: string; accountKey?: string; query?: RevokeTokenQuery; signal?: AbortSignal; timeoutMs?: number } = {}): Promise<unknown> {
   const c = new CloudCDNClient({ baseUrl: opts.baseUrl, accountKey: opts.accountKey });
   return c.revokeToken(opts);
+}
+
+/** Email a one-time code [POST /api/auth/email/otp/send] */
+export async function sendEmailOtp(opts: { baseUrl?: string; body?: Record<string, unknown>; signal?: AbortSignal; timeoutMs?: number } = {}): Promise<unknown> {
+  const c = new CloudCDNClient({ baseUrl: opts.baseUrl });
+  return c.sendEmailOtp(opts);
+}
+
+/** Create an account with email and password [POST /api/auth/signup] */
+export async function signUp(opts: { baseUrl?: string; body?: Record<string, unknown>; signal?: AbortSignal; timeoutMs?: number } = {}): Promise<unknown> {
+  const c = new CloudCDNClient({ baseUrl: opts.baseUrl });
+  return c.signUp(opts);
+}
+
+/** Verify a one-time code [POST /api/auth/email/otp/verify] */
+export async function verifyEmailOtp(opts: { baseUrl?: string; body?: Record<string, unknown>; signal?: AbortSignal; timeoutMs?: number } = {}): Promise<unknown> {
+  const c = new CloudCDNClient({ baseUrl: opts.baseUrl });
+  return c.verifyEmailOtp(opts);
 }
 
 /** Add custom domain to zone [POST /api/core/zones/{id}/domains] */
@@ -1132,6 +1460,12 @@ export async function verifySignedUrl(opts: { baseUrl?: string; query?: VerifySi
   return c.verifySignedUrl(opts);
 }
 
+/** Explain a URL's cache result [GET /api/insights/cache-explain] */
+export async function explainCache(opts: { baseUrl?: string; query?: ExplainCacheQuery; signal?: AbortSignal; timeoutMs?: number } = {}): Promise<unknown> {
+  const c = new CloudCDNClient({ baseUrl: opts.baseUrl });
+  return c.explainCache(opts);
+}
+
 /** Get analytics report [GET /api/analytics] */
 export async function getAnalytics(opts: { baseUrl?: string; analyticsKey?: string; query?: GetAnalyticsQuery; signal?: AbortSignal; timeoutMs?: number } = {}): Promise<unknown> {
   const c = new CloudCDNClient({ baseUrl: opts.baseUrl, analyticsKey: opts.analyticsKey });
@@ -1184,6 +1518,12 @@ export async function createLogTailTicket(opts: { baseUrl?: string; signal?: Abo
 export async function getLogs(opts: { baseUrl?: string; accountKey?: string; query?: GetLogsQuery; signal?: AbortSignal; timeoutMs?: number } = {}): Promise<unknown> {
   const c = new CloudCDNClient({ baseUrl: opts.baseUrl, accountKey: opts.accountKey });
   return c.getLogs(opts);
+}
+
+/** Receive Content-Security-Policy violation reports [POST /api/csp-report] */
+export async function reportCspViolation(opts: { baseUrl?: string; body?: Record<string, unknown>; signal?: AbortSignal; timeoutMs?: number } = {}): Promise<unknown> {
+  const c = new CloudCDNClient({ baseUrl: opts.baseUrl });
+  return c.reportCspViolation(opts);
 }
 
 /** Tail your account's events over a WebSocket [GET /api/logs/tail] */

@@ -7,6 +7,17 @@
   const isLocal = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
   const CDN_BASE = window.location.origin + '/';
 
+  // The dashboard CSP enforces Trusted Types (functions/_csp.js): HTML
+  // sinks take only values from this policy. Every caller builds its
+  // markup from constants and escHtml/escAttr-escaped values; keep it
+  // that way. Browsers without Trusted Types get the plain string.
+  const htmlPolicy = window.trustedTypes
+    ? window.trustedTypes.createPolicy('dashboard-html', { createHTML: (markup) => markup })
+    : { createHTML: (markup) => markup };
+  function setHtml(el, markup) {
+    el.innerHTML = htmlPolicy.createHTML(markup);
+  }
+
   // On localhost (no middleware), prefix tenant paths with clients/
   function assetUrl(path) {
     if (isLocal && !path.startsWith('stocks/') && !path.startsWith('clients/')) {
@@ -136,7 +147,7 @@
     });
 
     displayed = 0;
-    gallery.innerHTML = '';
+    gallery.replaceChildren();
     renderBatch();
     setupScrollObserver();
     updateStats();
@@ -437,12 +448,12 @@
       document.getElementById('ins-total-bw').textContent = '0 B';
       document.getElementById('ins-cache-ratio').textContent = 'N/A';
       document.getElementById('ins-countries').textContent = '0';
-      document.getElementById('ins-chart').innerHTML =
-        '<p class="text-gray-500 text-sm w-full text-center py-8">Analytics API unavailable. Requires Cloudflare Workers runtime — deploy to production or run with <code class="text-accent">wrangler pages dev</code>.</p>';
-      document.getElementById('ins-top-assets').innerHTML =
-        '<p class="text-gray-500">No data collected yet. Analytics populate automatically in production.</p>';
-      document.getElementById('ins-geo').innerHTML =
-        '<p class="text-gray-500">No data collected yet.</p>';
+      setHtml(document.getElementById('ins-chart'),
+        '<p class="text-gray-500 text-sm w-full text-center py-8">Analytics API unavailable. Requires Cloudflare Workers runtime — deploy to production or run with <code class="text-accent">wrangler pages dev</code>.</p>');
+      setHtml(document.getElementById('ins-top-assets'),
+        '<p class="text-gray-500">No data collected yet. Analytics populate automatically in production.</p>');
+      setHtml(document.getElementById('ins-geo'),
+        '<p class="text-gray-500">No data collected yet.</p>');
     }
   }
 
@@ -474,7 +485,7 @@
 
     // Bar chart (daily hits)
     const chart = document.getElementById('ins-chart');
-    chart.innerHTML = '';
+    chart.replaceChildren();
     const reversed = [...data].reverse();
     const maxHits = Math.max(...reversed.map(d => d.hits), 1);
 
@@ -506,7 +517,7 @@
     // Top assets
     const topEl = document.getElementById('ins-top-assets');
     const sortedTop = Object.entries(allTop).sort((a, b) => b[1] - a[1]).slice(0, 20);
-    topEl.innerHTML = '';
+    topEl.replaceChildren();
     if (sortedTop.length === 0) {
       const p = document.createElement('p');
       p.className = 'text-gray-500';
@@ -533,7 +544,7 @@
     // Geo
     const geoEl = document.getElementById('ins-geo');
     const sortedGeo = Object.entries(allGeo).sort((a, b) => b[1] - a[1]);
-    geoEl.innerHTML = '';
+    geoEl.replaceChildren();
     if (sortedGeo.length === 0) {
       const p = document.createElement('p');
       p.className = 'text-gray-500';
@@ -701,11 +712,11 @@
         // Show recent / popular when empty
         const recent = manifest.slice(0, 8);
         if (recent.length === 0) {
-          results.innerHTML = '<div class="text-xs text-gray-500 px-3 py-6 text-center">Type to search across all assets</div>';
+          setHtml(results, '<div class="text-xs text-gray-500 px-3 py-6 text-center">Type to search across all assets</div>');
           return;
         }
-        results.innerHTML = '<div class="text-[10px] text-gray-500 uppercase tracking-wider px-3 pt-2 pb-1">Recent assets</div>' +
-          recent.map(a => resultItem(a)).join('');
+        setHtml(results, '<div class="text-[10px] text-gray-500 uppercase tracking-wider px-3 pt-2 pb-1">Recent assets</div>' +
+          recent.map(a => resultItem(a)).join(''));
         return;
       }
 
@@ -715,16 +726,16 @@
         .slice(0, 20);
 
       if (matches.length === 0) {
-        results.innerHTML = `<div class="text-xs text-gray-500 px-3 py-6 text-center">No results for "<span class="text-white">${escHtml(query)}</span>"</div>`;
+        setHtml(results, `<div class="text-xs text-gray-500 px-3 py-6 text-center">No results for "<span class="text-white">${escHtml(query)}</span>"</div>`);
         return;
       }
 
-      results.innerHTML = '<div class="text-[10px] text-gray-500 uppercase tracking-wider px-3 pt-2 pb-1">' + matches.length + ' results</div>' +
-        matches.map(a => resultItem(a)).join('');
+      setHtml(results, '<div class="text-[10px] text-gray-500 uppercase tracking-wider px-3 pt-2 pb-1">' + matches.length + ' results</div>' +
+        matches.map(a => resultItem(a)).join(''));
     }
 
     function resultItem(asset) {
-      const ext = asset.format.toUpperCase();
+      const ext = escHtml(asset.format.toUpperCase());
       const badgeColor = ext === 'SVG' ? 'text-emerald-400' : ext === 'PNG' ? 'text-blue-400' : ext === 'WEBP' ? 'text-purple-400' : ext === 'AVIF' ? 'text-orange-400' : 'text-gray-400';
       // No inline onclick — click is handled by event delegation below.
       // The previous inline form was fragile: the asset path lived inside

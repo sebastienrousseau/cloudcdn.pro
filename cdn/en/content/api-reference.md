@@ -19,7 +19,7 @@ https://cloudcdn.pro/akande/images/banners/banner-akande.webp
 
 `GET /api/transform?url={path}&{options}` resizes and converts an asset on the fly through Cloudflare image resizing. `url` is a path on this site (for example `/project/images/logo.png`); absolute URLs are rejected.
 
-**Authentication:** required. Send a signed-in `cdn_session` cookie, or an `AccountKey` or `AccessKey` header. Anonymous requests get `401 unauthenticated`. Requests with a Referer from another site get `403 hotlink_blocked`.
+**Authentication:** required. Send a signed-in `__Host-cdn_session` cookie, or an `AccountKey` or `AccessKey` header. Anonymous requests get `401 unauthenticated`. Requests with a Referer from another site get `403 hotlink_blocked`.
 
 **Limits:** 50,000 transforms per month for the whole service, and 60 per minute, 1,000 per hour and 5,000 per day per IP. Public pages should use the pre-generated responsive WebP files instead.
 
@@ -120,6 +120,14 @@ Content-Type: image/webp
 | `404` | Asset not found |
 | `401` | Authentication required (for example `/api/transform`) |
 | `429` | Rate limit exceeded |
+
+API errors (`/api/*`) are RFC 9457 Problem Details, sent as
+`application/problem+json` with `type`, `title`, `status`, `detail` and
+`instance`. `instance` holds the trace id, the same value as the
+`X-Request-ID` header; quote it when reporting a problem. The older
+`error`, `HttpCode` and `Message` members are still included;
+`HttpCode` and `Message` are deprecated and will be removed no earlier
+than 2027-12-08.
 
 ## Cache purging
 

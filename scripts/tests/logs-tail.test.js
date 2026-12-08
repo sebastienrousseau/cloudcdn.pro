@@ -37,7 +37,7 @@ function makeD1({ first = SESSION, all = [] } = {}) {
   };
 }
 
-function makeReq({ upgrade = false, cookie = 'cdn_session=tok', url = 'https://cloudcdn.pro/api/logs/tail' } = {}) {
+function makeReq({ upgrade = false, cookie = '__Host-cdn_session=tok', url = 'https://cloudcdn.pro/api/logs/tail' } = {}) {
   const headers = new Headers();
   if (cookie) headers.set('cookie', cookie);
   if (upgrade) headers.set('Upgrade', 'websocket');
@@ -101,14 +101,14 @@ describe('resolveTailCaller', () => {
   it('accepts the cookie from this site or from a non-browser client', async () => {
     const env = { ACCOUNTS_DB: makeD1() };
     for (const origin of ['https://cloudcdn.pro', undefined]) {
-      const r = await tail.resolveTailCaller(env, upgradeReq('https://cloudcdn.pro/api/logs/tail', { cookie: 'cdn_session=tok', origin }));
+      const r = await tail.resolveTailCaller(env, upgradeReq('https://cloudcdn.pro/api/logs/tail', { cookie: '__Host-cdn_session=tok', origin }));
       expect(r.current?.account?.id).toBe('a1');
     }
   });
 
   it('refuses the cookie from another origin (cross-site WebSocket hijacking)', async () => {
     const env = { ACCOUNTS_DB: makeD1() };
-    const r = await tail.resolveTailCaller(env, upgradeReq('https://cloudcdn.pro/api/logs/tail', { cookie: 'cdn_session=tok', origin: 'https://evil.example' }));
+    const r = await tail.resolveTailCaller(env, upgradeReq('https://cloudcdn.pro/api/logs/tail', { cookie: '__Host-cdn_session=tok', origin: 'https://evil.example' }));
     expect(r.error.status).toBe(403);
   });
 
@@ -143,7 +143,7 @@ describe('POST /api/logs/ticket', () => {
 
   it('issues a single-use ticket for a signed-in session', async () => {
     const env = { ACCOUNTS_DB: makeD1(), RATE_KV: ticketKv() };
-    const res = await ticketApi.onRequestPost({ request: post({ Cookie: 'cdn_session=tok', Origin: 'https://cloudcdn.pro' }), env });
+    const res = await ticketApi.onRequestPost({ request: post({ Cookie: '__Host-cdn_session=tok', Origin: 'https://cloudcdn.pro' }), env });
     expect(res.status).toBe(200);
     expect(res.headers.get('Cache-Control')).toBe('no-store');
     const body = await res.json();
@@ -155,7 +155,7 @@ describe('POST /api/logs/ticket', () => {
     const env = { ACCOUNTS_DB: makeD1(), RATE_KV: ticketKv() };
     const codes = [];
     for (let i = 0; i < 11; i++) {
-      codes.push((await ticketApi.onRequestPost({ request: post({ Cookie: 'cdn_session=tok' }), env })).status);
+      codes.push((await ticketApi.onRequestPost({ request: post({ Cookie: '__Host-cdn_session=tok' }), env })).status);
     }
     expect(codes.slice(0, 10).every((c) => c === 200)).toBe(true);
     expect(codes[10]).toBe(429);
@@ -163,9 +163,9 @@ describe('POST /api/logs/ticket', () => {
 
   it('refuses another origin, a missing session and a missing KV', async () => {
     const ok = { ACCOUNTS_DB: makeD1(), RATE_KV: ticketKv() };
-    expect((await ticketApi.onRequestPost({ request: post({ Cookie: 'cdn_session=tok', Origin: 'https://evil.example' }), env: ok })).status).toBe(403);
-    expect((await ticketApi.onRequestPost({ request: post({ Cookie: 'cdn_session=tok' }), env: { ...ok, ACCOUNTS_DB: makeD1({ first: null }) } })).status).toBe(401);
-    expect((await ticketApi.onRequestPost({ request: post({ Cookie: 'cdn_session=tok' }), env: { ACCOUNTS_DB: makeD1() } })).status).toBe(503);
+    expect((await ticketApi.onRequestPost({ request: post({ Cookie: '__Host-cdn_session=tok', Origin: 'https://evil.example' }), env: ok })).status).toBe(403);
+    expect((await ticketApi.onRequestPost({ request: post({ Cookie: '__Host-cdn_session=tok' }), env: { ...ok, ACCOUNTS_DB: makeD1({ first: null }) } })).status).toBe(401);
+    expect((await ticketApi.onRequestPost({ request: post({ Cookie: '__Host-cdn_session=tok' }), env: { ACCOUNTS_DB: makeD1() } })).status).toBe(503);
   });
 });
 

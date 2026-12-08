@@ -110,7 +110,7 @@ describe('Auth Matrix — Public endpoints work with no auth', () => {
 
   it('auto returns 401 unauthenticated under STRICT_AUTH (PR #108)', async () => {
     // /api/auto is no longer public. PR #108 mirrors PR #107's auth
-    // gate on /api/transform — cdn_session cookie OR AccountKey/AccessKey
+    // gate on /api/transform — __Host-cdn_session cookie OR AccountKey/AccessKey
     // header required.
     globalThis.fetch = vi.fn().mockResolvedValue(new Response('img', { status: 200 }));
     const ctx = {
@@ -248,7 +248,7 @@ describe('Auth Matrix — Expired session cookies rejected', () => {
   it('storage rejects expired session cookie', async () => {
     // expired token: timestamp in the past
     const expiredToken = String(Math.floor(Date.now() / 1000) - 3600);
-    const h = new Headers({ Cookie: `cdn_session=${expiredToken}.fakesig` });
+    const h = new Headers({ Cookie: `__Host-cdn_session=${expiredToken}.fakesig` });
     const ctx = {
       request: { url: 'https://cloudcdn.pro/api/storage/clients/', method: 'GET', headers: h, arrayBuffer: vi.fn() },
       params: { path: ['clients', ''] },
@@ -260,7 +260,7 @@ describe('Auth Matrix — Expired session cookies rejected', () => {
 
   it('assets rejects expired session cookie', async () => {
     const expiredToken = String(Math.floor(Date.now() / 1000) - 3600);
-    const h = new Headers({ Cookie: `cdn_session=${expiredToken}.fakesig` });
+    const h = new Headers({ Cookie: `__Host-cdn_session=${expiredToken}.fakesig` });
     const ctx = {
       request: { url: 'https://cloudcdn.pro/api/assets', headers: h },
       env: makeEnv({ DASHBOARD_SECRET: 'my-secret' }),

@@ -183,19 +183,26 @@
         return;
       }
 
-      const credentialId = bytesToB64url(new Uint8Array(cred.rawId));
-      // getPublicKey() is the standardised way to obtain the SPKI bytes;
-      // older Safari may not expose it, in which case we fall back to
-      // attestationObject (the server's existing legacy path handles it).
-      const pkBuf = cred.response.getPublicKey ? cred.response.getPublicKey() : cred.response.attestationObject;
-      const publicKey = bytesToB64url(new Uint8Array(pkBuf));
+      // The PublicKeyCredential as JSON (WebAuthn Level 3 toJSON shape):
+      // the server verifies the attestation, not a bare public key.
+      const response = {
+        id: cred.id,
+        rawId: bytesToB64url(new Uint8Array(cred.rawId)),
+        type: cred.type,
+        clientExtensionResults: cred.getClientExtensionResults ? cred.getClientExtensionResults() : {},
+        response: {
+          clientDataJSON: bytesToB64url(new Uint8Array(cred.response.clientDataJSON)),
+          attestationObject: bytesToB64url(new Uint8Array(cred.response.attestationObject)),
+          transports: cred.response.getTransports ? cred.response.getTransports() : [],
+        },
+      };
 
       // 3. Complete: server creates the account + sets cookies.
       const completeRes = await fetch('/api/auth/passkey/register/complete', {
         method: 'POST',
         credentials: 'same-origin',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ email, credentialId, publicKey, challenge: beginBody.challenge, name: 'Passkey' }),
+        body: JSON.stringify({ email, response, name: 'Passkey' }),
       });
       const completeBody = await completeRes.json().catch(() => null);
       if (completeRes.status === 201 && completeBody && completeBody.account) {

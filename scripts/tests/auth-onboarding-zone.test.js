@@ -14,7 +14,7 @@ const zoneModule = await import('../../functions/api/auth/onboarding/zone.js');
 const originalFetch = globalThis.fetch;
 afterEach(() => { globalThis.fetch = originalFetch; vi.restoreAllMocks(); });
 
-function makeRequest({ method = 'POST', body, cookie = 'cdn_session=tok' } = {}) {
+function makeRequest({ method = 'POST', body, cookie = '__Host-cdn_session=tok' } = {}) {
   const headers = new Headers();
   if (cookie) headers.set('cookie', cookie);
   headers.set('cf-connecting-ip', '203.0.113.1');

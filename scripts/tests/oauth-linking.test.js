@@ -15,10 +15,7 @@
  */
 import { describe, it, expect, vi, afterEach } from 'vitest';
 
-vi.mock('../../functions/api/passkeys/index.js', async (importOriginal) => {
-  const actual = await importOriginal();
-  return { ...actual, verifyAssertion: vi.fn(async () => ({ valid: true, alg: 'ES256' })) };
-});
+import { softAuthenticator } from './support/soft-authenticator.js';
 
 const oauth = await import('../../functions/api/auth/_oauth.js');
 const beginModule = await import('../../functions/api/auth/oauth/[provider]/begin.js');
@@ -345,7 +342,8 @@ describe('S-05 passkey sign-up does not claim a verified email', () => {
     const env = { LAUNCH_PUBLIC: '1', DASHBOARD_SECRET: 'pk-secret', ACCOUNTS_DB: db, RATE_KV: makeKv() };
     const challenge = await passkeysSource.issueChallenge(env.DASHBOARD_SECRET, 'register');
     const request = req({ url: 'https://cloudcdn.pro/api/auth/passkey/register/complete', method: 'POST' });
-    request.json = async () => ({ credentialId: 'AAAAAAAA', publicKey: 'BBBBBBBB', challenge, email: 'pk@x.io' });
+    const response = (await softAuthenticator()).register(challenge);
+    request.json = async () => ({ response, email: 'pk@x.io' });
     const res = await registerComplete.onRequestPost({ request, env });
     expect(res.status).toBe(201);
     const insertUser = db.statements.find((s) => /INSERT INTO users/.test(s.sql));

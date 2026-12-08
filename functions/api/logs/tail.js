@@ -27,7 +27,7 @@
  * stream when the Logs API ships its WebSocket bridge.
  *
  * Auth, either:
- *   - the D1 session cookie (cdn_session), refused when the request
+ *   - the D1 session cookie (__Host-cdn_session), refused when the request
  *     carries an Origin other than this site (cross-site WebSocket
  *     hijacking: browsers attach the cookie to any site's upgrade), or
  *   - `?ticket=<t>` from POST /api/logs/ticket: single-use, 60 s, for

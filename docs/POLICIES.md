@@ -25,7 +25,8 @@ This document records the toolchain floor, versioning rules, deprecation windows
 2. **HTTP API (`X-API-Version`)**:
    - Every API response carries `X-API-Version` (currently `2026-04-01`) and `apiVersion` in JSON envelopes.
    - When a new API date version is introduced, the prior version remains supported for **at least 12 months**.
-   - Removals or incompatible contract changes emit RFC 8594 `Deprecation` and `Sunset` headers **at least 90 days** before retirement.
+   - Removals or incompatible contract changes emit RFC 9745 `Deprecation` and RFC 8594 `Sunset` headers **at least 90 days** before retirement.
+   - Errors are RFC 9457 Problem Details (`application/problem+json`) since v0.0.33. The legacy `HttpCode` and `Message` members stay in error bodies until at least **2027-12-08**; error responses will carry `Deprecation` and `Sunset` headers for them from 2027-09-09.
 3. **Asset URL and manifest stability**:
    - Tenant asset URLs follow `/<project>/v1/<category>/<asset>`, backed by immutable `Cache-Control: public, max-age=31536000, immutable` headers. Existing versioned paths are never mutated in place; incompatible asset layouts move to `/v2/`.
    - Generated `manifest.json` entries and `cloudcdn-paths.d.ts` union types are deterministic and verified by `scripts/tests/manifest.test.js`.

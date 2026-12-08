@@ -2,63 +2,55 @@
 // SPDX-License-Identifier: Apache-2.0 OR MIT
 
 /**
- * Insights — Error tracking (4xx/5xx).
- * GET /api/insights/errors?days=7
+ * Insights — Error responses by status code, with each code's top paths.
+ * GET /api/insights/errors?days=7&zone=akande
+ *
+ * Two queries: exact totals per status, and the most frequent
+ * (status, path) pairs for the TopPaths lists.
  */
-import { authenticateAny, checkRateLimit, errorResponse, rateLimitHeaders, CORS_JSON, CORS_JSON_CACHED_60 } from '../_shared.js';
+import { CORS_JSON_CACHED_60 } from '../_shared.js';
+import { DATASET, requestWhere, queryScoped, num } from '../_analytics_sql.js';
+import { insightsResponse, insightsOptions } from './_insights.js';
+
+const ERRORS_ONLY = ["blob2 >= '400'"];
+const PATH_ROWS = 500;
+
+export function errorsSql(scope) {
+  return {
+    totals: `SELECT blob2 AS status, SUM(_sample_interval) AS requests FROM ${DATASET} ${requestWhere(scope, ERRORS_ONLY)} GROUP BY status ORDER BY requests DESC`,
+    paths: `SELECT blob2 AS status, blob1 AS path, SUM(_sample_interval) AS requests FROM ${DATASET} ${requestWhere(scope, ERRORS_ONLY)} GROUP BY status, path ORDER BY requests DESC LIMIT ${PATH_ROWS}`,
+  };
+}
+
+export function shapeErrors(totals, paths) {
+  const byStatus = new Map();
+  for (const row of paths) {
+    const list = byStatus.get(row.status) || [];
+    if (list.length < 10) list.push({ Path: row.path, Count: num(row.requests) });
+    byStatus.set(row.status, list);
+  }
+  return totals.map((row) => ({
+    StatusCode: parseInt(row.status, 10),
+    Count: num(row.requests),
+    TopPaths: byStatus.get(row.status) || [],
+  }));
+}
 
 export async function onRequestGet(context) {
-  const { request, env } = context;
-  if (!(await authenticateAny(request, env))) {
-    return new Response(JSON.stringify({ HttpCode: 401, Message: 'Authentication required. Provide a valid API key in the request header. Use "AccessKey" for storage and asset operations, or "AccountKey" for zone management and analytics.' }), { status: 401, headers: CORS_JSON });
-  }
-
-  const ip = request.headers.get('cf-connecting-ip') || 'unknown';
-  const rl = await checkRateLimit(env, `rl:insights:${ip}`, 200, 60);
-  if (!rl.allowed) return errorResponse(429, 'TooManyRequests', 'Rate limit exceeded. Maximum 200 requests per minute.', { retryAfter: '60', limit: rl.limit });
-
-  const url = new URL(request.url);
-  const days = Math.min(Math.max(parseInt(url.searchParams.get('days') || '7', 10), 1), 90);
-  const kv = env.RATE_KV;
-
-  if (!kv) return new Response(JSON.stringify({ HttpCode: 503, Message: 'The analytics data store (Cloudflare KV) is currently unavailable. This may be a temporary issue with the edge network. Retry the request in a few seconds or check system status.' }), { status: 503, headers: CORS_JSON });
-
-  const reads = [];
-  for (let i = 0; i < days; i++) {
-    const d = new Date(); d.setUTCDate(d.getUTCDate() - i);
-    reads.push(kv.get(`analytics:errors:${d.toISOString().slice(0, 10)}`));
-  }
-  const results = await Promise.all(reads);
-
-  const merged = {};
-  for (const raw of results) {
-    if (!raw) continue;
-    const dayErrors = JSON.parse(raw);
-    for (const [code, data] of Object.entries(dayErrors)) {
-      if (!merged[code]) merged[code] = { count: 0, paths: {} };
-      merged[code].count += data.count || 0;
-      for (const [path, count] of Object.entries(data.paths || {})) {
-        merged[code].paths[path] = (merged[code].paths[path] || 0) + count;
-      }
-    }
-  }
-
-  const errors = Object.entries(merged)
-    .sort((a, b) => b[1].count - a[1].count)
-    .map(([code, data]) => ({
-      StatusCode: parseInt(code, 10),
-      Count: data.count,
-      TopPaths: Object.entries(data.paths).sort((a, b) => b[1] - a[1]).slice(0, 10).map(([path, count]) => ({ Path: path, Count: count })),
-    }));
-
-  return new Response(JSON.stringify({
-    Period: { Days: days },
-    Errors: errors,
-    Note: errors.length === 0 ? 'Error tracking populates automatically from middleware analytics.' : undefined,
-    DateFetched: new Date().toISOString(),
-  }), { headers: { ...CORS_JSON_CACHED_60, ...rateLimitHeaders(rl) } });
+  return insightsResponse(context, {
+    cacheHeaders: CORS_JSON_CACHED_60,
+    build: async ({ env, scope }) => {
+      const sql = errorsSql(scope);
+      const [totals, paths] = await Promise.all([queryScoped(env, scope, sql.totals), queryScoped(env, scope, sql.paths)]);
+      const errors = shapeErrors(totals, paths);
+      return {
+        Period: { Days: scope.days },
+        Errors: errors,
+        Note: errors.length === 0 ? 'No error responses in this period.' : undefined,
+        DateFetched: new Date().toISOString(),
+      };
+    },
+  });
 }
 
-export async function onRequestOptions() {
-  return new Response(null, { status: 204, headers: { ...CORS_JSON, 'Access-Control-Allow-Headers': 'AccountKey, AccessKey', 'Access-Control-Max-Age': '86400' } });
-}
+export const onRequestOptions = insightsOptions;

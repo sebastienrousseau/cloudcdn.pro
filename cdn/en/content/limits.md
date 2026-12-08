@@ -28,7 +28,7 @@ There is no bandwidth quota and no overage charge. Delivery runs on Cloudflare's
 
 ## Image transformation API (`/api/transform`)
 
-The endpoint requires authentication (a `cdn_session` cookie, or an `AccountKey` or `AccessKey` header). Anonymous requests get `401`.
+The endpoint requires authentication (a `__Host-cdn_session` cookie, or an `AccountKey` or `AccessKey` header). Anonymous requests get `401`.
 
 | Limit | Value |
 |-------|-------|

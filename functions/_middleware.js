@@ -12,6 +12,8 @@
  */
 
 import { createTrace, recordMetric } from "./api/_shared.js";
+import { finishApiResponse } from "./_api_envelope.js";
+import { BASELINE_CSP, API_REFERENCE_CSP, REPORTING_ENDPOINTS, routeCsp } from "./_csp.js";
 import { LOCALES } from "./api/_routing.js";
 import { applyTenantHeaders } from "./api/storage/_content-policy.js";
 
@@ -119,72 +121,33 @@ const SECURITY_HEADERS = {
   // a CDN). Without this, fetch() with credentials: 'include' from other
   // origins would fail under post-Spectre default policies.
   "Cross-Origin-Resource-Policy": "cross-origin",
-  // Content-Security-Policy — public-page strict mode.
-  //   - script-src 'self'      — block any inline <script> or third-party
-  //                              script load. The public homepage's inline
-  //                              code has been externalized into
-  //                              /shared/widgets/chat.js and
-  //                              /shared/homepage-lang-switcher.js, so this
-  //                              is now safe to enforce. Future XSS via the
-  //                              chat widget's AI content would not execute.
-  //   - style-src 'self' 'unsafe-inline' — many inline `style="..."`
-  //                              attributes across the dashboard and the
-  //                              homepage; tightening style-src is a
-  //                              separate refactor with much smaller
-  //                              blast-radius savings.
-  //   - base-uri 'self'        — block <base href="https://attacker">
-  //   - form-action 'self'     — keep form posts same-origin
-  //   - frame-ancestors 'none' — modern replacement for X-Frame-Options DENY
-  //   - object-src 'none'      — block <object>/<embed>/legacy Flash
-  //   - upgrade-insecure-requests — auto-upgrade http: subresources
-  //
-  // Dashboard routes (/dashboard/*) override this header with a relaxed
-  // variant — they have inline event handlers (onclick/onchange/oninput)
-  // that strict script-src would break. The dashboard is admin-only and
-  // doesn't render attacker-controlled content, so the threat model is
-  // different. See functions/dashboard/_middleware.js for the override.
-  "Content-Security-Policy":
-    "script-src 'self'; " +
-    "style-src 'self' 'unsafe-inline'; " +
-    "base-uri 'self'; form-action 'self'; frame-ancestors 'none'; " +
-    "object-src 'none'; upgrade-insecure-requests",
+  // Content-Security-Policy: the default-src 'self' baseline from
+  // _csp.js. Dashboard routes set their own (dashboard/_middleware.js);
+  // /api-reference, /sign-up and /onboarding get route policies below.
+  "Content-Security-Policy": BASELINE_CSP,
+  "Reporting-Endpoints": REPORTING_ENDPOINTS,
 };
-
-// CSP override for /api-reference. The page embeds Scalar's interactive
-// API explorer (`<script src="https://cdn.jsdelivr.net/npm/@scalar/api-reference">`),
-// which (a) loads its bundle from jsDelivr and (b) injects inline
-// scripts/styles at runtime for its Vue mount. The page is read-only docs
-// over a public OpenAPI spec — no attacker-controlled content rendered —
-// so we allow:
-//   - script-src ... 'unsafe-inline' cdn.jsdelivr.net  (Scalar bundle + runtime)
-//   - style-src  ... cdn.jsdelivr.net                  (Scalar's CSS bundle)
-//   - font-src   data: cdn.jsdelivr.net                (icon fonts)
-//   - img-src    data: https:                          (API endpoint icons)
-//   - connect-src cloudcdn.pro                         (Try-it fetches)
-//
-// Everything else (frame-ancestors, object-src, upgrade-insecure-requests,
-// base-uri, form-action) stays as strict as the public page CSP.
-// Scalar's runtime calls api.scalar.com (registry search) and fetches
-// source maps from cdn.jsdelivr.net; fonts come from various https
-// origins (Google Fonts, jsdelivr). font-src/connect-src widened to
-// `https:` so we don't have to track every CDN Scalar might add later —
-// the rest of the strict baseline (frame-ancestors, object-src,
-// upgrade-insecure-requests) still applies.
-const API_REFERENCE_CSP =
-  "script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; " +
-  "style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com; " +
-  "font-src 'self' data: https:; " +
-  "img-src 'self' data: https:; " +
-  "connect-src 'self' https:; " +
-  "worker-src 'self' blob:; " +
-  "base-uri 'self'; form-action 'self'; frame-ancestors 'none'; " +
-  "object-src 'none'; upgrade-insecure-requests";
 
 /**
  * Stamp the relaxed API-Reference CSP onto a response. Called from the
  * `/api-reference` rewrite branch *before* the response goes through
  * applyResponseEnvelope, which only sets CSP when not already present.
  */
+// Pages that need more than the baseline (Turnstile on sign-up and
+// onboarding, in every locale). Replaces whatever CSP the asset carried.
+function withRouteCsp(response, url) {
+  const csp = response.status === 200 ? routeCsp(localelessPath(new URL(url).pathname)) : null;
+  if (!csp) return response;
+  const headers = new Headers(response.headers);
+  headers.set("Content-Security-Policy", csp);
+  return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
+}
+
+function localelessPath(path) {
+  const m = /^\/([a-z]{2}(?:-[a-z]{2})?)(\/.*)$/i.exec(path);
+  return m && LOCALES.has(m[1].toLowerCase()) ? m[2] : path;
+}
+
 function withApiReferenceCsp(response) {
   const headers = new Headers(response.headers);
   // Headers.set replaces a single named value, but if the upstream
@@ -290,6 +253,10 @@ function shortCacheNotFound(response, rawUrl) {
   });
 }
 
+function isApiPath(rawUrl) {
+  return new URL(rawUrl).pathname.startsWith("/api/");
+}
+
 export async function onRequest(context) {
   // Runs before anything else, including the /api/* fast exit, so the
   // duplicate host never serves content or reaches a handler.
@@ -303,17 +270,33 @@ export async function onRequest(context) {
   const trace = createTrace(context.request);
   context.data = context.data || {};
   context.data.trace = trace;
+  // Handlers see this request's own span; an inbound traceparent was
+  // already taken as the parent by createTrace.
   try {
     const inboundHeaders = new Headers(context.request.headers);
-    if (!inboundHeaders.has("traceparent")) {
-      inboundHeaders.set("traceparent", trace.traceparent);
-      context.request = new Request(context.request, { headers: inboundHeaders });
-    }
+    inboundHeaders.set("traceparent", trace.traceparent);
+    context.request = new Request(context.request, { headers: inboundHeaders });
   } catch { /* immutable request — fall back to context.data only */ }
 
-  const response = shortCacheNotFound(await routeRequest(context), context.request.url);
+  const { url, method } = context.request;
+  let response = withRouteCsp(shortCacheNotFound(await routeRequest(context), url), url);
+  if (isApiPath(url)) response = await finishApiResponse(response, trace, method);
   emitRequestMetric(context, response, trace);
   return applyResponseEnvelope(response, trace);
+}
+
+const PROJECT_TAG = /(?:^|,\s*)project-([a-z0-9][a-z0-9-]{0,62})(?:,|$)/;
+
+/**
+ * The tenant a request is counted under: the project of a served asset
+ * (from the Cache-Tag the middleware set, so only deployed projects
+ * appear), else 'api' or 'site'. Never the raw path, which anyone can
+ * vary without bound.
+ */
+export function requestTenant(pathname, response) {
+  const tag = PROJECT_TAG.exec(response.headers.get("cache-tag") || "");
+  if (tag) return tag[1];
+  return pathname.startsWith("/api/") ? "api" : "site";
 }
 
 // One Analytics Engine data point per request: the only per-request
@@ -322,8 +305,10 @@ export async function onRequest(context) {
 function emitRequestMetric(context, response, trace) {
   try {
     const { request } = context;
+    const pathname = new URL(request.url).pathname;
     recordMetric(context.env, {
-      endpoint: new URL(request.url).pathname,
+      tenant: requestTenant(pathname, response),
+      endpoint: pathname,
       status: response.status,
       source: response.headers.get('x-mode') || '',
       durationMs: Date.now() - trace.startTime,

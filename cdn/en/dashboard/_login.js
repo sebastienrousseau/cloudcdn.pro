@@ -21,20 +21,24 @@ function b64urlToBytes(s) {
   return Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
 }
 
+// The message from a JSON error body: application/json or the API's
+// application/problem+json (RFC 9457), `detail` first. Null otherwise.
+async function jsonErrorMessage(res) {
+  const type = (res.headers && res.headers.get && res.headers.get('content-type')) || '';
+  if (!/^application\/(?:[\w.-]+\+)?json/i.test(type)) return null;
+  try {
+    const body = await res.json();
+    return (body && (body.detail || body.error)) || null;
+  } catch {
+    return null; // malformed JSON: the caller falls back to the status
+  }
+}
+
 async function readPasskeyError(res, fallback) {
   if (res.status === 403) {
     return 'Passkey sign-in blocked at edge (HTTP 403). Allow POST /api/* and /dashboard/* in Cloudflare WAF rules.';
   }
-  const type = (res.headers && res.headers.get && res.headers.get('content-type')) || '';
-  if (type.includes('application/json')) {
-    try {
-      const body = await res.json();
-      if (body && body.error) return body.error;
-    } catch {
-      // Fall back to HTTP status message below when JSON body is malformed.
-    }
-  }
-  return `${fallback} (HTTP ${res.status}).`;
+  return (await jsonErrorMessage(res)) || `${fallback} (HTTP ${res.status}).`;
 }
 
 function preparePublicKeyOptions(raw) {
@@ -47,13 +51,23 @@ function preparePublicKeyOptions(raw) {
   return options;
 }
 
-function buildAssertionPayload(credential, challenge) {
+// The PublicKeyCredential as JSON (WebAuthn Level 3 toJSON shape); the
+// server verifies the whole assertion, challenge included.
+function buildAssertionPayload(credential) {
+  const r = credential.response;
   return {
-    credentialId: b64url(credential.rawId),
-    challenge,
-    authenticatorData: b64url(credential.response.authenticatorData),
-    signature: b64url(credential.response.signature),
-    clientDataJSON: b64url(credential.response.clientDataJSON),
+    response: {
+      id: credential.id,
+      rawId: b64url(credential.rawId),
+      type: credential.type,
+      clientExtensionResults: credential.getClientExtensionResults ? credential.getClientExtensionResults() : {},
+      response: {
+        authenticatorData: b64url(r.authenticatorData),
+        signature: b64url(r.signature),
+        clientDataJSON: b64url(r.clientDataJSON),
+        userHandle: r.userHandle ? b64url(r.userHandle) : undefined,
+      },
+    },
   };
 }
 
@@ -75,7 +89,7 @@ async function loginWithPasskey() {
     const completeRes = await fetch('/api/passkeys/auth/complete', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(buildAssertionPayload(credential, rawOptions.challenge)),
+      body: JSON.stringify(buildAssertionPayload(credential)),
     });
     if (completeRes.ok) {
       window.location.href = '/dashboard/';

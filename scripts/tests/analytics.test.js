@@ -1,13 +1,25 @@
 // SPDX-FileCopyrightText: 2026 Sebastien Rousseau
 // SPDX-License-Identifier: Apache-2.0 OR MIT
 
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import { AE_ENV, stubAnalytics, fromKvSeed } from './support/fake-analytics.js';
+
+// No test reaches the network: an empty dataset unless a test seeds one.
+beforeEach(() => stubAnalytics());
+afterEach(() => vi.unstubAllGlobals());
 
 const { onRequestGet } = await import(
   '../../functions/api/analytics.js'
 );
 
+// A KV for the rate limiter alone, leaving the Analytics Engine stub as is.
+function makeKVOnly() {
+  return { get: vi.fn().mockResolvedValue(null), put: vi.fn().mockResolvedValue(undefined) };
+}
+
+// The seed drives the Analytics Engine fake; the KV only rate-limits.
 function makeKV(data = {}) {
+  stubAnalytics(fromKvSeed(data));
   const store = {};
   return {
     get: vi.fn().mockImplementation((key) => {
@@ -56,7 +68,7 @@ describe('GET /api/analytics', () => {
       request: makeRequest('/api/analytics?days=1', {
         headers: { 'x-api-key': 'secret' },
       }),
-      env: { RATE_KV: kv, ANALYTICS_KEY: 'secret' },
+      env: { ...AE_ENV, RATE_KV: kv, ANALYTICS_KEY: 'secret' },
     };
 
     const res = await onRequestGet(ctx);
@@ -84,7 +96,7 @@ describe('GET /api/analytics', () => {
       request: makeRequest('/api/analytics?days=3', {
         headers: { 'x-api-key': 'key' },
       }),
-      env: { RATE_KV: kv, ANALYTICS_KEY: 'key' },
+      env: { ...AE_ENV, RATE_KV: kv, ANALYTICS_KEY: 'key' },
     };
 
     const res = await onRequestGet(ctx);
@@ -99,7 +111,7 @@ describe('GET /api/analytics', () => {
       request: makeRequest('/api/analytics?days=100', {
         headers: { 'x-api-key': 'key' },
       }),
-      env: { RATE_KV: kv, ANALYTICS_KEY: 'key' },
+      env: { ...AE_ENV, RATE_KV: kv, ANALYTICS_KEY: 'key' },
     };
 
     const res = await onRequestGet(ctx);
@@ -113,7 +125,7 @@ describe('GET /api/analytics', () => {
       request: makeRequest('/api/analytics?days=0', {
         headers: { 'x-api-key': 'key' },
       }),
-      env: { RATE_KV: kv, ANALYTICS_KEY: 'key' },
+      env: { ...AE_ENV, RATE_KV: kv, ANALYTICS_KEY: 'key' },
     };
 
     const res = await onRequestGet(ctx);
@@ -127,7 +139,7 @@ describe('GET /api/analytics', () => {
       request: makeRequest('/api/analytics', {
         headers: { 'x-api-key': 'key' },
       }),
-      env: { RATE_KV: kv, ANALYTICS_KEY: 'key' },
+      env: { ...AE_ENV, RATE_KV: kv, ANALYTICS_KEY: 'key' },
     };
 
     const res = await onRequestGet(ctx);
@@ -141,7 +153,7 @@ describe('GET /api/analytics', () => {
       request: makeRequest('/api/analytics', {
         headers: { 'x-api-key': 'wrong-key' },
       }),
-      env: { RATE_KV: kv, ANALYTICS_KEY: 'correct-key' },
+      env: { ...AE_ENV, RATE_KV: kv, ANALYTICS_KEY: 'correct-key' },
     };
 
     const res = await onRequestGet(ctx);
@@ -154,7 +166,7 @@ describe('GET /api/analytics', () => {
     const kv = makeKV({});
     const ctx = {
       request: makeRequest('/api/analytics'),
-      env: { RATE_KV: kv, ANALYTICS_KEY: 'secret' },
+      env: { ...AE_ENV, RATE_KV: kv, ANALYTICS_KEY: 'secret' },
     };
 
     const res = await onRequestGet(ctx);
@@ -165,7 +177,7 @@ describe('GET /api/analytics', () => {
     const kv = makeKV({});
     const ctx = {
       request: makeRequest('/api/analytics?days=1'),
-      env: { RATE_KV: kv },
+      env: { ...AE_ENV, RATE_KV: kv },
     };
 
     const res = await onRequestGet(ctx);
@@ -178,7 +190,7 @@ describe('GET /api/analytics', () => {
       request: makeRequest('/api/analytics?days=1', {
         headers: { 'x-api-key': 'key' },
       }),
-      env: { RATE_KV: kv, ANALYTICS_KEY: 'key' },
+      env: { ...AE_ENV, RATE_KV: kv, ANALYTICS_KEY: 'key' },
     };
 
     const res = await onRequestGet(ctx);
@@ -204,7 +216,7 @@ describe('GET /api/analytics — extended', () => {
       request: makeRequest('/api/analytics?days=30', {
         headers: { 'x-api-key': 'key' },
       }),
-      env: { RATE_KV: kv, ANALYTICS_KEY: 'key' },
+      env: { ...AE_ENV, RATE_KV: kv, ANALYTICS_KEY: 'key' },
     };
     const res = await onRequestGet(ctx);
     const json = JSON.parse(await res.text());
@@ -218,7 +230,7 @@ describe('GET /api/analytics — extended', () => {
       request: makeRequest('/api/analytics?days=1', {
         headers: { 'x-api-key': 'key' },
       }),
-      env: { RATE_KV: kv, ANALYTICS_KEY: 'key' },
+      env: { ...AE_ENV, RATE_KV: kv, ANALYTICS_KEY: 'key' },
     };
     const res = await onRequestGet(ctx);
     expect(res.headers.get('Access-Control-Allow-Origin')).toBe('*');
@@ -230,7 +242,7 @@ describe('GET /api/analytics — extended', () => {
       request: makeRequest('/api/analytics?days=1', {
         headers: { 'x-api-key': 'key' },
       }),
-      env: { RATE_KV: kv, ANALYTICS_KEY: 'key' },
+      env: { ...AE_ENV, RATE_KV: kv, ANALYTICS_KEY: 'key' },
     };
     const res = await onRequestGet(ctx);
     expect(res.headers.get('Content-Type')).toContain('application/json');
@@ -242,7 +254,7 @@ describe('GET /api/analytics — extended', () => {
       request: makeRequest('/api/analytics?days=1', {
         headers: { 'x-api-key': 'key' },
       }),
-      env: { RATE_KV: kv, ANALYTICS_KEY: 'key' },
+      env: { ...AE_ENV, RATE_KV: kv, ANALYTICS_KEY: 'key' },
     };
     const res = await onRequestGet(ctx);
     const json = JSON.parse(await res.text());
@@ -256,7 +268,7 @@ describe('GET /api/analytics — extended', () => {
       request: makeRequest('/api/analytics', {
         headers: { 'x-api-key': 'wrong' },
       }),
-      env: { RATE_KV: kv, ANALYTICS_KEY: 'correct' },
+      env: { ...AE_ENV, RATE_KV: kv, ANALYTICS_KEY: 'correct' },
     };
     const res = await onRequestGet(ctx);
     expect(res.status).toBe(401);
@@ -264,20 +276,32 @@ describe('GET /api/analytics — extended', () => {
     expect(() => JSON.parse(text)).not.toThrow();
   });
 
-  it('calculates cache ratio when both hit and miss are present', async () => {
-    const kv = makeKV({
-      hits: '100',
-      cache: { hit: 75, miss: 25 },
-    });
+  it('reads the report from Analytics Engine, per day, newest first', async () => {
+    const day = new Date().toISOString().slice(0, 10);
+    const ae = stubAnalytics(fromKvSeed({ hits: '100', bandwidth: '2048', top: { '/akande/logo.svg': 7 }, geo: { US: 60 } }));
     const ctx = {
-      request: makeRequest('/api/analytics?days=1', {
-        headers: { 'x-api-key': 'key' },
-      }),
-      env: { RATE_KV: kv, ANALYTICS_KEY: 'key' },
+      request: makeRequest('/api/analytics?days=2', { headers: { 'x-api-key': 'key' } }),
+      env: { ...AE_ENV, RATE_KV: makeKVOnly(), ANALYTICS_KEY: 'key' },
     };
-    const res = await onRequestGet(ctx);
-    const json = JSON.parse(await res.text());
-    expect(json.data[0].cache.ratio).not.toBe('N/A');
+    const json = await (await onRequestGet(ctx)).json();
+    expect(json.data.map((d) => d.date)[0]).toBe(day);
+    expect(json.data[0]).toMatchObject({ hits: 100, bandwidth: { bytes: 2048, human: '2.00 KB' }, top_assets: { '/akande/logo.svg': 7 }, geo: { US: 60 }, cache: { hit: 0, miss: 0, ratio: 'N/A' } });
+    expect(json.data[1]).toMatchObject({ hits: 0, top_assets: {}, geo: {} });
+    expect(ae.calls).toHaveLength(3);
+    expect(ae.calls.every((c) => c.sql.includes("blob6 = 'request'") && c.sql.includes("INTERVAL '2' DAY"))).toBe(true);
+    expect(ae.calls.find((c) => c.sql.includes('GROUP BY day, path')).sql).toContain("index1 NOT IN ('api', 'site')");
+  });
+
+  it('answers 503 when Analytics Engine SQL is not configured, 502 when it fails', async () => {
+    const get = (env) => onRequestGet({
+      request: makeRequest('/api/analytics?days=1', { headers: { 'x-api-key': 'key' } }),
+      env: { RATE_KV: makeKVOnly(), ANALYTICS_KEY: 'key', ...env },
+    });
+    expect((await get({})).status).toBe(503);
+    stubAnalytics(() => new Response('nope', { status: 403 }));
+    const res = await get(AE_ENV);
+    expect(res.status).toBe(502);
+    expect((await res.json()).error).toContain('Analytics Engine answered 403');
   });
 });
 
@@ -292,7 +316,7 @@ describe('analytics.js gap coverage', () => {
     // Forces the else-branch of `if (env.RATE_KV)`.
     const ctx = {
       request: makeRequest('/api/analytics?days=1', { headers: { 'x-api-key': 'k' } }),
-      env: { ANALYTICS_KEY: 'k' /* no RATE_KV */ },
+      env: { ...AE_ENV, ANALYTICS_KEY: 'k' /* no RATE_KV */ },
     };
     // The handler later tries kv.get on every day — without KV it'll throw.
     // We're only here to exercise the early branch; let it throw inside the
@@ -313,7 +337,7 @@ describe('analytics.js gap coverage', () => {
       request: makeRequest('/api/analytics?days=1', {
         headers: { 'x-api-key': 'k', 'cf-connecting-ip': '203.0.113.1' },
       }),
-      env: { RATE_KV: kv, ANALYTICS_KEY: 'k' },
+      env: { ...AE_ENV, RATE_KV: kv, ANALYTICS_KEY: 'k' },
     };
     const res = await onRequestGet(ctx);
     expect(res.status).toBe(429);
@@ -331,7 +355,7 @@ describe('analytics.js gap coverage', () => {
       request: makeRequest('/api/analytics?days=1', {
         headers: { 'x-api-key': 'k', 'cf-connecting-ip': '203.0.113.2' },
       }),
-      env: { RATE_KV: kv, ANALYTICS_KEY: 'k' },
+      env: { ...AE_ENV, RATE_KV: kv, ANALYTICS_KEY: 'k' },
     };
     const res = await onRequestGet(ctx);
     expect(res.status).toBe(200);
@@ -341,7 +365,7 @@ describe('analytics.js gap coverage', () => {
     const kv = makeKV();
     const ctx = {
       request: makeRequest('/api/analytics?days=1', { headers: { 'x-api-key': 'k' } }),
-      env: { RATE_KV: kv, ANALYTICS_KEY: 'k' },
+      env: { ...AE_ENV, RATE_KV: kv, ANALYTICS_KEY: 'k' },
     };
     await onRequestGet(ctx);
     expect(kv.put.mock.calls.some((c) => c[0] === 'rl:analytics:unknown')).toBe(true);
@@ -351,7 +375,7 @@ describe('analytics.js gap coverage', () => {
     const kv = makeKV({ /* no cache data — all keys return null */ });
     const ctx = {
       request: makeRequest('/api/analytics?days=1', { headers: { 'x-api-key': 'k' } }),
-      env: { RATE_KV: kv, ANALYTICS_KEY: 'k' },
+      env: { ...AE_ENV, RATE_KV: kv, ANALYTICS_KEY: 'k' },
     };
     const res = await onRequestGet(ctx);
     const json = await res.json();
@@ -363,21 +387,6 @@ describe('analytics.js gap coverage', () => {
     expect(res.status).toBe(204);
     expect(res.headers.get('Access-Control-Allow-Methods')).toContain('POST');
     expect(res.headers.get('Access-Control-Max-Age')).toBe('86400');
-  });
-
-  it('GET cache ratio computes correctly when hit is zero but miss > 0', async () => {
-    // Forces the right operand of `(cache.hit || 0)` to fire by sending an
-    // all-miss cache record. cacheTotal > 0 (5 misses) so the ternary picks
-    // the percentage branch and dividing by total exercises the `|| 0` fallback.
-    const today = new Date().toISOString().slice(0, 10);
-    const kv = makeKV({ [`analytics:cache:${today}`]: { hit: 0, miss: 5 } });
-    const ctx = {
-      request: makeRequest('/api/analytics?days=1', { headers: { 'x-api-key': 'k' } }),
-      env: { RATE_KV: kv, ANALYTICS_KEY: 'k' },
-    };
-    const res = await onRequestGet(ctx);
-    const json = await res.json();
-    expect(json.data[0].cache.ratio).toBe('0.0%');
   });
 
 });

@@ -2337,6 +2337,70 @@
   },
   {
     "name": "favicon.ico",
+    "path": "askiso/v1/favicon.ico",
+    "project": "askiso",
+    "category": "favicon.ico",
+    "format": "ico",
+    "size": 32038
+  },
+  {
+    "name": "askiso.avif",
+    "path": "askiso/v1/logos/askiso.avif",
+    "project": "askiso",
+    "category": "logos",
+    "format": "avif",
+    "size": 11348
+  },
+  {
+    "name": "askiso.png",
+    "path": "askiso/v1/logos/askiso.png",
+    "project": "askiso",
+    "category": "logos",
+    "format": "png",
+    "size": 29577
+  },
+  {
+    "name": "askiso.svg",
+    "path": "askiso/v1/logos/askiso.svg",
+    "project": "askiso",
+    "category": "logos",
+    "format": "svg",
+    "size": 4594
+  },
+  {
+    "name": "askiso.webp",
+    "path": "askiso/v1/logos/askiso.webp",
+    "project": "askiso",
+    "category": "logos",
+    "format": "webp",
+    "size": 17214
+  },
+  {
+    "name": "askiso.avif",
+    "path": "askiso/v1/og/askiso.avif",
+    "project": "askiso",
+    "category": "og",
+    "format": "avif",
+    "size": 14055
+  },
+  {
+    "name": "askiso.png",
+    "path": "askiso/v1/og/askiso.png",
+    "project": "askiso",
+    "category": "og",
+    "format": "png",
+    "size": 14046
+  },
+  {
+    "name": "askiso.webp",
+    "path": "askiso/v1/og/askiso.webp",
+    "project": "askiso",
+    "category": "og",
+    "format": "webp",
+    "size": 20424
+  },
+  {
+    "name": "favicon.ico",
     "path": "audioanalyser/favicon.ico",
     "project": "audioanalyser",
     "category": "general",
@@ -6352,12 +6416,420 @@
     "size": 33267
   },
   {
+    "name": "screenshot.avif",
+    "path": "hsh/v1/images/screenshot.avif",
+    "project": "hsh",
+    "category": "images",
+    "format": "avif",
+    "size": 35689
+  },
+  {
+    "name": "screenshot.png",
+    "path": "hsh/v1/images/screenshot.png",
+    "project": "hsh",
+    "category": "images",
+    "format": "png",
+    "size": 130357
+  },
+  {
+    "name": "screenshot.webp",
+    "path": "hsh/v1/images/screenshot.webp",
+    "project": "hsh",
+    "category": "images",
+    "format": "webp",
+    "size": 52838
+  },
+  {
     "name": "hsh.svg",
     "path": "hsh/v1/logos/hsh.svg",
     "project": "hsh",
     "category": "logos",
     "format": "svg",
     "size": 18874
+  },
+  {
+    "name": "about.avif",
+    "path": "hsh/v1/og/about.avif",
+    "project": "hsh",
+    "category": "og",
+    "format": "avif",
+    "size": 26791
+  },
+  {
+    "name": "about.png",
+    "path": "hsh/v1/og/about.png",
+    "project": "hsh",
+    "category": "og",
+    "format": "png",
+    "size": 62914
+  },
+  {
+    "name": "about.webp",
+    "path": "hsh/v1/og/about.webp",
+    "project": "hsh",
+    "category": "og",
+    "format": "webp",
+    "size": 31488
+  },
+  {
+    "name": "accessibility.avif",
+    "path": "hsh/v1/og/accessibility.avif",
+    "project": "hsh",
+    "category": "og",
+    "format": "avif",
+    "size": 20403
+  },
+  {
+    "name": "accessibility.png",
+    "path": "hsh/v1/og/accessibility.png",
+    "project": "hsh",
+    "category": "og",
+    "format": "png",
+    "size": 50943
+  },
+  {
+    "name": "accessibility.webp",
+    "path": "hsh/v1/og/accessibility.webp",
+    "project": "hsh",
+    "category": "og",
+    "format": "webp",
+    "size": 24672
+  },
+  {
+    "name": "benchmarks.avif",
+    "path": "hsh/v1/og/benchmarks.avif",
+    "project": "hsh",
+    "category": "og",
+    "format": "avif",
+    "size": 29082
+  },
+  {
+    "name": "benchmarks.png",
+    "path": "hsh/v1/og/benchmarks.png",
+    "project": "hsh",
+    "category": "og",
+    "format": "png",
+    "size": 66436
+  },
+  {
+    "name": "benchmarks.webp",
+    "path": "hsh/v1/og/benchmarks.webp",
+    "project": "hsh",
+    "category": "og",
+    "format": "webp",
+    "size": 33696
+  },
+  {
+    "name": "changelog.avif",
+    "path": "hsh/v1/og/changelog.avif",
+    "project": "hsh",
+    "category": "og",
+    "format": "avif",
+    "size": 23414
+  },
+  {
+    "name": "changelog.png",
+    "path": "hsh/v1/og/changelog.png",
+    "project": "hsh",
+    "category": "og",
+    "format": "png",
+    "size": 54733
+  },
+  {
+    "name": "changelog.webp",
+    "path": "hsh/v1/og/changelog.webp",
+    "project": "hsh",
+    "category": "og",
+    "format": "webp",
+    "size": 27748
+  },
+  {
+    "name": "contact.avif",
+    "path": "hsh/v1/og/contact.avif",
+    "project": "hsh",
+    "category": "og",
+    "format": "avif",
+    "size": 22430
+  },
+  {
+    "name": "contact.png",
+    "path": "hsh/v1/og/contact.png",
+    "project": "hsh",
+    "category": "og",
+    "format": "png",
+    "size": 54079
+  },
+  {
+    "name": "contact.webp",
+    "path": "hsh/v1/og/contact.webp",
+    "project": "hsh",
+    "category": "og",
+    "format": "webp",
+    "size": 26142
+  },
+  {
+    "name": "contribute.avif",
+    "path": "hsh/v1/og/contribute.avif",
+    "project": "hsh",
+    "category": "og",
+    "format": "avif",
+    "size": 20796
+  },
+  {
+    "name": "contribute.png",
+    "path": "hsh/v1/og/contribute.png",
+    "project": "hsh",
+    "category": "og",
+    "format": "png",
+    "size": 48679
+  },
+  {
+    "name": "contribute.webp",
+    "path": "hsh/v1/og/contribute.webp",
+    "project": "hsh",
+    "category": "og",
+    "format": "webp",
+    "size": 24786
+  },
+  {
+    "name": "faqs.avif",
+    "path": "hsh/v1/og/faqs.avif",
+    "project": "hsh",
+    "category": "og",
+    "format": "avif",
+    "size": 26528
+  },
+  {
+    "name": "faqs.png",
+    "path": "hsh/v1/og/faqs.png",
+    "project": "hsh",
+    "category": "og",
+    "format": "png",
+    "size": 64028
+  },
+  {
+    "name": "faqs.webp",
+    "path": "hsh/v1/og/faqs.webp",
+    "project": "hsh",
+    "category": "og",
+    "format": "webp",
+    "size": 30542
+  },
+  {
+    "name": "features.avif",
+    "path": "hsh/v1/og/features.avif",
+    "project": "hsh",
+    "category": "og",
+    "format": "avif",
+    "size": 27500
+  },
+  {
+    "name": "features.png",
+    "path": "hsh/v1/og/features.png",
+    "project": "hsh",
+    "category": "og",
+    "format": "png",
+    "size": 65287
+  },
+  {
+    "name": "features.webp",
+    "path": "hsh/v1/og/features.webp",
+    "project": "hsh",
+    "category": "og",
+    "format": "webp",
+    "size": 31698
+  },
+  {
+    "name": "getting-started.avif",
+    "path": "hsh/v1/og/getting-started.avif",
+    "project": "hsh",
+    "category": "og",
+    "format": "avif",
+    "size": 26469
+  },
+  {
+    "name": "getting-started.png",
+    "path": "hsh/v1/og/getting-started.png",
+    "project": "hsh",
+    "category": "og",
+    "format": "png",
+    "size": 64921
+  },
+  {
+    "name": "getting-started.webp",
+    "path": "hsh/v1/og/getting-started.webp",
+    "project": "hsh",
+    "category": "og",
+    "format": "webp",
+    "size": 30816
+  },
+  {
+    "name": "guide.avif",
+    "path": "hsh/v1/og/guide.avif",
+    "project": "hsh",
+    "category": "og",
+    "format": "avif",
+    "size": 26659
+  },
+  {
+    "name": "guide.png",
+    "path": "hsh/v1/og/guide.png",
+    "project": "hsh",
+    "category": "og",
+    "format": "png",
+    "size": 65643
+  },
+  {
+    "name": "guide.webp",
+    "path": "hsh/v1/og/guide.webp",
+    "project": "hsh",
+    "category": "og",
+    "format": "webp",
+    "size": 31136
+  },
+  {
+    "name": "home.avif",
+    "path": "hsh/v1/og/home.avif",
+    "project": "hsh",
+    "category": "og",
+    "format": "avif",
+    "size": 27395
+  },
+  {
+    "name": "home.png",
+    "path": "hsh/v1/og/home.png",
+    "project": "hsh",
+    "category": "og",
+    "format": "png",
+    "size": 67611
+  },
+  {
+    "name": "home.webp",
+    "path": "hsh/v1/og/home.webp",
+    "project": "hsh",
+    "category": "og",
+    "format": "webp",
+    "size": 31808
+  },
+  {
+    "name": "made-with-ssg.avif",
+    "path": "hsh/v1/og/made-with-ssg.avif",
+    "project": "hsh",
+    "category": "og",
+    "format": "avif",
+    "size": 22957
+  },
+  {
+    "name": "made-with-ssg.png",
+    "path": "hsh/v1/og/made-with-ssg.png",
+    "project": "hsh",
+    "category": "og",
+    "format": "png",
+    "size": 55734
+  },
+  {
+    "name": "made-with-ssg.webp",
+    "path": "hsh/v1/og/made-with-ssg.webp",
+    "project": "hsh",
+    "category": "og",
+    "format": "webp",
+    "size": 26932
+  },
+  {
+    "name": "migration.avif",
+    "path": "hsh/v1/og/migration.avif",
+    "project": "hsh",
+    "category": "og",
+    "format": "avif",
+    "size": 29170
+  },
+  {
+    "name": "migration.png",
+    "path": "hsh/v1/og/migration.png",
+    "project": "hsh",
+    "category": "og",
+    "format": "png",
+    "size": 65516
+  },
+  {
+    "name": "migration.webp",
+    "path": "hsh/v1/og/migration.webp",
+    "project": "hsh",
+    "category": "og",
+    "format": "webp",
+    "size": 34006
+  },
+  {
+    "name": "privacy.avif",
+    "path": "hsh/v1/og/privacy.avif",
+    "project": "hsh",
+    "category": "og",
+    "format": "avif",
+    "size": 23796
+  },
+  {
+    "name": "privacy.png",
+    "path": "hsh/v1/og/privacy.png",
+    "project": "hsh",
+    "category": "og",
+    "format": "png",
+    "size": 56228
+  },
+  {
+    "name": "privacy.webp",
+    "path": "hsh/v1/og/privacy.webp",
+    "project": "hsh",
+    "category": "og",
+    "format": "webp",
+    "size": 27884
+  },
+  {
+    "name": "security.avif",
+    "path": "hsh/v1/og/security.avif",
+    "project": "hsh",
+    "category": "og",
+    "format": "avif",
+    "size": 27005
+  },
+  {
+    "name": "security.png",
+    "path": "hsh/v1/og/security.png",
+    "project": "hsh",
+    "category": "og",
+    "format": "png",
+    "size": 65350
+  },
+  {
+    "name": "security.webp",
+    "path": "hsh/v1/og/security.webp",
+    "project": "hsh",
+    "category": "og",
+    "format": "webp",
+    "size": 32142
+  },
+  {
+    "name": "terms.avif",
+    "path": "hsh/v1/og/terms.avif",
+    "project": "hsh",
+    "category": "og",
+    "format": "avif",
+    "size": 18036
+  },
+  {
+    "name": "terms.png",
+    "path": "hsh/v1/og/terms.png",
+    "project": "hsh",
+    "category": "og",
+    "format": "png",
+    "size": 45832
+  },
+  {
+    "name": "terms.webp",
+    "path": "hsh/v1/og/terms.webp",
+    "project": "hsh",
+    "category": "og",
+    "format": "webp",
+    "size": 21778
   },
   {
     "name": "title-hsh.svg",
@@ -6510,6 +6982,86 @@
     "category": "titles",
     "format": "svg",
     "size": 335
+  },
+  {
+    "name": "favicon.svg",
+    "path": "iceunit/v1/favicons/favicon.svg",
+    "project": "iceunit",
+    "category": "favicons",
+    "format": "svg",
+    "size": 248
+  },
+  {
+    "name": "banner.svg",
+    "path": "iceunit/v1/images/banner.svg",
+    "project": "iceunit",
+    "category": "images",
+    "format": "svg",
+    "size": 3748
+  },
+  {
+    "name": "hero-macbook.svg",
+    "path": "iceunit/v1/images/hero-macbook.svg",
+    "project": "iceunit",
+    "category": "images",
+    "format": "svg",
+    "size": 1837
+  },
+  {
+    "name": "og-image.avif",
+    "path": "iceunit/v1/images/og-image.avif",
+    "project": "iceunit",
+    "category": "images",
+    "format": "avif",
+    "size": 8832
+  },
+  {
+    "name": "og-image.png",
+    "path": "iceunit/v1/images/og-image.png",
+    "project": "iceunit",
+    "category": "images",
+    "format": "png",
+    "size": 62225
+  },
+  {
+    "name": "og-image.webp",
+    "path": "iceunit/v1/images/og-image.webp",
+    "project": "iceunit",
+    "category": "images",
+    "format": "webp",
+    "size": 12604
+  },
+  {
+    "name": "iceunit.avif",
+    "path": "iceunit/v1/logos/iceunit.avif",
+    "project": "iceunit",
+    "category": "logos",
+    "format": "avif",
+    "size": 3309
+  },
+  {
+    "name": "iceunit.png",
+    "path": "iceunit/v1/logos/iceunit.png",
+    "project": "iceunit",
+    "category": "logos",
+    "format": "png",
+    "size": 9304
+  },
+  {
+    "name": "iceunit.svg",
+    "path": "iceunit/v1/logos/iceunit.svg",
+    "project": "iceunit",
+    "category": "logos",
+    "format": "svg",
+    "size": 517
+  },
+  {
+    "name": "iceunit.webp",
+    "path": "iceunit/v1/logos/iceunit.webp",
+    "project": "iceunit",
+    "category": "logos",
+    "format": "webp",
+    "size": 4354
   },
   {
     "name": "favicon.ico",
@@ -6832,12 +7384,420 @@
     "size": 47655
   },
   {
+    "name": "screenshot.avif",
+    "path": "kyberlib/v1/images/screenshot.avif",
+    "project": "kyberlib",
+    "category": "images",
+    "format": "avif",
+    "size": 31637
+  },
+  {
+    "name": "screenshot.png",
+    "path": "kyberlib/v1/images/screenshot.png",
+    "project": "kyberlib",
+    "category": "images",
+    "format": "png",
+    "size": 175233
+  },
+  {
+    "name": "screenshot.webp",
+    "path": "kyberlib/v1/images/screenshot.webp",
+    "project": "kyberlib",
+    "category": "images",
+    "format": "webp",
+    "size": 48832
+  },
+  {
     "name": "kyberlib.svg",
     "path": "kyberlib/v1/logos/kyberlib.svg",
     "project": "kyberlib",
     "category": "logos",
     "format": "svg",
     "size": 20020
+  },
+  {
+    "name": "about.avif",
+    "path": "kyberlib/v1/og/about.avif",
+    "project": "kyberlib",
+    "category": "og",
+    "format": "avif",
+    "size": 29932
+  },
+  {
+    "name": "about.png",
+    "path": "kyberlib/v1/og/about.png",
+    "project": "kyberlib",
+    "category": "og",
+    "format": "png",
+    "size": 70395
+  },
+  {
+    "name": "about.webp",
+    "path": "kyberlib/v1/og/about.webp",
+    "project": "kyberlib",
+    "category": "og",
+    "format": "webp",
+    "size": 34938
+  },
+  {
+    "name": "accessibility.avif",
+    "path": "kyberlib/v1/og/accessibility.avif",
+    "project": "kyberlib",
+    "category": "og",
+    "format": "avif",
+    "size": 20232
+  },
+  {
+    "name": "accessibility.png",
+    "path": "kyberlib/v1/og/accessibility.png",
+    "project": "kyberlib",
+    "category": "og",
+    "format": "png",
+    "size": 49772
+  },
+  {
+    "name": "accessibility.webp",
+    "path": "kyberlib/v1/og/accessibility.webp",
+    "project": "kyberlib",
+    "category": "og",
+    "format": "webp",
+    "size": 24598
+  },
+  {
+    "name": "benchmarks.avif",
+    "path": "kyberlib/v1/og/benchmarks.avif",
+    "project": "kyberlib",
+    "category": "og",
+    "format": "avif",
+    "size": 29456
+  },
+  {
+    "name": "benchmarks.png",
+    "path": "kyberlib/v1/og/benchmarks.png",
+    "project": "kyberlib",
+    "category": "og",
+    "format": "png",
+    "size": 69387
+  },
+  {
+    "name": "benchmarks.webp",
+    "path": "kyberlib/v1/og/benchmarks.webp",
+    "project": "kyberlib",
+    "category": "og",
+    "format": "webp",
+    "size": 34638
+  },
+  {
+    "name": "changelog.avif",
+    "path": "kyberlib/v1/og/changelog.avif",
+    "project": "kyberlib",
+    "category": "og",
+    "format": "avif",
+    "size": 26392
+  },
+  {
+    "name": "changelog.png",
+    "path": "kyberlib/v1/og/changelog.png",
+    "project": "kyberlib",
+    "category": "og",
+    "format": "png",
+    "size": 66102
+  },
+  {
+    "name": "changelog.webp",
+    "path": "kyberlib/v1/og/changelog.webp",
+    "project": "kyberlib",
+    "category": "og",
+    "format": "webp",
+    "size": 31498
+  },
+  {
+    "name": "contact.avif",
+    "path": "kyberlib/v1/og/contact.avif",
+    "project": "kyberlib",
+    "category": "og",
+    "format": "avif",
+    "size": 27542
+  },
+  {
+    "name": "contact.png",
+    "path": "kyberlib/v1/og/contact.png",
+    "project": "kyberlib",
+    "category": "og",
+    "format": "png",
+    "size": 63130
+  },
+  {
+    "name": "contact.webp",
+    "path": "kyberlib/v1/og/contact.webp",
+    "project": "kyberlib",
+    "category": "og",
+    "format": "webp",
+    "size": 31214
+  },
+  {
+    "name": "contribute.avif",
+    "path": "kyberlib/v1/og/contribute.avif",
+    "project": "kyberlib",
+    "category": "og",
+    "format": "avif",
+    "size": 24912
+  },
+  {
+    "name": "contribute.png",
+    "path": "kyberlib/v1/og/contribute.png",
+    "project": "kyberlib",
+    "category": "og",
+    "format": "png",
+    "size": 59082
+  },
+  {
+    "name": "contribute.webp",
+    "path": "kyberlib/v1/og/contribute.webp",
+    "project": "kyberlib",
+    "category": "og",
+    "format": "webp",
+    "size": 28782
+  },
+  {
+    "name": "faqs.avif",
+    "path": "kyberlib/v1/og/faqs.avif",
+    "project": "kyberlib",
+    "category": "og",
+    "format": "avif",
+    "size": 29233
+  },
+  {
+    "name": "faqs.png",
+    "path": "kyberlib/v1/og/faqs.png",
+    "project": "kyberlib",
+    "category": "og",
+    "format": "png",
+    "size": 70676
+  },
+  {
+    "name": "faqs.webp",
+    "path": "kyberlib/v1/og/faqs.webp",
+    "project": "kyberlib",
+    "category": "og",
+    "format": "webp",
+    "size": 34248
+  },
+  {
+    "name": "features.avif",
+    "path": "kyberlib/v1/og/features.avif",
+    "project": "kyberlib",
+    "category": "og",
+    "format": "avif",
+    "size": 29137
+  },
+  {
+    "name": "features.png",
+    "path": "kyberlib/v1/og/features.png",
+    "project": "kyberlib",
+    "category": "og",
+    "format": "png",
+    "size": 72778
+  },
+  {
+    "name": "features.webp",
+    "path": "kyberlib/v1/og/features.webp",
+    "project": "kyberlib",
+    "category": "og",
+    "format": "webp",
+    "size": 34844
+  },
+  {
+    "name": "getting-started.avif",
+    "path": "kyberlib/v1/og/getting-started.avif",
+    "project": "kyberlib",
+    "category": "og",
+    "format": "avif",
+    "size": 29861
+  },
+  {
+    "name": "getting-started.png",
+    "path": "kyberlib/v1/og/getting-started.png",
+    "project": "kyberlib",
+    "category": "og",
+    "format": "png",
+    "size": 68438
+  },
+  {
+    "name": "getting-started.webp",
+    "path": "kyberlib/v1/og/getting-started.webp",
+    "project": "kyberlib",
+    "category": "og",
+    "format": "webp",
+    "size": 34294
+  },
+  {
+    "name": "guide.avif",
+    "path": "kyberlib/v1/og/guide.avif",
+    "project": "kyberlib",
+    "category": "og",
+    "format": "avif",
+    "size": 29705
+  },
+  {
+    "name": "guide.png",
+    "path": "kyberlib/v1/og/guide.png",
+    "project": "kyberlib",
+    "category": "og",
+    "format": "png",
+    "size": 73637
+  },
+  {
+    "name": "guide.webp",
+    "path": "kyberlib/v1/og/guide.webp",
+    "project": "kyberlib",
+    "category": "og",
+    "format": "webp",
+    "size": 34768
+  },
+  {
+    "name": "home.avif",
+    "path": "kyberlib/v1/og/home.avif",
+    "project": "kyberlib",
+    "category": "og",
+    "format": "avif",
+    "size": 31215
+  },
+  {
+    "name": "home.png",
+    "path": "kyberlib/v1/og/home.png",
+    "project": "kyberlib",
+    "category": "og",
+    "format": "png",
+    "size": 80668
+  },
+  {
+    "name": "home.webp",
+    "path": "kyberlib/v1/og/home.webp",
+    "project": "kyberlib",
+    "category": "og",
+    "format": "webp",
+    "size": 37480
+  },
+  {
+    "name": "made-with-ssg.avif",
+    "path": "kyberlib/v1/og/made-with-ssg.avif",
+    "project": "kyberlib",
+    "category": "og",
+    "format": "avif",
+    "size": 27149
+  },
+  {
+    "name": "made-with-ssg.png",
+    "path": "kyberlib/v1/og/made-with-ssg.png",
+    "project": "kyberlib",
+    "category": "og",
+    "format": "png",
+    "size": 64899
+  },
+  {
+    "name": "made-with-ssg.webp",
+    "path": "kyberlib/v1/og/made-with-ssg.webp",
+    "project": "kyberlib",
+    "category": "og",
+    "format": "webp",
+    "size": 32042
+  },
+  {
+    "name": "migration.avif",
+    "path": "kyberlib/v1/og/migration.avif",
+    "project": "kyberlib",
+    "category": "og",
+    "format": "avif",
+    "size": 29693
+  },
+  {
+    "name": "migration.png",
+    "path": "kyberlib/v1/og/migration.png",
+    "project": "kyberlib",
+    "category": "og",
+    "format": "png",
+    "size": 73997
+  },
+  {
+    "name": "migration.webp",
+    "path": "kyberlib/v1/og/migration.webp",
+    "project": "kyberlib",
+    "category": "og",
+    "format": "webp",
+    "size": 35258
+  },
+  {
+    "name": "privacy.avif",
+    "path": "kyberlib/v1/og/privacy.avif",
+    "project": "kyberlib",
+    "category": "og",
+    "format": "avif",
+    "size": 26623
+  },
+  {
+    "name": "privacy.png",
+    "path": "kyberlib/v1/og/privacy.png",
+    "project": "kyberlib",
+    "category": "og",
+    "format": "png",
+    "size": 62468
+  },
+  {
+    "name": "privacy.webp",
+    "path": "kyberlib/v1/og/privacy.webp",
+    "project": "kyberlib",
+    "category": "og",
+    "format": "webp",
+    "size": 31116
+  },
+  {
+    "name": "security.avif",
+    "path": "kyberlib/v1/og/security.avif",
+    "project": "kyberlib",
+    "category": "og",
+    "format": "avif",
+    "size": 28360
+  },
+  {
+    "name": "security.png",
+    "path": "kyberlib/v1/og/security.png",
+    "project": "kyberlib",
+    "category": "og",
+    "format": "png",
+    "size": 65462
+  },
+  {
+    "name": "security.webp",
+    "path": "kyberlib/v1/og/security.webp",
+    "project": "kyberlib",
+    "category": "og",
+    "format": "webp",
+    "size": 32648
+  },
+  {
+    "name": "terms.avif",
+    "path": "kyberlib/v1/og/terms.avif",
+    "project": "kyberlib",
+    "category": "og",
+    "format": "avif",
+    "size": 17704
+  },
+  {
+    "name": "terms.png",
+    "path": "kyberlib/v1/og/terms.png",
+    "project": "kyberlib",
+    "category": "og",
+    "format": "png",
+    "size": 46968
+  },
+  {
+    "name": "terms.webp",
+    "path": "kyberlib/v1/og/terms.webp",
+    "project": "kyberlib",
+    "category": "og",
+    "format": "webp",
+    "size": 21214
   },
   {
     "name": "title-kyberlib.svg",
@@ -8433,6 +9393,78 @@
   },
   {
     "name": "favicon.ico",
+    "path": "open-sans/favicon.ico",
+    "project": "open-sans",
+    "category": "general",
+    "format": "ico",
+    "size": 386576
+  },
+  {
+    "name": "banner-open-sans.min.svg",
+    "path": "open-sans/v1/banners/banner-open-sans.min.svg",
+    "project": "open-sans",
+    "category": "banners",
+    "format": "svg",
+    "size": 3386
+  },
+  {
+    "name": "banner-open-sans.svg",
+    "path": "open-sans/v1/banners/banner-open-sans.svg",
+    "project": "open-sans",
+    "category": "banners",
+    "format": "svg",
+    "size": 3111
+  },
+  {
+    "name": "open-sans.avif",
+    "path": "open-sans/v1/logos/open-sans.avif",
+    "project": "open-sans",
+    "category": "logos",
+    "format": "avif",
+    "size": 6468
+  },
+  {
+    "name": "open-sans.png",
+    "path": "open-sans/v1/logos/open-sans.png",
+    "project": "open-sans",
+    "category": "logos",
+    "format": "png",
+    "size": 17048
+  },
+  {
+    "name": "open-sans.webp",
+    "path": "open-sans/v1/logos/open-sans.webp",
+    "project": "open-sans",
+    "category": "logos",
+    "format": "webp",
+    "size": 8680
+  },
+  {
+    "name": "open-sans.avif",
+    "path": "open-sans/v1/og/open-sans.avif",
+    "project": "open-sans",
+    "category": "og",
+    "format": "avif",
+    "size": 46857
+  },
+  {
+    "name": "open-sans.png",
+    "path": "open-sans/v1/og/open-sans.png",
+    "project": "open-sans",
+    "category": "og",
+    "format": "png",
+    "size": 204802
+  },
+  {
+    "name": "open-sans.webp",
+    "path": "open-sans/v1/og/open-sans.webp",
+    "project": "open-sans",
+    "category": "og",
+    "format": "webp",
+    "size": 79352
+  },
+  {
+    "name": "favicon.ico",
     "path": "oxml/favicon.ico",
     "project": "oxml",
     "category": "general",
@@ -9976,6 +11008,86 @@
     "size": 381370
   },
   {
+    "name": "apple-touch-icon.avif",
+    "path": "password-generator-pro/v1/favicons/apple-touch-icon.avif",
+    "project": "password-generator-pro",
+    "category": "favicons",
+    "format": "avif",
+    "size": 1010
+  },
+  {
+    "name": "apple-touch-icon.png",
+    "path": "password-generator-pro/v1/favicons/apple-touch-icon.png",
+    "project": "password-generator-pro",
+    "category": "favicons",
+    "format": "png",
+    "size": 1549
+  },
+  {
+    "name": "apple-touch-icon.webp",
+    "path": "password-generator-pro/v1/favicons/apple-touch-icon.webp",
+    "project": "password-generator-pro",
+    "category": "favicons",
+    "format": "webp",
+    "size": 662
+  },
+  {
+    "name": "favicon-16x16.avif",
+    "path": "password-generator-pro/v1/favicons/favicon-16x16.avif",
+    "project": "password-generator-pro",
+    "category": "favicons",
+    "format": "avif",
+    "size": 584
+  },
+  {
+    "name": "favicon-16x16.png",
+    "path": "password-generator-pro/v1/favicons/favicon-16x16.png",
+    "project": "password-generator-pro",
+    "category": "favicons",
+    "format": "png",
+    "size": 453
+  },
+  {
+    "name": "favicon-16x16.webp",
+    "path": "password-generator-pro/v1/favicons/favicon-16x16.webp",
+    "project": "password-generator-pro",
+    "category": "favicons",
+    "format": "webp",
+    "size": 264
+  },
+  {
+    "name": "favicon-32x32.avif",
+    "path": "password-generator-pro/v1/favicons/favicon-32x32.avif",
+    "project": "password-generator-pro",
+    "category": "favicons",
+    "format": "avif",
+    "size": 755
+  },
+  {
+    "name": "favicon-32x32.png",
+    "path": "password-generator-pro/v1/favicons/favicon-32x32.png",
+    "project": "password-generator-pro",
+    "category": "favicons",
+    "format": "png",
+    "size": 812
+  },
+  {
+    "name": "favicon-32x32.webp",
+    "path": "password-generator-pro/v1/favicons/favicon-32x32.webp",
+    "project": "password-generator-pro",
+    "category": "favicons",
+    "format": "webp",
+    "size": 398
+  },
+  {
+    "name": "favicon.ico",
+    "path": "password-generator-pro/v1/favicons/favicon.ico",
+    "project": "password-generator-pro",
+    "category": "favicons",
+    "format": "ico",
+    "size": 379754
+  },
+  {
     "name": "github-password-generator-pro.svg",
     "path": "password-generator-pro/v1/github/github-password-generator-pro.svg",
     "project": "password-generator-pro",
@@ -10006,6 +11118,222 @@
     "category": "icons",
     "format": "png",
     "size": 12866
+  },
+  {
+    "name": "password-generator-pro-150x150.avif",
+    "path": "password-generator-pro/v1/icons/password-generator-pro-150x150.avif",
+    "project": "password-generator-pro",
+    "category": "icons",
+    "format": "avif",
+    "size": 1817
+  },
+  {
+    "name": "password-generator-pro-150x150.png",
+    "path": "password-generator-pro/v1/icons/password-generator-pro-150x150.png",
+    "project": "password-generator-pro",
+    "category": "icons",
+    "format": "png",
+    "size": 4258
+  },
+  {
+    "name": "password-generator-pro-150x150.webp",
+    "path": "password-generator-pro/v1/icons/password-generator-pro-150x150.webp",
+    "project": "password-generator-pro",
+    "category": "icons",
+    "format": "webp",
+    "size": 1562
+  },
+  {
+    "name": "password-generator-pro-180x180.avif",
+    "path": "password-generator-pro/v1/icons/password-generator-pro-180x180.avif",
+    "project": "password-generator-pro",
+    "category": "icons",
+    "format": "avif",
+    "size": 2076
+  },
+  {
+    "name": "password-generator-pro-180x180.png",
+    "path": "password-generator-pro/v1/icons/password-generator-pro-180x180.png",
+    "project": "password-generator-pro",
+    "category": "icons",
+    "format": "png",
+    "size": 5217
+  },
+  {
+    "name": "password-generator-pro-180x180.webp",
+    "path": "password-generator-pro/v1/icons/password-generator-pro-180x180.webp",
+    "project": "password-generator-pro",
+    "category": "icons",
+    "format": "webp",
+    "size": 1760
+  },
+  {
+    "name": "password-generator-pro-192x192.avif",
+    "path": "password-generator-pro/v1/icons/password-generator-pro-192x192.avif",
+    "project": "password-generator-pro",
+    "category": "icons",
+    "format": "avif",
+    "size": 2307
+  },
+  {
+    "name": "password-generator-pro-192x192.png",
+    "path": "password-generator-pro/v1/icons/password-generator-pro-192x192.png",
+    "project": "password-generator-pro",
+    "category": "icons",
+    "format": "png",
+    "size": 5651
+  },
+  {
+    "name": "password-generator-pro-192x192.webp",
+    "path": "password-generator-pro/v1/icons/password-generator-pro-192x192.webp",
+    "project": "password-generator-pro",
+    "category": "icons",
+    "format": "webp",
+    "size": 1924
+  },
+  {
+    "name": "password-generator-pro-310x150.avif",
+    "path": "password-generator-pro/v1/icons/password-generator-pro-310x150.avif",
+    "project": "password-generator-pro",
+    "category": "icons",
+    "format": "avif",
+    "size": 3516
+  },
+  {
+    "name": "password-generator-pro-310x150.png",
+    "path": "password-generator-pro/v1/icons/password-generator-pro-310x150.png",
+    "project": "password-generator-pro",
+    "category": "icons",
+    "format": "png",
+    "size": 5452
+  },
+  {
+    "name": "password-generator-pro-310x150.webp",
+    "path": "password-generator-pro/v1/icons/password-generator-pro-310x150.webp",
+    "project": "password-generator-pro",
+    "category": "icons",
+    "format": "webp",
+    "size": 3708
+  },
+  {
+    "name": "password-generator-pro-310x310.avif",
+    "path": "password-generator-pro/v1/icons/password-generator-pro-310x310.avif",
+    "project": "password-generator-pro",
+    "category": "icons",
+    "format": "avif",
+    "size": 2992
+  },
+  {
+    "name": "password-generator-pro-310x310.png",
+    "path": "password-generator-pro/v1/icons/password-generator-pro-310x310.png",
+    "project": "password-generator-pro",
+    "category": "icons",
+    "format": "png",
+    "size": 9464
+  },
+  {
+    "name": "password-generator-pro-310x310.webp",
+    "path": "password-generator-pro/v1/icons/password-generator-pro-310x310.webp",
+    "project": "password-generator-pro",
+    "category": "icons",
+    "format": "webp",
+    "size": 3190
+  },
+  {
+    "name": "password-generator-pro-384x384.avif",
+    "path": "password-generator-pro/v1/icons/password-generator-pro-384x384.avif",
+    "project": "password-generator-pro",
+    "category": "icons",
+    "format": "avif",
+    "size": 3719
+  },
+  {
+    "name": "password-generator-pro-384x384.png",
+    "path": "password-generator-pro/v1/icons/password-generator-pro-384x384.png",
+    "project": "password-generator-pro",
+    "category": "icons",
+    "format": "png",
+    "size": 12326
+  },
+  {
+    "name": "password-generator-pro-384x384.webp",
+    "path": "password-generator-pro/v1/icons/password-generator-pro-384x384.webp",
+    "project": "password-generator-pro",
+    "category": "icons",
+    "format": "webp",
+    "size": 3906
+  },
+  {
+    "name": "password-generator-pro-512x512.avif",
+    "path": "password-generator-pro/v1/icons/password-generator-pro-512x512.avif",
+    "project": "password-generator-pro",
+    "category": "icons",
+    "format": "avif",
+    "size": 4482
+  },
+  {
+    "name": "password-generator-pro-512x512.png",
+    "path": "password-generator-pro/v1/icons/password-generator-pro-512x512.png",
+    "project": "password-generator-pro",
+    "category": "icons",
+    "format": "png",
+    "size": 17277
+  },
+  {
+    "name": "password-generator-pro-512x512.webp",
+    "path": "password-generator-pro/v1/icons/password-generator-pro-512x512.webp",
+    "project": "password-generator-pro",
+    "category": "icons",
+    "format": "webp",
+    "size": 5338
+  },
+  {
+    "name": "password-generator-pro-70x70.avif",
+    "path": "password-generator-pro/v1/icons/password-generator-pro-70x70.avif",
+    "project": "password-generator-pro",
+    "category": "icons",
+    "format": "avif",
+    "size": 1284
+  },
+  {
+    "name": "password-generator-pro-70x70.png",
+    "path": "password-generator-pro/v1/icons/password-generator-pro-70x70.png",
+    "project": "password-generator-pro",
+    "category": "icons",
+    "format": "png",
+    "size": 2722
+  },
+  {
+    "name": "password-generator-pro-70x70.webp",
+    "path": "password-generator-pro/v1/icons/password-generator-pro-70x70.webp",
+    "project": "password-generator-pro",
+    "category": "icons",
+    "format": "webp",
+    "size": 978
+  },
+  {
+    "name": "password-generator-pro.svg",
+    "path": "password-generator-pro/v1/icons/password-generator-pro.svg",
+    "project": "password-generator-pro",
+    "category": "icons",
+    "format": "svg",
+    "size": 1743
+  },
+  {
+    "name": "banner.svg",
+    "path": "password-generator-pro/v1/images/banner.svg",
+    "project": "password-generator-pro",
+    "category": "images",
+    "format": "svg",
+    "size": 6429737
+  },
+  {
+    "name": "password-generator-pro.webp",
+    "path": "password-generator-pro/v1/images/password-generator-pro.webp",
+    "project": "password-generator-pro",
+    "category": "images",
+    "format": "webp",
+    "size": 770
   },
   {
     "name": "password-generator-pro.svg",
@@ -10496,6 +11824,30 @@
     "size": 55047
   },
   {
+    "name": "screenshot.avif",
+    "path": "rlg/v1/images/screenshot.avif",
+    "project": "rlg",
+    "category": "images",
+    "format": "avif",
+    "size": 47543
+  },
+  {
+    "name": "screenshot.png",
+    "path": "rlg/v1/images/screenshot.png",
+    "project": "rlg",
+    "category": "images",
+    "format": "png",
+    "size": 181225
+  },
+  {
+    "name": "screenshot.webp",
+    "path": "rlg/v1/images/screenshot.webp",
+    "project": "rlg",
+    "category": "images",
+    "format": "webp",
+    "size": 53962
+  },
+  {
     "name": "rlg.svg",
     "path": "rlg/v1/logos/rlg.svg",
     "project": "rlg",
@@ -10504,12 +11856,532 @@
     "size": 19890
   },
   {
+    "name": "about.avif",
+    "path": "rlg/v1/og/about.avif",
+    "project": "rlg",
+    "category": "og",
+    "format": "avif",
+    "size": 24582
+  },
+  {
+    "name": "about.png",
+    "path": "rlg/v1/og/about.png",
+    "project": "rlg",
+    "category": "og",
+    "format": "png",
+    "size": 62005
+  },
+  {
+    "name": "about.webp",
+    "path": "rlg/v1/og/about.webp",
+    "project": "rlg",
+    "category": "og",
+    "format": "webp",
+    "size": 28432
+  },
+  {
+    "name": "accessibility.avif",
+    "path": "rlg/v1/og/accessibility.avif",
+    "project": "rlg",
+    "category": "og",
+    "format": "avif",
+    "size": 25327
+  },
+  {
+    "name": "accessibility.png",
+    "path": "rlg/v1/og/accessibility.png",
+    "project": "rlg",
+    "category": "og",
+    "format": "png",
+    "size": 64408
+  },
+  {
+    "name": "accessibility.webp",
+    "path": "rlg/v1/og/accessibility.webp",
+    "project": "rlg",
+    "category": "og",
+    "format": "webp",
+    "size": 28612
+  },
+  {
+    "name": "benchmarks.avif",
+    "path": "rlg/v1/og/benchmarks.avif",
+    "project": "rlg",
+    "category": "og",
+    "format": "avif",
+    "size": 25949
+  },
+  {
+    "name": "benchmarks.png",
+    "path": "rlg/v1/og/benchmarks.png",
+    "project": "rlg",
+    "category": "og",
+    "format": "png",
+    "size": 62409
+  },
+  {
+    "name": "benchmarks.webp",
+    "path": "rlg/v1/og/benchmarks.webp",
+    "project": "rlg",
+    "category": "og",
+    "format": "webp",
+    "size": 30128
+  },
+  {
+    "name": "changelog.avif",
+    "path": "rlg/v1/og/changelog.avif",
+    "project": "rlg",
+    "category": "og",
+    "format": "avif",
+    "size": 24057
+  },
+  {
+    "name": "changelog.png",
+    "path": "rlg/v1/og/changelog.png",
+    "project": "rlg",
+    "category": "og",
+    "format": "png",
+    "size": 56147
+  },
+  {
+    "name": "changelog.webp",
+    "path": "rlg/v1/og/changelog.webp",
+    "project": "rlg",
+    "category": "og",
+    "format": "webp",
+    "size": 26668
+  },
+  {
+    "name": "contact.avif",
+    "path": "rlg/v1/og/contact.avif",
+    "project": "rlg",
+    "category": "og",
+    "format": "avif",
+    "size": 25326
+  },
+  {
+    "name": "contact.png",
+    "path": "rlg/v1/og/contact.png",
+    "project": "rlg",
+    "category": "og",
+    "format": "png",
+    "size": 63341
+  },
+  {
+    "name": "contact.webp",
+    "path": "rlg/v1/og/contact.webp",
+    "project": "rlg",
+    "category": "og",
+    "format": "webp",
+    "size": 28456
+  },
+  {
+    "name": "contribute.avif",
+    "path": "rlg/v1/og/contribute.avif",
+    "project": "rlg",
+    "category": "og",
+    "format": "avif",
+    "size": 25563
+  },
+  {
+    "name": "contribute.png",
+    "path": "rlg/v1/og/contribute.png",
+    "project": "rlg",
+    "category": "og",
+    "format": "png",
+    "size": 62596
+  },
+  {
+    "name": "contribute.webp",
+    "path": "rlg/v1/og/contribute.webp",
+    "project": "rlg",
+    "category": "og",
+    "format": "webp",
+    "size": 29008
+  },
+  {
+    "name": "faqs.avif",
+    "path": "rlg/v1/og/faqs.avif",
+    "project": "rlg",
+    "category": "og",
+    "format": "avif",
+    "size": 25146
+  },
+  {
+    "name": "faqs.png",
+    "path": "rlg/v1/og/faqs.png",
+    "project": "rlg",
+    "category": "og",
+    "format": "png",
+    "size": 61961
+  },
+  {
+    "name": "faqs.webp",
+    "path": "rlg/v1/og/faqs.webp",
+    "project": "rlg",
+    "category": "og",
+    "format": "webp",
+    "size": 27936
+  },
+  {
+    "name": "features.avif",
+    "path": "rlg/v1/og/features.avif",
+    "project": "rlg",
+    "category": "og",
+    "format": "avif",
+    "size": 24729
+  },
+  {
+    "name": "features.png",
+    "path": "rlg/v1/og/features.png",
+    "project": "rlg",
+    "category": "og",
+    "format": "png",
+    "size": 60172
+  },
+  {
+    "name": "features.webp",
+    "path": "rlg/v1/og/features.webp",
+    "project": "rlg",
+    "category": "og",
+    "format": "webp",
+    "size": 28046
+  },
+  {
+    "name": "getting-started.avif",
+    "path": "rlg/v1/og/getting-started.avif",
+    "project": "rlg",
+    "category": "og",
+    "format": "avif",
+    "size": 24533
+  },
+  {
+    "name": "getting-started.png",
+    "path": "rlg/v1/og/getting-started.png",
+    "project": "rlg",
+    "category": "og",
+    "format": "png",
+    "size": 59914
+  },
+  {
+    "name": "getting-started.webp",
+    "path": "rlg/v1/og/getting-started.webp",
+    "project": "rlg",
+    "category": "og",
+    "format": "webp",
+    "size": 27284
+  },
+  {
+    "name": "guide.avif",
+    "path": "rlg/v1/og/guide.avif",
+    "project": "rlg",
+    "category": "og",
+    "format": "avif",
+    "size": 25970
+  },
+  {
+    "name": "guide.png",
+    "path": "rlg/v1/og/guide.png",
+    "project": "rlg",
+    "category": "og",
+    "format": "png",
+    "size": 65073
+  },
+  {
+    "name": "guide.webp",
+    "path": "rlg/v1/og/guide.webp",
+    "project": "rlg",
+    "category": "og",
+    "format": "webp",
+    "size": 29708
+  },
+  {
+    "name": "home.avif",
+    "path": "rlg/v1/og/home.avif",
+    "project": "rlg",
+    "category": "og",
+    "format": "avif",
+    "size": 24529
+  },
+  {
+    "name": "home.png",
+    "path": "rlg/v1/og/home.png",
+    "project": "rlg",
+    "category": "og",
+    "format": "png",
+    "size": 60183
+  },
+  {
+    "name": "home.webp",
+    "path": "rlg/v1/og/home.webp",
+    "project": "rlg",
+    "category": "og",
+    "format": "webp",
+    "size": 27894
+  },
+  {
+    "name": "made-with-ssg.avif",
+    "path": "rlg/v1/og/made-with-ssg.avif",
+    "project": "rlg",
+    "category": "og",
+    "format": "avif",
+    "size": 24597
+  },
+  {
+    "name": "made-with-ssg.png",
+    "path": "rlg/v1/og/made-with-ssg.png",
+    "project": "rlg",
+    "category": "og",
+    "format": "png",
+    "size": 63132
+  },
+  {
+    "name": "made-with-ssg.webp",
+    "path": "rlg/v1/og/made-with-ssg.webp",
+    "project": "rlg",
+    "category": "og",
+    "format": "webp",
+    "size": 27528
+  },
+  {
+    "name": "migration.avif",
+    "path": "rlg/v1/og/migration.avif",
+    "project": "rlg",
+    "category": "og",
+    "format": "avif",
+    "size": 24021
+  },
+  {
+    "name": "migration.png",
+    "path": "rlg/v1/og/migration.png",
+    "project": "rlg",
+    "category": "og",
+    "format": "png",
+    "size": 60059
+  },
+  {
+    "name": "migration.webp",
+    "path": "rlg/v1/og/migration.webp",
+    "project": "rlg",
+    "category": "og",
+    "format": "webp",
+    "size": 26688
+  },
+  {
+    "name": "privacy.avif",
+    "path": "rlg/v1/og/privacy.avif",
+    "project": "rlg",
+    "category": "og",
+    "format": "avif",
+    "size": 24657
+  },
+  {
+    "name": "privacy.png",
+    "path": "rlg/v1/og/privacy.png",
+    "project": "rlg",
+    "category": "og",
+    "format": "png",
+    "size": 61094
+  },
+  {
+    "name": "privacy.webp",
+    "path": "rlg/v1/og/privacy.webp",
+    "project": "rlg",
+    "category": "og",
+    "format": "webp",
+    "size": 27474
+  },
+  {
+    "name": "security.avif",
+    "path": "rlg/v1/og/security.avif",
+    "project": "rlg",
+    "category": "og",
+    "format": "avif",
+    "size": 26064
+  },
+  {
+    "name": "security.png",
+    "path": "rlg/v1/og/security.png",
+    "project": "rlg",
+    "category": "og",
+    "format": "png",
+    "size": 64007
+  },
+  {
+    "name": "security.webp",
+    "path": "rlg/v1/og/security.webp",
+    "project": "rlg",
+    "category": "og",
+    "format": "webp",
+    "size": 29508
+  },
+  {
+    "name": "terms.avif",
+    "path": "rlg/v1/og/terms.avif",
+    "project": "rlg",
+    "category": "og",
+    "format": "avif",
+    "size": 22337
+  },
+  {
+    "name": "terms.png",
+    "path": "rlg/v1/og/terms.png",
+    "project": "rlg",
+    "category": "og",
+    "format": "png",
+    "size": 57376
+  },
+  {
+    "name": "terms.webp",
+    "path": "rlg/v1/og/terms.webp",
+    "project": "rlg",
+    "category": "og",
+    "format": "webp",
+    "size": 25292
+  },
+  {
     "name": "title-rlg.svg",
     "path": "rlg/v1/titles/title-rlg.svg",
     "project": "rlg",
     "category": "titles",
     "format": "svg",
     "size": 313
+  },
+  {
+    "name": "favicon.ico",
+    "path": "rousseau/v1/favicon.ico",
+    "project": "rousseau",
+    "category": "favicon.ico",
+    "format": "ico",
+    "size": 15086
+  },
+  {
+    "name": "180x180.avif",
+    "path": "rousseau/v1/icons/180x180.avif",
+    "project": "rousseau",
+    "category": "icons",
+    "format": "avif",
+    "size": 2184
+  },
+  {
+    "name": "180x180.png",
+    "path": "rousseau/v1/icons/180x180.png",
+    "project": "rousseau",
+    "category": "icons",
+    "format": "png",
+    "size": 4841
+  },
+  {
+    "name": "180x180.webp",
+    "path": "rousseau/v1/icons/180x180.webp",
+    "project": "rousseau",
+    "category": "icons",
+    "format": "webp",
+    "size": 2214
+  },
+  {
+    "name": "192x192.avif",
+    "path": "rousseau/v1/icons/192x192.avif",
+    "project": "rousseau",
+    "category": "icons",
+    "format": "avif",
+    "size": 2192
+  },
+  {
+    "name": "192x192.png",
+    "path": "rousseau/v1/icons/192x192.png",
+    "project": "rousseau",
+    "category": "icons",
+    "format": "png",
+    "size": 5152
+  },
+  {
+    "name": "192x192.webp",
+    "path": "rousseau/v1/icons/192x192.webp",
+    "project": "rousseau",
+    "category": "icons",
+    "format": "webp",
+    "size": 2128
+  },
+  {
+    "name": "512x512.avif",
+    "path": "rousseau/v1/icons/512x512.avif",
+    "project": "rousseau",
+    "category": "icons",
+    "format": "avif",
+    "size": 4747
+  },
+  {
+    "name": "512x512.png",
+    "path": "rousseau/v1/icons/512x512.png",
+    "project": "rousseau",
+    "category": "icons",
+    "format": "png",
+    "size": 14820
+  },
+  {
+    "name": "512x512.webp",
+    "path": "rousseau/v1/icons/512x512.webp",
+    "project": "rousseau",
+    "category": "icons",
+    "format": "webp",
+    "size": 5962
+  },
+  {
+    "name": "rousseau-chat-poster.avif",
+    "path": "rousseau/v1/images/rousseau-chat-poster.avif",
+    "project": "rousseau",
+    "category": "images",
+    "format": "avif",
+    "size": 5172
+  },
+  {
+    "name": "rousseau-chat-poster.png",
+    "path": "rousseau/v1/images/rousseau-chat-poster.png",
+    "project": "rousseau",
+    "category": "images",
+    "format": "png",
+    "size": 33690
+  },
+  {
+    "name": "rousseau-chat-poster.webp",
+    "path": "rousseau/v1/images/rousseau-chat-poster.webp",
+    "project": "rousseau",
+    "category": "images",
+    "format": "webp",
+    "size": 6018
+  },
+  {
+    "name": "logo.svg",
+    "path": "rousseau/v1/logo.svg",
+    "project": "rousseau",
+    "category": "logo.svg",
+    "format": "svg",
+    "size": 318
+  },
+  {
+    "name": "card.avif",
+    "path": "rousseau/v1/og/card.avif",
+    "project": "rousseau",
+    "category": "og",
+    "format": "avif",
+    "size": 12893
+  },
+  {
+    "name": "card.png",
+    "path": "rousseau/v1/og/card.png",
+    "project": "rousseau",
+    "category": "og",
+    "format": "png",
+    "size": 50258
+  },
+  {
+    "name": "card.webp",
+    "path": "rousseau/v1/og/card.webp",
+    "project": "rousseau",
+    "category": "og",
+    "format": "webp",
+    "size": 18340
   },
   {
     "name": "favicon.ico",
@@ -11608,6 +13480,126 @@
     "size": 1481223
   },
   {
+    "name": "banner.svg",
+    "path": "skeletonic/v1/images/banner.svg",
+    "project": "skeletonic",
+    "category": "images",
+    "format": "svg",
+    "size": 1189
+  },
+  {
+    "name": "favicon.ico",
+    "path": "skeletonic/v1/images/favicon.ico",
+    "project": "skeletonic",
+    "category": "images",
+    "format": "ico",
+    "size": 5430
+  },
+  {
+    "name": "accessibility.min.svg",
+    "path": "skeletonic/v1/images/icons/accessibility.min.svg",
+    "project": "skeletonic",
+    "category": "images",
+    "format": "svg",
+    "size": 5531
+  },
+  {
+    "name": "animations.min.svg",
+    "path": "skeletonic/v1/images/icons/animations.min.svg",
+    "project": "skeletonic",
+    "category": "images",
+    "format": "svg",
+    "size": 17867
+  },
+  {
+    "name": "colors.min.svg",
+    "path": "skeletonic/v1/images/icons/colors.min.svg",
+    "project": "skeletonic",
+    "category": "images",
+    "format": "svg",
+    "size": 22893
+  },
+  {
+    "name": "components.min.svg",
+    "path": "skeletonic/v1/images/icons/components.min.svg",
+    "project": "skeletonic",
+    "category": "images",
+    "format": "svg",
+    "size": 25242
+  },
+  {
+    "name": "content.min.svg",
+    "path": "skeletonic/v1/images/icons/content.min.svg",
+    "project": "skeletonic",
+    "category": "images",
+    "format": "svg",
+    "size": 29934
+  },
+  {
+    "name": "elements.min.svg",
+    "path": "skeletonic/v1/images/icons/elements.min.svg",
+    "project": "skeletonic",
+    "category": "images",
+    "format": "svg",
+    "size": 23461
+  },
+  {
+    "name": "github.min.svg",
+    "path": "skeletonic/v1/images/icons/github.min.svg",
+    "project": "skeletonic",
+    "category": "images",
+    "format": "svg",
+    "size": 6416
+  },
+  {
+    "name": "layout.min.svg",
+    "path": "skeletonic/v1/images/icons/layout.min.svg",
+    "project": "skeletonic",
+    "category": "images",
+    "format": "svg",
+    "size": 27313
+  },
+  {
+    "name": "lightweight.min.svg",
+    "path": "skeletonic/v1/images/icons/lightweight.min.svg",
+    "project": "skeletonic",
+    "category": "images",
+    "format": "svg",
+    "size": 901
+  },
+  {
+    "name": "logo.min.svg",
+    "path": "skeletonic/v1/images/icons/logo.min.svg",
+    "project": "skeletonic",
+    "category": "images",
+    "format": "svg",
+    "size": 12945
+  },
+  {
+    "name": "responsive.min.svg",
+    "path": "skeletonic/v1/images/icons/responsive.min.svg",
+    "project": "skeletonic",
+    "category": "images",
+    "format": "svg",
+    "size": 3186
+  },
+  {
+    "name": "thunder.min.svg",
+    "path": "skeletonic/v1/images/icons/thunder.min.svg",
+    "project": "skeletonic",
+    "category": "images",
+    "format": "svg",
+    "size": 518
+  },
+  {
+    "name": "logo.svg",
+    "path": "skeletonic/v1/images/logo.svg",
+    "project": "skeletonic",
+    "category": "images",
+    "format": "svg",
+    "size": 718
+  },
+  {
     "name": "logo-skeletonic-stylus.svg",
     "path": "skeletonic/v1/logos/logo-skeletonic-stylus.svg",
     "project": "skeletonic",
@@ -11768,12 +13760,396 @@
     "size": 11082
   },
   {
+    "name": "screenshot.avif",
+    "path": "static-site-generator/v1/images/screenshot.avif",
+    "project": "static-site-generator",
+    "category": "images",
+    "format": "avif",
+    "size": 54043
+  },
+  {
+    "name": "screenshot.png",
+    "path": "static-site-generator/v1/images/screenshot.png",
+    "project": "static-site-generator",
+    "category": "images",
+    "format": "png",
+    "size": 126575
+  },
+  {
+    "name": "screenshot.webp",
+    "path": "static-site-generator/v1/images/screenshot.webp",
+    "project": "static-site-generator",
+    "category": "images",
+    "format": "webp",
+    "size": 58080
+  },
+  {
     "name": "static-site-generator.svg",
     "path": "static-site-generator/v1/logos/static-site-generator.svg",
     "project": "static-site-generator",
     "category": "logos",
     "format": "svg",
     "size": 34178
+  },
+  {
+    "name": "about.avif",
+    "path": "static-site-generator/v1/og/about.avif",
+    "project": "static-site-generator",
+    "category": "og",
+    "format": "avif",
+    "size": 32880
+  },
+  {
+    "name": "about.png",
+    "path": "static-site-generator/v1/og/about.png",
+    "project": "static-site-generator",
+    "category": "og",
+    "format": "png",
+    "size": 75392
+  },
+  {
+    "name": "about.webp",
+    "path": "static-site-generator/v1/og/about.webp",
+    "project": "static-site-generator",
+    "category": "og",
+    "format": "webp",
+    "size": 37436
+  },
+  {
+    "name": "accessibility.avif",
+    "path": "static-site-generator/v1/og/accessibility.avif",
+    "project": "static-site-generator",
+    "category": "og",
+    "format": "avif",
+    "size": 28540
+  },
+  {
+    "name": "accessibility.png",
+    "path": "static-site-generator/v1/og/accessibility.png",
+    "project": "static-site-generator",
+    "category": "og",
+    "format": "png",
+    "size": 68917
+  },
+  {
+    "name": "accessibility.webp",
+    "path": "static-site-generator/v1/og/accessibility.webp",
+    "project": "static-site-generator",
+    "category": "og",
+    "format": "webp",
+    "size": 33668
+  },
+  {
+    "name": "changelog.avif",
+    "path": "static-site-generator/v1/og/changelog.avif",
+    "project": "static-site-generator",
+    "category": "og",
+    "format": "avif",
+    "size": 35283
+  },
+  {
+    "name": "changelog.png",
+    "path": "static-site-generator/v1/og/changelog.png",
+    "project": "static-site-generator",
+    "category": "og",
+    "format": "png",
+    "size": 82283
+  },
+  {
+    "name": "changelog.webp",
+    "path": "static-site-generator/v1/og/changelog.webp",
+    "project": "static-site-generator",
+    "category": "og",
+    "format": "webp",
+    "size": 40960
+  },
+  {
+    "name": "contact.avif",
+    "path": "static-site-generator/v1/og/contact.avif",
+    "project": "static-site-generator",
+    "category": "og",
+    "format": "avif",
+    "size": 29774
+  },
+  {
+    "name": "contact.png",
+    "path": "static-site-generator/v1/og/contact.png",
+    "project": "static-site-generator",
+    "category": "og",
+    "format": "png",
+    "size": 66930
+  },
+  {
+    "name": "contact.webp",
+    "path": "static-site-generator/v1/og/contact.webp",
+    "project": "static-site-generator",
+    "category": "og",
+    "format": "webp",
+    "size": 34238
+  },
+  {
+    "name": "contribute.avif",
+    "path": "static-site-generator/v1/og/contribute.avif",
+    "project": "static-site-generator",
+    "category": "og",
+    "format": "avif",
+    "size": 31444
+  },
+  {
+    "name": "contribute.png",
+    "path": "static-site-generator/v1/og/contribute.png",
+    "project": "static-site-generator",
+    "category": "og",
+    "format": "png",
+    "size": 71398
+  },
+  {
+    "name": "contribute.webp",
+    "path": "static-site-generator/v1/og/contribute.webp",
+    "project": "static-site-generator",
+    "category": "og",
+    "format": "webp",
+    "size": 35626
+  },
+  {
+    "name": "documentation.avif",
+    "path": "static-site-generator/v1/og/documentation.avif",
+    "project": "static-site-generator",
+    "category": "og",
+    "format": "avif",
+    "size": 34657
+  },
+  {
+    "name": "documentation.png",
+    "path": "static-site-generator/v1/og/documentation.png",
+    "project": "static-site-generator",
+    "category": "og",
+    "format": "png",
+    "size": 80426
+  },
+  {
+    "name": "documentation.webp",
+    "path": "static-site-generator/v1/og/documentation.webp",
+    "project": "static-site-generator",
+    "category": "og",
+    "format": "webp",
+    "size": 40284
+  },
+  {
+    "name": "faqs.avif",
+    "path": "static-site-generator/v1/og/faqs.avif",
+    "project": "static-site-generator",
+    "category": "og",
+    "format": "avif",
+    "size": 34885
+  },
+  {
+    "name": "faqs.png",
+    "path": "static-site-generator/v1/og/faqs.png",
+    "project": "static-site-generator",
+    "category": "og",
+    "format": "png",
+    "size": 82297
+  },
+  {
+    "name": "faqs.webp",
+    "path": "static-site-generator/v1/og/faqs.webp",
+    "project": "static-site-generator",
+    "category": "og",
+    "format": "webp",
+    "size": 41014
+  },
+  {
+    "name": "features.avif",
+    "path": "static-site-generator/v1/og/features.avif",
+    "project": "static-site-generator",
+    "category": "og",
+    "format": "avif",
+    "size": 36119
+  },
+  {
+    "name": "features.png",
+    "path": "static-site-generator/v1/og/features.png",
+    "project": "static-site-generator",
+    "category": "og",
+    "format": "png",
+    "size": 80114
+  },
+  {
+    "name": "features.webp",
+    "path": "static-site-generator/v1/og/features.webp",
+    "project": "static-site-generator",
+    "category": "og",
+    "format": "webp",
+    "size": 42138
+  },
+  {
+    "name": "getting-started.avif",
+    "path": "static-site-generator/v1/og/getting-started.avif",
+    "project": "static-site-generator",
+    "category": "og",
+    "format": "avif",
+    "size": 30879
+  },
+  {
+    "name": "getting-started.png",
+    "path": "static-site-generator/v1/og/getting-started.png",
+    "project": "static-site-generator",
+    "category": "og",
+    "format": "png",
+    "size": 73184
+  },
+  {
+    "name": "getting-started.webp",
+    "path": "static-site-generator/v1/og/getting-started.webp",
+    "project": "static-site-generator",
+    "category": "og",
+    "format": "webp",
+    "size": 35634
+  },
+  {
+    "name": "home.avif",
+    "path": "static-site-generator/v1/og/home.avif",
+    "project": "static-site-generator",
+    "category": "og",
+    "format": "avif",
+    "size": 34539
+  },
+  {
+    "name": "home.png",
+    "path": "static-site-generator/v1/og/home.png",
+    "project": "static-site-generator",
+    "category": "og",
+    "format": "png",
+    "size": 77723
+  },
+  {
+    "name": "home.webp",
+    "path": "static-site-generator/v1/og/home.webp",
+    "project": "static-site-generator",
+    "category": "og",
+    "format": "webp",
+    "size": 40406
+  },
+  {
+    "name": "made-with-ssg.avif",
+    "path": "static-site-generator/v1/og/made-with-ssg.avif",
+    "project": "static-site-generator",
+    "category": "og",
+    "format": "avif",
+    "size": 34560
+  },
+  {
+    "name": "made-with-ssg.png",
+    "path": "static-site-generator/v1/og/made-with-ssg.png",
+    "project": "static-site-generator",
+    "category": "og",
+    "format": "png",
+    "size": 82686
+  },
+  {
+    "name": "made-with-ssg.webp",
+    "path": "static-site-generator/v1/og/made-with-ssg.webp",
+    "project": "static-site-generator",
+    "category": "og",
+    "format": "webp",
+    "size": 40142
+  },
+  {
+    "name": "migration.avif",
+    "path": "static-site-generator/v1/og/migration.avif",
+    "project": "static-site-generator",
+    "category": "og",
+    "format": "avif",
+    "size": 34853
+  },
+  {
+    "name": "migration.png",
+    "path": "static-site-generator/v1/og/migration.png",
+    "project": "static-site-generator",
+    "category": "og",
+    "format": "png",
+    "size": 79239
+  },
+  {
+    "name": "migration.webp",
+    "path": "static-site-generator/v1/og/migration.webp",
+    "project": "static-site-generator",
+    "category": "og",
+    "format": "webp",
+    "size": 40466
+  },
+  {
+    "name": "privacy.avif",
+    "path": "static-site-generator/v1/og/privacy.avif",
+    "project": "static-site-generator",
+    "category": "og",
+    "format": "avif",
+    "size": 27664
+  },
+  {
+    "name": "privacy.png",
+    "path": "static-site-generator/v1/og/privacy.png",
+    "project": "static-site-generator",
+    "category": "og",
+    "format": "png",
+    "size": 66089
+  },
+  {
+    "name": "privacy.webp",
+    "path": "static-site-generator/v1/og/privacy.webp",
+    "project": "static-site-generator",
+    "category": "og",
+    "format": "webp",
+    "size": 31998
+  },
+  {
+    "name": "security.avif",
+    "path": "static-site-generator/v1/og/security.avif",
+    "project": "static-site-generator",
+    "category": "og",
+    "format": "avif",
+    "size": 35432
+  },
+  {
+    "name": "security.png",
+    "path": "static-site-generator/v1/og/security.png",
+    "project": "static-site-generator",
+    "category": "og",
+    "format": "png",
+    "size": 84052
+  },
+  {
+    "name": "security.webp",
+    "path": "static-site-generator/v1/og/security.webp",
+    "project": "static-site-generator",
+    "category": "og",
+    "format": "webp",
+    "size": 41202
+  },
+  {
+    "name": "terms.avif",
+    "path": "static-site-generator/v1/og/terms.avif",
+    "project": "static-site-generator",
+    "category": "og",
+    "format": "avif",
+    "size": 28027
+  },
+  {
+    "name": "terms.png",
+    "path": "static-site-generator/v1/og/terms.png",
+    "project": "static-site-generator",
+    "category": "og",
+    "format": "png",
+    "size": 67267
+  },
+  {
+    "name": "terms.webp",
+    "path": "static-site-generator/v1/og/terms.webp",
+    "project": "static-site-generator",
+    "category": "og",
+    "format": "webp",
+    "size": 31442
   },
   {
     "name": "title-static-site-generator.svg",
@@ -31448,6 +33824,38 @@
     "size": 311
   },
   {
+    "name": "uon.avif",
+    "path": "uon/v1/logos/uon.avif",
+    "project": "uon",
+    "category": "logos",
+    "format": "avif",
+    "size": 2500
+  },
+  {
+    "name": "uon.png",
+    "path": "uon/v1/logos/uon.png",
+    "project": "uon",
+    "category": "logos",
+    "format": "png",
+    "size": 5975
+  },
+  {
+    "name": "uon.svg",
+    "path": "uon/v1/logos/uon.svg",
+    "project": "uon",
+    "category": "logos",
+    "format": "svg",
+    "size": 677
+  },
+  {
+    "name": "uon.webp",
+    "path": "uon/v1/logos/uon.webp",
+    "project": "uon",
+    "category": "logos",
+    "format": "webp",
+    "size": 3148
+  },
+  {
     "name": "favicon.ico",
     "path": "vrd/favicon.ico",
     "project": "vrd",
@@ -31504,6 +33912,30 @@
     "size": 25054
   },
   {
+    "name": "screenshot.avif",
+    "path": "vrd/v1/images/screenshot.avif",
+    "project": "vrd",
+    "category": "images",
+    "format": "avif",
+    "size": 32868
+  },
+  {
+    "name": "screenshot.png",
+    "path": "vrd/v1/images/screenshot.png",
+    "project": "vrd",
+    "category": "images",
+    "format": "png",
+    "size": 181158
+  },
+  {
+    "name": "screenshot.webp",
+    "path": "vrd/v1/images/screenshot.webp",
+    "project": "vrd",
+    "category": "images",
+    "format": "webp",
+    "size": 51422
+  },
+  {
     "name": "vrd.svg",
     "path": "vrd/v1/logos/vrd.svg",
     "project": "vrd",
@@ -31512,12 +33944,572 @@
     "size": 675420
   },
   {
+    "name": "about.avif",
+    "path": "vrd/v1/og/about.avif",
+    "project": "vrd",
+    "category": "og",
+    "format": "avif",
+    "size": 27131
+  },
+  {
+    "name": "about.png",
+    "path": "vrd/v1/og/about.png",
+    "project": "vrd",
+    "category": "og",
+    "format": "png",
+    "size": 65946
+  },
+  {
+    "name": "about.webp",
+    "path": "vrd/v1/og/about.webp",
+    "project": "vrd",
+    "category": "og",
+    "format": "webp",
+    "size": 32064
+  },
+  {
+    "name": "accessibility.avif",
+    "path": "vrd/v1/og/accessibility.avif",
+    "project": "vrd",
+    "category": "og",
+    "format": "avif",
+    "size": 24063
+  },
+  {
+    "name": "accessibility.png",
+    "path": "vrd/v1/og/accessibility.png",
+    "project": "vrd",
+    "category": "og",
+    "format": "png",
+    "size": 58665
+  },
+  {
+    "name": "accessibility.webp",
+    "path": "vrd/v1/og/accessibility.webp",
+    "project": "vrd",
+    "category": "og",
+    "format": "webp",
+    "size": 28696
+  },
+  {
+    "name": "benchmarks.avif",
+    "path": "vrd/v1/og/benchmarks.avif",
+    "project": "vrd",
+    "category": "og",
+    "format": "avif",
+    "size": 27745
+  },
+  {
+    "name": "benchmarks.png",
+    "path": "vrd/v1/og/benchmarks.png",
+    "project": "vrd",
+    "category": "og",
+    "format": "png",
+    "size": 69356
+  },
+  {
+    "name": "benchmarks.webp",
+    "path": "vrd/v1/og/benchmarks.webp",
+    "project": "vrd",
+    "category": "og",
+    "format": "webp",
+    "size": 32974
+  },
+  {
+    "name": "changelog.avif",
+    "path": "vrd/v1/og/changelog.avif",
+    "project": "vrd",
+    "category": "og",
+    "format": "avif",
+    "size": 22992
+  },
+  {
+    "name": "changelog.png",
+    "path": "vrd/v1/og/changelog.png",
+    "project": "vrd",
+    "category": "og",
+    "format": "png",
+    "size": 57725
+  },
+  {
+    "name": "changelog.webp",
+    "path": "vrd/v1/og/changelog.webp",
+    "project": "vrd",
+    "category": "og",
+    "format": "webp",
+    "size": 27518
+  },
+  {
+    "name": "contact.avif",
+    "path": "vrd/v1/og/contact.avif",
+    "project": "vrd",
+    "category": "og",
+    "format": "avif",
+    "size": 26620
+  },
+  {
+    "name": "contact.png",
+    "path": "vrd/v1/og/contact.png",
+    "project": "vrd",
+    "category": "og",
+    "format": "png",
+    "size": 59782
+  },
+  {
+    "name": "contact.webp",
+    "path": "vrd/v1/og/contact.webp",
+    "project": "vrd",
+    "category": "og",
+    "format": "webp",
+    "size": 30814
+  },
+  {
+    "name": "contribute.avif",
+    "path": "vrd/v1/og/contribute.avif",
+    "project": "vrd",
+    "category": "og",
+    "format": "avif",
+    "size": 28104
+  },
+  {
+    "name": "contribute.png",
+    "path": "vrd/v1/og/contribute.png",
+    "project": "vrd",
+    "category": "og",
+    "format": "png",
+    "size": 66823
+  },
+  {
+    "name": "contribute.webp",
+    "path": "vrd/v1/og/contribute.webp",
+    "project": "vrd",
+    "category": "og",
+    "format": "webp",
+    "size": 33072
+  },
+  {
+    "name": "documentation.avif",
+    "path": "vrd/v1/og/documentation.avif",
+    "project": "vrd",
+    "category": "og",
+    "format": "avif",
+    "size": 29459
+  },
+  {
+    "name": "documentation.png",
+    "path": "vrd/v1/og/documentation.png",
+    "project": "vrd",
+    "category": "og",
+    "format": "png",
+    "size": 69745
+  },
+  {
+    "name": "documentation.webp",
+    "path": "vrd/v1/og/documentation.webp",
+    "project": "vrd",
+    "category": "og",
+    "format": "webp",
+    "size": 34840
+  },
+  {
+    "name": "faqs.avif",
+    "path": "vrd/v1/og/faqs.avif",
+    "project": "vrd",
+    "category": "og",
+    "format": "avif",
+    "size": 26795
+  },
+  {
+    "name": "faqs.png",
+    "path": "vrd/v1/og/faqs.png",
+    "project": "vrd",
+    "category": "og",
+    "format": "png",
+    "size": 61661
+  },
+  {
+    "name": "faqs.webp",
+    "path": "vrd/v1/og/faqs.webp",
+    "project": "vrd",
+    "category": "og",
+    "format": "webp",
+    "size": 30940
+  },
+  {
+    "name": "features.avif",
+    "path": "vrd/v1/og/features.avif",
+    "project": "vrd",
+    "category": "og",
+    "format": "avif",
+    "size": 30180
+  },
+  {
+    "name": "features.png",
+    "path": "vrd/v1/og/features.png",
+    "project": "vrd",
+    "category": "og",
+    "format": "png",
+    "size": 72841
+  },
+  {
+    "name": "features.webp",
+    "path": "vrd/v1/og/features.webp",
+    "project": "vrd",
+    "category": "og",
+    "format": "webp",
+    "size": 35572
+  },
+  {
+    "name": "getting-started.avif",
+    "path": "vrd/v1/og/getting-started.avif",
+    "project": "vrd",
+    "category": "og",
+    "format": "avif",
+    "size": 26481
+  },
+  {
+    "name": "getting-started.png",
+    "path": "vrd/v1/og/getting-started.png",
+    "project": "vrd",
+    "category": "og",
+    "format": "png",
+    "size": 63623
+  },
+  {
+    "name": "getting-started.webp",
+    "path": "vrd/v1/og/getting-started.webp",
+    "project": "vrd",
+    "category": "og",
+    "format": "webp",
+    "size": 31418
+  },
+  {
+    "name": "home.avif",
+    "path": "vrd/v1/og/home.avif",
+    "project": "vrd",
+    "category": "og",
+    "format": "avif",
+    "size": 29250
+  },
+  {
+    "name": "home.png",
+    "path": "vrd/v1/og/home.png",
+    "project": "vrd",
+    "category": "og",
+    "format": "png",
+    "size": 70944
+  },
+  {
+    "name": "home.webp",
+    "path": "vrd/v1/og/home.webp",
+    "project": "vrd",
+    "category": "og",
+    "format": "webp",
+    "size": 34178
+  },
+  {
+    "name": "made-with-ssg.avif",
+    "path": "vrd/v1/og/made-with-ssg.avif",
+    "project": "vrd",
+    "category": "og",
+    "format": "avif",
+    "size": 24045
+  },
+  {
+    "name": "made-with-ssg.png",
+    "path": "vrd/v1/og/made-with-ssg.png",
+    "project": "vrd",
+    "category": "og",
+    "format": "png",
+    "size": 56942
+  },
+  {
+    "name": "made-with-ssg.webp",
+    "path": "vrd/v1/og/made-with-ssg.webp",
+    "project": "vrd",
+    "category": "og",
+    "format": "webp",
+    "size": 28338
+  },
+  {
+    "name": "migration.avif",
+    "path": "vrd/v1/og/migration.avif",
+    "project": "vrd",
+    "category": "og",
+    "format": "avif",
+    "size": 27254
+  },
+  {
+    "name": "migration.png",
+    "path": "vrd/v1/og/migration.png",
+    "project": "vrd",
+    "category": "og",
+    "format": "png",
+    "size": 64039
+  },
+  {
+    "name": "migration.webp",
+    "path": "vrd/v1/og/migration.webp",
+    "project": "vrd",
+    "category": "og",
+    "format": "webp",
+    "size": 32438
+  },
+  {
+    "name": "privacy.avif",
+    "path": "vrd/v1/og/privacy.avif",
+    "project": "vrd",
+    "category": "og",
+    "format": "avif",
+    "size": 23697
+  },
+  {
+    "name": "privacy.png",
+    "path": "vrd/v1/og/privacy.png",
+    "project": "vrd",
+    "category": "og",
+    "format": "png",
+    "size": 56561
+  },
+  {
+    "name": "privacy.webp",
+    "path": "vrd/v1/og/privacy.webp",
+    "project": "vrd",
+    "category": "og",
+    "format": "webp",
+    "size": 28022
+  },
+  {
+    "name": "security.avif",
+    "path": "vrd/v1/og/security.avif",
+    "project": "vrd",
+    "category": "og",
+    "format": "avif",
+    "size": 27081
+  },
+  {
+    "name": "security.png",
+    "path": "vrd/v1/og/security.png",
+    "project": "vrd",
+    "category": "og",
+    "format": "png",
+    "size": 65356
+  },
+  {
+    "name": "security.webp",
+    "path": "vrd/v1/og/security.webp",
+    "project": "vrd",
+    "category": "og",
+    "format": "webp",
+    "size": 31550
+  },
+  {
+    "name": "terms.avif",
+    "path": "vrd/v1/og/terms.avif",
+    "project": "vrd",
+    "category": "og",
+    "format": "avif",
+    "size": 22674
+  },
+  {
+    "name": "terms.png",
+    "path": "vrd/v1/og/terms.png",
+    "project": "vrd",
+    "category": "og",
+    "format": "png",
+    "size": 56296
+  },
+  {
+    "name": "terms.webp",
+    "path": "vrd/v1/og/terms.webp",
+    "project": "vrd",
+    "category": "og",
+    "format": "webp",
+    "size": 26660
+  },
+  {
     "name": "title-vrd.svg",
     "path": "vrd/v1/titles/title-vrd.svg",
     "project": "vrd",
     "category": "titles",
     "format": "svg",
     "size": 43506
+  },
+  {
+    "name": "16x16.avif",
+    "path": "whitecollarboxingtraining/v1/icons/16x16.avif",
+    "project": "whitecollarboxingtraining",
+    "category": "icons",
+    "format": "avif",
+    "size": 795
+  },
+  {
+    "name": "16x16.png",
+    "path": "whitecollarboxingtraining/v1/icons/16x16.png",
+    "project": "whitecollarboxingtraining",
+    "category": "icons",
+    "format": "png",
+    "size": 733
+  },
+  {
+    "name": "16x16.webp",
+    "path": "whitecollarboxingtraining/v1/icons/16x16.webp",
+    "project": "whitecollarboxingtraining",
+    "category": "icons",
+    "format": "webp",
+    "size": 488
+  },
+  {
+    "name": "180x180.avif",
+    "path": "whitecollarboxingtraining/v1/icons/180x180.avif",
+    "project": "whitecollarboxingtraining",
+    "category": "icons",
+    "format": "avif",
+    "size": 7319
+  },
+  {
+    "name": "180x180.png",
+    "path": "whitecollarboxingtraining/v1/icons/180x180.png",
+    "project": "whitecollarboxingtraining",
+    "category": "icons",
+    "format": "png",
+    "size": 19043
+  },
+  {
+    "name": "180x180.webp",
+    "path": "whitecollarboxingtraining/v1/icons/180x180.webp",
+    "project": "whitecollarboxingtraining",
+    "category": "icons",
+    "format": "webp",
+    "size": 11300
+  },
+  {
+    "name": "32x32.avif",
+    "path": "whitecollarboxingtraining/v1/icons/32x32.avif",
+    "project": "whitecollarboxingtraining",
+    "category": "icons",
+    "format": "avif",
+    "size": 1311
+  },
+  {
+    "name": "32x32.png",
+    "path": "whitecollarboxingtraining/v1/icons/32x32.png",
+    "project": "whitecollarboxingtraining",
+    "category": "icons",
+    "format": "png",
+    "size": 2075
+  },
+  {
+    "name": "32x32.webp",
+    "path": "whitecollarboxingtraining/v1/icons/32x32.webp",
+    "project": "whitecollarboxingtraining",
+    "category": "icons",
+    "format": "webp",
+    "size": 1228
+  },
+  {
+    "name": "banner_2.webp",
+    "path": "whitecollarboxingtraining/v1/images/banner/banner_2.webp",
+    "project": "whitecollarboxingtraining",
+    "category": "images",
+    "format": "webp",
+    "size": 106182
+  },
+  {
+    "name": "banner_3.webp",
+    "path": "whitecollarboxingtraining/v1/images/banner/banner_3.webp",
+    "project": "whitecollarboxingtraining",
+    "category": "images",
+    "format": "webp",
+    "size": 87716
+  },
+  {
+    "name": "banner_4.webp",
+    "path": "whitecollarboxingtraining/v1/images/banner/banner_4.webp",
+    "project": "whitecollarboxingtraining",
+    "category": "images",
+    "format": "webp",
+    "size": 58944
+  },
+  {
+    "name": "banner.webp",
+    "path": "whitecollarboxingtraining/v1/images/banner/banner.webp",
+    "project": "whitecollarboxingtraining",
+    "category": "images",
+    "format": "webp",
+    "size": 76866
+  },
+  {
+    "name": "fight-night-ringwalk.webp",
+    "path": "whitecollarboxingtraining/v1/images/boxing/fight-night-ringwalk.webp",
+    "project": "whitecollarboxingtraining",
+    "category": "images",
+    "format": "webp",
+    "size": 111090
+  },
+  {
+    "name": "fightsphere-hero.webp",
+    "path": "whitecollarboxingtraining/v1/images/boxing/fightsphere-hero.webp",
+    "project": "whitecollarboxingtraining",
+    "category": "images",
+    "format": "webp",
+    "size": 70220
+  },
+  {
+    "name": "fightsphere-sparring.webp",
+    "path": "whitecollarboxingtraining/v1/images/boxing/fightsphere-sparring.webp",
+    "project": "whitecollarboxingtraining",
+    "category": "images",
+    "format": "webp",
+    "size": 111090
+  },
+  {
+    "name": "heavy-bag-conditioning.webp",
+    "path": "whitecollarboxingtraining/v1/images/boxing/heavy-bag-conditioning.webp",
+    "project": "whitecollarboxingtraining",
+    "category": "images",
+    "format": "webp",
+    "size": 137822
+  },
+  {
+    "name": "hero-arena.webp",
+    "path": "whitecollarboxingtraining/v1/images/boxing/hero-arena.webp",
+    "project": "whitecollarboxingtraining",
+    "category": "images",
+    "format": "webp",
+    "size": 197874
+  },
+  {
+    "name": "padwork-session.webp",
+    "path": "whitecollarboxingtraining/v1/images/boxing/padwork-session.webp",
+    "project": "whitecollarboxingtraining",
+    "category": "images",
+    "format": "webp",
+    "size": 123826
+  },
+  {
+    "name": "gary.webp",
+    "path": "whitecollarboxingtraining/v1/images/other/gary.webp",
+    "project": "whitecollarboxingtraining",
+    "category": "images",
+    "format": "webp",
+    "size": 56652
+  },
+  {
+    "name": "sean.webp",
+    "path": "whitecollarboxingtraining/v1/images/other/sean.webp",
+    "project": "whitecollarboxingtraining",
+    "category": "images",
+    "format": "webp",
+    "size": 33658
+  },
+  {
+    "name": "whitecollarboxingtraining.svg",
+    "path": "whitecollarboxingtraining/v1/logos/whitecollarboxingtraining.svg",
+    "project": "whitecollarboxingtraining",
+    "category": "logos",
+    "format": "svg",
+    "size": 18421
   },
   {
     "name": "favicon.ico",

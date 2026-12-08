@@ -494,7 +494,7 @@ const paths = {
     post: {
       operationId: 'passkeyAuthComplete',
       summary: 'Complete passkey authentication',
-      description: 'Verifies the assertion. On success, sets the `cdn_session` cookie (HMAC-signed, HttpOnly, Secure, 7-day TTL).',
+      description: 'Verifies the assertion. On success, sets the `__Host-cdn_admin` cookie (HMAC-signed, HttpOnly, Secure, 7-day TTL).',
       tags: ['Auth'],
       requestBody: {
         required: true,
@@ -512,7 +512,7 @@ const paths = {
       },
       responses: {
         200: {
-          description: 'Authenticated. `Set-Cookie: cdn_session=...` on the response.',
+          description: 'Authenticated. `Set-Cookie: __Host-cdn_admin=...` on the response.',
           headers: {
             'Set-Cookie': { schema: { type: 'string' }, description: 'HMAC-signed session cookie.' },
           },
@@ -530,8 +530,8 @@ if (!spec.components.securitySchemes.SessionCookie) {
   spec.components.securitySchemes.SessionCookie = {
     type: 'apiKey',
     in: 'cookie',
-    name: 'cdn_session',
-    description: 'HMAC-signed session cookie issued by `/api/passkeys/auth/complete` or `POST /dashboard/login`.',
+    name: '__Host-cdn_session',
+    description: 'Account session cookie set by the `/api/auth/*` sign-in routes.',
   };
 }
 

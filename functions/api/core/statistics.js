@@ -6,13 +6,19 @@
  *
  * GET /api/core/statistics?days=7&zone=akande
  *
- * Returns bandwidth, requests, cache ratios, and geo distribution
- * from the analytics KV store, optionally filtered by zone.
+ * Requests, bandwidth, top assets and countries from Analytics Engine,
+ * optionally for one zone. The edge does not see Cloudflare's cache
+ * result for these requests, so the cache fields stay 0 and "N/A".
  *
  * Auth: AccountKey header (env.ACCOUNT_KEY).
  */
 
-import { checkRateLimit, errorResponse, rateLimitHeaders, authenticateAccount as authenticate } from '../_shared.js';
+import { checkRateLimit, errorResponse, rateLimitHeaders, formatBytes, authenticateAccount as authenticate } from '../_shared.js';
+import {
+  AnalyticsError, isTenantSlug, runAnalyticsSql, countriesSql, topPathsSql, dailySql, num, utcDates,
+} from '../_analytics_sql.js';
+import { readDays } from '../insights/_insights.js';
+import { summarise } from '../insights/summary.js';
 
 const CORS = {
   'Access-Control-Allow-Origin': '*',
@@ -21,6 +27,36 @@ const CORS = {
   'Content-Type': 'application/json',
 };
 
+export function shapeDaily(rows, dates) {
+  const byDay = new Map(rows.map((r) => [String(r.day).slice(0, 10), r]));
+  return dates.map((date) => {
+    const row = byDay.get(date);
+    const bytes = num(row?.bytes);
+    return { Date: date, TotalRequests: num(row?.requests), Bandwidth: bytes, BandwidthHuman: formatBytes(bytes), CacheHit: 0, CacheMiss: 0 };
+  }).reverse();
+}
+
+async function statistics(env, scope) {
+  const [daily, countries, top] = await Promise.all([
+    runAnalyticsSql(env, dailySql(scope)),
+    runAnalyticsSql(env, countriesSql(scope)),
+    runAnalyticsSql(env, topPathsSql(scope, 50)),
+  ]);
+  const totals = summarise(countries);
+  return {
+    Period: { Days: scope.days, Zone: scope.zone || 'all' },
+    Summary: {
+      TotalRequests: totals.requests,
+      TotalBandwidth: totals.bytes,
+      TotalBandwidthHuman: formatBytes(totals.bytes),
+      CacheHitRate: 'N/A',
+      UniqueCountries: totals.countries,
+    },
+    Daily: shapeDaily(daily, utcDates(scope.days)),
+    TopAssets: top.map((r) => ({ Path: r.path, Requests: num(r.requests) })),
+    GeoDistribution: countries.filter((r) => r.country).map((r) => ({ CountryCode: r.country, Requests: num(r.requests) })),
+  };
+}
 
 export async function onRequestGet(context) {
   const { request, env } = context;
@@ -36,97 +72,20 @@ export async function onRequestGet(context) {
   }
 
   const url = new URL(request.url);
-  const days = Math.min(Math.max(parseInt(url.searchParams.get('days') || '7', 10), 1), 90);
   const zone = url.searchParams.get('zone') || '';
-  const kv = env.RATE_KV;
-
-  if (!kv) {
-    return new Response(JSON.stringify({ HttpCode: 503, Message: 'The analytics data store (Cloudflare KV) is currently unavailable. This may be a temporary issue with the edge network. Retry the request in a few seconds or check system status.' }), { status: 503, headers: CORS });
+  if (zone && !isTenantSlug(zone)) {
+    return errorResponse(400, 'InvalidZone', 'zone must be a zone slug: lowercase letters, digits and hyphens.', { target: 'zone' });
   }
-
-  const daily = [];
-  let totalHits = 0, totalBandwidth = 0, totalCacheHit = 0, totalCacheMiss = 0;
-  const allGeo = {};
-  const allAssets = {};
-
-  for (let i = 0; i < days; i++) {
-    const d = new Date();
-    d.setUTCDate(d.getUTCDate() - i);
-    const date = d.toISOString().slice(0, 10);
-
-    const [hits, bandwidth, topRaw, geoRaw, cacheRaw] = await Promise.all([
-      kv.get(`analytics:hits:${date}`),
-      kv.get(`analytics:bandwidth:${date}`),
-      kv.get(`analytics:top:${date}`),
-      kv.get(`analytics:geo:${date}`),
-      kv.get(`analytics:cache:${date}`),
-    ]);
-
-    const dayHits = parseInt(hits || '0', 10);
-    const dayBw = parseInt(bandwidth || '0', 10);
-    const cache = cacheRaw ? JSON.parse(cacheRaw) : {};
-    const top = topRaw ? JSON.parse(topRaw) : {};
-    const geo = geoRaw ? JSON.parse(geoRaw) : {};
-
-    // Filter by zone if specified
-    let filteredHits = dayHits;
-    let filteredTop = top;
-    if (zone) {
-      filteredTop = {};
-      filteredHits = 0;
-      for (const [path, count] of Object.entries(top)) {
-        if (path.startsWith(`/${zone}/`) || path.startsWith(`/${zone}`)) {
-          filteredTop[path] = count;
-          filteredHits += count;
-        }
-      }
-    }
-
-    totalHits += filteredHits;
-    totalBandwidth += dayBw;
-    totalCacheHit += (cache.hit || 0);
-    totalCacheMiss += (cache.miss || 0);
-
-    for (const [k, v] of Object.entries(geo)) allGeo[k] = (allGeo[k] || 0) + v;
-    for (const [k, v] of Object.entries(filteredTop)) allAssets[k] = (allAssets[k] || 0) + v;
-
-    daily.push({
-      Date: date,
-      TotalRequests: filteredHits,
-      Bandwidth: dayBw,
-      BandwidthHuman: formatBytes(dayBw),
-      CacheHit: cache.hit || 0,
-      CacheMiss: cache.miss || 0,
-    });
+  const scope = { days: readDays(url), tenants: zone ? [zone] : null, zone };
+  try {
+    const body = await statistics(env, scope);
+    return new Response(JSON.stringify(body, null, 2), { headers: { ...CORS, ...rateLimitHeaders(rl) } });
+  } catch (err) {
+    if (err instanceof AnalyticsError) return errorResponse(err.status, err.code, err.message);
+    throw err;
   }
-
-  const cacheTotal = totalCacheHit + totalCacheMiss;
-  const topAssets = Object.entries(allAssets).sort((a, b) => b[1] - a[1]).slice(0, 50);
-  const geoSorted = Object.entries(allGeo).sort((a, b) => b[1] - a[1]);
-
-  return new Response(JSON.stringify({
-    Period: { Days: days, Zone: zone || 'all' },
-    Summary: {
-      TotalRequests: totalHits,
-      TotalBandwidth: totalBandwidth,
-      TotalBandwidthHuman: formatBytes(totalBandwidth),
-      CacheHitRate: cacheTotal > 0 ? ((totalCacheHit / cacheTotal) * 100).toFixed(1) + '%' : 'N/A',
-      UniqueCountries: Object.keys(allGeo).length,
-    },
-    Daily: daily.reverse(),
-    TopAssets: topAssets.map(([path, count]) => ({ Path: path, Requests: count })),
-    GeoDistribution: geoSorted.map(([country, count]) => ({ CountryCode: country, Requests: count })),
-  }, null, 2), { headers: { ...CORS, ...rateLimitHeaders(rl) } });
 }
 
 export async function onRequestOptions() {
   return new Response(null, { status: 204, headers: { ...CORS, 'Access-Control-Max-Age': '86400' } });
-}
-
-function formatBytes(b) {
-  if (!b) return '0 B';
-  if (b < 1024) return b + ' B';
-  if (b < 1048576) return (b / 1024).toFixed(1) + ' KB';
-  if (b < 1073741824) return (b / 1048576).toFixed(1) + ' MB';
-  return (b / 1073741824).toFixed(2) + ' GB';
 }

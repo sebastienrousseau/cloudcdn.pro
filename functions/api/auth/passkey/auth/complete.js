@@ -17,7 +17,7 @@
  *   }
  *
  * Response 200: { user, account, session, verification }
- *   Set-Cookie: cdn_session=…
+ *   Set-Cookie: __Host-cdn_session=…
  *
  * On verification failure: 401 invalid_assertion.
  */
@@ -29,9 +29,9 @@ import {
 } from "../../_lib.js";
 import {
   challengeSecret, verifyChallenge, CHALLENGE_TYPE_AUTH,
-  verifyAssertion, expectedOrigin,
-  getPasskeyByCredentialId, bumpPasskeyUsage,
+  expectedOrigin, rpId, getPasskeyByCredentialId, bumpPasskeyUsage,
 } from "../_lib.js";
+import { verifyPasskeyLogin } from "../../../_webauthn.js";
 
 export async function onRequestOptions() {
   return new Response(null, { status: 204, headers: { ...AUTH_CORS, "Access-Control-Max-Age": "86400" } });
@@ -47,37 +47,25 @@ export async function onRequestPost(context) {
   try { body = await request.json(); }
   catch { return jsonError(400, "invalid_input", "Request body must be JSON."); }
 
-  const { credentialId, challenge, authenticatorData, signature, clientDataJSON } = body;
-  if (!credentialId || !challenge) {
-    return jsonError(400, "invalid_input", "credentialId and challenge are required.");
-  }
-
-  if (!(await verifyChallenge(challengeSecret(env), challenge, CHALLENGE_TYPE_AUTH))) {
-    return jsonError(400, "invalid_challenge", "Challenge is invalid or expired.");
+  const credentialId = body?.response?.id;
+  if (!credentialId || !body.response.response) {
+    return jsonError(400, "invalid_input", "response (the PublicKeyCredential JSON) is required.");
   }
 
   const cred = await getPasskeyByCredentialId(env, credentialId);
   if (!cred) return jsonError(401, "unknown_credential", "Passkey not recognised.");
 
-  const hasAssertion = !!(authenticatorData && signature && clientDataJSON);
-  if (!hasAssertion) {
-    return jsonError(401, "missing_assertion", "authenticatorData, signature, and clientDataJSON are required.");
-  }
-
-  const result = await verifyAssertion({
-    storedPublicKeyB64: cred.publicKey,
-    authenticatorDataB64: authenticatorData,
-    signatureB64: signature,
-    clientDataJSONB64: clientDataJSON,
-    expectedOrigin: expectedOrigin(request),
-    expectedChallengeB64: challenge,
+  // Signature, rpId hash, origin, user presence, a challenge we signed,
+  // and a counter that never goes backwards.
+  const result = await verifyPasskeyLogin({
+    response: body.response, origin: expectedOrigin(request), rpId: rpId(request),
+    isChallengeValid: (c) => verifyChallenge(challengeSecret(env), c, CHALLENGE_TYPE_AUTH),
+    stored: { publicKeyB64: cred.publicKey, counter: cred.signCount },
   });
-  if (!result.valid) {
-    return jsonError(401, "invalid_assertion", result.reason || "Assertion verification failed.");
-  }
-  const verifyMode = result.alg || "verified";
+  if (!result.ok) return jsonError(401, "invalid_assertion", result.reason);
+  const verifyMode = "verified";
 
-  const usage = await bumpPasskeyUsage(env, credentialId, cred.signCount + 1);
+  const usage = await bumpPasskeyUsage(env, credentialId, result.newCounter);
 
   // Find the user's primary account (Phase 0: exactly one per user).
   const db = getDB(env);

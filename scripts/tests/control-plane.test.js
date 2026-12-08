@@ -8,6 +8,7 @@
  * rules read/update, and auth separation (AccountKey vs AccessKey).
  */
 import { describe, it, expect, vi, afterEach } from 'vitest';
+import { AE_ENV, stubAnalytics, fromKvSeed } from './support/fake-analytics.js';
 
 const zonesModule = await import('../../functions/api/core/zones.js');
 const zoneDetailModule = await import('../../functions/api/core/zones/[[id]].js');
@@ -205,57 +206,29 @@ describe('Control Plane — AccessKey rejected on control plane', () => {
 });
 
 describe('Control Plane — Statistics', () => {
+  afterEach(() => vi.unstubAllGlobals());
+  const statsCtx = (query) => makeCtx('GET', `/api/core/statistics${query}`, { accountKey: 'acct-key-123', env: { ...AE_ENV, ACCOUNT_KEY: 'acct-key-123' } });
+
   it('returns statistics with daily breakdown and geo data', async () => {
-    const kv = {
-      get: vi.fn().mockImplementation(key => {
-        if (key.includes('hits')) return Promise.resolve('42');
-        if (key.includes('bandwidth')) return Promise.resolve('1048576');
-        if (key.includes('top')) return Promise.resolve(JSON.stringify({ '/akande/v1/logos/logo.svg': 10 }));
-        if (key.includes('geo')) return Promise.resolve(JSON.stringify({ US: 20, GB: 15 }));
-        if (key.includes('cache')) return Promise.resolve(JSON.stringify({ hit: 30, miss: 12 }));
-        return Promise.resolve(null);
-      }),
-      put: vi.fn(),
-    };
-    const ctx = makeCtx('GET', '/api/core/statistics?days=3', {
-      accountKey: 'acct-key-123',
-      env: { ACCOUNT_KEY: 'acct-key-123', RATE_KV: kv },
-    });
-    const res = await statsModule.onRequestGet(ctx);
+    stubAnalytics(fromKvSeed({ hits: '42', bandwidth: '1048576', top: { '/akande/v1/logos/logo.svg': 10 }, geo: { US: 20, GB: 15 } }));
+    const res = await statsModule.onRequestGet(statsCtx('?days=3'));
     expect(res.status).toBe(200);
     const stats = await res.json();
-    expect(stats.Summary.TotalRequests).toBe(126);
-    expect(stats.Summary.CacheHitRate).toContain('%');
+    expect(stats.Summary.TotalRequests).toBe(35);
+    expect(stats.Summary.CacheHitRate).toBe('N/A');
     expect(stats.Daily).toHaveLength(3);
     expect(stats.Daily[0].Date).toMatch(/^\d{4}-\d{2}-\d{2}$/);
   });
 
-  it('statistics with empty KV returns zero totals', async () => {
-    const kv = { get: vi.fn().mockResolvedValue(null), put: vi.fn() };
-    const ctx = makeCtx('GET', '/api/core/statistics?days=1', {
-      accountKey: 'acct-key-123',
-      env: { ACCOUNT_KEY: 'acct-key-123', RATE_KV: kv },
-    });
-    const res = await statsModule.onRequestGet(ctx);
-    expect(res.status).toBe(200);
-    const stats = await res.json();
+  it('statistics with an empty dataset returns zero totals', async () => {
+    stubAnalytics();
+    const stats = await (await statsModule.onRequestGet(statsCtx('?days=1'))).json();
     expect(stats.Summary.TotalRequests).toBe(0);
   });
 
   it('statistics filters by zone', async () => {
-    const kv = {
-      get: vi.fn().mockImplementation(key => {
-        if (key.includes('top')) return Promise.resolve(JSON.stringify({ '/akande/v1/logo.svg': 5 }));
-        return Promise.resolve('10');
-      }),
-      put: vi.fn(),
-    };
-    const ctx = makeCtx('GET', '/api/core/statistics?days=1&zone=akande', {
-      accountKey: 'acct-key-123',
-      env: { ACCOUNT_KEY: 'acct-key-123', RATE_KV: kv },
-    });
-    const res = await statsModule.onRequestGet(ctx);
-    const stats = await res.json();
+    stubAnalytics();
+    const stats = await (await statsModule.onRequestGet(statsCtx('?days=1&zone=akande'))).json();
     expect(stats.Period.Zone).toBe('akande');
   });
 

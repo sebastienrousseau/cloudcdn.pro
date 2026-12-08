@@ -22,7 +22,7 @@ const SESSION_ROW = {
   account_id_full: 'a1', account_name: 'A', plan: 'free', monthly_cap_usd: 0,
 };
 
-function makeReq({ method = 'GET', url = 'https://cloudcdn.pro/api/account/api-keys', body, cookie = 'cdn_session=tok', auth } = {}) {
+function makeReq({ method = 'GET', url = 'https://cloudcdn.pro/api/account/api-keys', body, cookie = '__Host-cdn_session=tok', auth } = {}) {
   const headers = new Headers();
   if (cookie) headers.set('cookie', cookie);
   if (auth) headers.set('Authorization', auth);

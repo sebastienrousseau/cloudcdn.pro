@@ -22,7 +22,7 @@
  *
  * Response 201 (signup) / 200 (add-device):
  *   { user, account, apiKey?: {prefix, scopes, reveal_via} }
- *   Set-Cookie: cdn_session=…, cdn_signup_reveal=… (signup only)
+ *   Set-Cookie: __Host-cdn_session=…, cdn_signup_reveal=… (signup only)
  */
 
 import {
@@ -33,9 +33,10 @@ import {
   POLICY_VERSION, AUTH_CORS, jsonError, authJson,
 } from "../../_lib.js";
 import {
-  challengeSecret, verifyChallenge, CHALLENGE_TYPE_REGISTER,
+  challengeSecret, verifyChallenge, CHALLENGE_TYPE_REGISTER, expectedOrigin, rpId,
   insertPasskey, getCredentialDescriptorsByEmail,
 } from "../_lib.js";
+import { verifyPasskeyRegistration } from "../../../_webauthn.js";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -54,26 +55,28 @@ export async function onRequestPost(context) {
   try { body = await request.json(); }
   catch { return jsonError(400, "invalid_input", "Request body must be JSON."); }
 
-  const { credentialId, publicKey, challenge, name, transports } = body;
-  if (!credentialId || !publicKey || !challenge) {
-    return jsonError(400, "invalid_input", "credentialId, publicKey and challenge are all required.");
+  const { response, name } = body;
+  if (!response?.response?.attestationObject) {
+    return jsonError(400, "invalid_input", "response (the PublicKeyCredential JSON) is required.");
   }
 
-  if (!(await verifyChallenge(challengeSecret(env), challenge, CHALLENGE_TYPE_REGISTER))) {
-    return jsonError(400, "invalid_challenge", "Challenge is invalid or expired.");
-  }
+  // The attestation is verified (rpId hash, origin, user presence, a
+  // challenge we signed) instead of trusting a key the browser sends.
+  const reg = await verifyPasskeyRegistration({
+    response, origin: expectedOrigin(request), rpId: rpId(request),
+    isChallengeValid: (c) => verifyChallenge(challengeSecret(env), c, CHALLENGE_TYPE_REGISTER),
+  });
+  if (!reg.ok) return jsonError(400, "invalid_registration", reg.reason);
+  const passkey = {
+    credentialIdB64: reg.credentialId, publicKeyB64: reg.publicKeyB64,
+    counter: reg.counter, transports: reg.transports, name,
+  };
 
   const session = await getCurrentSession(env, request);
 
   if (session && session.user) {
     // Add-device path — bind to the signed-in user.
-    await insertPasskey(env, {
-      userId: session.user.id,
-      credentialIdB64: credentialId,
-      publicKeyB64: publicKey,
-      name,
-      transports,
-    });
+    await insertPasskey(env, { userId: session.user.id, ...passkey });
     await auditEvent(env, {
       accountId: session.account ? session.account.id : null,
       userId: session.user.id,
@@ -130,7 +133,7 @@ export async function onRequestPost(context) {
   // Insert the passkey row (separate from the batch — base64url decode
   // is async via crypto.subtle's behaviour and we need the user_id FK
   // satisfied first).
-  await insertPasskey(env, { userId, credentialIdB64: credentialId, publicKeyB64: publicKey, name, transports });
+  await insertPasskey(env, { userId, ...passkey });
 
   // Mint the default API key + reveal cookie (mirrors signup.js).
   const apiKey = await createApiKey(env, { accountId, userId, name: "Default" });

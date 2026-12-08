@@ -24,7 +24,7 @@ The account system stores data in Cloudflare D1:
 - **Consents:** consent type, policy version and the country of the request.
 - **Audit events:** action, IP address and user agent.
 
-Self-serve sign-up is not open on the hosted service (the sign-up endpoints return `503 launch_gated`).
+Self-serve sign-up is open on the hosted service, so it holds this data for every account created through it.
 
 ### Audit log
 
@@ -38,7 +38,8 @@ The question is sent to Cloudflare Workers AI to find matching documentation and
 
 The site sets cookies only for signed-in users:
 
-- `cdn_session`: the session cookie (HttpOnly, Secure).
+- `__Host-cdn_session`: the account session cookie (HttpOnly, Secure).
+- `__Host-cdn_admin`: the operator dashboard session cookie (HttpOnly, Secure).
 - `cdn_logged_in`: a non-secret indicator so the page can show sign-in state.
 
 There is no cookie banner and no third-party tracking or advertising script.

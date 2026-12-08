@@ -164,14 +164,6 @@
       "count": 1
     }
   },
-  "functions/api/analytics.js": {
-    "complexity": {
-      "count": 1
-    },
-    "local/halstead-difficulty": {
-      "count": 1
-    }
-  },
   "functions/api/assets/process.js": {
     "complexity": {
       "count": 2
@@ -286,20 +278,6 @@
       "count": 1
     }
   },
-  "functions/api/core/statistics.js": {
-    "complexity": {
-      "count": 1
-    },
-    "local/halstead-difficulty": {
-      "count": 1
-    },
-    "max-lines-per-function": {
-      "count": 1
-    },
-    "sonarjs/cognitive-complexity": {
-      "count": 1
-    }
-  },
   "functions/api/core/zones.js": {
     "complexity": {
       "count": 1
@@ -316,14 +294,6 @@
       "count": 1
     }
   },
-  "functions/api/insights/asset.js": {
-    "complexity": {
-      "count": 1
-    },
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
   "functions/api/insights/cache-explain.js": {
     "complexity": {
       "count": 3
@@ -333,35 +303,6 @@
     },
     "sonarjs/cognitive-complexity": {
       "count": 2
-    }
-  },
-  "functions/api/insights/errors.js": {
-    "complexity": {
-      "count": 1
-    },
-    "sonarjs/cognitive-complexity": {
-      "count": 1
-    }
-  },
-  "functions/api/insights/geography.js": {
-    "complexity": {
-      "count": 1
-    }
-  },
-  "functions/api/insights/summary.js": {
-    "complexity": {
-      "count": 1
-    },
-    "local/halstead-difficulty": {
-      "count": 1
-    },
-    "sonarjs/cognitive-complexity": {
-      "count": 1
-    }
-  },
-  "functions/api/insights/top-assets.js": {
-    "complexity": {
-      "count": 1
     }
   },
   "functions/api/logs/_workers_logs_bridge.js": {
@@ -393,12 +334,6 @@
   },
   "functions/api/passkeys/index.js": {
     "complexity": {
-      "count": 2
-    },
-    "local/halstead-difficulty": {
-      "count": 2
-    },
-    "max-lines-per-function": {
       "count": 1
     }
   },
@@ -662,15 +597,7 @@
     }
   },
   "scripts/tests/openapi-spec.test.js": {
-    "complexity": {
-      "count": 1
-    },
     "sonarjs/cognitive-complexity": {
-      "count": 2
-    }
-  },
-  "scripts/tests/passkeys.test.js": {
-    "max-lines": {
       "count": 1
     }
   },
@@ -686,14 +613,6 @@
   },
   "scripts/tests/shared.test.js": {
     "max-lines": {
-      "count": 1
-    }
-  },
-  "scripts/tests/spec-sync.test.js": {
-    "complexity": {
-      "count": 1
-    },
-    "sonarjs/cognitive-complexity": {
       "count": 1
     }
   },

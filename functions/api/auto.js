@@ -123,7 +123,7 @@ export async function onRequestGet(context) {
   // pre-rendered /stocks/.../-{320,640,1200,1920}.webp variants and
   // never need /api/auto. The only documented callers are programmatic
   // (stratos CLI, server-side asset pipelines), all of which can send
-  // AccountKey or sign in via cdn_session.
+  // AccountKey or sign in via __Host-cdn_session.
   let authed = await authenticateAny(context.request, context.env);
   if (!authed && hasAccountsDB(context.env)) {
     const session = await getCurrentSession(context.env, context.request);
@@ -131,7 +131,7 @@ export async function onRequestGet(context) {
   }
   if (!authed) {
     return legacyErrorJson(401, 'unauthenticated', {
-      extra: { message: 'Sign in (cdn_session cookie) or supply an AccountKey/AccessKey header. For public pages, use the pre-generated /stocks/.../-{320,640,1200,1920}.webp variants instead.' },
+      extra: { message: 'Sign in (__Host-cdn_session cookie) or supply an AccountKey/AccessKey header. For public pages, use the pre-generated /stocks/.../-{320,640,1200,1920}.webp variants instead.' },
     });
   }
 

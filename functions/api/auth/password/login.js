@@ -16,7 +16,7 @@
  *
  * Response 200:
  *   { user: {…}, account: {…}, session: { expiresAt } }
- *   Set-Cookie: cdn_session=…
+ *   Set-Cookie: __Host-cdn_session=…
  *
  * Error codes:
  *   400 invalid_input

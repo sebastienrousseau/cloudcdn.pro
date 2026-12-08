@@ -32,7 +32,7 @@ function makeD1(sessionRow = SESSION) {
   };
 }
 
-function makeReq({ url = 'https://cloudcdn.pro/api/insights/cache-explain?url=https%3A%2F%2Fcloudcdn.pro%2Fstocks%2Fimages%2Ftest.webp', cookie = 'cdn_session=tok' } = {}) {
+function makeReq({ url = 'https://cloudcdn.pro/api/insights/cache-explain?url=https%3A%2F%2Fcloudcdn.pro%2Fstocks%2Fimages%2Ftest.webp', cookie = '__Host-cdn_session=tok' } = {}) {
   const headers = new Headers();
   if (cookie) headers.set('cookie', cookie);
   headers.set('cf-connecting-ip', '203.0.113.1');

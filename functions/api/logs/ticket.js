@@ -8,7 +8,7 @@
  * origins so a third-party page cannot mint one with the visitor's
  * cookie.
  *
- *   curl -s -X POST -b "cdn_session=$TOKEN" https://cloudcdn.pro/api/logs/ticket
+ *   curl -s -X POST -b "__Host-cdn_session=$TOKEN" https://cloudcdn.pro/api/logs/ticket
  *   websocat "wss://cloudcdn.pro/api/logs/tail?ticket=<ticket>"
  */
 

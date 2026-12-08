@@ -13,6 +13,191 @@ into the *sprints* used during development.
 
 ## [Unreleased]
 
+## [0.0.33]
+
+### Security
+
+- **Sign in with Apple**: Apple takes no PKCE, and its `id_token` was
+  decoded without any claim check. Each flow now sends a one-time
+  `nonce`, stored with the OAuth state, and the callback refuses an
+  `id_token` whose issuer, audience, expiry or nonce does not match,
+  so a code from another flow cannot be redeemed here.
+- **Session cookies**: The account session and the admin dashboard
+  session shared the name `cdn_session`, so signing in to one replaced
+  the other. They are now `__Host-cdn_session` and `__Host-cdn_admin`;
+  the `__Host-` prefix makes the browser refuse either cookie unless it
+  is Secure, on `Path=/` and without a `Domain`, so no subdomain or
+  plain-HTTP page can set or shadow it. Admin login and logout expire
+  the old cookie.
+- **Content-Security-Policy baseline**: Pages now start from
+  `default-src 'self'` (S-18), in the middleware and in `_headers` for
+  static paths, so frames, workers, media and fonts are same-origin
+  unless a route says otherwise. The page CSPs in `_headers` for
+  `/dashboard/*`, `/dist/*`, `/api-reference/*`, `/sign-up` and
+  `/onboarding` never applied (those pages come from Functions or
+  rewrites) and are removed; `/sign-up` and `/onboarding` now get their
+  Turnstile policy from code, so the bot check works once sign-up
+  opens. Violations go to the new `POST /api/csp-report`, which counts
+  them by directive and blocked origin in Analytics Engine and keeps
+  no URL or address.
+- **Dashboard Trusted Types**: The dashboard's own CSP replaced the
+  baseline without `default-src` or reporting. It now starts from the
+  baseline (plus `blob:` and `data:` images for upload previews) and
+  enforces Trusted Types: the browser refuses any string written to an
+  HTML or script sink except through the `dashboard-html` policy, which
+  one escaped helper uses. Clearing an element no longer touches
+  `innerHTML`, and the search results escape the format badge.
+- **Turnstile site key**: The sign-up page carried Cloudflare's test
+  site key, whose dummy tokens siteverify refuses with a real secret,
+  so every sign-up would have failed once `TURNSTILE_SECRET_KEY` was
+  bound. It now carries the production widget's key (`cloudcdn.pro`,
+  Managed mode), and a test refuses the test keys.
+- **Sign-in providers configured**: Google, GitHub and Sign in with
+  Apple were switched off in production because their public client
+  IDs were unset. `wrangler.toml` now carries each ID (Apple's Services
+  ID, team ID and key ID too), the secrets are bound as Pages secrets,
+  and a test pins each ID's format and keeps secrets out of the file.
+- **Public launch**: `LAUNCH_PUBLIC` is now `"1"`, so self-serve
+  sign-up, OAuth sign-in and passkey registration are open on
+  cloudcdn.pro. The pricing and compliance pages say so, and a test
+  pins the flag. Set it back to `"0"` to close them again.
+- **Pinned API explorer**: `/api-reference` loaded the newest Scalar
+  release from jsDelivr on every visit, so a bad publish would run at
+  once on the page. It now pins 1.86.0 (a week old when chosen, and
+  byte-identical to the npm tarball) with a sha384 integrity hash, and
+  the CSP lets scripts load from that release's folder only.
+- **Passkeys**: Registration stored whatever public key the browser
+  sent, with only the challenge checked, so a script holding a valid
+  challenge could register a key it never proved it held. Sign-in did
+  not check the relying-party ID hash, the user-presence flag or the
+  signature counter. Both the admin dashboard and account passkeys now
+  verify the whole ceremony with `@simplewebauthn/server`: the
+  attestation on registration; on sign-in the signature, the
+  relying-party ID hash, the origin, user presence and a counter that
+  never goes backwards, which exposes a cloned authenticator. Keys are
+  now stored as COSE; keys stored as SPKI before this release are
+  converted when read, so existing passkeys keep working. The library
+  loads only on the passkey routes.
+
+### Breaking
+
+- Everyone signed in before this release must sign in again, on the
+  dashboard and on account pages. Clients that send the cookie by
+  hand use `__Host-cdn_session` (or `__Host-cdn_admin` for the admin
+  routes under `/api/passkeys`).
+- The four passkey completion endpoints
+  (`/api/passkeys/{register,auth}/complete` and
+  `/api/auth/passkey/{register,auth}/complete`) take
+  `{ "response": <PublicKeyCredential JSON> }` instead of loose
+  `credentialId`, `publicKey`, `challenge`, `authenticatorData`,
+  `signature` and `clientDataJSON` fields; the challenge is read from
+  `clientDataJSON`. The site's own pages send the new shape.
+- API errors are sent as `application/problem+json` instead of
+  `application/json`. The body is a superset of the old one, but a
+  client that parses error bodies only when the type is exactly
+  `application/json` must also accept `+json` types (the MCP server
+  and the generated clients are updated).
+
+### Added
+
+- **Problem Details for every API error** (D-05): whatever shape an
+  endpoint built (six existed), the middleware sends each `/api/*`
+  error as RFC 9457 Problem Details with `type`, `title`, `status`,
+  `detail` and `instance`, keeping the endpoint's own members (`error`,
+  `HttpCode`, `Message`) as extensions. `type` is
+  `https://cloudcdn.pro/problems/<code>` when the endpoint names a
+  code, else `about:blank`, and `/problems/<code>` redirects to the new
+  Errors section of the API reference. Unknown `/api/*` routes return a
+  problem 404 instead of an empty body.
+- **Request ids that correlate** (D-04): `X-Request-ID` and `instance`
+  carry the request's trace id, the same id as the `traceparent`
+  response header and the Analytics Engine row, instead of a fresh
+  random id per helper. A valid inbound W3C `traceparent` is continued,
+  so a caller's own trace id comes back. Every `/api/*` response now
+  carries `X-API-Version`, successes and 401s included.
+- **Full OpenAPI coverage** (D-09): the 23 operations the reference
+  left out are documented: sign-up, password, email-code, OAuth and
+  passkey sign-in, the session, onboarding zones, account API keys and
+  spend cap (`/api/auth/*`, `/api/account/*`), `/api/assets/process`
+  and `/api/insights/cache-explain`. Each lists its real errors with a
+  problem example per error code. A response a route cannot send (a
+  429 where no limiter applies) is named with the reason in
+  `x-omitted-responses` instead of being documented falsely. The
+  generated clients gain the new operations except the three OAuth
+  redirect steps, which are marked `x-client-libs: false`.
+- **Insights from Analytics Engine** (D-13): `/api/insights/*`,
+  `/api/core/statistics` and `GET /api/analytics` read KV counters that
+  nothing had written since per-request counting moved to Analytics
+  Engine, so they could only report zeros. They now query Analytics
+  Engine through its SQL API, weighted by the sampling interval.
+  - **Account dimension**: each request's data point is indexed by its
+    tenant (the project slug of a served asset, read from its
+    `Cache-Tag`, else `api` or `site`) instead of the raw path, which
+    anyone could vary without bound. An account API key with
+    `insights:read` now reads `/api/insights/*` for its own zones only;
+    naming another account's zone is a 404.
+  - **Errors**: `zone` must be a slug (400); an unconfigured SQL API
+    answers 503 and a failed query 502, as problems. Request rows carry
+    `blob6 = 'request'`, so CSP reports and spend rows no longer count
+    as requests.
+  - **Needs** `CLOUDFLARE_ACCOUNT_ID` and an `ANALYTICS_API_TOKEN` with
+    only Account Analytics: Read (`SECRETS.md`). Counting starts at this
+    release: older rows have no tenant. The edge does not see
+    Cloudflare's cache result, so cache rates read `N/A`.
+- **Spec coverage gate**: the spec-sync test now reads routes the way
+  Pages serves them (`[param]` and `[[catch-all]]` files, re-exported
+  handlers) and requires a 100% match in both directions: every
+  exported handler documented, every documented operation implemented.
+  It replaces a 50% threshold and a check that only logged warnings.
+
+- **Site images**: 154 images for thirteen of the maintainer's sites,
+  at the paths the sites reference or will reference, so they no longer
+  load from their own origins or 404:
+  - New tenants: `askiso/v1/` (logo, favicon, social card), `iceunit/v1/`
+    (logo, favicon, social card, hero, banner), `open-sans/` (logo,
+    banners, social card, favicon), `rousseau/v1/` (rousseau-agent.com
+    logo, favicon, icons, chat poster, social card), `uon/v1/logos/` and
+    `whitecollarboxingtraining/v1/` (icons, logo, banners, coach
+    portraits and six boxing photographs).
+  - Existing tenants: the per-page 1200x630 Open Graph cards and the
+    fallback `images/screenshot.png` for `hsh`, `kyberlib`, `rlg`,
+    `static-site-generator` and `vrd`; the favicon set, icons, banner
+    and app image for `password-generator-pro`; the banner, favicon,
+    logo and feature icons for `skeletonic`.
+  - WebP and AVIF variants of the 110 new PNGs, made with the
+    `compress-images` settings.
+- **Reserved slugs**: `askiso`, `iceunit`, `open-sans`, `rousseau`,
+  `uon` and `whitecollarboxingtraining` join
+  `functions/api/_legacy-tenants.json`, so no self-service account can
+  claim them.
+
+### Deprecated
+
+- The `HttpCode` and `Message` members of API error bodies: read
+  `status` and `detail`. They stay until at least 2027-12-08, and
+  error responses will carry `Deprecation` and `Sunset` headers for
+  them from 2027-09-09 (`docs/POLICIES.md`).
+
+### Changed
+
+- **Clients**: the generated JavaScript, TypeScript and Python clients
+  take an error's message from `detail` first, and no longer show
+  `[object Object]` when `error` is an object. The MCP server parses
+  any `+json` response, and stops treating a type such as
+  `application/jsonl-...` as JSON. The JavaScript client's
+  module-level wrappers are one line each, which keeps the file under
+  the 500-line ceiling as operations are added.
+- **Spend cap**: the month-to-date usage read uses the same SQL client
+  and weights by the sampling interval, so sampling no longer
+  under-counts spend; it was untested and is now covered.
+- **Dependencies**: `@simplewebauthn/server` 14.1.0, approved by name,
+  pinned exactly; its 25 packages all carry verified registry
+  signatures.
+- **MCP server 0.2.0**: The package version is bumped to 0.2.0 for the
+  breaking changes shipped in v0.0.32 (read-only by default, eight
+  tools that could not work removed). Publish it with an `mcp/v0.2.0`
+  tag.
+
 ## [0.0.32]
 
 ### Security

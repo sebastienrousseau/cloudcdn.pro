@@ -73,17 +73,23 @@ describe('Client library generator', () => {
     const spec = JSON.parse(fs.readFileSync(specPath, 'utf-8'));
 
     let endpointCount = 0;
+    const browserOnly = [];
     for (const methods of Object.values(spec.paths)) {
-      for (const method of Object.keys(methods)) {
-        if (method !== 'options') endpointCount++;
+      for (const [method, op] of Object.entries(methods)) {
+        if (method === 'options') continue;
+        if (op['x-client-libs'] === false) browserOnly.push(op.operationId);
+        else endpointCount++;
       }
     }
+    expect(browserOnly.length).toBeGreaterThan(0);
 
     await main(specPath, tmpDir);
 
     const js = fs.readFileSync(path.join(tmpDir, 'javascript.js'), 'utf-8');
     const fnCount = (js.match(/export async function/g) || []).length;
     expect(fnCount).toBe(endpointCount);
+    // Browser redirect steps are documented but get no wrapper.
+    for (const id of browserOnly) expect(js).not.toMatch(new RegExp(`\\b${id}\\(`));
   });
 
   // --- Extended client-libs tests ---
@@ -186,6 +192,20 @@ describe('Client library generator', () => {
     expect(calls[0].method).toBe('GET');
     expect(calls[0].url).toContain('/api/assets?project=akande');
     expect(calls[0].headers.AccessKey).toBe('sk_live_secret');
+  });
+
+  it.each([
+    [{ type: 'about:blank', status: 400, detail: 'Bad width.', error: { code: 'InvalidParameter', message: 'Bad width.' } }, 'Bad width.'],
+    [{ error: { code: 'invalid_input', message: 'Email required.' } }, 'Email required.'],
+  ])('JavaScript client reads the message from a problem body (%#)', async (body, message) => {
+    const specPath = path.join(process.cwd(), 'cdn', 'en', 'api-reference', 'openapi.json');
+    await main(specPath, tmpDir);
+    const { CloudCDNClient } = await import(path.join(tmpDir, 'javascript.js'));
+    const client = new CloudCDNClient({
+      accessKey: 'sk_test',
+      fetch: async () => new Response(JSON.stringify(body), { status: 400, headers: { 'content-type': 'application/problem+json' } }),
+    });
+    await expect(client.listAssets({})).rejects.toThrow(message);
   });
 
   it('JavaScript client throws CloudCDNError with status + body on non-2xx', async () => {

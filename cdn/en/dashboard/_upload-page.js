@@ -81,7 +81,7 @@
           // handlers don't fire. Same visual result, zero script
           // surface in the dashboard session.
           const preview = $('#preview');
-          preview.innerHTML = '';
+          preview.replaceChildren();
           const blob = new Blob([text], { type: 'image/svg+xml' });
           const blobUrl = URL.createObjectURL(blob);
           const img = document.createElement('img');
@@ -171,7 +171,7 @@
           $('#result-header').classList.remove('result-error');
 
           const fileList = $('#file-list');
-          fileList.innerHTML = '';
+          fileList.replaceChildren();
           (data.Files || []).forEach((f) => {
             const li = document.createElement('li');
             li.textContent = f;
@@ -205,8 +205,8 @@
           const resultEl = $('#result');
           $('#result-header').textContent = err.message;
           $('#result-header').classList.add('result-error');
-          $('#file-list').innerHTML = '';
-          $('#commit-sha').innerHTML = '';
+          $('#file-list').replaceChildren();
+          $('#commit-sha').replaceChildren();
           resultEl.classList.add('visible');
         } finally {
           btn.disabled = false;

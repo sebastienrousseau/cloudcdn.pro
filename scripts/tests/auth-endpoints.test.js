@@ -208,7 +208,7 @@ describe('POST /api/auth/signup', () => {
     // Session cookie + reveal cookie both present
     const setCookie = res.headers.get('set-cookie');
     expect(setCookie).toBeTruthy();
-    expect(setCookie).toContain('cdn_session=');
+    expect(setCookie).toContain('__Host-cdn_session=');
     expect(setCookie).toContain('cdn_signup_reveal=');
     expect(setCookie).toContain('Path=/api/auth/signup');
     expect(env.AUTH_HASHER.fetch).toHaveBeenCalledWith(
@@ -365,7 +365,7 @@ describe('GET/DELETE /api/auth/session', () => {
     const prepare = vi.fn(() => ({ bind }));
     const env = freshEnv({ ACCOUNTS_DB: { prepare } });
     const res = await sessionModule.onRequestDelete({
-      request: makeRequest({ method: 'DELETE', cookie: 'cdn_session=token' }),
+      request: makeRequest({ method: 'DELETE', cookie: '__Host-cdn_session=token' }),
       env,
     });
     expect(res.status).toBe(200);
@@ -403,7 +403,7 @@ describe('GET/DELETE /api/auth/session', () => {
       }),
     });
     const res = await sessionModule.onRequestGet({
-      request: makeRequest({ method: 'GET', cookie: 'cdn_session=anything' }),
+      request: makeRequest({ method: 'GET', cookie: '__Host-cdn_session=anything' }),
       env,
     });
     expect(res.status).toBe(200);
@@ -433,7 +433,7 @@ describe('GET/DELETE /api/auth/session', () => {
       }),
     });
     const res = await sessionModule.onRequestGet({
-      request: makeRequest({ method: 'GET', cookie: 'cdn_session=anything' }),
+      request: makeRequest({ method: 'GET', cookie: '__Host-cdn_session=anything' }),
       env,
     });
     expect((await res.json()).authenticated).toBe(false);
@@ -444,7 +444,7 @@ describe('GET/DELETE /api/auth/session', () => {
     const res = await sessionModule.onRequestDelete({ request: makeRequest({ method: 'DELETE' }), env });
     expect(res.status).toBe(200);
     const setCookie = res.headers.get('set-cookie');
-    expect(setCookie).toContain('cdn_session=');
+    expect(setCookie).toContain('__Host-cdn_session=');
     expect(setCookie).toContain('Max-Age=0');
   });
 });
@@ -547,7 +547,7 @@ describe('POST /api/auth/password/login', () => {
     expect(json.user.email).toBe('who@example.com');
     expect(json.account.id).toBe('a1');
     const setCookie = res.headers.get('set-cookie');
-    expect(setCookie).toContain('cdn_session=');
+    expect(setCookie).toContain('__Host-cdn_session=');
   });
 
   // PR #110 — per-email lockout for distributed credential stuffing.

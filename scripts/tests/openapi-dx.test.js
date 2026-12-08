@@ -17,20 +17,36 @@ describe('Scalar DX — Zero Dead Ends', () => {
     }
   }
 
+  // A standard response a route cannot send is listed, with the reason,
+  // in x-omitted-responses instead of being documented falsely.
+  const documentsOrOmits = (op, code) => {
+    if (op.responses[code]) return true;
+    const reason = op['x-omitted-responses']?.[code];
+    return typeof reason === 'string' && reason.length > 20;
+  };
+
   describe('every endpoint has standard error responses', () => {
     for (const { label, op } of endpoints) {
       it(`${label} has 400 response`, () => {
-        expect(op.responses['400']).toBeDefined();
-        expect(op.responses['400'].description).toBeTruthy();
+        expect(documentsOrOmits(op, '400')).toBe(true);
+        if (op.responses['400']) expect(op.responses['400'].description).toBeTruthy();
       });
 
       it(`${label} has 429 response`, () => {
-        expect(op.responses['429']).toBeDefined();
+        expect(documentsOrOmits(op, '429')).toBe(true);
       });
 
       it(`${label} has 500 response`, () => {
         expect(op.responses['500']).toBeDefined();
       });
+    }
+  });
+
+  it('no response is both documented and listed as omitted', () => {
+    for (const { label, op } of endpoints) {
+      for (const code of Object.keys(op['x-omitted-responses'] || {})) {
+        expect(op.responses[code], `${label} → ${code}`).toBeUndefined();
+      }
     }
   });
 
@@ -48,20 +64,32 @@ describe('Scalar DX — Zero Dead Ends', () => {
     for (const { label, method, op } of endpoints) {
       if (['put', 'post', 'delete'].includes(method) && op.responses) {
         it(`${label} has 502 response`, () => {
-          expect(op.responses['502']).toBeDefined();
+          expect(documentsOrOmits(op, '502')).toBe(true);
         });
       }
     }
   });
 
-  describe('every error response has an example', () => {
+  // RFC 9457: errors are application/problem+json (the middleware sends
+  // every /api/* error that way), each with an example carrying the
+  // problem members.
+  describe('every error response is a documented problem', () => {
     for (const { label, op } of endpoints) {
       for (const [code, resp] of Object.entries(op.responses)) {
-        if (parseInt(code) >= 400 && resp.content?.['application/json']) {
-          it(`${label} → ${code} has example`, () => {
-            expect(resp.content['application/json'].example).toBeDefined();
-          });
-        }
+        if (parseInt(code) < 400 || !resp.content) continue;
+        it(`${label} → ${code} is application/problem+json with a problem example`, () => {
+          expect(resp.content['application/json']).toBeUndefined();
+          const media = resp.content['application/problem+json'];
+          expect(media).toBeDefined();
+          expect(media.schema.allOf[0].$ref).toBe('#/components/schemas/Problem');
+          const examples = [media.example, ...Object.values(media.examples || {}).map((e) => e.value)].filter(Boolean);
+          expect(examples.length).toBeGreaterThan(0);
+          for (const example of examples) {
+            expect(example).toMatchObject({ title: expect.any(String), status: parseInt(code), detail: expect.any(String) });
+            expect(example.type).toMatch(/^(about:blank|https:\/\/cloudcdn\.pro\/problems\/[a-z0-9-]+)$/);
+            expect(example.instance).toMatch(/^urn:cloudcdn:trace:[0-9a-f]{32}$/);
+          }
+        });
       }
     }
   });

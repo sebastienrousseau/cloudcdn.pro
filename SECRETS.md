@@ -83,7 +83,8 @@ without them via in-process fallbacks.
 
 ## Account sign-up and sign-in (optional)
 
-Self-serve accounts stay closed while `LAUNCH_PUBLIC` is `"0"`. Each
+Self-serve accounts are open while `LAUNCH_PUBLIC` is `"1"` (the
+committed value since v0.0.33) and closed while it is `"0"`. Each
 OAuth provider is offered only when all of its variables are set.
 
 | Variable | Kind | Purpose |
@@ -105,7 +106,8 @@ OAuth provider is offered only when all of its variables are set.
 | `AI_CB_TTL_SEC` | Var | Seconds the AI circuit breaker stays open once tripped. Default `60`. |
 | `SIGNED_URL_MAX_TTL_SECONDS` | Var | Longest lifetime `/api/signed` will mint. Default one year (`31536000`). |
 | `CLOUDCDN_HOST` | Var | The only host `/api/insights/cache-explain` may probe (SSRF guard). Default `cloudcdn.pro`. |
-| `CLOUDFLARE_ACCOUNT_ID` | Var | With `CLOUDFLARE_API_TOKEN` (and Account Analytics read), lets quota checks read month-to-date usage from Analytics Engine SQL. |
+| `CLOUDFLARE_ACCOUNT_ID` | Var | With `ANALYTICS_API_TOKEN`, lets `/api/insights/*`, `/api/core/statistics`, `GET /api/analytics` and the spend-cap check read Analytics Engine through its SQL API. Unset: those reads answer 503 and the cap check counts no usage. |
+| `ANALYTICS_API_TOKEN` | Secret | Account API token with only **Account Analytics: Read**, for the Analytics Engine SQL API. Falls back to `CLOUDFLARE_API_TOKEN` when unset, which then needs that permission too. |
 | `CF_API_TOKEN` / `CF_ACCOUNT_ID` | Secret / Var | Workers Logs bridge for `/api/logs/tail`. Token needs Workers Scripts Read and Workers Tail Edit. Unset: the tail falls back to polling audit events. |
 | `LOGS_SCRIPT_NAME` | Var | Worker script the logs bridge tails. Default `cloudcdn-pro`. |
 | `RESET_SECRET` | Secret | On the usage-meter Worker: required bearer for its admin `/reset`. Set it; unset leaves reset open to anything holding the binding. |

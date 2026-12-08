@@ -6,14 +6,17 @@
  *
  * GET /api/analytics?days=7  — reporting (AccountKey or ANALYTICS_KEY)
  *
- * Per-request counting moved to Analytics Engine (recordMetric in the
- * root middleware); the KV counters read here are no longer written and
- * will be replaced by an Analytics Engine query.
+ * Per-request counting happens in Analytics Engine (recordMetric in the
+ * root middleware); this report reads it back through the SQL API. The
+ * edge does not see Cloudflare's cache result, so `cache` stays empty.
  */
 
 import { legacyErrorJson, checkRateLimit, authenticateAccount } from './_shared.js';
 import { safeEqual } from './_secrets.js';
 import { withDeprecation } from './_deprecation.js';
+import {
+  AnalyticsError, DATASET, requestWhere, dailySql, runAnalyticsSql, num, utcDates,
+} from './_analytics_sql.js';
 
 const CORS_HEADERS = {
   "Access-Control-Allow-Origin": "*",
@@ -29,10 +32,6 @@ function formatBytes(bytes) {
 }
 
 /**
- * Increment a numeric counter stored in KV.
- * KV doesn't have atomic increment, so we read-then-write.
- */
-/**
  * ANALYTICS_KEY in x-api-key, or the AccountKey. A configured
  * ANALYTICS_KEY is a gate of its own: without an ACCOUNT_KEY to check,
  * the development-mode allowance in authenticateAccount does not apply.
@@ -41,6 +40,54 @@ function analyticsAuthorized(request, env) {
   if (safeEqual(request.headers.get("x-api-key"), env.ANALYTICS_KEY)) return true;
   if (env.ANALYTICS_KEY && !env.ACCOUNT_KEY) return false;
   return authenticateAccount(request, env);
+}
+
+const DAY = "toStartOfInterval(timestamp, INTERVAL '1' DAY)";
+
+export function reportSql(scope) {
+  return {
+    daily: dailySql(scope),
+    geo: `SELECT ${DAY} AS day, blob5 AS country, SUM(_sample_interval) AS requests FROM ${DATASET} ${requestWhere(scope)} GROUP BY day, country`,
+    top: `SELECT ${DAY} AS day, blob1 AS path, SUM(_sample_interval) AS requests FROM ${DATASET} ${requestWhere(scope, ["index1 NOT IN ('api', 'site')"])} GROUP BY day, path ORDER BY requests DESC LIMIT 500`,
+  };
+}
+
+function bucket(rows, key) {
+  const out = new Map();
+  for (const row of rows) {
+    const day = String(row.day).slice(0, 10);
+    const map = out.get(day) || {};
+    if (row[key]) map[row[key]] = num(row.requests);
+    out.set(day, map);
+  }
+  return out;
+}
+
+/** One entry per day, newest first, in the long-standing report shape. */
+export function shapeReport({ daily, geo, top }, dates) {
+  const byDay = new Map(daily.map((r) => [String(r.day).slice(0, 10), r]));
+  const geoByDay = bucket(geo, "country");
+  const topByDay = bucket(top, "path");
+  return dates.map((date) => {
+    const bytes = num(byDay.get(date)?.bytes);
+    return {
+      date,
+      hits: num(byDay.get(date)?.requests),
+      bandwidth: { bytes, human: formatBytes(bytes) },
+      top_assets: topByDay.get(date) || {},
+      geo: geoByDay.get(date) || {},
+      cache: { hit: 0, miss: 0, ratio: "N/A" },
+    };
+  });
+}
+
+async function report(env, days) {
+  const scope = { days, tenants: null };
+  const sql = reportSql(scope);
+  const [daily, geo, top] = await Promise.all([
+    runAnalyticsSql(env, sql.daily), runAnalyticsSql(env, sql.geo), runAnalyticsSql(env, sql.top),
+  ]);
+  return shapeReport({ daily, geo, top }, utcDates(days));
 }
 
 /**
@@ -52,9 +99,6 @@ export async function onRequestGet(context) {
   // Rate limit: 100 req/min per IP. Dispatched through checkRateLimit
   // which prefers RateLimiterDO (atomic + free of the KV write quota)
   // and falls back to the legacy KV path when the DO is unavailable.
-  // The fail-open default in checkRateLimit (returns { allowed: true }
-  // when neither store is wired) preserves the previous behaviour for
-  // local dev.
   const ip = request.headers.get("cf-connecting-ip") || "unknown";
   const rl = await checkRateLimit(env, `rl:analytics:${ip}`, 100, 60);
   if (!rl.allowed) {
@@ -71,46 +115,15 @@ export async function onRequestGet(context) {
 
   const url = new URL(request.url);
   const days = Math.min(Math.max(parseInt(url.searchParams.get("days") || "7", 10), 1), 30);
-  const kv = env.RATE_KV;
-
-  const results = [];
-
-  for (let i = 0; i < days; i++) {
-    const d = new Date();
-    d.setUTCDate(d.getUTCDate() - i);
-    const date = d.toISOString().slice(0, 10);
-
-    const [hits, bandwidth, topRaw, geoRaw, cacheRaw] = await Promise.all([
-      kv.get(`analytics:hits:${date}`),
-      kv.get(`analytics:bandwidth:${date}`),
-      kv.get(`analytics:top:${date}`),
-      kv.get(`analytics:geo:${date}`),
-      kv.get(`analytics:cache:${date}`),
-    ]);
-
-    const bandwidthBytes = parseInt(bandwidth || "0", 10);
-    const cache = cacheRaw ? JSON.parse(cacheRaw) : { hit: 0, miss: 0 };
-    const cacheTotal = (cache.hit || 0) + (cache.miss || 0);
-
-    results.push({
-      date,
-      hits: parseInt(hits || "0", 10),
-      bandwidth: {
-        bytes: bandwidthBytes,
-        human: formatBytes(bandwidthBytes),
-      },
-      top_assets: topRaw ? JSON.parse(topRaw) : {},
-      geo: geoRaw ? JSON.parse(geoRaw) : {},
-      cache: {
-        ...cache,
-        ratio: cacheTotal > 0 ? `${((cache.hit || 0) / cacheTotal * 100).toFixed(1)}%` : "N/A",
-      },
+  try {
+    const data = await report(env, days);
+    return new Response(JSON.stringify({ days, data }, null, 2), {
+      headers: { ...CORS_HEADERS, ...rlHeaders },
     });
+  } catch (err) {
+    if (err instanceof AnalyticsError) return legacyErrorJson(err.status, err.message);
+    throw err;
   }
-
-  return new Response(JSON.stringify({ days, data: results }, null, 2), {
-    headers: { ...CORS_HEADERS, ...rlHeaders },
-  });
 }
 
 /**

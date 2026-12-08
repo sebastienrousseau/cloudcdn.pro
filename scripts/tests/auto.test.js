@@ -696,7 +696,7 @@ describe('GET /api/auto', () => {
       expect((await res.json()).error).toBe('hotlink_blocked');
     });
 
-    it('Layer 0: 200 with a valid cdn_session cookie + matching D1 row', async () => {
+    it('Layer 0: 200 with a valid __Host-cdn_session cookie + matching D1 row', async () => {
       globalThis.fetch = vi.fn().mockResolvedValue(new Response('img', { status: 200, headers: { 'Content-Type': 'image/png' } }));
       const now = Math.floor(Date.now() / 1000);
       const ctx = {
@@ -706,7 +706,7 @@ describe('GET /api/auto', () => {
             accept: '*/*',
             'user-agent': 'Mozilla/5.0',
             'cf-connecting-ip': '203.0.113.1',
-            cookie: 'cdn_session=tok.signature',
+            cookie: '__Host-cdn_session=tok.signature',
           }),
         },
         env: {
