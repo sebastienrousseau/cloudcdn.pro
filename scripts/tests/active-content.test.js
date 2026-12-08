@@ -337,5 +337,7 @@ describe('S-04 tracked SVG sweep', () => {
       .filter((file) => svgActiveContent(readFileSync(`${ROOT}${file}`)) !== null)
       .sort();
     expect(refused).toEqual(EXPECTED_REFUSED_SVGS);
-  });
+  // About 1.3 s alone over 446 files; under the full parallel suite it
+  // can pass the 5 s default.
+  }, 30_000);
 });
