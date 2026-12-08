@@ -2,6 +2,9 @@
 // SPDX-License-Identifier: Apache-2.0 OR MIT
 
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { parseResult } from '../helpers.js';
+
+process.env.CLOUDCDN_MCP_ALLOW_WRITES = '1';
 
 const originalFetch = globalThis.fetch;
 
@@ -25,7 +28,7 @@ describe('account tools', () => {
     const { registerAccountTools } = await import('../../lib/tools/account.js');
     const tools = {};
     registerAccountTools({
-      tool: (name, _description, _schema, handler) => { tools[name] = handler; },
+      tool: (name, ...args) => { tools[name] = args.at(-1); },
     });
     return tools;
   }
@@ -34,7 +37,7 @@ describe('account tools', () => {
     mockFetch({ verdict: 'hit_fresh' });
     const tools = await getTools();
     const result = await tools.explain_cache_miss({ url: 'https://cloudcdn.pro/logo.svg' });
-    expect(JSON.parse(result.content[0].text).verdict).toBe('hit_fresh');
+    expect(parseResult(result).verdict).toBe('hit_fresh');
     const url = new URL(globalThis.fetch.mock.calls[0][0]);
     expect(url.pathname).toBe('/api/insights/cache-explain');
     expect(url.searchParams.get('url')).toBe('https://cloudcdn.pro/logo.svg');
@@ -44,11 +47,11 @@ describe('account tools', () => {
     mockFetch({ monthlyCapUsd: 25 });
     const tools = await getTools();
     const getResult = await tools.account_cap_get({});
-    expect(JSON.parse(getResult.content[0].text).monthlyCapUsd).toBe(25);
+    expect(parseResult(getResult).monthlyCapUsd).toBe(25);
 
     mockFetch({ monthlyCapUsd: 50 });
     const setResult = await tools.account_cap_set({ monthlyCapUsd: 50 });
-    expect(JSON.parse(setResult.content[0].text).monthlyCapUsd).toBe(50);
+    expect(parseResult(setResult).monthlyCapUsd).toBe(50);
     const [url, options] = globalThis.fetch.mock.calls[0];
     expect(url).toContain('/api/account/cap');
     expect(options.method).toBe('PATCH');
@@ -59,14 +62,14 @@ describe('account tools', () => {
     mockFetch({ zones: [{ name: 'docs' }] });
     const tools = await getTools();
     const listResult = await tools.account_zone_list({});
-    expect(JSON.parse(listResult.content[0].text).zones[0].name).toBe('docs');
+    expect(parseResult(listResult).zones[0].name).toBe('docs');
 
     mockFetch({ name: 'media', live: false });
     const provisionResult = await tools.account_zone_provision({
       name: 'Media',
       originUrl: 'https://origin.example.com',
     });
-    expect(JSON.parse(provisionResult.content[0].text).name).toBe('media');
+    expect(parseResult(provisionResult).name).toBe('media');
     const [url, options] = globalThis.fetch.mock.calls[0];
     expect(url).toContain('/api/auth/onboarding/zone');
     expect(options.method).toBe('POST');
@@ -100,7 +103,7 @@ describe('account tools', () => {
     const tools = await getTools();
     const input = { name: 'docs', pattern: '/docs/*', action: 'cache', ttl: 60 };
     const result = await tools.deploy_function(input);
-    expect(JSON.parse(result.content[0].text).id).toBe('rule-1');
+    expect(parseResult(result).id).toBe('rule-1');
     expect(JSON.parse(globalThis.fetch.mock.calls[0][1].body)).toEqual(input);
   });
 
@@ -114,7 +117,7 @@ describe('account tools', () => {
 
     mockFetch({ requests: 20 });
     const result = await tools.get_analytics({ range: '24h' });
-    expect(JSON.parse(result.content[0].text).requests).toBe(20);
+    expect(parseResult(result).requests).toBe(20);
     url = new URL(globalThis.fetch.mock.calls[0][0]);
     expect(url.searchParams.has('zone')).toBe(false);
     expect(url.searchParams.get('range')).toBe('24h');

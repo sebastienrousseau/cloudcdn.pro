@@ -14,6 +14,7 @@
 
 import { z } from 'zod';
 import * as api from '../api-client.js';
+import { CREATE, PURGE, READ, op } from '../tool-kit.js';
 
 /**
  * Register the delivery tools (`transform_image`, `cache_purge`,
@@ -42,7 +43,7 @@ export function registerDeliveryTools(server) {
         'face', 'auto',
       ]).optional(),
     },
-    async (params) => {
+    ...op(READ, async (params) => {
       // Build the transform URL for the agent to use/reference
       const queryParams = {};
       for (const [k, v] of Object.entries(params)) {
@@ -55,14 +56,17 @@ export function registerDeliveryTools(server) {
 
       // Also verify it works by making the request
       const res = await api.get('/api/transform', { params: queryParams });
-      const result = {
-        transform_url: transformUrl.toString(),
-        status: res.status,
+      return {
         ok: res.ok,
-        content_type: res.data?.contentType || null,
+        status: res.status,
+        data: {
+          transform_url: transformUrl.toString(),
+          status: res.status,
+          ok: res.ok,
+          content_type: res.data?.contentType || null,
+        },
       };
-      return { content: [{ type: 'text', text: JSON.stringify(result, null, 2) }] };
-    }
+    })
   );
 
   server.tool(
@@ -73,15 +77,15 @@ export function registerDeliveryTools(server) {
       tags: z.array(z.string()).max(30).optional().describe('Array of cache tags to purge (alphanumeric with hyphens)'),
       purge_everything: z.boolean().optional().describe('Set true to purge ALL cached content'),
     },
-    async ({ urls, tags, purge_everything }) => {
+    ...op(PURGE, async ({ urls, tags, purge_everything }) => {
       const body = {};
       if (purge_everything) body.purge_everything = true;
       else if (urls) body.urls = urls;
       else if (tags) body.tags = tags;
 
       const res = await api.post('/api/purge', body, { auth: 'purge' });
-      return { content: [{ type: 'text', text: JSON.stringify(res.data, null, 2) }] };
-    }
+      return res;
+    })
   );
 
   server.tool(
@@ -92,11 +96,11 @@ export function registerDeliveryTools(server) {
       expires_in:  z.number().int().min(60).max(60 * 60 * 24 * 30).default(3600).optional()
                      .describe('TTL in seconds. Default 3600 (1 hour); max 30 days.'),
     },
-    async ({ path, expires_in = 3600 }) => {
+    ...op(CREATE, async ({ path, expires_in = 3600 }) => {
       const expires = Math.floor(Date.now() / 1000) + expires_in;
       const res = await api.post('/api/signed', { path, expires }, { auth: 'account' });
-      return { content: [{ type: 'text', text: JSON.stringify(res.data, null, 2) }] };
-    }
+      return res;
+    })
   );
 
   server.tool(
@@ -105,10 +109,10 @@ export function registerDeliveryTools(server) {
     {
       asset_id: z.string().min(1).describe('Video asset ID or relative path (e.g. "/stocks/promo/launch.mp4")'),
     },
-    async ({ asset_id }) => {
+    ...op(READ, async ({ asset_id }) => {
       const res = await api.get('/api/stream', { params: { id: asset_id } });
-      return { content: [{ type: 'text', text: JSON.stringify(res.data, null, 2) }] };
-    }
+      return res;
+    })
   );
 
   server.tool(
@@ -122,9 +126,9 @@ export function registerDeliveryTools(server) {
       generateIcons: z.boolean().default(true).optional(),
       generateBanners: z.boolean().default(true).optional(),
     },
-    async (params) => {
+    ...op(CREATE, async (params) => {
       const res = await api.post('/api/pipeline', params, { auth: 'account' });
-      return { content: [{ type: 'text', text: JSON.stringify(res.data, null, 2) }] };
-    }
+      return res;
+    })
   );
 }

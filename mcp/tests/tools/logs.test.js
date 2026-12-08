@@ -3,6 +3,8 @@
 
 import { describe, it, expect, vi, afterEach } from 'vitest';
 
+process.env.CLOUDCDN_MCP_ALLOW_WRITES = '1';
+
 const originalFetch = globalThis.fetch;
 
 function mockFetch(data = {}) {
@@ -24,7 +26,7 @@ async function getTools() {
   const { registerLogTools } = await import('../../lib/tools/logs.js');
   const tools = {};
   const server = {
-    tool: (name, _desc, _schema, handler) => { tools[name] = handler; },
+    tool: (name, ...args) => { tools[name] = args.at(-1); },
   };
   registerLogTools(server);
   return tools;

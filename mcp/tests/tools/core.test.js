@@ -2,6 +2,9 @@
 // SPDX-License-Identifier: Apache-2.0 OR MIT
 
 import { describe, it, expect, vi, afterEach } from 'vitest';
+import { parseResult } from '../helpers.js';
+
+process.env.CLOUDCDN_MCP_ALLOW_WRITES = '1';
 
 const originalFetch = globalThis.fetch;
 
@@ -26,7 +29,7 @@ describe('core tools', () => {
     const { registerCoreTools } = await import('../../lib/tools/core.js');
     const tools = {};
     const server = {
-      tool: (name, _desc, _schema, handler) => { tools[name] = handler; },
+      tool: (name, ...args) => { tools[name] = args.at(-1); },
     };
     registerCoreTools(server);
     return tools;
@@ -36,7 +39,7 @@ describe('core tools', () => {
     mockFetch({ TotalZones: 67, TotalFiles: 1824 });
     const tools = await getTools();
     const result = await tools.statistics_summary({});
-    const parsed = JSON.parse(result.content[0].text);
+    const parsed = parseResult(result);
     expect(parsed.TotalZones).toBe(67);
     const [url, opts] = globalThis.fetch.mock.calls[0];
     expect(url).toContain('/api/core/statistics');
@@ -47,7 +50,7 @@ describe('core tools', () => {
     mockFetch([{ Id: 'akande', FileCount: 10 }]);
     const tools = await getTools();
     const result = await tools.zone_list({});
-    const parsed = JSON.parse(result.content[0].text);
+    const parsed = parseResult(result);
     expect(parsed[0].Id).toBe('akande');
     expect(globalThis.fetch.mock.calls[0][1].headers.AccountKey).toBe('ak_test');
   });
@@ -91,7 +94,7 @@ describe('core tools', () => {
     mockFetch({ Headers: '/*\n  X-Frame-Options: DENY', Redirects: null });
     const tools = await getTools();
     const result = await tools.rules_get({});
-    const parsed = JSON.parse(result.content[0].text);
+    const parsed = parseResult(result);
     expect(parsed.Headers).toContain('X-Frame-Options');
   });
 

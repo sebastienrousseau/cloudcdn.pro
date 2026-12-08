@@ -7,19 +7,25 @@ import { describe, it, expect, vi, beforeAll } from 'vitest';
 const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
 
 // Mock fetch globally before any imports
-globalThis.fetch = vi.fn().mockResolvedValue(
+globalThis.fetch = vi.fn().mockImplementation(() => Promise.resolve(
   new Response(JSON.stringify({ ok: true }), {
     headers: { 'content-type': 'application/json' },
   })
-);
+));
 
 const { createServer } = await import('../server.js');
+const { Client } = await import('@modelcontextprotocol/sdk/client/index.js');
+const { InMemoryTransport } = await import('@modelcontextprotocol/sdk/inMemory.js');
 
 describe('MCP Server', () => {
   let server;
+  let client;
 
-  beforeAll(() => {
+  beforeAll(async () => {
     server = createServer();
+    const [clientSide, serverSide] = InMemoryTransport.createLinkedPair();
+    client = new Client({ name: 'test', version: '0.0.0' });
+    await Promise.all([server.connect(serverSide), client.connect(clientSide)]);
   });
 
   it('creates a server instance', () => {
@@ -97,17 +103,49 @@ describe('MCP Server', () => {
     'get_analytics',
   ];
 
-  it(`registers ${expectedTools.length} tools`, () => {
-    expect(expectedTools.length).toBe(50);
+  const mutatingTools = [
+    'storage_upload', 'storage_delete', 'storage_batch_upload',
+    'zone_create', 'zone_delete', 'domain_add', 'rules_update',
+    'cache_purge', 'purge_cache', 'signed_url_generate', 'pipeline_ingest',
+    'webhook_create', 'webhook_delete', 'token_create', 'token_revoke',
+    'account_cap_set', 'account_zone_provision', 'deploy_function',
+  ];
+
+  it('registers exactly the expected tools', async () => {
+    const { tools } = await client.listTools();
+    expect(tools.map((t) => t.name).sort()).toEqual([...expectedTools].sort());
   });
 
-  for (const toolName of expectedTools) {
-    it(`registers tool: ${toolName}`, () => {
-      // This verifies the server was created without errors during tool registration
-      // Full integration testing would use the MCP client SDK
-      expect(server).toBeDefined();
-    });
-  }
+  it('annotates every tool with all four hints', async () => {
+    const { tools } = await client.listTools();
+    for (const tool of tools) {
+      for (const hint of ['readOnlyHint', 'destructiveHint', 'idempotentHint', 'openWorldHint']) {
+        expect(typeof tool.annotations?.[hint], `${tool.name}.${hint}`).toBe('boolean');
+      }
+    }
+  });
+
+  it('marks exactly the mutating tools as not read-only', async () => {
+    const { tools } = await client.listTools();
+    const writers = tools.filter((t) => !t.annotations.readOnlyHint).map((t) => t.name).sort();
+    expect(writers).toEqual([...mutatingTools].sort());
+  });
+
+  it('refuses a mutating tool by default without calling the API', async () => {
+    delete process.env.CLOUDCDN_MCP_ALLOW_WRITES;
+    globalThis.fetch.mockClear();
+    const result = await client.callTool({ name: 'zone_delete', arguments: { zone_id: 'acme' } });
+    expect(result.isError).toBe(true);
+    expect(result.content[0].text).toMatch(/CLOUDCDN_MCP_ALLOW_WRITES=1/);
+    expect(globalThis.fetch).not.toHaveBeenCalled();
+  });
+
+  it('serves read tools in the default read-only mode', async () => {
+    delete process.env.CLOUDCDN_MCP_ALLOW_WRITES;
+    const result = await client.callTool({ name: 'zone_list', arguments: {} });
+    expect(result.isError).toBeFalsy();
+    expect(result.content[0].text.split('\n')[0]).toMatch(/untrusted data/);
+  });
 
   // Verify resources
   const expectedResources = ['manifest', 'zones', 'rules', 'health', 'openapi', 'insights-today'];

@@ -2,6 +2,9 @@
 // SPDX-License-Identifier: Apache-2.0 OR MIT
 
 import { describe, it, expect, vi, afterEach } from 'vitest';
+import { parseResult } from '../helpers.js';
+
+process.env.CLOUDCDN_MCP_ALLOW_WRITES = '1';
 
 const originalFetch = globalThis.fetch;
 
@@ -29,13 +32,13 @@ describe('storage tools', () => {
       const { registerStorageTools } = await import('../../lib/tools/storage.js');
       const tools = {};
       const server = {
-        tool: (name, _desc, _schema, handler) => { tools[name] = handler; },
+        tool: (name, ...args) => { tools[name] = args.at(-1); },
       };
       registerStorageTools(server);
 
       const result = await tools.storage_list({ path: 'clients/akande/v1/logos/' });
       expect(result.content[0].type).toBe('text');
-      const parsed = JSON.parse(result.content[0].text);
+      const parsed = parseResult(result);
       expect(parsed[0].ObjectName).toBe('logo.svg');
 
       const [url, opts] = globalThis.fetch.mock.calls[0];
@@ -53,7 +56,7 @@ describe('storage tools', () => {
       const { registerStorageTools } = await import('../../lib/tools/storage.js');
       const tools = {};
       const server = {
-        tool: (name, _desc, _schema, handler) => { tools[name] = handler; },
+        tool: (name, ...args) => { tools[name] = args.at(-1); },
       };
       registerStorageTools(server);
 
@@ -61,7 +64,7 @@ describe('storage tools', () => {
         path: 'clients/test/v1/logos/logo.svg',
         content_base64: btoa('<svg></svg>'),
       });
-      const parsed = JSON.parse(result.content[0].text);
+      const parsed = parseResult(result);
       expect(parsed.HttpCode).toBe(201);
 
       const [url, opts] = globalThis.fetch.mock.calls[0];
@@ -79,7 +82,7 @@ describe('storage tools', () => {
       const { registerStorageTools } = await import('../../lib/tools/storage.js');
       const tools = {};
       const server = {
-        tool: (name, _desc, _schema, handler) => { tools[name] = handler; },
+        tool: (name, ...args) => { tools[name] = args.at(-1); },
       };
       registerStorageTools(server);
 
@@ -102,7 +105,7 @@ describe('storage tools', () => {
       const { registerStorageTools } = await import('../../lib/tools/storage.js');
       const tools = {};
       const server = {
-        tool: (name, _desc, _schema, handler) => { tools[name] = handler; },
+        tool: (name, ...args) => { tools[name] = args.at(-1); },
       };
       registerStorageTools(server);
 
@@ -122,7 +125,7 @@ describe('storage tools', () => {
       const { registerStorageTools } = await import('../../lib/tools/storage.js');
       const tools = {};
       const server = {
-        tool: (name, _desc, _schema, handler) => { tools[name] = handler; },
+        tool: (name, ...args) => { tools[name] = args.at(-1); },
       };
       registerStorageTools(server);
 
@@ -132,7 +135,7 @@ describe('storage tools', () => {
       ];
 
       const result = await tools.storage_batch_upload({ files });
-      const parsed = JSON.parse(result.content[0].text);
+      const parsed = parseResult(result);
       expect(parsed.Commit).toBe('abc123');
 
       const [url, opts] = globalThis.fetch.mock.calls[0];

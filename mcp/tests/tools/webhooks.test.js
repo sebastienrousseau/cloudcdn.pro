@@ -2,6 +2,9 @@
 // SPDX-License-Identifier: Apache-2.0 OR MIT
 
 import { describe, it, expect, vi, afterEach } from 'vitest';
+import { parseResult } from '../helpers.js';
+
+process.env.CLOUDCDN_MCP_ALLOW_WRITES = '1';
 
 const originalFetch = globalThis.fetch;
 
@@ -24,7 +27,7 @@ async function getTools() {
   const { registerWebhookTools } = await import('../../lib/tools/webhooks.js');
   const tools = {};
   const server = {
-    tool: (name, _desc, _schema, handler) => { tools[name] = handler; },
+    tool: (name, ...args) => { tools[name] = args.at(-1); },
   };
   registerWebhookTools(server);
   return tools;
@@ -35,7 +38,7 @@ describe('webhook tools', () => {
     mockFetch({ webhooks: [{ id: 'wh_1', url: 'https://example.com/hook' }] });
     const tools = await getTools();
     const result = await tools.webhook_list({});
-    const parsed = JSON.parse(result.content[0].text);
+    const parsed = parseResult(result);
     expect(parsed.webhooks[0].id).toBe('wh_1');
 
     const [url, opts] = globalThis.fetch.mock.calls[0];

@@ -2,6 +2,9 @@
 // SPDX-License-Identifier: Apache-2.0 OR MIT
 
 import { describe, it, expect, vi, afterEach } from 'vitest';
+import { parseResult } from '../helpers.js';
+
+process.env.CLOUDCDN_MCP_ALLOW_WRITES = '1';
 
 const originalFetch = globalThis.fetch;
 
@@ -27,7 +30,7 @@ describe('delivery tools', () => {
     const { registerDeliveryTools } = await import('../../lib/tools/delivery.js');
     const tools = {};
     const server = {
-      tool: (name, _desc, _schema, handler) => { tools[name] = handler; },
+      tool: (name, ...args) => { tools[name] = args.at(-1); },
     };
     registerDeliveryTools(server);
     return tools;
@@ -37,7 +40,7 @@ describe('delivery tools', () => {
     mockFetch(null, 200, 'image/webp');
     const tools = await getTools();
     const result = await tools.transform_image({ url: '/akande/v1/logos/logo.svg', w: 128, format: 'webp' });
-    const parsed = JSON.parse(result.content[0].text);
+    const parsed = parseResult(result);
     expect(parsed.transform_url).toContain('/api/transform');
     expect(parsed.transform_url).toContain('w=128');
     expect(parsed.transform_url).toContain('format=webp');
@@ -56,7 +59,7 @@ describe('delivery tools', () => {
       w: undefined,
       h: undefined,
     });
-    const parsed = JSON.parse(result.content[0].text);
+    const parsed = parseResult(result);
     expect(parsed.transform_url).toContain('url=');
     expect(parsed.transform_url).not.toContain('w=');
     expect(parsed.content_type).toBeNull();

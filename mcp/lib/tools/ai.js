@@ -14,6 +14,7 @@
 
 import { z } from 'zod';
 import * as api from '../api-client.js';
+import { READ, op } from '../tool-kit.js';
 
 const URL_PATH = z.string()
   .min(1)
@@ -37,50 +38,50 @@ export function registerAiTools(server) {
       q: z.string().describe('Natural language search query (e.g., "dark blue banking background")'),
       limit: z.number().int().min(1).max(50).default(20).optional(),
     },
-    async ({ q, limit }) => {
+    ...op(READ, async ({ q, limit }) => {
       const res = await api.get('/api/search', { params: { q, limit } });
-      return { content: [{ type: 'text', text: JSON.stringify(res.data, null, 2) }] };
-    }
+      return res;
+    })
   );
 
   server.tool(
     'health_check',
     'Check the health status of the CloudCDN service and the availability of its backend bindings (KV, AI, Vectorize).',
     {},
-    async () => {
+    ...op(READ, async () => {
       const res = await api.get('/api/health');
-      return { content: [{ type: 'text', text: JSON.stringify(res.data, null, 2) }] };
-    }
+      return res;
+    })
   );
 
   server.tool(
     'generate_alt_text',
     'Generate a short, accessibility-quality alt-text description for an image using a Workers AI vision model. Caches the result for 24 h. Returns `{ alt, model, source: "ai"|"cached", degraded, dateGenerated }`. Useful at upload time to seed an `alt=` attribute, or on-demand for authoring tools.',
     { url: URL_PATH },
-    async ({ url }) => {
+    ...op(READ, async ({ url }) => {
       const res = await api.post('/api/ai/alt-text', { url });
-      return { content: [{ type: 'text', text: JSON.stringify(res.data, null, 2) }] };
-    }
+      return res;
+    })
   );
 
   server.tool(
     'smart_crop',
     'Identify where the visual subject of an image sits and return a `gravity` value compatible with /api/transform. Output is one of nine compass directions plus "face" and "center", with a confidence band (`high|medium|low`). Chain with the transform tool to get a subject-aware square thumbnail.',
     { url: URL_PATH },
-    async ({ url }) => {
+    ...op(READ, async ({ url }) => {
       const res = await api.post('/api/ai/smart-crop', { url });
-      return { content: [{ type: 'text', text: JSON.stringify(res.data, null, 2) }] };
-    }
+      return res;
+    })
   );
 
   server.tool(
     'moderate_image',
     'Classify an image\'s safety across five categories (nudity, violence, drugs, hate symbols, gore) using a Workers AI vision model. Returns `{ safe, verdict: "safe"|"borderline"|"unsafe", categories: { ...0-1 floats }, reasoning }`. Use as an automated gate during upload pipelines — on unparseable output the endpoint conservatively returns "borderline" so the caller still has to decide.',
     { url: URL_PATH },
-    async ({ url }) => {
+    ...op(READ, async ({ url }) => {
       const res = await api.post('/api/ai/moderate', { url });
-      return { content: [{ type: 'text', text: JSON.stringify(res.data, null, 2) }] };
-    }
+      return res;
+    })
   );
 
   server.tool(
@@ -93,13 +94,13 @@ export function registerAiTools(server) {
       blur: z.number().int().min(1).max(250).default(30).optional()
         .describe('Gaussian blur radius applied by Cloudflare Image Resizing.'),
     },
-    async ({ url, size, blur }) => {
+    ...op(READ, async ({ url, size, blur }) => {
       const params = { url };
       if (size !== undefined) params.size = size;
       if (blur !== undefined) params.blur = blur;
       const res = await api.get('/api/lqip', { params });
-      return { content: [{ type: 'text', text: JSON.stringify(res.data, null, 2) }] };
-    }
+      return res;
+    })
   );
 
   server.tool(
@@ -110,12 +111,12 @@ export function registerAiTools(server) {
       size: z.number().int().min(8).max(64).default(32).optional()
         .describe('Width of the downsampled placeholder in pixels.'),
     },
-    async ({ url, size }) => {
+    ...op(READ, async ({ url, size }) => {
       const params = { url };
       if (size !== undefined) params.size = size;
       const res = await api.get('/api/blurhash', { params });
-      return { content: [{ type: 'text', text: JSON.stringify(res.data, null, 2) }] };
-    }
+      return res;
+    })
   );
 
   server.tool(
@@ -124,28 +125,19 @@ export function registerAiTools(server) {
     {
       question: z.string().min(1).max(2000).describe('Free-form question. Be specific — "how do I purge by tag" beats "purge help".'),
     },
-    async ({ question }) => {
+    ...op(READ, async ({ question }) => {
       const res = await api.post('/api/chat', { messages: [{ role: 'user', content: question }] });
-      return { content: [{ type: 'text', text: JSON.stringify(res.data, null, 2) }] };
-    }
+      return res;
+    })
   );
 
   server.tool(
     'remove_background',
     'Remove the background from an image, isolating the subject on a transparent alpha layer. **Not yet implemented** — the endpoint returns HTTP 501 because Cloudflare Workers AI does not currently include a segmentation/matting model (U^2-Net / rembg-class). The route is documented and discoverable so agents and clients can integrate ahead of the model landing; when a model becomes available the implementation will swap in without changing this contract. Use the smart_crop tool today for subject-aware framing as the nearest substitute.',
     { url: URL_PATH },
-    async ({ url }) => {
-      // Intentionally lenient: this endpoint always returns 501, and we
-      // surface that to the agent as a structured tool result rather than
-      // a thrown error — agents should be able to read the "blocked by
-      // dependency" message and route around it.
-      try {
-        const res = await api.post('/api/ai/background-remove', { url });
-        return { content: [{ type: 'text', text: JSON.stringify(res.data, null, 2) }] };
-      } catch (err) {
-        const body = err?.response?.data ?? { error: { code: 'NotImplemented', message: err?.message || String(err) } };
-        return { content: [{ type: 'text', text: JSON.stringify(body, null, 2) }] };
-      }
-    }
+    ...op(READ, async ({ url }) => {
+      const res = await api.post('/api/ai/background-remove', { url });
+      return res;
+    })
   );
 }

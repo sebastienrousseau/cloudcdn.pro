@@ -2,6 +2,9 @@
 // SPDX-License-Identifier: Apache-2.0 OR MIT
 
 import { describe, it, expect, vi, afterEach } from 'vitest';
+import { parseResult } from '../helpers.js';
+
+process.env.CLOUDCDN_MCP_ALLOW_WRITES = '1';
 
 const originalFetch = globalThis.fetch;
 
@@ -24,7 +27,7 @@ async function getTools() {
   const { registerTokenTools } = await import('../../lib/tools/tokens.js');
   const tools = {};
   const server = {
-    tool: (name, _desc, _schema, handler) => { tools[name] = handler; },
+    tool: (name, ...args) => { tools[name] = args.at(-1); },
   };
   registerTokenTools(server);
   return tools;
@@ -35,7 +38,7 @@ describe('token tools', () => {
     mockFetch({ tokens: [{ id: 't_1', prefix: 'tk_abcd', scopes: ['assets:read'] }] });
     const tools = await getTools();
     const result = await tools.token_list({});
-    const parsed = JSON.parse(result.content[0].text);
+    const parsed = parseResult(result);
     expect(parsed.tokens[0].prefix).toBe('tk_abcd');
 
     const [url, opts] = globalThis.fetch.mock.calls[0];
@@ -51,8 +54,9 @@ describe('token tools', () => {
       scopes: ['storage:read', 'storage:write'],
       expiresInDays: 30,
     });
-    const parsed = JSON.parse(result.content[0].text);
-    expect(parsed.secret).toBe('tk_xxx_yyy');
+    const parsed = parseResult(result);
+    expect(parsed.secret).toBe('[REDACTED]');
+    expect(result.content[0].text).not.toContain('tk_xxx_yyy');
 
     const [, opts] = globalThis.fetch.mock.calls[0];
     const body = JSON.parse(opts.body);

@@ -25,6 +25,7 @@
 
 import { z } from 'zod';
 import * as api from '../api-client.js';
+import { CREATE, PURGE, READ, UPDATE, op } from '../tool-kit.js';
 
 export function registerAccountTools(server) {
   server.tool(
@@ -33,20 +34,20 @@ export function registerAccountTools(server) {
     {
       url: z.string().url().describe('Absolute https://cloudcdn.pro/... URL to inspect'),
     },
-    async ({ url }) => {
+    ...op(READ, async ({ url }) => {
       const res = await api.get('/api/insights/cache-explain', { params: { url } });
-      return { content: [{ type: 'text', text: JSON.stringify(res.data, null, 2) }] };
-    }
+      return res;
+    })
   );
 
   server.tool(
     'account_cap_get',
     "Read the calling account's monthly spend cap in USD. capMode = 'degrade_only' (default — never bill overage; return 402 past zero) or 'hard_cap_with_opt_in_overage' (refuse past N until the user opts into overage billing). Session-cookie-gated.",
     {},
-    async () => {
+    ...op(READ, async () => {
       const res = await api.get('/api/account/cap');
-      return { content: [{ type: 'text', text: JSON.stringify(res.data, null, 2) }] };
-    }
+      return res;
+    })
   );
 
   server.tool(
@@ -55,20 +56,20 @@ export function registerAccountTools(server) {
     {
       monthlyCapUsd: z.number().int().min(0).max(1_000_000).describe('Whole USD per calendar month. 0 = never bill overage.'),
     },
-    async ({ monthlyCapUsd }) => {
+    ...op(UPDATE, async ({ monthlyCapUsd }) => {
       const res = await api.patch('/api/account/cap', { monthlyCapUsd });
-      return { content: [{ type: 'text', text: JSON.stringify(res.data, null, 2) }] };
-    }
+      return res;
+    })
   );
 
   server.tool(
     'account_zone_list',
     'List the calling account\'s provisioned zones (the onboarding-wizard / multi-tenant per-account zones, distinct from the GitOps tenant zones surfaced by `zone_list`). Session-cookie-gated.',
     {},
-    async () => {
+    ...op(READ, async () => {
       const res = await api.get('/api/auth/onboarding/zone');
-      return { content: [{ type: 'text', text: JSON.stringify(res.data, null, 2) }] };
-    }
+      return res;
+    })
   );
 
   server.tool(
@@ -78,10 +79,10 @@ export function registerAccountTools(server) {
       name: z.string().min(1).max(64).describe('Display name (will be slugified for the edge hostname)'),
       originUrl: z.string().url().describe('Origin URL — http:// or https://'),
     },
-    async ({ name, originUrl }) => {
+    ...op(CREATE, async ({ name, originUrl }) => {
       const res = await api.post('/api/auth/onboarding/zone', { name, originUrl });
-      return { content: [{ type: 'text', text: JSON.stringify(res.data, null, 2) }] };
-    }
+      return res;
+    })
   );
 
   // ── Mutations (Phase 2C v2) ───────────────────────────────────
@@ -94,14 +95,14 @@ export function registerAccountTools(server) {
       tags: z.array(z.string().min(1).max(128)).max(30).optional().describe('Cache-Tag values to purge (max 30)'),
       everything: z.boolean().optional().describe('Purge the entire zone — use sparingly (degrades global edge cache for ~5 min).'),
     },
-    async ({ urls, tags, everything }) => {
+    ...op(PURGE, async ({ urls, tags, everything }) => {
       const body = {};
       if (urls && urls.length) body.urls = urls;
       if (tags && tags.length) body.tags = tags;
       if (everything === true) body.everything = true;
       const res = await api.post('/api/purge', body);
-      return { content: [{ type: 'text', text: JSON.stringify(res.data, null, 2) }] };
-    }
+      return res;
+    })
   );
 
   server.tool(
@@ -115,10 +116,10 @@ export function registerAccountTools(server) {
       ttl: z.number().int().min(0).max(31_536_000).optional().describe('Cache TTL in seconds (for action=cache)'),
       priority: z.number().int().min(0).max(1000).optional().describe('Lower wins. Default = 100.'),
     },
-    async (input) => {
+    ...op(CREATE, async (input) => {
       const res = await api.post('/api/core/rules', input);
-      return { content: [{ type: 'text', text: JSON.stringify(res.data, null, 2) }] };
-    }
+      return res;
+    })
   );
 
   server.tool(
@@ -128,11 +129,11 @@ export function registerAccountTools(server) {
       zone: z.string().min(1).max(128).optional().describe('Zone slug (omit for account-wide)'),
       range: z.enum(['1h', '24h', '7d', '30d']).default('24h').describe('Time range. 30d max on free tier.'),
     },
-    async ({ zone, range }) => {
+    ...op(READ, async ({ zone, range }) => {
       const params = { range };
       if (zone) params.zone = zone;
       const res = await api.get('/api/core/statistics', { params });
-      return { content: [{ type: 'text', text: JSON.stringify(res.data, null, 2) }] };
-    }
+      return res;
+    })
   );
 }

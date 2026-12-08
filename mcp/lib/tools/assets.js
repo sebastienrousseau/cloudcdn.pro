@@ -10,6 +10,7 @@
 
 import { z } from 'zod';
 import * as api from '../api-client.js';
+import { READ, op } from '../tool-kit.js';
 
 /**
  * Register the asset tools (`assets_list`, `asset_metadata_get`,
@@ -32,10 +33,10 @@ export function registerAssetsTools(server) {
       sort: z.enum(['name', 'size', 'project']).default('name').optional(),
       order: z.enum(['asc', 'desc']).default('asc').optional(),
     },
-    async (params) => {
+    ...op(READ, async (params) => {
       const res = await api.get('/api/assets', { auth: 'access', params });
-      return { content: [{ type: 'text', text: JSON.stringify(res.data, null, 2) }] };
-    }
+      return res;
+    })
   );
 
   server.tool(
@@ -44,10 +45,10 @@ export function registerAssetsTools(server) {
     {
       path: z.string().min(1).max(1024).describe('Relative asset path (e.g. "/akande/v1/logos/akande.svg")'),
     },
-    async ({ path }) => {
+    ...op(READ, async ({ path }) => {
       const res = await api.get('/api/assets/metadata', { auth: 'access', params: { path } });
-      return { content: [{ type: 'text', text: JSON.stringify(res.data, null, 2) }] };
-    }
+      return res;
+    })
   );
 
   server.tool(
@@ -58,12 +59,12 @@ export function registerAssetsTools(server) {
       project: z.string().optional().describe('Narrow search to a specific project'),
       format: z.string().optional().describe('Narrow search to a specific format'),
     },
-    async ({ q, project, format }) => {
+    ...op(READ, async ({ q, project, format }) => {
       const params = { q, per_page: 50 };
       if (project) params.project = project;
       if (format) params.format = format;
       const res = await api.get('/api/assets', { auth: 'access', params });
-      return { content: [{ type: 'text', text: JSON.stringify(res.data, null, 2) }] };
-    }
+      return res;
+    })
   );
 }

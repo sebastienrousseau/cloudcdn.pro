@@ -11,6 +11,7 @@
 
 import { z } from 'zod';
 import * as api from '../api-client.js';
+import { CREATE, DELETE, READ, op } from '../tool-kit.js';
 
 /**
  * Register the webhook tools (`webhook_list`, `webhook_create`,
@@ -24,10 +25,10 @@ export function registerWebhookTools(server) {
     'webhook_list',
     'List all registered webhooks.',
     {},
-    async () => {
+    ...op(READ, async () => {
       const res = await api.get('/api/webhooks', { auth: 'account' });
-      return { content: [{ type: 'text', text: JSON.stringify(res.data, null, 2) }] };
-    }
+      return res;
+    })
   );
 
   server.tool(
@@ -42,21 +43,21 @@ export function registerWebhookTools(server) {
       ])).describe('Events to subscribe to'),
       secret: z.string().optional().describe('Optional HMAC secret for signature verification'),
     },
-    async ({ url, events, secret }) => {
+    ...op(CREATE, async ({ url, events, secret }) => {
       const body = { url, events };
       if (secret) body.secret = secret;
       const res = await api.post('/api/webhooks', body, { auth: 'account' });
-      return { content: [{ type: 'text', text: JSON.stringify(res.data, null, 2) }] };
-    }
+      return res;
+    })
   );
 
   server.tool(
     'webhook_delete',
     'Remove a registered webhook by its ID.',
     { id: z.string().describe('Webhook ID to remove') },
-    async ({ id }) => {
+    ...op(DELETE, async ({ id }) => {
       const res = await api.del('/api/webhooks', { auth: 'account', params: { id } });
-      return { content: [{ type: 'text', text: JSON.stringify(res.data, null, 2) }] };
-    }
+      return res;
+    })
   );
 }

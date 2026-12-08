@@ -2,6 +2,9 @@
 // SPDX-License-Identifier: Apache-2.0 OR MIT
 
 import { describe, it, expect, vi, afterEach } from 'vitest';
+import { parseResult } from '../helpers.js';
+
+process.env.CLOUDCDN_MCP_ALLOW_WRITES = '1';
 
 const originalFetch = globalThis.fetch;
 
@@ -24,7 +27,7 @@ describe('ai tools', () => {
     const { registerAiTools } = await import('../../lib/tools/ai.js');
     const tools = {};
     const server = {
-      tool: (name, _desc, _schema, handler) => { tools[name] = handler; },
+      tool: (name, ...args) => { tools[name] = args.at(-1); },
     };
     registerAiTools(server);
     return tools;
@@ -34,7 +37,7 @@ describe('ai tools', () => {
     mockFetch({ results: [{ name: 'logo.svg', score: 0.95 }], count: 1 });
     const tools = await getTools();
     const result = await tools.semantic_search({ q: 'dark blue banking logo', limit: 10 });
-    const parsed = JSON.parse(result.content[0].text);
+    const parsed = parseResult(result);
     expect(parsed.results[0].name).toBe('logo.svg');
 
     const url = new URL(globalThis.fetch.mock.calls[0][0]);
@@ -47,7 +50,7 @@ describe('ai tools', () => {
     mockFetch({ status: 'ok', bindings: { assets: true, kv: true } });
     const tools = await getTools();
     const result = await tools.health_check({});
-    const parsed = JSON.parse(result.content[0].text);
+    const parsed = parseResult(result);
     expect(parsed.status).toBe('ok');
 
     const [url, opts] = globalThis.fetch.mock.calls[0];
@@ -60,7 +63,7 @@ describe('ai tools', () => {
     mockFetch({ url: '/x.png', alt: 'A red square.', source: 'ai' });
     const tools = await getTools();
     const result = await tools.generate_alt_text({ url: '/x.png' });
-    const parsed = JSON.parse(result.content[0].text);
+    const parsed = parseResult(result);
     expect(parsed.alt).toBe('A red square.');
 
     const [url, opts] = globalThis.fetch.mock.calls[0];
@@ -73,7 +76,7 @@ describe('ai tools', () => {
     mockFetch({ url: '/x.png', gravity: 'north', confidence: 'high' });
     const tools = await getTools();
     const result = await tools.smart_crop({ url: '/x.png' });
-    const parsed = JSON.parse(result.content[0].text);
+    const parsed = parseResult(result);
     expect(parsed.gravity).toBe('north');
 
     const [url, opts] = globalThis.fetch.mock.calls[0];
@@ -85,7 +88,7 @@ describe('ai tools', () => {
     mockFetch({ url: '/x.png', verdict: 'safe', safe: true, categories: {} });
     const tools = await getTools();
     const result = await tools.moderate_image({ url: '/x.png' });
-    const parsed = JSON.parse(result.content[0].text);
+    const parsed = parseResult(result);
     expect(parsed.verdict).toBe('safe');
     expect(parsed.safe).toBe(true);
 
@@ -135,7 +138,7 @@ describe('ai tools', () => {
     mockFetch({ answer: 'Use /api/purge with tags', sources: [], confidence: 'high', source: 'ai' });
     const tools = await getTools();
     const result = await tools.chat_ask({ question: 'how do I purge by tag' });
-    const parsed = JSON.parse(result.content[0].text);
+    const parsed = parseResult(result);
     expect(parsed.answer).toContain('purge');
     const [url, opts] = globalThis.fetch.mock.calls[0];
     expect(url).toContain('/api/chat');
@@ -144,48 +147,30 @@ describe('ai tools', () => {
     expect(body.messages).toEqual([{ role: 'user', content: 'how do I purge by tag' }]);
   });
 
-  it('remove_background catch branch surfaces a structured NotImplemented body', async () => {
+  it('remove_background reports a network failure as an isError result', async () => {
     process.env.CLOUDCDN_BASE_URL = 'https://test.cdn';
     globalThis.fetch = vi.fn().mockRejectedValue(new Error('fetch failed'));
     const { registerAiTools } = await import('../../lib/tools/ai.js');
     const tools = {};
     registerAiTools({
-      tool: (name, _desc, _schema, handler) => { tools[name] = handler; },
+      tool: (name, ...args) => { tools[name] = args.at(-1); },
     });
     const result = await tools.remove_background({ url: '/x.png' });
-    const parsed = JSON.parse(result.content[0].text);
-    expect(parsed.error.code).toBe('NotImplemented');
-    expect(parsed.error.message).toBe('fetch failed');
+    expect(result.isError).toBe(true);
+    expect(result.content[0].text).toContain('fetch failed');
   });
 
-  it('remove_background catch branch coerces error to string when message is missing', async () => {
+  it('turns a non-Error rejection into an isError result', async () => {
     process.env.CLOUDCDN_BASE_URL = 'https://test.cdn';
-    // Reject with a plain object (not an Error) so err.message is undefined.
     globalThis.fetch = vi.fn().mockRejectedValue({ toString: () => 'opaque-failure' });
     const { registerAiTools } = await import('../../lib/tools/ai.js');
     const tools = {};
     registerAiTools({
-      tool: (name, _desc, _schema, handler) => { tools[name] = handler; },
+      tool: (name, ...args) => { tools[name] = args.at(-1); },
     });
-    const result = await tools.remove_background({ url: '/x.png' });
-    const parsed = JSON.parse(result.content[0].text);
-    expect(parsed.error.code).toBe('NotImplemented');
-    expect(parsed.error.message).toBe('opaque-failure');
-  });
-
-  it('remove_background catch branch surfaces upstream response body if attached', async () => {
-    process.env.CLOUDCDN_BASE_URL = 'https://test.cdn';
-    const err = new Error('boom');
-    err.response = { data: { error: { code: 'NotImplemented', message: 'upstream said no' } } };
-    globalThis.fetch = vi.fn().mockRejectedValue(err);
-    const { registerAiTools } = await import('../../lib/tools/ai.js');
-    const tools = {};
-    registerAiTools({
-      tool: (name, _desc, _schema, handler) => { tools[name] = handler; },
-    });
-    const result = await tools.remove_background({ url: '/x.png' });
-    const parsed = JSON.parse(result.content[0].text);
-    expect(parsed.error.message).toBe('upstream said no');
+    const result = await tools.semantic_search({ q: 'x' });
+    expect(result.isError).toBe(true);
+    expect(result.content[0].text).toContain('opaque-failure');
   });
 
   it('remove_background POSTs to /api/ai/background-remove (501 stub)', async () => {
@@ -198,7 +183,7 @@ describe('ai tools', () => {
     });
     const tools = await getTools();
     const result = await tools.remove_background({ url: '/x.png' });
-    const parsed = JSON.parse(result.content[0].text);
+    const parsed = parseResult(result);
     expect(parsed.error.code).toBe('NotImplemented');
 
     const [url, opts] = globalThis.fetch.mock.calls[0];

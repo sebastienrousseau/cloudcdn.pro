@@ -11,6 +11,7 @@
 
 import { z } from 'zod';
 import * as api from '../api-client.js';
+import { CREATE, DELETE, READ, op } from '../tool-kit.js';
 
 /**
  * Register the token tools (`token_list`, `token_create`, `token_revoke`)
@@ -24,10 +25,10 @@ export function registerTokenTools(server) {
     'token_list',
     'List all API tokens (secrets redacted, only prefix shown).',
     {},
-    async () => {
+    ...op(READ, async () => {
       const res = await api.get('/api/tokens', { auth: 'account' });
-      return { content: [{ type: 'text', text: JSON.stringify(res.data, null, 2) }] };
-    }
+      return res;
+    })
   );
 
   server.tool(
@@ -42,19 +43,19 @@ export function registerTokenTools(server) {
       ])).describe('Permission scopes for this token'),
       expiresInDays: z.number().int().min(1).max(365).default(90).optional().describe('Token lifetime in days'),
     },
-    async ({ name, scopes, expiresInDays }) => {
+    ...op(CREATE, async ({ name, scopes, expiresInDays }) => {
       const res = await api.post('/api/tokens', { name, scopes, expiresInDays }, { auth: 'account' });
-      return { content: [{ type: 'text', text: JSON.stringify(res.data, null, 2) }] };
-    }
+      return res;
+    })
   );
 
   server.tool(
     'token_revoke',
     'Revoke an API token by its ID. The token will immediately stop working.',
     { id: z.string().describe('Token ID to revoke') },
-    async ({ id }) => {
+    ...op(DELETE, async ({ id }) => {
       const res = await api.del('/api/tokens', { auth: 'account', params: { id } });
-      return { content: [{ type: 'text', text: JSON.stringify(res.data, null, 2) }] };
-    }
+      return res;
+    })
   );
 }

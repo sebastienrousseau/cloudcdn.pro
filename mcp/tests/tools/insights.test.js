@@ -3,6 +3,8 @@
 
 import { describe, it, expect, vi, afterEach } from 'vitest';
 
+process.env.CLOUDCDN_MCP_ALLOW_WRITES = '1';
+
 const originalFetch = globalThis.fetch;
 
 function mockFetch(data = {}) {
@@ -25,7 +27,7 @@ describe('insights tools', () => {
     const { registerInsightsTools } = await import('../../lib/tools/insights.js');
     const tools = {};
     const server = {
-      tool: (name, _desc, _schema, handler) => { tools[name] = handler; },
+      tool: (name, ...args) => { tools[name] = args.at(-1); },
     };
     registerInsightsTools(server);
     return tools;

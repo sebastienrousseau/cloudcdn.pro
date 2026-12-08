@@ -10,6 +10,7 @@
 
 import { z } from 'zod';
 import * as api from '../api-client.js';
+import { DELETE, READ, UPDATE, op } from '../tool-kit.js';
 
 /**
  * Register the storage tools (`storage_list`, `storage_upload`,
@@ -23,10 +24,10 @@ export function registerStorageTools(server) {
     'storage_list',
     'List files and subdirectories at a storage path. Returns Bunny.net-compatible file entries with names, sizes, and timestamps.',
     { path: z.string().describe('Directory path to list (e.g., "clients/akande/v1/logos/")') },
-    async ({ path }) => {
+    ...op(READ, async ({ path }) => {
       const res = await api.get(`/api/storage/${path}`, { auth: 'access' });
-      return { content: [{ type: 'text', text: JSON.stringify(res.data, null, 2) }] };
-    }
+      return res;
+    })
   );
 
   server.tool(
@@ -37,23 +38,23 @@ export function registerStorageTools(server) {
       content_base64: z.string().describe('File content encoded as base64'),
       checksum: z.string().optional().describe('Optional SHA-256 hex checksum for integrity verification'),
     },
-    async ({ path, content_base64, checksum }) => {
+    ...op(UPDATE, async ({ path, content_base64, checksum }) => {
       const body = Uint8Array.from(atob(content_base64), c => c.charCodeAt(0));
       const headers = {};
       if (checksum) headers.Checksum = checksum;
       const res = await api.put(`/api/storage/${path}`, body, { auth: 'access', headers });
-      return { content: [{ type: 'text', text: JSON.stringify(res.data, null, 2) }] };
-    }
+      return res;
+    })
   );
 
   server.tool(
     'storage_delete',
     'Delete a file from the CDN. Removes it from the repository and initiates an edge cache purge.',
     { path: z.string().describe('File path to delete (e.g., "clients/akande/v1/logos/old.svg")') },
-    async ({ path }) => {
+    ...op(DELETE, async ({ path }) => {
       const res = await api.del(`/api/storage/${path}`, { auth: 'access' });
-      return { content: [{ type: 'text', text: JSON.stringify(res.data, null, 2) }] };
-    }
+      return res;
+    })
   );
 
   server.tool(
@@ -66,9 +67,9 @@ export function registerStorageTools(server) {
         encoding: z.enum(['base64']).default('base64'),
       })).max(50).describe('Array of file objects to upload'),
     },
-    async ({ files }) => {
+    ...op(UPDATE, async ({ files }) => {
       const res = await api.post('/api/storage/batch', { files }, { auth: 'access' });
-      return { content: [{ type: 'text', text: JSON.stringify(res.data, null, 2) }] };
-    }
+      return res;
+    })
   );
 }
