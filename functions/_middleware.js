@@ -285,14 +285,30 @@ export async function onRequest(context) {
   return applyResponseEnvelope(response, trace);
 }
 
+const PROJECT_TAG = /(?:^|,\s*)project-([a-z0-9][a-z0-9-]{0,62})(?:,|$)/;
+
+/**
+ * The tenant a request is counted under: the project of a served asset
+ * (from the Cache-Tag the middleware set, so only deployed projects
+ * appear), else 'api' or 'site'. Never the raw path, which anyone can
+ * vary without bound.
+ */
+export function requestTenant(pathname, response) {
+  const tag = PROJECT_TAG.exec(response.headers.get("cache-tag") || "");
+  if (tag) return tag[1];
+  return pathname.startsWith("/api/") ? "api" : "site";
+}
+
 // One Analytics Engine data point per request: the only per-request
 // counter (KV is never written on the request path). No-op when the
 // METRICS binding is absent.
 function emitRequestMetric(context, response, trace) {
   try {
     const { request } = context;
+    const pathname = new URL(request.url).pathname;
     recordMetric(context.env, {
-      endpoint: new URL(request.url).pathname,
+      tenant: requestTenant(pathname, response),
+      endpoint: pathname,
       status: response.status,
       source: response.headers.get('x-mode') || '',
       durationMs: Date.now() - trace.startTime,

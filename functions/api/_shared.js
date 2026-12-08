@@ -512,11 +512,15 @@ export const log = {
 // case in tests and local dev — this function is a no-op. That keeps the
 // hot path zero-overhead and means no caller has to gate on env shape.
 //
-// WAE schema (12 indexes max, ~20 blobs max, 1 double):
-//   blobs:    [endpoint, status, source(ai|cached|curated|fuzzy), trace]
-//   doubles:  [durationMs]
-//   indexes:  [endpoint]   — high-cardinality index for filtering
-export function recordMetric(env, { endpoint, status, source, durationMs, traceId, country, bytes }) {
+// Schema (docs/observability.md; read back by _analytics_sql.js):
+//   indexes:  [tenant]  — project slug of a served asset, 'api' or 'site'
+//             (bounded: only deployed projects), the sampling key
+//   blobs:    [endpoint, status, source, traceId, country, kind]
+//   doubles:  [durationMs, bytes]
+// blob6 (kind) is 'request' for the middleware's per-request row, so
+// insights count requests only, not event rows such as 'csp' reports or
+// the usage rows _quota.js writes.
+export function recordMetric(env, { endpoint, status, source, durationMs, traceId, country, bytes, tenant, kind = 'request' }) {
   const wae = env?.METRICS;
   if (!wae || typeof wae.writeDataPoint !== 'function') return;
   try {
@@ -527,9 +531,10 @@ export function recordMetric(env, { endpoint, status, source, durationMs, traceI
         String(source || ''),
         String(traceId || ''),
         String(country || ''),
+        String(kind),
       ],
       doubles: [Number.isFinite(durationMs) ? durationMs : 0, Number.isFinite(bytes) ? bytes : 0],
-      indexes: [String(endpoint || 'unknown')],
+      indexes: [String(tenant || 'site')],
     });
   } catch { /* WAE write failures must never affect the user response */ }
 }

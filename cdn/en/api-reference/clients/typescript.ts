@@ -150,10 +150,12 @@ export interface GetAnalyticsQuery {
 
 export interface GetErrorsQuery {
   days?: number;
+  zone?: string;
 }
 
 export interface GetGeographyQuery {
   days?: number;
+  zone?: string;
 }
 
 export interface GetInsightsSummaryQuery {
@@ -164,11 +166,13 @@ export interface GetInsightsSummaryQuery {
 export interface GetTopAssetsQuery {
   days?: number;
   limit?: number;
+  zone?: string;
 }
 
 export interface InsightsAssetQuery {
   path: string;
   days?: number;
+  zone?: string;
 }
 
 export interface GetLogsQuery {
@@ -782,8 +786,6 @@ export class CloudCDNClient {
   /**
    * Get edge statistics — [GET /api/core/statistics]
    *
-   * Returns bandwidth, requests, cache ratios, geographic distribution, and top assets from the analytics KV store. Optionally filtered by zone. Data retained for up to 90 days.
-   *
    * @throws {CloudCDNError}
    */
   async getStatistics(opts: { query?: GetStatisticsQuery; signal?: AbortSignal; timeoutMs?: number } = {}): Promise<unknown> {
@@ -925,8 +927,6 @@ export class CloudCDNClient {
   /**
    * Error tracking — [GET /api/insights/errors]
    *
-   * Returns 4xx/5xx error counts grouped by status code with the top 10 paths per code. Error data populates automatically from middleware analytics. Accepts either AccountKey or AccessKey.
-   *
    * @throws {CloudCDNError}
    */
   async getErrors(opts: { query?: GetErrorsQuery; signal?: AbortSignal; timeoutMs?: number } = {}): Promise<unknown> {
@@ -935,8 +935,6 @@ export class CloudCDNClient {
 
   /**
    * Geographic distribution — [GET /api/insights/geography]
-   *
-   * Returns request counts by country (ISO 3166-1 alpha-2 codes), sorted descending by volume. Accepts either AccountKey or AccessKey.
    *
    * @throws {CloudCDNError}
    */
@@ -947,8 +945,6 @@ export class CloudCDNClient {
   /**
    * Analytics summary — [GET /api/insights/summary]
    *
-   * Aggregate analytics summary: total requests, bandwidth, cache hit rate, and unique countries. Accepts either AccountKey or AccessKey for authentication.
-   *
    * @throws {CloudCDNError}
    */
   async getInsightsSummary(opts: { query?: GetInsightsSummaryQuery; signal?: AbortSignal; timeoutMs?: number } = {}): Promise<unknown> {
@@ -957,8 +953,6 @@ export class CloudCDNClient {
 
   /**
    * Top requested assets — [GET /api/insights/top-assets]
-   *
-   * Returns the most-requested assets over the specified period, ranked by request count. Accepts either AccountKey or AccessKey.
    *
    * @throws {CloudCDNError}
    */

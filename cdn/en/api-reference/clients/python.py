@@ -867,7 +867,7 @@ class CloudCDNClient:
     def get_statistics(self, *, query: Optional[dict] = None, timeout: Optional[float] = None) -> Any:
         """Get edge statistics -- [GET /api/core/statistics].
 
-        Returns bandwidth, requests, cache ratios, geographic distribution, and top assets from the analytics KV store. Optionally filtered by zone. Data retained for up to 90 days.
+        Returns bandwidth, requests, cache ratios, geographic distribution, and top assets from Workers Analytics Engine. Optionally filtered by zone. Data retained for up to 90 days. Counts come from Workers Analytics Engine (one data point per request, weighted by its sampling interval), read through the SQL API. The edge does not see Cloudflare's cache result for these requests, so cache fields are `N/A` or 0.
 
         Args:
             query: Query parameters.
@@ -1088,7 +1088,7 @@ class CloudCDNClient:
     def get_analytics(self, *, query: Optional[dict] = None, timeout: Optional[float] = None) -> Any:
         """Get analytics report -- [GET /api/analytics].
 
-        Returns daily analytics data including hits, bandwidth, top assets, geographic distribution, and cache ratios. Auth: x-api-key header (ANALYTICS_KEY) or the AccountKey header; refused without one. These KV counters are no longer written; an Analytics Engine-backed report will replace them.
+        Returns daily analytics data including hits, bandwidth, top assets, geographic distribution, and cache ratios. Auth: x-api-key header (ANALYTICS_KEY) or the AccountKey header; refused without one. These KV counters are no longer written; an Analytics Engine-backed report will replace them. Counts come from Workers Analytics Engine (one data point per request, weighted by its sampling interval), read through the SQL API. The edge does not see Cloudflare's cache result for these requests, so cache fields are `N/A` or 0.
 
         Args:
             query: Query parameters.
@@ -1104,7 +1104,7 @@ class CloudCDNClient:
     def get_errors(self, *, query: Optional[dict] = None, timeout: Optional[float] = None) -> Any:
         """Error tracking -- [GET /api/insights/errors].
 
-        Returns 4xx/5xx error counts grouped by status code with the top 10 paths per code. Error data populates automatically from middleware analytics. Accepts either AccountKey or AccessKey.
+        Returns 4xx/5xx error counts grouped by status code with the top 10 paths per code. Accepts either AccountKey or AccessKey. Counts come from Workers Analytics Engine (one data point per request, weighted by its sampling interval), read through the SQL API. The edge does not see Cloudflare's cache result for these requests, so cache fields are `N/A` or 0. An account API key with the `insights:read` scope (Bearer) sees only its own zones; AccountKey and AccessKey see every tenant.
 
         Args:
             query: Query parameters.
@@ -1120,7 +1120,7 @@ class CloudCDNClient:
     def get_geography(self, *, query: Optional[dict] = None, timeout: Optional[float] = None) -> Any:
         """Geographic distribution -- [GET /api/insights/geography].
 
-        Returns request counts by country (ISO 3166-1 alpha-2 codes), sorted descending by volume. Accepts either AccountKey or AccessKey.
+        Returns request counts by country (ISO 3166-1 alpha-2 codes), sorted descending by volume. Accepts either AccountKey or AccessKey. Counts come from Workers Analytics Engine (one data point per request, weighted by its sampling interval), read through the SQL API. The edge does not see Cloudflare's cache result for these requests, so cache fields are `N/A` or 0. An account API key with the `insights:read` scope (Bearer) sees only its own zones; AccountKey and AccessKey see every tenant.
 
         Args:
             query: Query parameters.
@@ -1136,7 +1136,7 @@ class CloudCDNClient:
     def get_insights_summary(self, *, query: Optional[dict] = None, timeout: Optional[float] = None) -> Any:
         """Analytics summary -- [GET /api/insights/summary].
 
-        Aggregate analytics summary: total requests, bandwidth, cache hit rate, and unique countries. Accepts either AccountKey or AccessKey for authentication.
+        Aggregate analytics summary: total requests, bandwidth, cache hit rate, and unique countries. Accepts either AccountKey or AccessKey for authentication. Counts come from Workers Analytics Engine (one data point per request, weighted by its sampling interval), read through the SQL API. The edge does not see Cloudflare's cache result for these requests, so cache fields are `N/A` or 0. An account API key with the `insights:read` scope (Bearer) sees only its own zones; AccountKey and AccessKey see every tenant.
 
         Args:
             query: Query parameters.
@@ -1152,7 +1152,7 @@ class CloudCDNClient:
     def get_top_assets(self, *, query: Optional[dict] = None, timeout: Optional[float] = None) -> Any:
         """Top requested assets -- [GET /api/insights/top-assets].
 
-        Returns the most-requested assets over the specified period, ranked by request count. Accepts either AccountKey or AccessKey.
+        Returns the most-requested assets over the specified period, ranked by request count. Accepts either AccountKey or AccessKey. Counts come from Workers Analytics Engine (one data point per request, weighted by its sampling interval), read through the SQL API. The edge does not see Cloudflare's cache result for these requests, so cache fields are `N/A` or 0. An account API key with the `insights:read` scope (Bearer) sees only its own zones; AccountKey and AccessKey see every tenant.
 
         Args:
             query: Query parameters.
@@ -1168,7 +1168,7 @@ class CloudCDNClient:
     def insights_asset(self, *, query: Optional[dict] = None, timeout: Optional[float] = None) -> Any:
         """Per-asset analytics -- [GET /api/insights/asset].
 
-        Return daily request counts and error roll-ups for a single asset path. Useful for dashboards that need 'how is THIS asset performing' — rolled-up totals come from the existing `/api/insights/summary`. Path matching tolerates leading-slash differences.
+        Return daily request counts and error roll-ups for a single asset path. Useful for dashboards that need 'how is THIS asset performing' — rolled-up totals come from the existing `/api/insights/summary`. Path matching tolerates leading-slash differences. Counts come from Workers Analytics Engine (one data point per request, weighted by its sampling interval), read through the SQL API. The edge does not see Cloudflare's cache result for these requests, so cache fields are `N/A` or 0. An account API key with the `insights:read` scope (Bearer) sees only its own zones; AccountKey and AccessKey see every tenant.
 
         Args:
             query: Query parameters.

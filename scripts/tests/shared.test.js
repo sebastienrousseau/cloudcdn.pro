@@ -944,21 +944,29 @@ describe('Shared utilities', () => {
         source: 'vector',
         durationMs: 42.5,
         traceId: 'abc123',
+        tenant: 'api',
       });
       expect(writeDataPoint).toHaveBeenCalledTimes(1);
       const dp = writeDataPoint.mock.calls[0][0];
-      expect(dp.blobs).toEqual(['/api/search', '200', 'vector', 'abc123', '']);
+      expect(dp.blobs).toEqual(['/api/search', '200', 'vector', 'abc123', '', 'request']);
       expect(dp.doubles).toEqual([42.5, 0]);
-      expect(dp.indexes).toEqual(['/api/search']);
+      // Indexed by tenant, never by the raw path (unbounded cardinality).
+      expect(dp.indexes).toEqual(['api']);
+    });
+
+    it('labels event rows with their kind so request counts exclude them', () => {
+      const writeDataPoint = vi.fn();
+      recordMetric({ METRICS: { writeDataPoint } }, { kind: 'csp', endpoint: 'csp-report', status: 204 });
+      expect(writeDataPoint.mock.calls[0][0].blobs[5]).toBe('csp');
     });
 
     it('coerces missing fields to safe defaults', () => {
       const writeDataPoint = vi.fn();
       recordMetric({ METRICS: { writeDataPoint } }, {});
       const dp = writeDataPoint.mock.calls[0][0];
-      expect(dp.blobs).toEqual(['unknown', '0', '', '', '']);
+      expect(dp.blobs).toEqual(['unknown', '0', '', '', '', 'request']);
       expect(dp.doubles).toEqual([0, 0]);
-      expect(dp.indexes).toEqual(['unknown']);
+      expect(dp.indexes).toEqual(['site']);
     });
 
     it('swallows write failures', () => {

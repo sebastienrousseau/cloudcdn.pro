@@ -1,14 +1,21 @@
 // SPDX-FileCopyrightText: 2026 Sebastien Rousseau
 // SPDX-License-Identifier: Apache-2.0 OR MIT
 
-import { describe, it, expect, vi } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import { AE_ENV, stubAnalytics, fromKvSeed } from './support/fake-analytics.js';
+
+// No test reaches the network: an empty dataset unless a test seeds one.
+beforeEach(() => stubAnalytics());
+afterEach(() => vi.unstubAllGlobals());
 
 const summaryMod = await import('../../functions/api/insights/summary.js');
 const topAssetsMod = await import('../../functions/api/insights/top-assets.js');
 const geoMod = await import('../../functions/api/insights/geography.js');
 const errorsMod = await import('../../functions/api/insights/errors.js');
 
+// The seed drives the Analytics Engine fake; the KV only rate-limits.
 function makeKV(data = {}) {
+  stubAnalytics(fromKvSeed(data));
   return {
     get: vi.fn().mockImplementation(key => {
       for (const [pattern, val] of Object.entries(data)) {
@@ -27,6 +34,7 @@ function makeCtx(url, options = {}) {
   return {
     request: { url: `https://cloudcdn.pro${url}`, headers: h },
     env: {
+      ...AE_ENV,
       ACCOUNT_KEY: options.accountKey ?? 'acct-123',
       STORAGE_KEY: options.storageKey,
       RATE_KV: options.kv || makeKV({ hits: '50', bandwidth: '1048576', top: { '/a.svg': 10 }, geo: { US: 30, GB: 20 }, cache: { hit: 40, miss: 10 } }),

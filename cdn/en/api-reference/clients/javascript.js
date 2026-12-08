@@ -860,8 +860,6 @@ export class CloudCDNClient {
   /**
    * Get edge statistics — [GET /api/core/statistics]
    *
-   * Returns bandwidth, requests, cache ratios, geographic distribution, and top assets from the analytics KV store. Optionally filtered by zone. Data retained for up to 90 days.
-   *
    * @param {object} [opts]
    * @param {object} [opts.query] - Query parameters.
    * @param {AbortSignal} [opts.signal]
@@ -1077,8 +1075,6 @@ export class CloudCDNClient {
   /**
    * Error tracking — [GET /api/insights/errors]
    *
-   * Returns 4xx/5xx error counts grouped by status code with the top 10 paths per code. Error data populates automatically from middleware analytics. Accepts either AccountKey or AccessKey.
-   *
    * @param {object} [opts]
    * @param {object} [opts.query] - Query parameters.
    * @param {AbortSignal} [opts.signal]
@@ -1092,8 +1088,6 @@ export class CloudCDNClient {
 
   /**
    * Geographic distribution — [GET /api/insights/geography]
-   *
-   * Returns request counts by country (ISO 3166-1 alpha-2 codes), sorted descending by volume. Accepts either AccountKey or AccessKey.
    *
    * @param {object} [opts]
    * @param {object} [opts.query] - Query parameters.
@@ -1109,8 +1103,6 @@ export class CloudCDNClient {
   /**
    * Analytics summary — [GET /api/insights/summary]
    *
-   * Aggregate analytics summary: total requests, bandwidth, cache hit rate, and unique countries. Accepts either AccountKey or AccessKey for authentication.
-   *
    * @param {object} [opts]
    * @param {object} [opts.query] - Query parameters.
    * @param {AbortSignal} [opts.signal]
@@ -1124,8 +1116,6 @@ export class CloudCDNClient {
 
   /**
    * Top requested assets — [GET /api/insights/top-assets]
-   *
-   * Returns the most-requested assets over the specified period, ranked by request count. Accepts either AccountKey or AccessKey.
    *
    * @param {object} [opts]
    * @param {object} [opts.query] - Query parameters.

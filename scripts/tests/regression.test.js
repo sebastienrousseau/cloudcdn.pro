@@ -1,7 +1,12 @@
 // SPDX-FileCopyrightText: 2026 Sebastien Rousseau
 // SPDX-License-Identifier: Apache-2.0 OR MIT
 
-import { describe, it, expect, vi, afterEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import { AE_ENV, stubAnalytics } from './support/fake-analytics.js';
+
+// The analytics reads answer from an empty Analytics Engine dataset.
+beforeEach(() => stubAnalytics());
+afterEach(() => vi.unstubAllGlobals());
 
 /**
  * Comprehensive regression suite — imports EVERY endpoint module
@@ -244,7 +249,7 @@ describe('Stability — all endpoints return valid JSON and handle edge cases', 
   // ── Analytics API ──
   describe('Analytics API', () => {
     it('GET returns valid JSON', async () => {
-      const ctx = { request: req('/api/analytics?days=1', { headers: { 'x-api-key': 'akey' } }), env: { ANALYTICS_KEY: 'akey', RATE_KV: mockKv() } };
+      const ctx = { request: req('/api/analytics?days=1', { headers: { 'x-api-key': 'akey' } }), env: { ...AE_ENV, ANALYTICS_KEY: 'akey', RATE_KV: mockKv() } };
       const res = await analyticsModule.onRequestGet(ctx);
       expect(res.status).toBe(200);
       const json = await res.json();
@@ -253,7 +258,7 @@ describe('Stability — all endpoints return valid JSON and handle edge cases', 
     });
 
     it('POST is a deprecated no-op', async () => {
-      const ctx = { request: req('/api/analytics', { method: 'POST' }), env: { RATE_KV: mockKv() } };
+      const ctx = { request: req('/api/analytics', { method: 'POST' }), env: { ...AE_ENV, RATE_KV: mockKv() } };
       const res = await analyticsModule.onRequestPost(ctx);
       expect(res.status).toBe(200);
       expect(ctx.env.RATE_KV.put).not.toHaveBeenCalled();
@@ -297,7 +302,7 @@ describe('Stability — all endpoints return valid JSON and handle edge cases', 
   // ── Core: Statistics ──
   describe('Core Statistics API', () => {
     it('GET returns valid JSON', async () => {
-      const ctx = { request: req('/api/core/statistics?days=1', { headers: { AccountKey: 'ak' } }), env: { ACCOUNT_KEY: 'ak', RATE_KV: mockKv() } };
+      const ctx = { request: req('/api/core/statistics?days=1', { headers: { AccountKey: 'ak' } }), env: { ...AE_ENV, ACCOUNT_KEY: 'ak', RATE_KV: mockKv() } };
       const res = await statisticsModule.onRequestGet(ctx);
       expect(res.status).toBe(200);
       const json = await res.json();
@@ -325,7 +330,7 @@ describe('Stability — all endpoints return valid JSON and handle edge cases', 
   describe('Insights APIs', () => {
     it('summary returns valid JSON', async () => {
       sharedModule.clearManifestCache();
-      const ctx = { request: req('/api/insights/summary?days=1', { headers: { AccountKey: 'ak' } }), env: { ACCOUNT_KEY: 'ak', RATE_KV: mockKv() } };
+      const ctx = { request: req('/api/insights/summary?days=1', { headers: { AccountKey: 'ak' } }), env: { ...AE_ENV, ACCOUNT_KEY: 'ak', RATE_KV: mockKv() } };
       const res = await insightsSummaryModule.onRequestGet(ctx);
       expect(res.status).toBe(200);
       const json = await res.json();
@@ -333,7 +338,7 @@ describe('Stability — all endpoints return valid JSON and handle edge cases', 
     });
 
     it('top-assets returns valid JSON', async () => {
-      const ctx = { request: req('/api/insights/top-assets?days=1', { headers: { AccountKey: 'ak' } }), env: { ACCOUNT_KEY: 'ak', RATE_KV: mockKv() } };
+      const ctx = { request: req('/api/insights/top-assets?days=1', { headers: { AccountKey: 'ak' } }), env: { ...AE_ENV, ACCOUNT_KEY: 'ak', RATE_KV: mockKv() } };
       const res = await insightsTopModule.onRequestGet(ctx);
       expect(res.status).toBe(200);
       const json = await res.json();
@@ -341,7 +346,7 @@ describe('Stability — all endpoints return valid JSON and handle edge cases', 
     });
 
     it('geography returns valid JSON', async () => {
-      const ctx = { request: req('/api/insights/geography?days=1', { headers: { AccountKey: 'ak' } }), env: { ACCOUNT_KEY: 'ak', RATE_KV: mockKv() } };
+      const ctx = { request: req('/api/insights/geography?days=1', { headers: { AccountKey: 'ak' } }), env: { ...AE_ENV, ACCOUNT_KEY: 'ak', RATE_KV: mockKv() } };
       const res = await insightsGeoModule.onRequestGet(ctx);
       expect(res.status).toBe(200);
       const json = await res.json();
@@ -349,7 +354,7 @@ describe('Stability — all endpoints return valid JSON and handle edge cases', 
     });
 
     it('errors returns valid JSON (empty dataset)', async () => {
-      const ctx = { request: req('/api/insights/errors?days=1', { headers: { AccountKey: 'ak' } }), env: { ACCOUNT_KEY: 'ak', RATE_KV: mockKv() } };
+      const ctx = { request: req('/api/insights/errors?days=1', { headers: { AccountKey: 'ak' } }), env: { ...AE_ENV, ACCOUNT_KEY: 'ak', RATE_KV: mockKv() } };
       const res = await insightsErrorsModule.onRequestGet(ctx);
       expect(res.status).toBe(200);
       const json = await res.json();
@@ -454,7 +459,7 @@ describe('Security — auth, traversal, and injection defenses', () => {
     });
 
     it('statistics rejects wrong AccountKey', async () => {
-      const ctx = { request: req('/api/core/statistics', { headers: { AccountKey: 'wrong' } }), env: { ACCOUNT_KEY: 'correct', RATE_KV: mockKv() } };
+      const ctx = { request: req('/api/core/statistics', { headers: { AccountKey: 'wrong' } }), env: { ...AE_ENV, ACCOUNT_KEY: 'correct', RATE_KV: mockKv() } };
       const res = await statisticsModule.onRequestGet(ctx);
       expect(res.status).toBe(401);
     });
@@ -466,32 +471,32 @@ describe('Security — auth, traversal, and injection defenses', () => {
     });
 
     it('analytics rejects wrong api key', async () => {
-      const ctx = { request: req('/api/analytics', { headers: { 'x-api-key': 'wrong' } }), env: { ANALYTICS_KEY: 'correct', RATE_KV: mockKv() } };
+      const ctx = { request: req('/api/analytics', { headers: { 'x-api-key': 'wrong' } }), env: { ...AE_ENV, ANALYTICS_KEY: 'correct', RATE_KV: mockKv() } };
       const res = await analyticsModule.onRequestGet(ctx);
       expect(res.status).toBe(401);
     });
 
     it('insights summary rejects no key', async () => {
       sharedModule.clearManifestCache();
-      const ctx = { request: req('/api/insights/summary'), env: { ACCOUNT_KEY: 'needed', STORAGE_KEY: 'also', RATE_KV: mockKv() } };
+      const ctx = { request: req('/api/insights/summary'), env: { ...AE_ENV, ACCOUNT_KEY: 'needed', STORAGE_KEY: 'also', RATE_KV: mockKv() } };
       const res = await insightsSummaryModule.onRequestGet(ctx);
       expect(res.status).toBe(401);
     });
 
     it('insights top-assets rejects no key', async () => {
-      const ctx = { request: req('/api/insights/top-assets'), env: { ACCOUNT_KEY: 'needed', STORAGE_KEY: 'also', RATE_KV: mockKv() } };
+      const ctx = { request: req('/api/insights/top-assets'), env: { ...AE_ENV, ACCOUNT_KEY: 'needed', STORAGE_KEY: 'also', RATE_KV: mockKv() } };
       const res = await insightsTopModule.onRequestGet(ctx);
       expect(res.status).toBe(401);
     });
 
     it('insights geography rejects no key', async () => {
-      const ctx = { request: req('/api/insights/geography'), env: { ACCOUNT_KEY: 'needed', STORAGE_KEY: 'also', RATE_KV: mockKv() } };
+      const ctx = { request: req('/api/insights/geography'), env: { ...AE_ENV, ACCOUNT_KEY: 'needed', STORAGE_KEY: 'also', RATE_KV: mockKv() } };
       const res = await insightsGeoModule.onRequestGet(ctx);
       expect(res.status).toBe(401);
     });
 
     it('insights errors rejects no key', async () => {
-      const ctx = { request: req('/api/insights/errors'), env: { ACCOUNT_KEY: 'needed', STORAGE_KEY: 'also', RATE_KV: mockKv() } };
+      const ctx = { request: req('/api/insights/errors'), env: { ...AE_ENV, ACCOUNT_KEY: 'needed', STORAGE_KEY: 'also', RATE_KV: mockKv() } };
       const res = await insightsErrorsModule.onRequestGet(ctx);
       expect(res.status).toBe(401);
     });
@@ -675,7 +680,7 @@ describe('Performance contracts', () => {
     });
 
     it('analytics with zero data returns valid structure', async () => {
-      const ctx = { request: req('/api/analytics?days=1', { headers: { 'x-api-key': 'akey' } }), env: { ANALYTICS_KEY: 'akey', RATE_KV: mockKv() } };
+      const ctx = { request: req('/api/analytics?days=1', { headers: { 'x-api-key': 'akey' } }), env: { ...AE_ENV, ANALYTICS_KEY: 'akey', RATE_KV: mockKv() } };
       const res = await analyticsModule.onRequestGet(ctx);
       const json = await res.json();
       expect(json.data[0].hits).toBe(0);
@@ -683,7 +688,7 @@ describe('Performance contracts', () => {
     });
 
     it('statistics with zero data returns valid structure', async () => {
-      const ctx = { request: req('/api/core/statistics?days=1', { headers: { AccountKey: 'ak' } }), env: { ACCOUNT_KEY: 'ak', RATE_KV: mockKv() } };
+      const ctx = { request: req('/api/core/statistics?days=1', { headers: { AccountKey: 'ak' } }), env: { ...AE_ENV, ACCOUNT_KEY: 'ak', RATE_KV: mockKv() } };
       const res = await statisticsModule.onRequestGet(ctx);
       const json = await res.json();
       expect(json.Summary.TotalRequests).toBe(0);
@@ -691,7 +696,7 @@ describe('Performance contracts', () => {
     });
 
     it('insights errors with zero data returns empty array', async () => {
-      const ctx = { request: req('/api/insights/errors?days=1', { headers: { AccountKey: 'ak' } }), env: { ACCOUNT_KEY: 'ak', RATE_KV: mockKv() } };
+      const ctx = { request: req('/api/insights/errors?days=1', { headers: { AccountKey: 'ak' } }), env: { ...AE_ENV, ACCOUNT_KEY: 'ak', RATE_KV: mockKv() } };
       const res = await insightsErrorsModule.onRequestGet(ctx);
       const json = await res.json();
       expect(json.Errors).toEqual([]);
@@ -853,7 +858,7 @@ describe('Regression — all endpoints Content-Type is JSON', () => {
   });
 
   it('statistics 401 is application/json', async () => {
-    const ctx = { request: req('/api/core/statistics'), env: { ACCOUNT_KEY: 'k', RATE_KV: mockKv() } };
+    const ctx = { request: req('/api/core/statistics'), env: { ...AE_ENV, ACCOUNT_KEY: 'k', RATE_KV: mockKv() } };
     const res = await statisticsModule.onRequestGet(ctx);
     expect(res.headers.get('Content-Type')).toContain('application/json');
   });
@@ -865,32 +870,32 @@ describe('Regression — all endpoints Content-Type is JSON', () => {
   });
 
   it('analytics 401 is application/json', async () => {
-    const ctx = { request: req('/api/analytics', { headers: { 'x-api-key': 'wrong' } }), env: { ANALYTICS_KEY: 'correct', RATE_KV: mockKv() } };
+    const ctx = { request: req('/api/analytics', { headers: { 'x-api-key': 'wrong' } }), env: { ...AE_ENV, ANALYTICS_KEY: 'correct', RATE_KV: mockKv() } };
     const res = await analyticsModule.onRequestGet(ctx);
     expect(res.headers.get('Content-Type')).toContain('application/json');
   });
 
   it('insights-summary 401 is application/json', async () => {
     sharedModule.clearManifestCache();
-    const ctx = { request: req('/api/insights/summary'), env: { ACCOUNT_KEY: 'k', RATE_KV: mockKv() } };
+    const ctx = { request: req('/api/insights/summary'), env: { ...AE_ENV, ACCOUNT_KEY: 'k', RATE_KV: mockKv() } };
     const res = await insightsSummaryModule.onRequestGet(ctx);
     expect(res.headers.get('Content-Type')).toContain('application/json');
   });
 
   it('insights-top 401 is application/json', async () => {
-    const ctx = { request: req('/api/insights/top-assets'), env: { ACCOUNT_KEY: 'k', RATE_KV: mockKv() } };
+    const ctx = { request: req('/api/insights/top-assets'), env: { ...AE_ENV, ACCOUNT_KEY: 'k', RATE_KV: mockKv() } };
     const res = await insightsTopModule.onRequestGet(ctx);
     expect(res.headers.get('Content-Type')).toContain('application/json');
   });
 
   it('insights-geo 401 is application/json', async () => {
-    const ctx = { request: req('/api/insights/geography'), env: { ACCOUNT_KEY: 'k', RATE_KV: mockKv() } };
+    const ctx = { request: req('/api/insights/geography'), env: { ...AE_ENV, ACCOUNT_KEY: 'k', RATE_KV: mockKv() } };
     const res = await insightsGeoModule.onRequestGet(ctx);
     expect(res.headers.get('Content-Type')).toContain('application/json');
   });
 
   it('insights-errors 401 is application/json', async () => {
-    const ctx = { request: req('/api/insights/errors'), env: { ACCOUNT_KEY: 'k', RATE_KV: mockKv() } };
+    const ctx = { request: req('/api/insights/errors'), env: { ...AE_ENV, ACCOUNT_KEY: 'k', RATE_KV: mockKv() } };
     const res = await insightsErrorsModule.onRequestGet(ctx);
     expect(res.headers.get('Content-Type')).toContain('application/json');
   });
@@ -1036,7 +1041,7 @@ describe('Regression — response status codes', () => {
   });
 
   it('statistics GET returns 200', async () => {
-    const ctx = { request: req('/api/core/statistics?days=1', { headers: { AccountKey: 'ak' } }), env: { ACCOUNT_KEY: 'ak', RATE_KV: mockKv() } };
+    const ctx = { request: req('/api/core/statistics?days=1', { headers: { AccountKey: 'ak' } }), env: { ...AE_ENV, ACCOUNT_KEY: 'ak', RATE_KV: mockKv() } };
     const res = await statisticsModule.onRequestGet(ctx);
     expect(res.status).toBe(200);
   });
@@ -1072,7 +1077,7 @@ describe('Regression — response status codes', () => {
   });
 
   it('analytics without key returns 401', async () => {
-    const ctx = { request: req('/api/analytics'), env: { ANALYTICS_KEY: 'k', RATE_KV: mockKv() } };
+    const ctx = { request: req('/api/analytics'), env: { ...AE_ENV, ANALYTICS_KEY: 'k', RATE_KV: mockKv() } };
     const res = await analyticsModule.onRequestGet(ctx);
     expect(res.status).toBe(401);
   });

@@ -24,6 +24,8 @@
  * the metering pipeline.
  */
 
+import { analyticsConfigured, runAnalyticsSql, sqlString, num, DATASET } from "../_analytics_sql.js";
+
 const USAGE_CACHE_KEY = (id, period) => `usage:${id}:${period}`;
 const USAGE_CACHE_TTL = 60; // seconds — cheap freshness for hot paths
 
@@ -61,35 +63,21 @@ export async function currentMonthUsageUsd(env, accountId) {
       if (cached !== null) return Number(cached) || 0;
     } catch { /* fall through to AE */ }
   }
-  // Workers Analytics Engine SQL — only available when METRICS binding
-  // is wired AND a CLOUDFLARE_API_TOKEN with `Account Analytics: Read`
-  // is in env. Both are optional in Phase 2A v1; we just return 0 if
-  // either is missing. The Phase 2A v2 usage_meter DO will populate
-  // the RATE_KV cache directly so this AE round-trip is rare.
-  /* v8 ignore next 21 — AE round-trip requires CLOUDFLARE_API_TOKEN +
-     Account Analytics permission; verifying the integration belongs in
-     an end-to-end test, not a unit test. */
-  if (env.CLOUDFLARE_API_TOKEN && env.CLOUDFLARE_ACCOUNT_ID) {
+  // Analytics Engine SQL, when CLOUDFLARE_ACCOUNT_ID and a token with
+  // Account Analytics: Read are set; 0 otherwise. The usage_meter DO
+  // keeps the RATE_KV cache warm, so this round-trip is rare. Weighted
+  // by _sample_interval so sampling does not under-count spend.
+  if (analyticsConfigured(env)) {
     try {
-      const sql = `SELECT sum(double1) AS usd FROM cloudcdn_analytics WHERE index1 = '${accountId}' AND timestamp >= toDateTime('${period}-01 00:00:00') FORMAT JSON`;
-      const res = await fetch(
-        `https://api.cloudflare.com/client/v4/accounts/${env.CLOUDFLARE_ACCOUNT_ID}/analytics_engine/sql`,
-        {
-          method: "POST",
-          headers: { Authorization: `Bearer ${env.CLOUDFLARE_API_TOKEN}` },
-          body: sql,
-        },
-      );
-      if (res.ok) {
-        const data = await res.json();
-        const usd = Number(data?.data?.[0]?.usd) || 0;
-        if (env.RATE_KV) {
-          // adr: ADR-09 — usage cache, 1 write per period boundary
-          env.RATE_KV.put(USAGE_CACHE_KEY(accountId, period), String(usd), { expirationTtl: USAGE_CACHE_TTL }).catch(() => {});
-        }
-        return usd;
+      const rows = await runAnalyticsSql(env,
+        `SELECT SUM(_sample_interval * double1) AS usd FROM ${DATASET} WHERE index1 = ${sqlString(accountId)} AND blob6 != 'request' AND timestamp >= toDateTime(${sqlString(`${period}-01 00:00:00`)})`);
+      const usd = num(rows[0]?.usd);
+      if (env.RATE_KV) {
+        // adr: ADR-09 — usage cache, 1 write per period boundary
+        env.RATE_KV.put(USAGE_CACHE_KEY(accountId, period), String(usd), { expirationTtl: USAGE_CACHE_TTL }).catch(() => {});
       }
-    } catch { /* swallow */ }
+      return usd;
+    } catch { /* unavailable: count as no usage, like the unconfigured case */ }
   }
   return 0;
 }

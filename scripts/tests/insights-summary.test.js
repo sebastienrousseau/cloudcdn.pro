@@ -1,9 +1,19 @@
 // SPDX-FileCopyrightText: 2026 Sebastien Rousseau
 // SPDX-License-Identifier: Apache-2.0 OR MIT
 
-import { describe, it, expect, vi } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import { AE_ENV, stubAnalytics } from './support/fake-analytics.js';
 
-const { onRequestGet, onRequestOptions } = await import('../../functions/api/insights/summary.js');
+const { onRequestGet, onRequestOptions, summarise } = await import('../../functions/api/insights/summary.js');
+
+const COUNTRY_ROWS = [
+  { country: 'US', requests: '100', bytes: '4194304' },
+  { country: 'GB', requests: '50', bytes: '1048576' },
+  { country: '', requests: '5', bytes: '0' },
+];
+let ae;
+beforeEach(() => { ae = stubAnalytics(() => COUNTRY_ROWS); });
+afterEach(() => vi.unstubAllGlobals());
 
 function makeKV(data = {}) {
   return {
@@ -24,15 +34,10 @@ function makeCtx(query = '', options = {}) {
   return {
     request: { url: `https://cloudcdn.pro/api/insights/summary${query}`, headers: h },
     env: {
+      ...(options.noAnalytics ? {} : AE_ENV),
       ACCOUNT_KEY: options.accountKey ?? 'acct-123',
       STORAGE_KEY: options.storageKey,
-      RATE_KV: options.kv ?? makeKV({
-        hits: '200',
-        bandwidth: '5242880',
-        geo: { US: 100, GB: 50 },
-        cache: { hit: 160, miss: 40 },
-        top: { '/akande/logo.svg': 80, '/stocks/photo.webp': 120 },
-      }),
+      RATE_KV: options.kv ?? makeKV(),
     },
   };
 }
@@ -62,6 +67,30 @@ describe('Insights — Summary', () => {
     const res = await onRequestGet(ctx);
     const json = await res.json();
     expect(json.Period.Zone).toBe('akande');
+    expect(ae.calls[0].sql).toContain("index1 IN ('akande')");
+  });
+
+  it('sums the Analytics Engine rows, weighted, for the window', async () => {
+    const res = await onRequestGet(makeCtx('?days=3', { key: 'acct-123' }));
+    const json = await res.json();
+    expect(json).toMatchObject({ TotalRequests: 155, TotalBandwidthBytes: 5242880, TotalBandwidth: '5.0 MB', UniqueCountries: 2, CacheHitRate: 'N/A' });
+    const { sql, url, headers } = ae.calls[0];
+    expect(url).toBe('https://api.cloudflare.com/client/v4/accounts/cf-account/analytics_engine/sql');
+    expect(headers.Authorization).toBe('Bearer ae-token');
+    expect(sql).toContain("blob6 = 'request'");
+    expect(sql).toContain("INTERVAL '3' DAY");
+    expect(sql).toContain('SUM(_sample_interval)');
+    expect(sql).not.toContain('index1 IN');
+  });
+
+  it('rejects a zone that is not a slug before querying', async () => {
+    const res = await onRequestGet(makeCtx("?zone=a'b", { key: 'acct-123' }));
+    expect(res.status).toBe(400);
+    expect(ae.calls).toHaveLength(0);
+  });
+
+  it('summarise counts only named countries', () => {
+    expect(summarise([{ country: '', requests: 2, bytes: 1 }, { country: 'FR', requests: '3', bytes: 'x' }])).toEqual({ requests: 5, bytes: 1, countries: 1 });
   });
 
   it('returns "all" zone when no filter', async () => {
@@ -78,26 +107,9 @@ describe('Insights — Summary', () => {
     expect(typeof json.TotalBandwidth).toBe('string');
   });
 
-  it('calculates cache ratio correctly', async () => {
-    const kv = makeKV({
-      hits: '100',
-      bandwidth: '1024',
-      cache: { hit: 80, miss: 20 },
-      geo: {},
-      top: {},
-    });
-    const ctx = makeCtx('?days=1', { key: 'acct-123', kv });
-    const res = await onRequestGet(ctx);
-    const json = await res.json();
-    expect(json.CacheHitRate).toBe('80.0%');
-  });
-
-  it('returns N/A cache ratio when no cache data', async () => {
-    const kv = makeKV({});
-    const ctx = makeCtx('?days=1', { key: 'acct-123', kv });
-    const res = await onRequestGet(ctx);
-    const json = await res.json();
-    expect(json.CacheHitRate).toBe('N/A');
+  it('reports N/A for the cache hit rate, which the edge cannot see', async () => {
+    const res = await onRequestGet(makeCtx('?days=1', { key: 'acct-123' }));
+    expect((await res.json()).CacheHitRate).toBe('N/A');
   });
 
   it('clamps days=0 to at least 1', async () => {
@@ -114,11 +126,18 @@ describe('Insights — Summary', () => {
     expect(json.Period.Days).toBeLessThanOrEqual(90);
   });
 
-  it('returns 503 when KV unavailable', async () => {
-    const ctx = makeCtx('', { key: 'acct-123' });
-    ctx.env.RATE_KV = null;
-    const res = await onRequestGet(ctx);
+  it('returns 503 when Analytics Engine SQL is not configured', async () => {
+    const res = await onRequestGet(makeCtx('', { key: 'acct-123', noAnalytics: true }));
     expect(res.status).toBe(503);
+    expect((await res.json()).error.code).toBe('AnalyticsUnavailable');
+    expect(ae.calls).toHaveLength(0);
+  });
+
+  it('returns 502 when the query fails', async () => {
+    ae = stubAnalytics(() => new Response('boom', { status: 500 }));
+    const res = await onRequestGet(makeCtx('', { key: 'acct-123' }));
+    expect(res.status).toBe(502);
+    expect((await res.json()).error.code).toBe('AnalyticsQueryFailed');
   });
 
   it('accepts AccessKey for auth', async () => {

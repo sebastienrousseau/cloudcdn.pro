@@ -5,7 +5,8 @@
 // day, shared with login and token state), and /api/analytics must not
 // be readable or writable without credentials.
 
-import { describe, it, expect, vi } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import { AE_ENV, stubAnalytics } from './support/fake-analytics.js';
 import { onRequest } from '../../functions/_middleware.js';
 import * as analytics from '../../functions/api/analytics.js';
 
@@ -46,9 +47,11 @@ describe('asset analytics', () => {
 });
 
 describe('/api/analytics', () => {
+  beforeEach(() => stubAnalytics());
+  afterEach(() => vi.unstubAllGlobals());
   const get = (env, headers = {}) => analytics.onRequestGet({
     request: new Request('https://cloudcdn.pro/api/analytics', { headers }),
-    env: { RATE_KV: { get: vi.fn().mockResolvedValue(null), put: vi.fn() }, ...env },
+    env: { ...AE_ENV, RATE_KV: { get: vi.fn().mockResolvedValue(null), put: vi.fn() }, ...env },
   });
 
   it('POST writes nothing and announces its sunset', async () => {

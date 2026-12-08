@@ -1,11 +1,18 @@
 // SPDX-FileCopyrightText: 2026 Sebastien Rousseau
 // SPDX-License-Identifier: Apache-2.0 OR MIT
 
-import { describe, it, expect, vi } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import { AE_ENV, stubAnalytics, fromKvSeed } from './support/fake-analytics.js';
+
+// No test reaches the network: an empty dataset unless a test seeds one.
+beforeEach(() => stubAnalytics());
+afterEach(() => vi.unstubAllGlobals());
 
 const { onRequestGet, onRequestOptions } = await import('../../functions/api/insights/geography.js');
 
+// The seed drives the Analytics Engine fake; the KV only rate-limits.
 function makeKV(data = {}) {
+  stubAnalytics(fromKvSeed(data));
   return {
     get: vi.fn().mockImplementation(key => {
       for (const [pattern, val] of Object.entries(data)) {
@@ -24,6 +31,7 @@ function makeCtx(query = '', options = {}) {
   return {
     request: { url: `https://cloudcdn.pro/api/insights/geography${query}`, headers: h },
     env: {
+      ...(options.noAnalytics ? {} : AE_ENV),
       ACCOUNT_KEY: options.accountKey ?? 'acct-123',
       STORAGE_KEY: options.storageKey,
       RATE_KV: options.kv ?? makeKV({
@@ -73,21 +81,13 @@ describe('Insights — Geography', () => {
     expect(json.Period.Days).toBeLessThanOrEqual(90);
   });
 
-  it('merges geo data across multiple days', async () => {
-    const kv = {
-      get: vi.fn().mockImplementation(key => {
-        if (key.includes('geo')) {
-          return Promise.resolve(JSON.stringify({ US: 20, GB: 10 }));
-        }
-        return Promise.resolve(null);
-      }),
-      put: vi.fn().mockResolvedValue(undefined),
-    };
+  it('reports the window total Analytics Engine returns', async () => {
+    const kv = makeKV({ geo: { US: 20, GB: 10 } });
     const ctx = makeCtx('?days=3', { key: 'acct-123', kv });
     const res = await onRequestGet(ctx);
     const json = await res.json();
     const us = json.Countries.find(c => c.CountryCode === 'US');
-    expect(us.Requests).toBe(60); // 20 * 3 days
+    expect(us.Requests).toBe(20); // one query sums the whole window
   });
 
   it('accepts AccessKey for auth', async () => {
@@ -96,9 +96,9 @@ describe('Insights — Geography', () => {
     expect(res.status).toBe(200);
   });
 
-  it('returns 503 when KV unavailable', async () => {
+  it('returns 503 when Analytics Engine SQL is not configured', async () => {
     const ctx = makeCtx('?days=1', { key: 'acct-123' });
-    ctx.env.RATE_KV = null;
+    delete ctx.env.CLOUDFLARE_ACCOUNT_ID;
     const res = await onRequestGet(ctx);
     expect(res.status).toBe(503);
   });
@@ -127,13 +127,7 @@ describe('Insights — Geography', () => {
   });
 
   it('Countries have CountryCode and Requests', async () => {
-    const kv = {
-      get: vi.fn().mockImplementation(key => {
-        if (key.includes('geo')) return Promise.resolve(JSON.stringify({ US: 10, DE: 5 }));
-        return Promise.resolve(null);
-      }),
-      put: vi.fn().mockResolvedValue(undefined),
-    };
+    const kv = makeKV({ geo: { US: 10, DE: 5 } });
     const ctx = makeCtx('?days=1', { key: 'acct-123', kv });
     const res = await onRequestGet(ctx);
     const json = await res.json();
@@ -145,13 +139,7 @@ describe('Insights — Geography', () => {
   });
 
   it('Countries sorted by Requests desc', async () => {
-    const kv = {
-      get: vi.fn().mockImplementation(key => {
-        if (key.includes('geo')) return Promise.resolve(JSON.stringify({ DE: 5, US: 50, GB: 20 }));
-        return Promise.resolve(null);
-      }),
-      put: vi.fn().mockResolvedValue(undefined),
-    };
+    const kv = makeKV({ geo: { DE: 5, US: 50, GB: 20 } });
     const ctx = makeCtx('?days=1', { key: 'acct-123', kv });
     const res = await onRequestGet(ctx);
     const json = await res.json();
@@ -168,7 +156,7 @@ describe('Insights — Geography', () => {
   });
 
   it('empty KV returns empty Countries array', async () => {
-    const kv = { get: vi.fn().mockResolvedValue(null), put: vi.fn().mockResolvedValue(undefined) };
+    const kv = makeKV({});
     const ctx = makeCtx('?days=1', { key: 'acct-123', kv });
     const res = await onRequestGet(ctx);
     const json = await res.json();

@@ -86,6 +86,8 @@ export default defineConfig({
         'functions/_csp.js',
         'functions/_api_envelope.js',
         'functions/api/_trace.js',
+        'functions/api/_analytics_sql.js',
+        'functions/api/insights/_insights.js',
         'functions/problems/\\[slug\\].js',
         'functions/api/assets/process.js',
         'functions/api/usage_meter_do.js',

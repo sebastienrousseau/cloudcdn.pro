@@ -1,11 +1,18 @@
 // SPDX-FileCopyrightText: 2026 Sebastien Rousseau
 // SPDX-License-Identifier: Apache-2.0 OR MIT
 
-import { describe, it, expect, vi } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import { AE_ENV, stubAnalytics, fromKvSeed } from './support/fake-analytics.js';
+
+// No test reaches the network: an empty dataset unless a test seeds one.
+beforeEach(() => stubAnalytics());
+afterEach(() => vi.unstubAllGlobals());
 
 const { onRequestGet, onRequestOptions } = await import('../../functions/api/insights/top-assets.js');
 
+// The seed drives the Analytics Engine fake; the KV only rate-limits.
 function makeKV(data = {}) {
+  stubAnalytics(fromKvSeed(data));
   return {
     get: vi.fn().mockImplementation(key => {
       for (const [pattern, val] of Object.entries(data)) {
@@ -24,6 +31,7 @@ function makeCtx(query = '', options = {}) {
   return {
     request: { url: `https://cloudcdn.pro/api/insights/top-assets${query}`, headers: h },
     env: {
+      ...(options.noAnalytics ? {} : AE_ENV),
       ACCOUNT_KEY: options.accountKey ?? 'acct-123',
       STORAGE_KEY: options.storageKey,
       RATE_KV: options.kv ?? makeKV({
@@ -90,25 +98,17 @@ describe('Insights — Top Assets', () => {
     expect(json.Period.Days).toBe(7);
   });
 
-  it('merges top assets across multiple days', async () => {
-    const kv = {
-      get: vi.fn().mockImplementation(key => {
-        if (key.includes('top')) {
-          return Promise.resolve(JSON.stringify({ '/logo.svg': 10 }));
-        }
-        return Promise.resolve(null);
-      }),
-      put: vi.fn().mockResolvedValue(undefined),
-    };
+  it('reports the window total Analytics Engine returns', async () => {
+    const kv = makeKV({ top: { '/logo.svg': 10 } });
     const ctx = makeCtx('?days=3&limit=10', { key: 'acct-123', kv });
     const res = await onRequestGet(ctx);
     const json = await res.json();
-    expect(json.Assets[0].Requests).toBe(30); // 10 * 3 days
+    expect(json.Assets[0].Requests).toBe(10); // one query sums the whole window
   });
 
-  it('returns 503 when KV is unavailable', async () => {
+  it('returns 503 when Analytics Engine SQL is not configured', async () => {
     const ctx = makeCtx('?days=1', { key: 'acct-123' });
-    ctx.env.RATE_KV = null;
+    delete ctx.env.CLOUDFLARE_ACCOUNT_ID;
     const res = await onRequestGet(ctx);
     expect(res.status).toBe(503);
   });
@@ -143,13 +143,7 @@ describe('Insights — Top Assets', () => {
   });
 
   it('Assets array has correct structure', async () => {
-    const kv = {
-      get: vi.fn().mockImplementation(key => {
-        if (key.includes('top')) return Promise.resolve(JSON.stringify({ '/logo.svg': 5 }));
-        return Promise.resolve(null);
-      }),
-      put: vi.fn().mockResolvedValue(undefined),
-    };
+    const kv = makeKV({ top: { '/logo.svg': 5 } });
     const ctx = makeCtx('?days=1', { key: 'acct-123', kv });
     const res = await onRequestGet(ctx);
     const json = await res.json();
@@ -160,13 +154,7 @@ describe('Insights — Top Assets', () => {
   });
 
   it('Assets are sorted by Requests desc', async () => {
-    const kv = {
-      get: vi.fn().mockImplementation(key => {
-        if (key.includes('top')) return Promise.resolve(JSON.stringify({ '/a.svg': 5, '/b.svg': 10, '/c.svg': 1 }));
-        return Promise.resolve(null);
-      }),
-      put: vi.fn().mockResolvedValue(undefined),
-    };
+    const kv = makeKV({ top: { '/a.svg': 5, '/b.svg': 10, '/c.svg': 1 } });
     const ctx = makeCtx('?days=1', { key: 'acct-123', kv });
     const res = await onRequestGet(ctx);
     const json = await res.json();

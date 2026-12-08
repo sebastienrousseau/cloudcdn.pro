@@ -61,7 +61,7 @@ export async function onRequestPost({ request, env }) {
   const { payload, status } = await readPayload(request);
   if (status) return empty(status);
   for (const v of violations(payload).slice(0, MAX_REPORTS)) {
-    recordMetric(env, { endpoint: "csp-report", status: 204, source: `${directiveOf(v)} ${blockedOrigin(v.blockedURL ?? v["blocked-uri"])}` });
+    recordMetric(env, { kind: "csp", endpoint: "csp-report", status: 204, source: `${directiveOf(v)} ${blockedOrigin(v.blockedURL ?? v["blocked-uri"])}` });
   }
   return empty(204);
 }

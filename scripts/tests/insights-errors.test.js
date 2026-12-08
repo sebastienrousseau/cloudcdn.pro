@@ -1,11 +1,18 @@
 // SPDX-FileCopyrightText: 2026 Sebastien Rousseau
 // SPDX-License-Identifier: Apache-2.0 OR MIT
 
-import { describe, it, expect, vi } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import { AE_ENV, stubAnalytics, fromKvSeed } from './support/fake-analytics.js';
+
+// No test reaches the network: an empty dataset unless a test seeds one.
+beforeEach(() => stubAnalytics());
+afterEach(() => vi.unstubAllGlobals());
 
 const { onRequestGet, onRequestOptions } = await import('../../functions/api/insights/errors.js');
 
+// The seed drives the Analytics Engine fake; the KV only rate-limits.
 function makeKV(data = {}) {
+  stubAnalytics(fromKvSeed(data));
   return {
     get: vi.fn().mockImplementation(key => {
       for (const [pattern, val] of Object.entries(data)) {
@@ -24,6 +31,7 @@ function makeCtx(query = '', options = {}) {
   return {
     request: { url: `https://cloudcdn.pro/api/insights/errors${query}`, headers: h },
     env: {
+      ...(options.noAnalytics ? {} : AE_ENV),
       ACCOUNT_KEY: options.accountKey ?? 'acct-123',
       STORAGE_KEY: options.storageKey,
       RATE_KV: options.kv ?? makeKV({
@@ -88,28 +96,20 @@ describe('Insights — Errors', () => {
     expect(res.status).toBe(200);
   });
 
-  it('returns 503 when KV is unavailable', async () => {
+  it('returns 503 when Analytics Engine SQL is not configured', async () => {
     const ctx = makeCtx('?days=1', { key: 'acct-123' });
-    ctx.env.RATE_KV = null;
+    delete ctx.env.CLOUDFLARE_ACCOUNT_ID;
     const res = await onRequestGet(ctx);
     expect(res.status).toBe(503);
   });
 
-  it('merges error data across multiple days', async () => {
-    const kv = {
-      get: vi.fn().mockImplementation(key => {
-        if (key.includes('errors')) {
-          return Promise.resolve(JSON.stringify({ '404': { count: 5, paths: { '/a.png': 5 } } }));
-        }
-        return Promise.resolve(null);
-      }),
-      put: vi.fn().mockResolvedValue(undefined),
-    };
+  it('reports the window total Analytics Engine returns', async () => {
+    const kv = makeKV({ errors: { '404': { count: 5, paths: { '/a.png': 5 } } } });
     const ctx = makeCtx('?days=3', { key: 'acct-123', kv });
     const res = await onRequestGet(ctx);
     const json = await res.json();
     const notFound = json.Errors.find(e => e.StatusCode === 404);
-    expect(notFound.Count).toBe(15); // 5 * 3 days
+    expect(notFound.Count).toBe(5); // one query sums the whole window
   });
 
   it('includes DateFetched in response', async () => {
@@ -136,19 +136,11 @@ describe('Insights — Errors', () => {
   });
 
   it('Errors sorted by Count desc', async () => {
-    const kv = {
-      get: vi.fn().mockImplementation(key => {
-        if (key.includes('errors')) {
-          return Promise.resolve(JSON.stringify({
+    const kv = makeKV({ errors: {
             '404': { count: 50, paths: {} },
             '500': { count: 10, paths: {} },
             '403': { count: 30, paths: {} },
-          }));
-        }
-        return Promise.resolve(null);
-      }),
-      put: vi.fn().mockResolvedValue(undefined),
-    };
+          } });
     const ctx = makeCtx('?days=1', { key: 'acct-123', kv });
     const res = await onRequestGet(ctx);
     const json = await res.json();
@@ -158,13 +150,7 @@ describe('Insights — Errors', () => {
   });
 
   it('Error entries have StatusCode and Count', async () => {
-    const kv = {
-      get: vi.fn().mockImplementation(key => {
-        if (key.includes('errors')) return Promise.resolve(JSON.stringify({ '404': { count: 5, paths: {} } }));
-        return Promise.resolve(null);
-      }),
-      put: vi.fn().mockResolvedValue(undefined),
-    };
+    const kv = makeKV({ errors: { '404': { count: 5, paths: {} } } });
     const ctx = makeCtx('?days=1', { key: 'acct-123', kv });
     const res = await onRequestGet(ctx);
     const json = await res.json();
@@ -183,7 +169,7 @@ describe('Insights — Errors', () => {
   });
 
   it('empty errors data returns empty Errors array', async () => {
-    const kv = { get: vi.fn().mockResolvedValue(null), put: vi.fn().mockResolvedValue(undefined) };
+    const kv = makeKV({});
     const ctx = makeCtx('?days=1', { key: 'acct-123', kv });
     const res = await onRequestGet(ctx);
     const json = await res.json();
@@ -191,13 +177,7 @@ describe('Insights — Errors', () => {
   });
 
   it('TopPaths present in error entries', async () => {
-    const kv = {
-      get: vi.fn().mockImplementation(key => {
-        if (key.includes('errors')) return Promise.resolve(JSON.stringify({ '404': { count: 5, paths: { '/a.png': 3, '/b.png': 2 } } }));
-        return Promise.resolve(null);
-      }),
-      put: vi.fn().mockResolvedValue(undefined),
-    };
+    const kv = makeKV({ errors: { '404': { count: 5, paths: { '/a.png': 3, '/b.png': 2 } } } });
     const ctx = makeCtx('?days=1', { key: 'acct-123', kv });
     const res = await onRequestGet(ctx);
     const json = await res.json();
