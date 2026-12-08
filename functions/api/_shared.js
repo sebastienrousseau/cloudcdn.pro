@@ -36,6 +36,8 @@ export async function getManifest(env, requestUrl) {
     return _manifestCache;
   }
   const res = await env.ASSETS.fetch(new URL('/manifest.json', requestUrl));
+  // Never parse or cache an error page as the manifest.
+  if (!res.ok) throw new Error(`manifest.json returned ${res.status}`);
   _manifestCache = await res.json();
   _manifestCacheTime = now;
   return _manifestCache;
