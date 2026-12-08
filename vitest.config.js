@@ -55,6 +55,7 @@ export default defineConfig({
         'functions/api/_shared.js',
         'functions/api/auth/_lib.js',
         'functions/api/auth/_oauth.js',
+        'functions/api/auth/_oauth_state.js',
         'functions/api/auth/_email.js',
         'functions/api/auth/signup.js',
         'functions/api/auth/session.js',

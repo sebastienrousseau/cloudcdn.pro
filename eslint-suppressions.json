@@ -206,17 +206,6 @@
       "count": 1
     }
   },
-  "functions/api/auth/oauth/[provider]/callback.js": {
-    "complexity": {
-      "count": 1
-    },
-    "max-lines-per-function": {
-      "count": 1
-    },
-    "sonarjs/cognitive-complexity": {
-      "count": 1
-    }
-  },
   "functions/api/auth/onboarding/zone.js": {
     "complexity": {
       "count": 2

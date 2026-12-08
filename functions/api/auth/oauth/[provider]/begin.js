@@ -7,7 +7,8 @@
  * Starts the OAuth authorisation code flow for one of the configured
  * providers (google | github | apple). Returns a 302 redirect to the
  * provider's authorisation URL with a freshly-minted CSRF state token
- * stored in RATE_KV.
+ * stored in RATE_KV, bound to the browser by a __Host-oauth_state
+ * cookie, plus an S256 PKCE code_challenge where the provider takes one.
  *
  * Gated by LAUNCH_PUBLIC=1 (same belt as /api/auth/signup) so OAuth
  * sign-ups can't happen before public launch even if the Access wall
@@ -18,7 +19,10 @@
  */
 
 import { hasAccountsDB, AUTH_CORS, jsonError } from "../../_lib.js";
-import { PROVIDERS, providerConfigured, issueState, buildAuthorizationUrl, buildRedirectUri } from "../../_oauth.js";
+import {
+  PROVIDERS, providerConfigured, issueState, buildAuthorizationUrl, buildRedirectUri,
+  stateCookieHeader,
+} from "../../_oauth.js";
 
 export async function onRequestOptions() {
   return new Response(null, { status: 204, headers: { ...AUTH_CORS, "Access-Control-Max-Age": "86400" } });
@@ -45,15 +49,19 @@ export async function onRequestGet(context) {
       `Configure via 'wrangler pages secret put ${PROVIDERS[provider].clientIdEnv}' and friends.`);
   }
 
-  const state = await issueState(env, provider);
+  const cfg = PROVIDERS[provider];
+  const { state, codeChallenge } = await issueState(env, provider, { pkce: cfg.pkce });
   const redirectUri = buildRedirectUri(request, provider);
-  const authUrl = buildAuthorizationUrl(env, provider, { state, redirectUri });
+  const authUrl = buildAuthorizationUrl(env, provider, { state, redirectUri, codeChallenge });
 
+  // Bind the state to this browser: the callback refuses a state that
+  // does not come back with the matching __Host- cookie.
   return new Response(null, {
     status: 302,
     headers: {
       Location: authUrl,
       "Cache-Control": "no-store",
+      "Set-Cookie": stateCookieHeader(state, { crossSitePost: cfg.responseMode === "form_post" }),
     },
   });
 }
