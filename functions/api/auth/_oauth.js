@@ -38,6 +38,7 @@ import {
   signRevealPayload, revealCookieHeader, auditEvent,
 } from "./_lib.js";
 import { bufferToBase64url } from "./_oauth_state.js";
+import { safeEqual } from "../_secrets.js";
 
 // ── State store, browser binding, PKCE ──────────────────────────
 //
@@ -126,7 +127,7 @@ export function providerConfigured(env, provider) {
 
 // ── Authorisation URL construction ───────────────────────────────
 
-export function buildAuthorizationUrl(env, provider, { state, redirectUri, codeChallenge = null }) {
+export function buildAuthorizationUrl(env, provider, { state, redirectUri, codeChallenge = null, nonce = null }) {
   const cfg = PROVIDERS[provider];
   if (!cfg) throw new Error(`unknown provider: ${provider}`);
   const params = new URLSearchParams({
@@ -137,6 +138,7 @@ export function buildAuthorizationUrl(env, provider, { state, redirectUri, codeC
     state,
   });
   if (cfg.responseMode) params.set("response_mode", cfg.responseMode);
+  if (nonce) params.set("nonce", nonce);
   if (codeChallenge) {
     params.set("code_challenge", codeChallenge);
     params.set("code_challenge_method", "S256");
@@ -183,16 +185,33 @@ export async function exchangeCode(env, provider, { code, redirectUri, codeVerif
 
 // ── Userinfo (or id_token decode for Apple) ──────────────────────
 
-export async function fetchUserinfo(env, provider, tokenResponse) {
+const APPLE_ISSUER = "https://appleid.apple.com";
+
+/**
+ * Check an id_token's claims (OpenID Connect Core 3.1.3.7). The token
+ * came straight from the provider's token endpoint over TLS, so its
+ * signature is not re-verified (3.1.3.7 step 6); the claims still are,
+ * and the nonce must be the one stored with this flow's state.
+ */
+export function checkIdTokenClaims(claims, { issuer, audience, nonce, now = Math.floor(Date.now() / 1000) }) {
+  if (claims?.iss !== issuer) throw new Error("id_token issuer mismatch");
+  const aud = Array.isArray(claims.aud) ? claims.aud : [claims.aud];
+  if (!aud.includes(audience)) throw new Error("id_token audience mismatch");
+  if (!(Number(claims.exp) > now)) throw new Error("id_token expired");
+  if (!nonce || !safeEqual(String(claims.nonce ?? ""), nonce)) throw new Error("id_token nonce mismatch");
+  return claims;
+}
+
+export async function fetchUserinfo(env, provider, tokenResponse, { nonce = null } = {}) {
   const cfg = PROVIDERS[provider];
 
   if (provider === "apple") {
-    // Apple returns userinfo embedded in id_token (JWT). Verify signature
-    // optionally; for Phase 0 we trust the JWT (we just exchanged the
-    // code over HTTPS with Apple's token endpoint and they signed it).
+    // Apple returns userinfo embedded in the id_token (JWT).
     const idToken = tokenResponse.id_token;
     if (!idToken) throw new Error("apple: id_token missing from token response");
-    return decodeJwtPayload(idToken);
+    return checkIdTokenClaims(decodeJwtPayload(idToken), {
+      issuer: APPLE_ISSUER, audience: env[cfg.clientIdEnv], nonce,
+    });
   }
 
   const res = await fetch(cfg.userinfoUrl, {

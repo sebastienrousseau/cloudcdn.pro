@@ -50,9 +50,9 @@ export async function onRequestGet(context) {
   }
 
   const cfg = PROVIDERS[provider];
-  const { state, codeChallenge } = await issueState(env, provider, { pkce: cfg.pkce });
+  const { state, codeChallenge, nonce } = await issueState(env, provider, { pkce: cfg.pkce });
   const redirectUri = buildRedirectUri(request, provider);
-  const authUrl = buildAuthorizationUrl(env, provider, { state, redirectUri, codeChallenge });
+  const authUrl = buildAuthorizationUrl(env, provider, { state, redirectUri, codeChallenge, nonce });
 
   // Bind the state to this browser: the callback refuses a state that
   // does not come back with the matching __Host- cookie.

@@ -137,7 +137,7 @@ describe('state issue / consume', () => {
     const env = { RATE_KV: makeKv() };
     const { state } = await oauth.issueState(env, 'github');
     const record = await oauth.consumeState(env, state);
-    expect(record).toEqual({ provider: 'github', createdAt: expect.any(Number), codeVerifier: null });
+    expect(record).toEqual({ provider: 'github', createdAt: expect.any(Number), codeVerifier: null, nonce: null });
     expect(env.RATE_KV.delete).toHaveBeenCalledWith(`oauth:state:${state}`);
     // Second consume → null
     expect(await oauth.consumeState(env, state)).toBeNull();
@@ -432,7 +432,7 @@ describe('GET /api/auth/oauth/[provider]/callback', () => {
     expect(res.status).toBe(302);
     expect(res.headers.get('Location')).toBe('/onboarding');
     const setCookie = res.headers.get('set-cookie');
-    expect(setCookie).toContain('cdn_session=');
+    expect(setCookie).toContain('__Host-cdn_session=');
     expect(setCookie).toContain('cdn_signup_reveal=');
     expect(setCookie).toContain('cdn_logged_in=');
   });
@@ -460,7 +460,7 @@ describe('GET /api/auth/oauth/[provider]/callback', () => {
     expect(res.status).toBe(302);
     expect(res.headers.get('Location')).toBe('/dashboard/');
     const setCookie = res.headers.get('set-cookie');
-    expect(setCookie).toContain('cdn_session=');
+    expect(setCookie).toContain('__Host-cdn_session=');
     expect(setCookie).not.toContain('cdn_signup_reveal=');
   });
 
@@ -516,16 +516,11 @@ describe('GET /api/auth/oauth/[provider]/callback', () => {
     expect((await res.json()).error.code).toBe('no_email');
   });
 
-  it('Apple POST callback (form_post) is accepted', async () => {
-    // Mock just enough of the Apple token + id_token flow.
-    const idTokenPayload = btoa(JSON.stringify({
-      sub: 'apple-user-1', email: 'apple@example.com', email_verified: true,
-    })).replace(/=/g, '');
-    const idToken = `header.${idTokenPayload}.sig`;
+  async function applePost(claims) {
     globalThis.fetch = vi.fn(async (urlOrReq) => {
       const u = typeof urlOrReq === 'string' ? urlOrReq : urlOrReq.url;
       if (u === 'https://appleid.apple.com/auth/token') {
-        return new Response(JSON.stringify({ access_token: 'a', id_token: idToken }), { status: 200 });
+        return new Response(JSON.stringify({ access_token: 'a', id_token: `header.${idTokenBody.value}.sig` }), { status: 200 });
       }
       return new Response('?', { status: 599 });
     });
@@ -550,23 +545,63 @@ describe('GET /api/auth/oauth/[provider]/callback', () => {
       ACCOUNTS_DB: makeD1({ first: async () => null }),
       RATE_KV: makeKv(),
     };
-    const state = await issue(env, 'apple');
-
+    const { state, nonce } = await oauth.issueState(env, 'apple');
     const req = makeRequest({
       method: 'POST',
       url: 'https://cloudcdn.pro/api/auth/oauth/apple/callback',
       body: { code: 'auth-code', state },
       cookie: stateCookie(state),
     });
-    const res = await callbackModule.onRequestPost({ request: req, env, params: { provider: 'apple' } });
+    const body = typeof claims === 'function' ? claims(nonce) : claims;
+    idTokenBody.value = btoa(JSON.stringify(body)).replace(/=/g, '');
+    return callbackModule.onRequestPost({ request: req, env, params: { provider: 'apple' } });
+  }
+  const idTokenBody = { value: '' };
+  const appleClaims = (nonce, over = {}) => ({
+    iss: 'https://appleid.apple.com', aud: 'com.example.cloudcdn',
+    exp: Math.floor(Date.now() / 1000) + 300, nonce,
+    sub: 'apple-user-1', email: 'apple@example.com', email_verified: true, ...over,
+  });
+
+  it('Apple POST callback (form_post) is accepted with a token bound to its nonce', async () => {
+    const res = await applePost((nonce) => appleClaims(nonce));
     expect(res.status).toBe(302);
     expect(res.headers.get('Location')).toBe('/onboarding');
+  });
+
+  it.each([
+    ['another flow\'s nonce', () => ({ nonce: 'other' })],
+    ['no nonce', () => ({ nonce: undefined })],
+    ['another issuer', () => ({ iss: 'https://evil.example' })],
+    ['another audience', () => ({ aud: 'com.other.app' })],
+    ['an expired token', () => ({ exp: Math.floor(Date.now() / 1000) - 1 })],
+  ])('Apple callback refuses an id_token with %s', async (_label, over) => {
+    const res = await applePost((nonce) => appleClaims(nonce, over()));
+    expect(res.status).toBe(502);
+    expect((await res.json()).error.code).toBe('provider_error');
   });
 });
 
 // ─────────────────────────────────────────────────────────────────
 // findOrCreateUserFromOAuth — branches
 // ─────────────────────────────────────────────────────────────────
+
+describe('OpenID nonce (Apple has no PKCE)', () => {
+  it('issueState mints and stores a nonce only for providers that return an id_token', async () => {
+    const env = { RATE_KV: makeKv() };
+    const apple = await oauth.issueState(env, 'apple');
+    expect(apple.nonce).toMatch(/^[A-Za-z0-9_-]{32,}$/);
+    expect((await oauth.consumeState(env, apple.state)).nonce).toBe(apple.nonce);
+    expect((await oauth.issueState(env, 'google', { pkce: true })).nonce).toBeNull();
+  });
+
+  it('buildAuthorizationUrl sends the nonce', () => {
+    const url = new URL(oauth.buildAuthorizationUrl({ APPLE_OAUTH_CLIENT_ID: 'cid' }, 'apple', {
+      state: 's', redirectUri: 'https://cloudcdn.pro/cb', nonce: 'n-123',
+    }));
+    expect(url.searchParams.get('nonce')).toBe('n-123');
+  });
+});
 
 describe('findOrCreateUserFromOAuth', () => {
   it('throws when no email is provided (we require a recoverable channel)', async () => {

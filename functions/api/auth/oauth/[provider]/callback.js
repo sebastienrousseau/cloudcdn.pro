@@ -104,10 +104,10 @@ async function provision(env, provider, identity) {
   }
 }
 
-async function handshake(env, provider, { code, redirectUri, codeVerifier }) {
+async function handshake(env, provider, { code, redirectUri, codeVerifier, nonce }) {
   try {
     const tokenResponse = await exchangeCode(env, provider, { code, redirectUri, codeVerifier });
-    return { profile: await fetchUserinfo(env, provider, tokenResponse) };
+    return { profile: await fetchUserinfo(env, provider, tokenResponse, { nonce }) };
   } catch (err) {
     return { error: jsonError(502, "provider_error", `Could not complete OAuth handshake: ${err.message || err}`) };
   }
@@ -157,7 +157,9 @@ async function handleCallback(context) {
   }
 
   const redirectUri = buildRedirectUri(request, provider);
-  const hs = await handshake(env, provider, { code: cb.code, redirectUri, codeVerifier: stateRecord.codeVerifier || null });
+  const hs = await handshake(env, provider, {
+    code: cb.code, redirectUri, codeVerifier: stateRecord.codeVerifier || null, nonce: stateRecord.nonce || null,
+  });
   if (hs.error) return hs.error;
 
   const identity = PROVIDERS[provider].extract(hs.profile);
