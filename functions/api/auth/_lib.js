@@ -14,7 +14,7 @@
  * vitest.
  */
 
-import { CORS_JSON, jsonResponse, appendAuditLog as legacyAuditLog, hmacSign, hmacVerify, checkRateLimit, strictAuth } from "../_shared.js";
+import { jsonResponse, appendAuditLog as legacyAuditLog, hmacSign, hmacVerify, checkRateLimit, strictAuth } from "../_shared.js";
 
 // ── Constants ─────────────────────────────────────────────────────
 
@@ -451,9 +451,11 @@ export async function recordSignupAttempt(env, { email, ip, outcome, score, meta
 
 // ── Response helpers ─────────────────────────────────────────────
 
+// Cookie-authenticated routes are same-origin only (the dashboard and
+// sign-up pages live on cloudcdn.pro), so they grant no cross-origin
+// access. The old `*` + Allow-Credentials pair is one browsers refuse.
 export const AUTH_CORS = {
-  ...CORS_JSON,
-  "Access-Control-Allow-Credentials": "true",
+  "Content-Type": "application/json",
 };
 
 export function authJson(body, status = 200, extraHeaders = {}) {
