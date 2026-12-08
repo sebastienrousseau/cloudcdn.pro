@@ -89,6 +89,21 @@ into the *sprints* used during development.
   random id per helper. A valid inbound W3C `traceparent` is continued,
   so a caller's own trace id comes back. Every `/api/*` response now
   carries `X-API-Version`, successes and 401s included.
+- **Full OpenAPI coverage** (D-09): the 23 operations the reference
+  left out are documented: sign-up, password, email-code, OAuth and
+  passkey sign-in, the session, onboarding zones, account API keys and
+  spend cap (`/api/auth/*`, `/api/account/*`), `/api/assets/process`
+  and `/api/insights/cache-explain`. Each lists its real errors with a
+  problem example per error code. A response a route cannot send (a
+  429 where no limiter applies) is named with the reason in
+  `x-omitted-responses` instead of being documented falsely. The
+  generated clients gain the new operations except the three OAuth
+  redirect steps, which are marked `x-client-libs: false`.
+- **Spec coverage gate**: the spec-sync test now reads routes the way
+  Pages serves them (`[param]` and `[[catch-all]]` files, re-exported
+  handlers) and requires a 100% match in both directions: every
+  exported handler documented, every documented operation implemented.
+  It replaces a 50% threshold and a check that only logged warnings.
 
 - **Site images**: 154 images for thirteen of the maintainer's sites,
   at the paths the sites reference or will reference, so they no longer
@@ -124,7 +139,9 @@ into the *sprints* used during development.
   take an error's message from `detail` first, and no longer show
   `[object Object]` when `error` is an object. The MCP server parses
   any `+json` response, and stops treating a type such as
-  `application/jsonl-...` as JSON.
+  `application/jsonl-...` as JSON. The JavaScript client's
+  module-level wrappers are one line each, which keeps the file under
+  the 500-line ceiling as operations are added.
 - **Dependencies**: `@simplewebauthn/server` 14.1.0, approved by name,
   pinned exactly; its 25 packages all carry verified registry
   signatures.
