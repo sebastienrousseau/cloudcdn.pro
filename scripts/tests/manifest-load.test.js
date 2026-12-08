@@ -15,3 +15,35 @@ describe('getManifest', () => {
     expect(await getManifest(env, 'https://cloudcdn.pro/api/assets')).toEqual([{ path: 'a/b.svg' }]);
   });
 });
+
+describe('manifest consumers', () => {
+  const MANIFEST = [
+    { name: 'b.svg', path: 'acme/v1/logos/b.svg', project: 'acme', category: 'logos', format: 'svg', size: 2 },
+    { name: 'a.svg', path: 'acme/v1/logos/a.svg', project: 'acme', category: 'logos', format: 'svg', size: 9 },
+    { name: 'c.svg', path: 'zed/v1/logos/c.svg', project: 'zed', category: 'logos', format: 'svg', size: 5 },
+  ];
+  const assetsEnv = () => ({
+    STORAGE_KEY: 'sk',
+    ASSETS: { fetch: vi.fn(async () => new Response(JSON.stringify(MANIFEST))) },
+  });
+
+  it('GET /api/assets never reorders the cached manifest', async () => {
+    const { onRequestGet } = await import('../../functions/api/assets.js');
+    const env = assetsEnv();
+    const req = new Request('https://cloudcdn.pro/api/assets?sort=size&order=desc', { headers: { AccessKey: 'sk' } });
+    const res = await onRequestGet({ request: req, env });
+    expect(res.status).toBe(200);
+    expect((await getManifest(env, 'https://cloudcdn.pro/')).map((a) => a.name)).toEqual(['b.svg', 'a.svg', 'c.svg']);
+  });
+
+  it('zone listing and zone detail reuse the cached manifest', async () => {
+    const zones = await import('../../functions/api/core/zones.js');
+    const zone = await import('../../functions/api/core/zones/[[id]].js');
+    const env = { ...assetsEnv(), ACCOUNT_KEY: 'ak' };
+    const headers = { AccountKey: 'ak' };
+    await zones.onRequestGet({ request: new Request('https://cloudcdn.pro/api/core/zones', { headers }), env });
+    const res = await zone.onRequestGet({ request: new Request('https://cloudcdn.pro/api/core/zones/acme', { headers }), env, params: { id: ['acme'] } });
+    expect(res.status).toBe(200);
+    expect(env.ASSETS.fetch).toHaveBeenCalledTimes(1);
+  });
+});

@@ -10,7 +10,7 @@
  * Auth: AccountKey header (env.ACCOUNT_KEY) — separated from StorageKey.
  */
 
-import { checkRateLimit, errorResponse, fetchWithTimeout, log, cdnOrigin, appendAuditLog, rateLimitHeaders, authenticateAccount as authenticate } from '../_shared.js';
+import { getManifest, checkRateLimit, errorResponse, fetchWithTimeout, log, cdnOrigin, appendAuditLog, rateLimitHeaders, authenticateAccount as authenticate } from '../_shared.js';
 import { RESERVED_NAMES, isLegacyTenant } from '../_reserved.js';
 
 const CORS = {
@@ -44,8 +44,7 @@ export async function onRequestGet(context) {
 
   let manifest = [];
   try {
-    const res = await env.ASSETS.fetch(new URL('/manifest.json', request.url));
-    manifest = await res.json();
+    manifest = await getManifest(env, request.url);
   } catch { /* manifest missing: fall back to empty list */ }
 
   // Group by project (zone)

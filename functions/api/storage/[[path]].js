@@ -15,7 +15,7 @@
  * Response format: ISO 8601 dates, Bunny.net-compatible JSON schema.
  */
 
-import { fetchWithTimeout, log, cdnOrigin } from '../_shared.js';
+import { getManifest, fetchWithTimeout, log, cdnOrigin } from '../_shared.js';
 import { authenticateStorage, accountOwnsStoragePath, accountStorageSlugs } from './_auth.js';
 import { resolveStoragePath, githubContentsUrl } from './_path.js';
 import { dispatchWebhook } from '../webhooks.js';
@@ -145,11 +145,8 @@ async function listDirectory(env, dirPath, allowedSlugs) {
   // Read manifest to find files in this directory
   let manifest;
   try {
-    const manifestUrl = new URL('/manifest.json', 'https://cloudcdn.pro');
-    // Try to read from KV or fetch locally
     if (env.ASSETS) {
-      const res = await env.ASSETS.fetch(manifestUrl);
-      manifest = await res.json();
+      manifest = await getManifest(env, 'https://cloudcdn.pro/');
     } else {
       return new Response(JSON.stringify([]), { headers: CORS_HEADERS });
     }

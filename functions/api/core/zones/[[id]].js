@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Sebastien Rousseau
 // SPDX-License-Identifier: Apache-2.0 OR MIT
 
-import { log, cdnOrigin, authenticateAccount as authenticate } from '../../_shared.js';
+import { getManifest, log, cdnOrigin, authenticateAccount as authenticate } from '../../_shared.js';
 
 /**
  * Core API — Zone detail, delete, and domain management.
@@ -64,8 +64,7 @@ export async function onRequestGet(context) {
 
   let manifest = [];
   try {
-    const res = await env.ASSETS.fetch(new URL('/manifest.json', request.url));
-    manifest = await res.json();
+    manifest = await getManifest(env, request.url);
   } catch { /* manifest missing: fall back to empty list */ }
 
   const assets = manifest.filter(a => a.project === zoneId);

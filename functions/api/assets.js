@@ -49,12 +49,17 @@ function parseListParams(url) {
   };
 }
 
+// One collator per isolate: localeCompare() builds one per call, which
+// dominates sorting a manifest of thousands of entries.
+const COLLATOR = new Intl.Collator('en');
+
 function comparator(sort, order) {
-  return sort === 'size'
-    ? (a, b) => order === 'desc' ? b.size - a.size : a.size - b.size
+  const asc = sort === 'size'
+    ? (a, b) => a.size - b.size
     : sort === 'project'
-    ? (a, b) => order === 'desc' ? b.project.localeCompare(a.project) : a.project.localeCompare(b.project)
-    : (a, b) => order === 'desc' ? b.name.localeCompare(a.name) : a.name.localeCompare(b.name);
+    ? (a, b) => COLLATOR.compare(a.project, b.project)
+    : (a, b) => COLLATOR.compare(a.name, b.name);
+  return order === 'desc' ? (a, b) => asc(b, a) : asc;
 }
 
 export async function onRequestGet(context) {
@@ -86,13 +91,15 @@ export async function onRequestGet(context) {
   const visible = filterOwnedAssets(manifest, await ownedSlugs(env, principal));
   const assets = applyFilters(visible, { project, category, format, query });
 
-  assets.sort(comparator(sort, order));
+  // Sort a copy: with no filter, `assets` is the isolate-wide cached
+  // manifest, and sorting it in place reorders it for every reader.
+  const sorted = [...assets].sort(comparator(sort, order));
 
   // Paginate
-  const totalItems = assets.length;
+  const totalItems = sorted.length;
   const totalPages = Math.max(Math.ceil(totalItems / perPage), 1);
   const start = (page - 1) * perPage;
-  const pageItems = assets.slice(start, start + perPage);
+  const pageItems = sorted.slice(start, start + perPage);
 
   // Stream response — TTFB < 2ms, constant memory
   return streamJsonArray({
