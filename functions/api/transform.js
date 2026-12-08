@@ -4,6 +4,7 @@
 import { legacyErrorJson, checkRateLimit, authenticateAny, headFromGet } from './_shared.js';
 import { hasAccountsDB, getCurrentSession } from './auth/_lib.js';
 import { addUsageIfBelow } from './usage_meter_do.js';
+import { sameOriginAssetUrl } from './_urls.js';
 
 const MONTHLY_LIMIT = 50000;
 
@@ -423,7 +424,8 @@ export async function onRequestGet(context) {
   if (assetUrl.includes('..') || assetUrl.includes('\0') || assetUrl.includes('//')) {
     return legacyErrorJson(400, 'Invalid path: contains disallowed sequences.');
   }
-  const originUrl = new URL(assetUrl, url.origin).toString();
+  const originUrl = sameOriginAssetUrl(assetUrl, url.origin);
+  if (!originUrl) return legacyErrorJson(400, 'Invalid path: must be a path on this site.');
 
   // --- Fetch with Cloudflare Image Resizing ---
   try {

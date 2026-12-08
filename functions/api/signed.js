@@ -11,6 +11,7 @@
  */
 
 import { checkRateLimit, headFromGet } from './_shared.js';
+import { sameOriginAssetUrl } from './_urls.js';
 import { matchedBotUa } from './transform.js';
 
 const CORS_HEADERS = {
@@ -152,7 +153,7 @@ export async function onRequestGet(context) {
   // Path validation — must start with / and not contain traversal sequences.
   // A percent-encoded dot (%2e) is refused too: new URL() below decodes
   // "%2e%2e" into a ".." segment after the check above has passed.
-  if (!path.startsWith('/') || path.includes('..') || path.includes('\0') || path.includes('//') || /%2e/i.test(path)) {
+  if (/%2e/i.test(path) || !sameOriginAssetUrl(path, url.origin)) {
     return Response.json(
       { error: 'Invalid path format' },
       { status: 403, headers: CORS_HEADERS }
@@ -197,7 +198,7 @@ export async function onRequestGet(context) {
   }
 
   // Fetch the protected asset from origin
-  const assetUrl = new URL(path, url.origin).toString();
+  const assetUrl = sameOriginAssetUrl(path, url.origin);
   try {
     const response = await fetch(assetUrl);
 

@@ -35,6 +35,7 @@ import {
   hashString, buildCacheKey, cacheGet, cacheSet, headFromGet,
 } from './_shared.js';
 import { matchedBotUa, isAllowedReferer } from './transform.js';
+import { sameOriginAssetUrl } from './_urls.js';
 
 const CORS_HEADERS = {
   'Access-Control-Allow-Origin': '*',
@@ -115,7 +116,8 @@ export async function onRequestGet(context) {
   // Generate a tiny WebP via Cloudflare Image Resizing — same pipeline
   // /api/lqip uses, just with much smaller dimensions and heavier blur
   // so the bytes carry mostly low-frequency colour information.
-  const originUrl = new URL(assetUrl, reqUrl.origin).toString();
+  const originUrl = sameOriginAssetUrl(assetUrl, reqUrl.origin);
+  if (!originUrl) return errorResponse(400, 'InvalidUrl', 'The "url" parameter must be a path on this site, such as /clients/<zone>/v1/logos/logo.svg.');
   let response;
   try {
     response = await fetch(originUrl, { cf: { image: {
