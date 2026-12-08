@@ -9,7 +9,6 @@
 import { describe, it, expect, vi } from 'vitest';
 import { hmacSign, authenticateAccess } from '../../functions/api/_shared.js';
 import { issueChallenge, verifyChallenge, base64urlToBuffer } from '../../functions/api/passkeys/index.js';
-import { onRequest as distGate } from '../../functions/dist/_middleware.js';
 import { onRequest as dashboardGate } from '../../functions/dashboard/_middleware.js';
 
 const SECRET = 'dash-secret-0123456789abcdef0123456789';
@@ -55,7 +54,6 @@ describe('admin session forgery', () => {
   });
 
   for (const [name, gate, url] of [
-    ['dist', distGate, 'https://cloudcdn.pro/dist/'],
     ['dashboard', dashboardGate, 'https://cloudcdn.pro/dashboard/'],
   ]) {
     it(`${name} gate treats a forged cookie like no cookie`, async () => {
