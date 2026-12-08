@@ -3,15 +3,35 @@
 
 /**
  * Scoped-API-token MCP tools — list, create, and revoke tokens. Secrets
- * are SHA-256 hashed at rest and returned to the caller exactly once at
+ * are SHA-256 hashed at rest and returned by the API exactly once at
  * creation time. AccountKey auth on every call.
+ *
+ * The one-time secret never reaches the model: token_create saves it to a
+ * 0600 file (see lib/secrets.js) and returns only the file path.
  *
  * @module @sebastienrousseau/cloudcdn-mcp/lib/tools/tokens
  */
 
 import { z } from 'zod';
 import * as api from '../api-client.js';
-import { CREATE, DELETE, READ, op } from '../tool-kit.js';
+import { CREATE, DELETE, READ, errorResult, op } from '../tool-kit.js';
+import { saveSecret } from '../secrets.js';
+
+/**
+ * Move the one-time secret from a token-creation response into a local
+ * file; the response keeps only the file path.
+ */
+async function stashTokenSecret(res) {
+  const token = res.data?.Token;
+  if (!res.ok || typeof token?.secret !== 'string') return res;
+  try {
+    const secretFile = await saveSecret('token', token.id, token.secret);
+    return { ...res, data: { ...res.data, Token: { ...token, secret: undefined, secretFile } } };
+  } catch (err) {
+    return errorResult(`Error: token ${token.id} was created but its secret could not be saved (${err.message}). `
+      + 'The secret was not shown. Revoke it with token_revoke and fix CLOUDCDN_MCP_SECRETS_DIR before trying again.');
+  }
+}
 
 /**
  * Register the token tools (`token_list`, `token_create`, `token_revoke`)
@@ -33,7 +53,7 @@ export function registerTokenTools(server) {
 
   server.tool(
     'token_create',
-    'Create a new scoped API token. The secret is returned ONCE and cannot be retrieved again.',
+    'Create a new scoped API token. The secret is shown by the API only once; this tool never returns it to the model but saves it to a 0600 file (CLOUDCDN_MCP_SECRETS_DIR, default ~/.config/cloudcdn-mcp/secrets) and returns the path for the user to read.',
     {
       name: z.string().max(100).describe('Human-readable token name (e.g., "CI deploy bot")'),
       scopes: z.array(z.enum([
@@ -45,7 +65,7 @@ export function registerTokenTools(server) {
     },
     ...op(CREATE, async ({ name, scopes, expiresInDays }) => {
       const res = await api.post('/api/tokens', { name, scopes, expiresInDays }, { auth: 'account' });
-      return res;
+      return stashTokenSecret(res);
     })
   );
 
