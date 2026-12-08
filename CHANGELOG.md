@@ -47,6 +47,16 @@ into the *sprints* used during development.
   HTML or script sink except through the `dashboard-html` policy, which
   one escaped helper uses. Clearing an element no longer touches
   `innerHTML`, and the search results escape the format badge.
+- **Turnstile site key**: The sign-up page carried Cloudflare's test
+  site key, whose dummy tokens siteverify refuses with a real secret,
+  so every sign-up would have failed once `TURNSTILE_SECRET_KEY` was
+  bound. It now carries the production widget's key (`cloudcdn.pro`,
+  Managed mode), and a test refuses the test keys.
+- **Sign-in providers configured**: Google, GitHub and Sign in with
+  Apple were switched off in production because their public client
+  IDs were unset. `wrangler.toml` now carries each ID (Apple's Services
+  ID, team ID and key ID too), the secrets are bound as Pages secrets,
+  and a test pins each ID's format and keeps secrets out of the file.
 - **Pinned API explorer**: `/api-reference` loaded the newest Scalar
   release from jsDelivr on every visit, so a bad publish would run at
   once on the page. It now pins 1.86.0 (a week old when chosen, and
