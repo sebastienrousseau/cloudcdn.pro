@@ -13,6 +13,16 @@ into the *sprints* used during development.
 
 ## [Unreleased]
 
+## [0.0.29]
+
+### Security
+
+- **New release signing key**: `KEYS.asc` adds the Ed25519 key
+  `SHA256:6ikFVl77+EMgfPWWJIlHX5RFh3JMONgPABu/dT6nir8`
+  (rousseau-geekom-cachyos), which is registered as a signing key on the
+  maintainer's GitHub account. The four existing keys stay trusted. It
+  signs the catch-up tags v0.0.21 to v0.0.28 and later releases.
+
 ## [0.0.28]
 
 ### Added
