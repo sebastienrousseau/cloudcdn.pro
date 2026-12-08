@@ -2878,6 +2878,33 @@
               }
             }
           },
+          "415": {
+            "description": "The file type is not allowed. Tenant storage accepts raster images (png, jpg, gif, webp, avif, ico, icns, bmp, tiff, jxl, heic), SVG without active content, fonts (woff, woff2, ttf, otf), mp4, m3u8 and md. HTML, JavaScript, XML, PDF and other active formats are refused, as is a Content-Type that does not match the extension.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "HttpCode": {
+                      "type": "integer",
+                      "example": 413
+                    },
+                    "Message": {
+                      "type": "string"
+                    },
+                    "MaxSize": {
+                      "type": "integer",
+                      "example": 26214400
+                    }
+                  }
+                },
+                "example": {
+                  "HttpCode": 415,
+                  "Message": "Uploads of .html files are not allowed in tenant storage."
+                }
+              }
+            }
+          },
           "429": {
             "description": "Rate Limited — too many requests. Retry after the cooldown period.",
             "content": {
@@ -3286,6 +3313,20 @@
                 "example": {
                   "HttpCode": 413,
                   "Message": "File 'clients/akande/v1/banners/hero.png' exceeds 25 MB limit"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "A file in the batch has a type that is not allowed (see PUT /api/storage/{path}); the whole batch is refused and the message names the file.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "HttpCode": 415,
+                  "Message": "Uploads of .html files are not allowed in tenant storage."
                 }
               }
             }
@@ -8484,6 +8525,27 @@
           },
           "409": {
             "description": "Zone or asset slug already exists."
+          },
+          "415": {
+            "description": "The SVG still contains active content (scripts, event handlers, external references, entity declarations) after sanitizing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": "UnsupportedMediaType",
+                    "message": "The SVG still contains an external href after sanitizing. Remove it and retry.",
+                    "target": null,
+                    "details": [],
+                    "innererror": null
+                  },
+                  "HttpCode": 415,
+                  "Message": "The SVG still contains an external href after sanitizing. Remove it and retry."
+                }
+              }
+            }
           },
           "429": {
             "description": "Rate Limited — too many requests. Retry after the cooldown period.",

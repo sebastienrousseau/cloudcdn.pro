@@ -283,11 +283,15 @@ function headerRules() {
 }
 
 describe('S-04 _headers rules', () => {
-  it.each(['/clients/*', '/stocks/*'])('%s carries the tenant CSP and nosniff', (pattern) => {
-    const rule = headerRules().get(pattern);
+  // nosniff comes from the /* rule; repeating it here would make Pages
+  // send "nosniff, nosniff".
+  it.each(['/clients/*', '/stocks/*'])('%s carries the tenant CSP and inherits nosniff', (pattern) => {
+    const rules = headerRules();
+    const rule = rules.get(pattern);
     expect(rule).toBeDefined();
     expect(rule.get('content-security-policy')).toBe(TENANT_CSP);
-    expect(rule.get('x-content-type-options')).toBe('nosniff');
+    expect(rule.has('x-content-type-options')).toBe(false);
+    expect(rules.get('/*').get('x-content-type-options')).toBe('nosniff');
     expect(rule.has('cross-origin-resource-policy')).toBe(false);
   });
 });

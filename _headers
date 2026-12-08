@@ -42,11 +42,9 @@
 
 /clients/*
   Content-Security-Policy: default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; sandbox
-  X-Content-Type-Options: nosniff
 
 /stocks/*
   Content-Security-Policy: default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; sandbox
-  X-Content-Type-Options: nosniff
 
 /manifest.json
   Cache-Control: public, max-age=60, stale-while-revalidate=300
