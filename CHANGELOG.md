@@ -13,6 +13,20 @@ into the *sprints* used during development.
 
 ## [Unreleased]
 
+## [0.0.28]
+
+### Added
+
+- **oxml social card and hero**:
+  - `clients/oxml/v1/og/home.png` (1500x1000, with `.webp` and `.avif`
+    variants): a new card built from the `<o/>` mark with the oxmllib.com
+    title and tagline, for `og:image` and `twitter:image`.
+  - `clients/oxml/v1/images/conny-schneider-xuTJZ7uD7PI-{320,480,640,768,960,1200}.webp`:
+    the new oxmllib.com hero, Conny Schneider's "A blue background with
+    lines and dots" from Unsplash (Unsplash License), centre-cropped to
+    1200x672. Source, photographer and licence are recorded in
+    `clients/oxml/v1/images/CREDITS.md`.
+
 ## [0.0.27]
 
 ### Changed
