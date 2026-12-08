@@ -578,11 +578,11 @@ describe('Middleware: onRequest', () => {
 
   // --- Client rewrite + analytics ---
   describe('client tenant rewrite', () => {
-    it('rewrites tenant paths to /clients/ and tracks analytics', async () => {
+    it('rewrites tenant paths to /clients/ without writing KV', async () => {
       const ctx = makeContext('/project/images/icons/logo.png');
       await onRequest(ctx);
       expect(ctx.env.ASSETS.fetch).toHaveBeenCalled();
-      expect(ctx.waitUntil).toHaveBeenCalled();
+      expect(ctx.env.RATE_KV.put).not.toHaveBeenCalled();
       const fetchedUrl = ctx.env.ASSETS.fetch.mock.calls[0][0].url;
       expect(fetchedUrl).toContain('/clients/project');
     });
@@ -594,10 +594,10 @@ describe('Middleware: onRequest', () => {
       expect(fetchedUrl).toContain('/clients/myproject');
     });
 
-    it('tracks analytics via waitUntil', async () => {
+    it('tags a tenant asset with its Cache-Tag', async () => {
       const ctx = makeContext('/project/images/logo.png');
-      await onRequest(ctx);
-      expect(ctx.waitUntil).toHaveBeenCalled();
+      const res = await onRequest(ctx);
+      expect(res.headers.get('Cache-Tag')).toBeTruthy();
     });
 
     it('non-asset path does not track analytics', async () => {

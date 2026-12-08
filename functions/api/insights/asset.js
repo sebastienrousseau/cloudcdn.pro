@@ -10,7 +10,7 @@
  * insights:read).
  *
  * Reads daily aggregates from RATE_KV (the same keyspace populated by
- * functions/api/analytics.js#trackRequest):
+ * the former functions/api/analytics.js#trackRequest, no longer written):
  *   analytics:top:YYYY-MM-DD     — { path: requestCount }
  *   analytics:errors:YYYY-MM-DD  — { "404": { count, paths: { "/p": N }, ... }
  *

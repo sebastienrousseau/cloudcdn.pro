@@ -252,11 +252,11 @@ describe('Stability — all endpoints return valid JSON and handle edge cases', 
       expect(json).toHaveProperty('data');
     });
 
-    it('POST handles valid body', async () => {
-      const ctx = { request: req('/api/analytics', { method: 'POST', body: { path: '/test', bytes: 100 } }), env: { RATE_KV: mockKv() } };
-      ctx.request.json = vi.fn().mockResolvedValue({ path: '/test', bytes: 100 });
+    it('POST is a deprecated no-op', async () => {
+      const ctx = { request: req('/api/analytics', { method: 'POST' }), env: { RATE_KV: mockKv() } };
       const res = await analyticsModule.onRequestPost(ctx);
       expect(res.status).toBe(200);
+      expect(ctx.env.RATE_KV.put).not.toHaveBeenCalled();
     });
   });
 

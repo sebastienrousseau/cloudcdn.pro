@@ -768,8 +768,6 @@ export class CloudCDNClient {
   /**
    * Get analytics report — [GET /api/analytics]
    *
-   * Returns daily analytics data including hits, bandwidth, top assets, geographic distribution, and cache ratios. Auth: x-api-key header (ANALYTICS_KEY). Data retained for 35 days in KV.
-   *
    * @param {object} [opts]
    * @param {object} [opts.query] - Query parameters.
    * @param {AbortSignal} [opts.signal]
@@ -861,6 +859,8 @@ export class CloudCDNClient {
 
   /**
    * Record analytics hit — [POST /api/analytics]
+   *
+   * Deprecated: accepted and discarded since v0.0.31, retired on 2027-03-08 (Sunset header). Per-request counting happens in Workers Analytics Engine; the request body is ignored and nothing is stored.
    *
    * @param {object} [opts]
    * @param {object} [opts.body] - Request body.

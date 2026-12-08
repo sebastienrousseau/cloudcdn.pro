@@ -35,7 +35,7 @@ the Cloudflare Pages project settings (or are set via
 | `ACCESS_KEY` | Secret | Public-read AccessKey. Required header for `/api/assets`, `/api/insights/*`, `/api/transform`, `/api/ai/*`, etc. Distinct from `ACCOUNT_KEY` so you can rotate it independently. |
 | `STORAGE_KEY` | Secret | Write key for `/api/storage/*` upload/delete operations. Scoped to mutation paths. |
 | `PURGE_KEY` | Secret | API key for `/api/purge`. Also accepts a scoped Bearer token with `purge:write`. |
-| `ANALYTICS_KEY` | Secret | API key for `/api/analytics` (GET reporting + POST tracking). Optional — if unset, both verbs are open. |
+| `ANALYTICS_KEY` | Secret | Optional `x-api-key` for `GET /api/analytics`. Without it the AccountKey is required; the endpoint is never open in production. `POST` is a deprecated no-op until 2027-03-08. |
 
 ## Dashboard sign-in
 

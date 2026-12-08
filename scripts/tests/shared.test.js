@@ -945,8 +945,8 @@ describe('Shared utilities', () => {
       });
       expect(writeDataPoint).toHaveBeenCalledTimes(1);
       const dp = writeDataPoint.mock.calls[0][0];
-      expect(dp.blobs).toEqual(['/api/search', '200', 'vector', 'abc123']);
-      expect(dp.doubles).toEqual([42.5]);
+      expect(dp.blobs).toEqual(['/api/search', '200', 'vector', 'abc123', '']);
+      expect(dp.doubles).toEqual([42.5, 0]);
       expect(dp.indexes).toEqual(['/api/search']);
     });
 
@@ -954,8 +954,8 @@ describe('Shared utilities', () => {
       const writeDataPoint = vi.fn();
       recordMetric({ METRICS: { writeDataPoint } }, {});
       const dp = writeDataPoint.mock.calls[0][0];
-      expect(dp.blobs).toEqual(['unknown', '0', '', '']);
-      expect(dp.doubles).toEqual([0]);
+      expect(dp.blobs).toEqual(['unknown', '0', '', '', '']);
+      expect(dp.doubles).toEqual([0, 0]);
       expect(dp.indexes).toEqual(['unknown']);
     });
 

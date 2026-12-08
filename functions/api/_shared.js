@@ -651,7 +651,7 @@ export const log = {
 //   blobs:    [endpoint, status, source(ai|cached|curated|fuzzy), trace]
 //   doubles:  [durationMs]
 //   indexes:  [endpoint]   — high-cardinality index for filtering
-export function recordMetric(env, { endpoint, status, source, durationMs, traceId }) {
+export function recordMetric(env, { endpoint, status, source, durationMs, traceId, country, bytes }) {
   const wae = env?.METRICS;
   if (!wae || typeof wae.writeDataPoint !== 'function') return;
   try {
@@ -661,8 +661,9 @@ export function recordMetric(env, { endpoint, status, source, durationMs, traceI
         String(status ?? 0),
         String(source || ''),
         String(traceId || ''),
+        String(country || ''),
       ],
-      doubles: [Number.isFinite(durationMs) ? durationMs : 0],
+      doubles: [Number.isFinite(durationMs) ? durationMs : 0, Number.isFinite(bytes) ? bytes : 0],
       indexes: [String(endpoint || 'unknown')],
     });
   } catch { /* WAE write failures must never affect the user response */ }
