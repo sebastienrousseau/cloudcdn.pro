@@ -148,7 +148,13 @@
       }'>
     </script>
     <script src="/shared/scalar-theme.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@scalar/api-reference"></script>
+    <!-- Pinned release, checked by SRI. To upgrade: pick a release at
+         least a week old, hash dist/browser/standalone.js from the npm
+         tarball (openssl dgst -sha384 -binary | base64), and update
+         API_REFERENCE_CSP in functions/_csp.js to the same folder. -->
+    <script src="https://cdn.jsdelivr.net/npm/@scalar/api-reference@1.86.0/dist/browser/standalone.js"
+      integrity="sha384-DDYmo68w/RBJryxXYCoQr5OIiFWIGLhHWzsjZz2xGigSXM23B62MTB0fSkQdfOsU"
+      crossorigin="anonymous"></script>
   </main>
 </body>
 </html>

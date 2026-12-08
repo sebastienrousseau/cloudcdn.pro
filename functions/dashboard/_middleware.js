@@ -11,6 +11,7 @@
 
 import { hmacSign, hmacVerify, hmacVerifyCached, parseCookies } from '../api/_shared.js';
 import { parseAdminSession, ADMIN_SESSION_COOKIE, LEGACY_SESSION_CLEARS } from '../api/_session.js';
+import { DASHBOARD_CSP } from '../_csp.js';
 
 const SESSION_COOKIE = ADMIN_SESSION_COOKIE;
 const CLEAR_LEGACY = LEGACY_SESSION_CLEARS;
@@ -144,18 +145,8 @@ const SETUP_PASSKEY_HTML = `<!DOCTYPE html>
 </body>
 </html>`;
 
-// Dashboard CSP — matches the global public-page CSP exactly now that
-// all inline <script> blocks and onclick/onchange/oninput attributes
-// have been externalized (see cdn/en/dashboard/_upload-tab.js and
-// _upload-page.js). The override stays here as a single source of
-// truth for what /dashboard/* responses serve, and so any future
-// dashboard-only tightening (e.g. stricter style-src) is colocated
-// with the auth handler.
-const DASHBOARD_CSP =
-  "script-src 'self'; style-src 'self' 'unsafe-inline'; " +
-  "base-uri 'self'; form-action 'self'; frame-ancestors 'none'; " +
-  "object-src 'none'; upgrade-insecure-requests";
-
+// The dashboard policy (baseline plus Trusted Types) lives in _csp.js
+// with the other route policies.
 function withDashboardCsp(response) {
   const headers = new Headers(response.headers);
   headers.set('Content-Security-Policy', DASHBOARD_CSP);

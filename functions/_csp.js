@@ -49,15 +49,35 @@ const TURNSTILE_CSP = [
 
 // /api-reference embeds Scalar's explorer from jsDelivr, which injects
 // inline scripts and styles at runtime and fetches fonts and source maps
-// from several https origins. The page renders a public spec only.
+// from several https origins. The page renders a public spec only. The
+// page pins one Scalar release with SRI; scripts may load from that
+// release's folder only (keep in step with cdn/en/api-reference/).
+const SCALAR_RELEASE = "https://cdn.jsdelivr.net/npm/@scalar/api-reference@1.86.0/dist/browser/";
 export const API_REFERENCE_CSP = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net",
+  `script-src 'self' 'unsafe-inline' ${SCALAR_RELEASE}`,
   "style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com",
   "font-src 'self' data: https:",
   "img-src 'self' data: https:",
   "connect-src 'self' https:",
   "worker-src 'self' blob:",
+  STRICT_TAIL,
+  REPORT,
+].join("; ");
+
+// /dashboard/* holds a signed-in session: the baseline plus blob: and
+// data: images for upload previews, and Trusted Types, so the browser
+// refuses any string written to an HTML or script sink except through
+// the "dashboard-html" policy in cdn/en/dashboard/app.js.
+export const DASHBOARD_CSP = [
+  "default-src 'self'",
+  "script-src 'self'",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob:",
+  "font-src 'self' data:",
+  "connect-src 'self'",
+  "require-trusted-types-for 'script'",
+  "trusted-types dashboard-html",
   STRICT_TAIL,
   REPORT,
 ].join("; ");
