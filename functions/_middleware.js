@@ -206,6 +206,23 @@ function withApiReferenceCsp(response) {
   });
 }
 
+/**
+ * True when a shared cache may store the response: no `private` or
+ * `no-store`, and a positive `s-maxage` (or, without one, `max-age`).
+ * @param {string|null} cacheControl
+ */
+export function isSharedCacheable(cacheControl) {
+  const directives = new Map(
+    String(cacheControl || "").toLowerCase().split(",").map((d) => {
+      const [k, v] = d.trim().split("=");
+      return [k, v];
+    }),
+  );
+  if (directives.has("private") || directives.has("no-store")) return false;
+  const ttl = directives.get("s-maxage") ?? directives.get("max-age");
+  return Number(ttl) > 0;
+}
+
 function applyResponseEnvelope(response, trace) {
   // Don't touch redirects or responses with no body — they don't need it
   // and mutating headers on Response.redirect() is awkward.
@@ -218,10 +235,11 @@ function applyResponseEnvelope(response, trace) {
   // Trace ID surfaces in two headers so it's easy to extract from either
   // server logs (X-Trace-Id) or anything that already understands W3C
   // distributed tracing (traceparent). Both fields are safe to expose —
-  // they're random UUIDs with no PII.
+  // they're random UUIDs with no PII. Never on a shareably cacheable
+  // response: the cache would hand one request's trace to every client.
   /* v8 ignore next -- createTrace() always returns truthy; the falsy
      branch is a defensive guard for unit tests that bypass the wrapper. */
-  if (trace) {
+  if (trace && !isSharedCacheable(headers.get("Cache-Control"))) {
     if (!headers.has("X-Trace-Id")) headers.set("X-Trace-Id", trace.traceId);
     if (!headers.has("traceparent")) headers.set("traceparent", trace.traceparent);
   }

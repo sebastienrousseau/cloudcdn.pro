@@ -746,6 +746,27 @@ describe('Middleware: onRequest', () => {
       expect(resA.headers.get('X-Trace-Id')).not.toBe(resB.headers.get('X-Trace-Id'));
     });
 
+    // A shared cache stores headers with the body, so a trace id on a
+    // cacheable response would be handed to every later client.
+    it.each([
+      'public, max-age=31536000, immutable',
+      'max-age=300',
+      'public, s-maxage=60',
+    ])('omits trace headers when the response is shareably cacheable (%s)', async (cc) => {
+      const inner = new Response('asset', { status: 200, headers: { 'Cache-Control': cc } });
+      const res = await onRequest(makeContext('/', { assetsFetchResponse: inner }));
+      expect(res.headers.get('X-Trace-Id')).toBeNull();
+      expect(res.headers.get('traceparent')).toBeNull();
+      expect(res.headers.get('Strict-Transport-Security')).not.toBeNull();
+    });
+
+    it.each(['no-store', 'private, max-age=60', 'public, max-age=0, must-revalidate', 'max-age=60, s-maxage=0'])(
+      'keeps trace headers on an uncacheable response (%s)', async (cc) => {
+        const inner = new Response('x', { status: 200, headers: { 'Cache-Control': cc } });
+        const res = await onRequest(makeContext('/', { assetsFetchResponse: inner }));
+        expect(res.headers.get('X-Trace-Id')).toMatch(/^[0-9a-f]{32}$/);
+      });
+
     it('does not emit trace headers on redirect responses', async () => {
       const ctx = makeContext('/dashboard');
       const res = await onRequest(ctx);
