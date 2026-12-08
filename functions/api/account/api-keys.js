@@ -28,6 +28,7 @@ import {
   hasAccountsDB, getDB, sha256Hex, getCurrentSession,
   createApiKey, auditEvent, AUTH_CORS, jsonError, authJson,
 } from "../auth/_lib.js";
+import { hasScope } from "../_scopes.js";
 
 const VALID_SCOPES = new Set([
   "storage:read", "storage:write",
@@ -38,7 +39,10 @@ const VALID_SCOPES = new Set([
   "pipeline:write",
   "webhooks:read", "webhooks:write",
   "ai:read",
-  "read", "write", // generic ("Default" key from signup)
+  // Coarse scopes ("Default" key from signup). Expanded exactly by
+  // functions/api/_scopes.js: read -> assets/insights/storage:read,
+  // write -> storage:write. Neither is a wildcard.
+  "read", "write",
 ]);
 
 const MAX_KEYS_PER_ACCOUNT = 50;
@@ -208,7 +212,7 @@ export async function validateD1ApiKey(env, fullKey, requiredScope) {
   if (row.expires_at && row.expires_at < Math.floor(Date.now() / 1000)) return { valid: false };
 
   const scopes = safeJsonArray(row.scopes);
-  if (requiredScope && !scopes.includes(requiredScope) && !scopes.includes("write")) {
+  if (requiredScope && !hasScope(scopes, requiredScope)) {
     return { valid: false, reason: "scope_missing" };
   }
 
