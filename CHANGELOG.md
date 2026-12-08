@@ -15,6 +15,28 @@ into the *sprints* used during development.
 
 ## [0.0.33]
 
+### Security
+
+- **Sign in with Apple**: Apple takes no PKCE, and its `id_token` was
+  decoded without any claim check. Each flow now sends a one-time
+  `nonce`, stored with the OAuth state, and the callback refuses an
+  `id_token` whose issuer, audience, expiry or nonce does not match,
+  so a code from another flow cannot be redeemed here.
+- **Session cookies**: The account session and the admin dashboard
+  session shared the name `cdn_session`, so signing in to one replaced
+  the other. They are now `__Host-cdn_session` and `__Host-cdn_admin`;
+  the `__Host-` prefix makes the browser refuse either cookie unless it
+  is Secure, on `Path=/` and without a `Domain`, so no subdomain or
+  plain-HTTP page can set or shadow it. Admin login and logout expire
+  the old cookie.
+
+### Breaking
+
+- Everyone signed in before this release must sign in again, on the
+  dashboard and on account pages. Clients that send the cookie by
+  hand use `__Host-cdn_session` (or `__Host-cdn_admin` for the admin
+  routes under `/api/passkeys`).
+
 ### Added
 
 - **Site images**: 154 images for thirteen of the maintainer's sites,
@@ -37,6 +59,13 @@ into the *sprints* used during development.
   `uon` and `whitecollarboxingtraining` join
   `functions/api/_legacy-tenants.json`, so no self-service account can
   claim them.
+
+### Changed
+
+- **MCP server 0.2.0**: The package version is bumped to 0.2.0 for the
+  breaking changes shipped in v0.0.32 (read-only by default, eight
+  tools that could not work removed). Publish it with an `mcp/v0.2.0`
+  tag.
 
 ## [0.0.32]
 
