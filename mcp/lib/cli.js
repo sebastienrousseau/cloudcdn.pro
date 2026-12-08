@@ -24,7 +24,7 @@ export const CLI_OPTIONS = Object.freeze([
 ]);
 
 export const CLI_ENV_VARS = Object.freeze([
-  { name: 'CLOUDCDN_URL', summary: 'Base URL (default: https://cloudcdn.pro)' },
+  { name: 'CLOUDCDN_BASE_URL', summary: 'Base URL (default: https://cloudcdn.pro; CLOUDCDN_URL also accepted)' },
   { name: 'CLOUDCDN_ACCOUNT_KEY', summary: 'Control-plane AccountKey secret' },
   { name: 'CLOUDCDN_ACCESS_KEY', summary: 'Storage-plane AccessKey secret' },
 ]);

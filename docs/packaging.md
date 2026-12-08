@@ -36,7 +36,7 @@ The root [`Dockerfile`](https://github.com/sebastienrousseau/cloudcdn.pro/blob/m
 ```bash
 docker build --file Dockerfile --tag cloudcdn-mcp:local .
 docker run --rm -i \
-  -e CLOUDCDN_URL="https://cloudcdn.pro" \
+  -e CLOUDCDN_BASE_URL="https://cloudcdn.pro" \
   -e CLOUDCDN_ACCOUNT_KEY="$CLOUDCDN_ACCOUNT_KEY" \
   -e CLOUDCDN_ACCESS_KEY="$CLOUDCDN_ACCESS_KEY" \
   cloudcdn-mcp:local
