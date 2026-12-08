@@ -47,13 +47,23 @@ function preparePublicKeyOptions(raw) {
   return options;
 }
 
-function buildAssertionPayload(credential, challenge) {
+// The PublicKeyCredential as JSON (WebAuthn Level 3 toJSON shape); the
+// server verifies the whole assertion, challenge included.
+function buildAssertionPayload(credential) {
+  const r = credential.response;
   return {
-    credentialId: b64url(credential.rawId),
-    challenge,
-    authenticatorData: b64url(credential.response.authenticatorData),
-    signature: b64url(credential.response.signature),
-    clientDataJSON: b64url(credential.response.clientDataJSON),
+    response: {
+      id: credential.id,
+      rawId: b64url(credential.rawId),
+      type: credential.type,
+      clientExtensionResults: credential.getClientExtensionResults ? credential.getClientExtensionResults() : {},
+      response: {
+        authenticatorData: b64url(r.authenticatorData),
+        signature: b64url(r.signature),
+        clientDataJSON: b64url(r.clientDataJSON),
+        userHandle: r.userHandle ? b64url(r.userHandle) : undefined,
+      },
+    },
   };
 }
 
@@ -75,7 +85,7 @@ async function loginWithPasskey() {
     const completeRes = await fetch('/api/passkeys/auth/complete', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(buildAssertionPayload(credential, rawOptions.challenge)),
+      body: JSON.stringify(buildAssertionPayload(credential)),
     });
     if (completeRes.ok) {
       window.location.href = '/dashboard/';

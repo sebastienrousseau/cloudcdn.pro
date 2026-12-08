@@ -2165,6 +2165,113 @@
             }
           }
         }
+      },
+      "RegistrationResponseJSON": {
+        "type": "object",
+        "description": "The PublicKeyCredential from navigator.credentials.create(), as JSON (WebAuthn Level 3 toJSON shape). The server verifies the attestation object; it never trusts a bare public key.",
+        "required": [
+          "id",
+          "rawId",
+          "type",
+          "response"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "base64url, no padding."
+          },
+          "rawId": {
+            "type": "string",
+            "description": "base64url, no padding."
+          },
+          "type": {
+            "const": "public-key"
+          },
+          "clientExtensionResults": {
+            "type": "object"
+          },
+          "authenticatorAttachment": {
+            "type": "string"
+          },
+          "response": {
+            "type": "object",
+            "required": [
+              "clientDataJSON",
+              "attestationObject"
+            ],
+            "properties": {
+              "clientDataJSON": {
+                "type": "string",
+                "description": "base64url, no padding."
+              },
+              "attestationObject": {
+                "type": "string",
+                "description": "base64url, no padding."
+              },
+              "transports": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "AuthenticationResponseJSON": {
+        "type": "object",
+        "description": "The PublicKeyCredential from navigator.credentials.get(), as JSON (WebAuthn Level 3 toJSON shape). The challenge is read from clientDataJSON and must be one this server issued.",
+        "required": [
+          "id",
+          "rawId",
+          "type",
+          "response"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "base64url, no padding."
+          },
+          "rawId": {
+            "type": "string",
+            "description": "base64url, no padding."
+          },
+          "type": {
+            "const": "public-key"
+          },
+          "clientExtensionResults": {
+            "type": "object"
+          },
+          "authenticatorAttachment": {
+            "type": "string"
+          },
+          "response": {
+            "type": "object",
+            "required": [
+              "clientDataJSON",
+              "authenticatorData",
+              "signature"
+            ],
+            "properties": {
+              "clientDataJSON": {
+                "type": "string",
+                "description": "base64url, no padding."
+              },
+              "authenticatorData": {
+                "type": "string",
+                "description": "base64url, no padding."
+              },
+              "signature": {
+                "type": "string",
+                "description": "base64url, no padding."
+              },
+              "userHandle": {
+                "type": "string",
+                "description": "base64url, no padding."
+              }
+            }
+          }
+        }
       }
     },
     "responses": {
@@ -7481,7 +7588,7 @@
       "post": {
         "operationId": "passkeyAuthComplete",
         "summary": "Complete passkey authentication",
-        "description": "Verifies the assertion. On success, sets the `__Host-cdn_admin` cookie (HMAC-signed, HttpOnly, Secure, 7-day TTL).",
+        "description": "Verifies the assertion: signature, relying-party ID hash, origin, user presence, a challenge this server signed, and a signature counter that never goes backwards. On success, sets the `__Host-cdn_admin` cookie (HMAC-signed, HttpOnly, Secure, 7-day TTL).",
         "tags": [
           "Auth"
         ],
@@ -7492,12 +7599,11 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "credential"
+                  "response"
                 ],
                 "properties": {
-                  "credential": {
-                    "type": "object",
-                    "description": "WebAuthn AuthenticatorAssertionResponse."
+                  "response": {
+                    "$ref": "#/components/schemas/AuthenticationResponseJSON"
                   }
                 }
               }
@@ -7658,7 +7764,7 @@
       "post": {
         "operationId": "passkeyRegisterComplete",
         "summary": "Complete passkey registration",
-        "description": "Verifies the WebAuthn attestation, stores the credential, and returns the persisted passkey metadata.",
+        "description": "Verifies the WebAuthn attestation (relying-party ID hash, origin, user presence, and a challenge this server signed), stores the credential's COSE public key and signature counter, and returns the persisted passkey metadata.",
         "tags": [
           "Auth"
         ],
@@ -7674,13 +7780,11 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "credential",
-                  "name"
+                  "response"
                 ],
                 "properties": {
-                  "credential": {
-                    "type": "object",
-                    "description": "WebAuthn AuthenticatorAttestationResponse."
+                  "response": {
+                    "$ref": "#/components/schemas/RegistrationResponseJSON"
                   },
                   "name": {
                     "type": "string",

@@ -71,6 +71,7 @@ export default defineConfig({
         'functions/api/auth/passkey/register/complete.js',
         'functions/api/auth/passkey/auth/begin.js',
         'functions/api/auth/passkey/auth/complete.js',
+        'functions/api/_webauthn.js',
         'functions/api/auth/email/otp/send.js',
         'functions/api/auth/email/otp/verify.js',
         'functions/api/auth/onboarding/zone.js',

@@ -420,8 +420,6 @@ export class CloudCDNClient {
   /**
    * Complete passkey authentication — [POST /api/passkeys/auth/complete]
    *
-   * Verifies the assertion. On success, sets the `__Host-cdn_admin` cookie (HMAC-signed, HttpOnly, Secure, 7-day TTL).
-   *
    * @param {object} [opts]
    * @param {object} [opts.body] - Request body.
    * @param {AbortSignal} [opts.signal]
@@ -450,8 +448,6 @@ export class CloudCDNClient {
 
   /**
    * Complete passkey registration — [POST /api/passkeys/register/complete]
-   *
-   * Verifies the WebAuthn attestation, stores the credential, and returns the persisted passkey metadata.
    *
    * @param {object} [opts]
    * @param {object} [opts.body] - Request body.

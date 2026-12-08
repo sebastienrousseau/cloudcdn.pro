@@ -423,7 +423,7 @@ class CloudCDNClient:
     def passkey_auth_complete(self, *, body: Optional[dict] = None, timeout: Optional[float] = None) -> Any:
         """Complete passkey authentication -- [POST /api/passkeys/auth/complete].
 
-        Verifies the assertion. On success, sets the `__Host-cdn_admin` cookie (HMAC-signed, HttpOnly, Secure, 7-day TTL).
+        Verifies the assertion: signature, relying-party ID hash, origin, user presence, a challenge this server signed, and a signature counter that never goes backwards. On success, sets the `__Host-cdn_admin` cookie (HMAC-signed, HttpOnly, Secure, 7-day TTL).
 
         Args:
             body: Request body (JSON-serialised).
@@ -452,7 +452,7 @@ class CloudCDNClient:
     def passkey_register_complete(self, *, body: Optional[dict] = None, timeout: Optional[float] = None) -> Any:
         """Complete passkey registration -- [POST /api/passkeys/register/complete].
 
-        Verifies the WebAuthn attestation, stores the credential, and returns the persisted passkey metadata.
+        Verifies the WebAuthn attestation (relying-party ID hash, origin, user presence, and a challenge this server signed), stores the credential's COSE public key and signature counter, and returns the persisted passkey metadata.
 
         Args:
             body: Request body (JSON-serialised).

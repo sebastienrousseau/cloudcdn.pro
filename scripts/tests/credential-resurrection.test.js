@@ -47,12 +47,19 @@ describe('passkey use', () => {
     { id: 'p2', credentialId: 'c2', signCount: 0, lastUsedAt: null },
   ];
 
-  it('bumps the counter of a credential that still exists', async () => {
+  it('stores the counter the authenticator reported for a credential that still exists', async () => {
     const kv = memoryKv({ [KEY]: JSON.stringify(creds()) });
-    await recordPasskeyUse(kv, 'c1');
+    await recordPasskeyUse(kv, 'c1', 9);
     const saved = JSON.parse(kv.store.get(KEY));
-    expect(saved.find((c) => c.credentialId === 'c1').signCount).toBe(4);
+    expect(saved.find((c) => c.credentialId === 'c1').signCount).toBe(9);
+    expect(saved.find((c) => c.credentialId === 'c1').lastUsedAt).toBeTruthy();
     expect(saved).toHaveLength(2);
+  });
+
+  it('never lowers a stored counter (authenticators that always report 0)', async () => {
+    const kv = memoryKv({ [KEY]: JSON.stringify(creds()) });
+    await recordPasskeyUse(kv, 'c1', 0);
+    expect(JSON.parse(kv.store.get(KEY)).find((c) => c.credentialId === 'c1').signCount).toBe(3);
   });
 
   it('does not re-add a credential deleted after login started', async () => {

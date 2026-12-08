@@ -23,6 +23,23 @@ function bytesToB64url(bytes) {
     .replace(/\+/g, '-').replace(/\//g, '_').replace(/=/g, '');
 }
 
+// The PublicKeyCredential as JSON (WebAuthn Level 3 toJSON shape); the
+// server verifies the attestation instead of trusting a bare key.
+function registrationJSON(credential) {
+  const r = credential.response;
+  return {
+    id: credential.id,
+    rawId: bytesToB64url(credential.rawId),
+    type: credential.type,
+    clientExtensionResults: credential.getClientExtensionResults ? credential.getClientExtensionResults() : {},
+    response: {
+      clientDataJSON: bytesToB64url(r.clientDataJSON),
+      attestationObject: bytesToB64url(r.attestationObject),
+      transports: r.getTransports ? r.getTransports() : [],
+    },
+  };
+}
+
 async function loadExisting() {
   try {
     const res = await fetch('/api/passkeys', { credentials: 'include' });
@@ -93,12 +110,7 @@ async function registerPasskey() {
       method: 'POST',
       credentials: 'include',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        credentialId: bytesToB64url(credential.rawId),
-        publicKey: bytesToB64url(credential.response.getPublicKey ? credential.response.getPublicKey() : credential.response.attestationObject),
-        challenge: bytesToB64url(options.challenge),
-        name: name,
-      }),
+      body: JSON.stringify({ response: registrationJSON(credential), name }),
     });
 
     if (!completeRes.ok) {

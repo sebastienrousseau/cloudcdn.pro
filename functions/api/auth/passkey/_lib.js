@@ -11,15 +11,14 @@
  *
  * Re-uses the WebAuthn cryptographic primitives + stateless HMAC
  * challenges from the existing module so we only have one implementation
- * of those (issueChallenge, verifyChallenge, verifyAssertion,
- * bufferToBase64url, base64urlToBuffer).
+ * of those (issueChallenge, verifyChallenge, bufferToBase64url,
+ * base64urlToBuffer). Signatures are verified in ../../_webauthn.js.
  */
 
 import { getDB, uuid, authRateLimit } from "../_lib.js";
 import {
   issueChallenge as _issueChallenge,
   verifyChallenge as _verifyChallenge,
-  verifyAssertion,
   bufferToBase64url,
   base64urlToBuffer,
 } from "../../passkeys/index.js";
@@ -67,7 +66,7 @@ export function challengeSecret(env) {
 // Re-exports so endpoint files only import from one place.
 export const issueChallenge = _issueChallenge;
 export const verifyChallenge = _verifyChallenge;
-export { verifyAssertion, bufferToBase64url, base64urlToBuffer };
+export { bufferToBase64url, base64urlToBuffer };
 
 // ── D1 storage layer ─────────────────────────────────────────────
 
@@ -122,9 +121,15 @@ export async function getCredentialDescriptorsByEmail(env, email) {
   return { user: { id: userRow.id }, descriptors };
 }
 
+// Transports as the comma-separated column wants them.
+export function transportList(transports) {
+  if (Array.isArray(transports)) return transports.length ? transports.join(",") : null;
+  return transports || null;
+}
+
 // Insert a new passkey row. credentialId + publicKey are base64url-
 // encoded by the WebAuthn JS client; we decode and store as BLOB.
-export async function insertPasskey(env, { userId, credentialIdB64, publicKeyB64, name, transports }) {
+export async function insertPasskey(env, { userId, credentialIdB64, publicKeyB64, name, transports, counter = 0 }) {
   const db = getDB(env);
   const credentialIdBytes = base64urlToBuffer(credentialIdB64);
   const publicKeyBytes = base64urlToBuffer(publicKeyB64);
@@ -132,9 +137,9 @@ export async function insertPasskey(env, { userId, credentialIdB64, publicKeyB64
   await db
     .prepare(
       `INSERT INTO passkeys (id, user_id, credential_id, public_key, sign_count, transports, name)
-       VALUES (?1, ?2, ?3, ?4, 0, ?5, ?6)`
+       VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)`
     )
-    .bind(id, userId, credentialIdBytes, publicKeyBytes, transports || null, name || "Passkey")
+    .bind(id, userId, credentialIdBytes, publicKeyBytes, counter, transportList(transports), name || "Passkey")
     .run();
   return { id };
 }
