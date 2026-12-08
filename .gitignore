@@ -9,3 +9,9 @@ test-results/
 
 # Auto-generated (rebuilt by scripts/generate-manifest.mjs)
 cloudcdn-paths.d.ts
+
+# Staged Pages asset tree (npm run build:public)
+/public/
+
+# Claude Code session lock
+.claude/scheduled_tasks.lock

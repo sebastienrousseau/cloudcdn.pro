@@ -127,19 +127,23 @@ jobs:
         id: commit_msg
         run: |
           # Strip non-ASCII (Cloudflare API rejects U+2014, U+2192 etc.) AND
-          # strip double-quote + backslash (octal 042, 134) so the message can be safely
+          # strip double-quote, backslash, dollar and backtick (octal 042, 134,
+          # 044, 140) so the message can be safely
           # interpolated into the shell-quoted --commit-message=... below.
           # Without the quote-strip, revert commits with embedded quotes
           # (e.g. Revert "feat(...)") break the shell expansion and wrangler
           # fails to parse its arguments. Cap at 100 chars.
-          msg=$(git log -1 --pretty=%s | LC_ALL=C tr -cd '[:print:][:space:]' | tr -d '\042\134' | head -c 100)
+          msg=$(git log -1 --pretty=%s | LC_ALL=C tr -cd '[:print:][:space:]' | tr -d '\042\134\044\140' | head -c 100)
           # Fallback if stripping leaves us empty
           [ -z "$msg" ] && msg="deploy ${GITHUB_SHA::7}"
           echo "msg=$msg" >> "$GITHUB_OUTPUT"
+
+      - name: Stage public/ (allowlisted asset tree)
+        run: node scripts/build-public.mjs
 
       - name: Deploy to Cloudflare Pages
         uses: cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0 # v4.1.3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy . --project-name=cloudcdn-pro --commit-message="${{ steps.commit_msg.outputs.msg }}"
+          command: pages deploy public --project-name=cloudcdn-pro --commit-message="${{ steps.commit_msg.outputs.msg }}"

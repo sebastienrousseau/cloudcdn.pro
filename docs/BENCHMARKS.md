@@ -23,7 +23,7 @@ Reproducible local measurements and live edge service-level objectives (SLOs) en
 Start a local Pages runtime first so you never hit production accidentally (the script enforces a two-variable seatbelt before touching `cloudcdn.pro`):
 
 ```bash
-npx wrangler pages dev . --port 8788
+npm run build:public && npx wrangler pages dev public --port 8788
 k6 run --vus 10 --duration 10s scripts/tests/load.k6.js
 ```
 

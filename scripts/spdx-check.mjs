@@ -24,6 +24,7 @@ const SKIP_DIRS = new Set([
   'coverage',
   'node_modules',
   'playwright-report',
+  'public',
   'site',
   'stocks',
   'test-results',
@@ -38,7 +39,6 @@ const SKIP_PREFIXES = [
 
 const SKIP_FILES = new Set([
   '.DS_Store',
-  '.cfignore',
   '.dockerignore',
   '.gitignore',
   '.github/pull_request_template.md',

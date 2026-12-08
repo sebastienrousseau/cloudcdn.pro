@@ -126,7 +126,7 @@ irm https://cloudcdn.pro/dist/stratos/install.ps1 | iex
 
 ```bash
 # 1. Start the local Cloudflare Pages + Functions server on http://localhost:8788
-npx wrangler pages dev . --port 8788
+npm run build:public && npx wrangler pages dev public --port 8788
 
 # 2. Rebuild the asset manifest and TypeScript path definitions
 npm run build:manifest

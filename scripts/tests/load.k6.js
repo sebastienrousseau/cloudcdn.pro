@@ -5,7 +5,7 @@
  * k6 Load Test for CloudCDN Edge Functions
  *
  * Run (local — default):
- *   wrangler pages dev . &        # start a local server on :8788 first
+ *   npm run build:public && wrangler pages dev public &        # start a local server on :8788 first
  *   k6 run scripts/tests/load.k6.js
  *
  * Run against production (intentional + dangerous):

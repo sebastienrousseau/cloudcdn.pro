@@ -26,6 +26,7 @@ export default [
   {
     ignores: [
       '**/node_modules/**',
+      'public/**',
       '**/coverage/**',
       'vendor/**',
       '**/*.min.js',
