@@ -121,6 +121,14 @@ Content-Type: image/webp
 | `401` | Authentication required (for example `/api/transform`) |
 | `429` | Rate limit exceeded |
 
+API errors (`/api/*`) are RFC 9457 Problem Details, sent as
+`application/problem+json` with `type`, `title`, `status`, `detail` and
+`instance`. `instance` holds the trace id, the same value as the
+`X-Request-ID` header; quote it when reporting a problem. The older
+`error`, `HttpCode` and `Message` members are still included;
+`HttpCode` and `Message` are deprecated and will be removed no earlier
+than 2027-12-08.
+
 ## Cache purging
 
 `POST /api/purge` purges URLs under `https://cloudcdn.pro/`, cache tags, or everything. Authenticate with a purge key in the `x-api-key` header, or a bearer token with the `purge:write` scope.

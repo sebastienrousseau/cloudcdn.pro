@@ -66,8 +66,29 @@ into the *sprints* used during development.
   `credentialId`, `publicKey`, `challenge`, `authenticatorData`,
   `signature` and `clientDataJSON` fields; the challenge is read from
   `clientDataJSON`. The site's own pages send the new shape.
+- API errors are sent as `application/problem+json` instead of
+  `application/json`. The body is a superset of the old one, but a
+  client that parses error bodies only when the type is exactly
+  `application/json` must also accept `+json` types (the MCP server
+  and the generated clients are updated).
 
 ### Added
+
+- **Problem Details for every API error** (D-05): whatever shape an
+  endpoint built (six existed), the middleware sends each `/api/*`
+  error as RFC 9457 Problem Details with `type`, `title`, `status`,
+  `detail` and `instance`, keeping the endpoint's own members (`error`,
+  `HttpCode`, `Message`) as extensions. `type` is
+  `https://cloudcdn.pro/problems/<code>` when the endpoint names a
+  code, else `about:blank`, and `/problems/<code>` redirects to the new
+  Errors section of the API reference. Unknown `/api/*` routes return a
+  problem 404 instead of an empty body.
+- **Request ids that correlate** (D-04): `X-Request-ID` and `instance`
+  carry the request's trace id, the same id as the `traceparent`
+  response header and the Analytics Engine row, instead of a fresh
+  random id per helper. A valid inbound W3C `traceparent` is continued,
+  so a caller's own trace id comes back. Every `/api/*` response now
+  carries `X-API-Version`, successes and 401s included.
 
 - **Site images**: 154 images for thirteen of the maintainer's sites,
   at the paths the sites reference or will reference, so they no longer
@@ -90,8 +111,20 @@ into the *sprints* used during development.
   `functions/api/_legacy-tenants.json`, so no self-service account can
   claim them.
 
+### Deprecated
+
+- The `HttpCode` and `Message` members of API error bodies: read
+  `status` and `detail`. They stay until at least 2027-12-08, and
+  error responses will carry `Deprecation` and `Sunset` headers for
+  them from 2027-09-09 (`docs/POLICIES.md`).
+
 ### Changed
 
+- **Clients**: the generated JavaScript, TypeScript and Python clients
+  take an error's message from `detail` first, and no longer show
+  `[object Object]` when `error` is an object. The MCP server parses
+  any `+json` response, and stops treating a type such as
+  `application/jsonl-...` as JSON.
 - **Dependencies**: `@simplewebauthn/server` 14.1.0, approved by name,
   pinned exactly; its 25 packages all carry verified registry
   signatures.
