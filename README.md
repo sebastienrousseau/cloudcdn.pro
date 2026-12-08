@@ -89,7 +89,7 @@ Build and run the digest-pinned `musl` Alpine non-root container image ([`Docker
 
 ```bash
 docker build --file Dockerfile --tag cloudcdn-mcp:local .
-docker run --rm -i -e CLOUDCDN_URL="https://cloudcdn.pro" cloudcdn-mcp:local
+docker run --rm -i -e CLOUDCDN_BASE_URL="https://cloudcdn.pro" cloudcdn-mcp:local
 ```
 
 ### Companion Stratos CLI
@@ -144,7 +144,7 @@ Connect an MCP-capable coding agent to your deployment by adding `@sebastienrous
       "command": "npx",
       "args": ["-y", "@sebastienrousseau/cloudcdn-mcp"],
       "env": {
-        "CLOUDCDN_URL": "https://cloudcdn.pro",
+        "CLOUDCDN_BASE_URL": "https://cloudcdn.pro",
         "CLOUDCDN_ACCOUNT_KEY": "your-account-key",
         "CLOUDCDN_ACCESS_KEY": "your-access-key"
       }
