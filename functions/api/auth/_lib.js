@@ -202,6 +202,18 @@ export function parseCookies(header) {
   return out;
 }
 
+// last_seen_at is display-only: bump it at most every 5 minutes instead
+// of one D1 write per authenticated request (fire-and-forget).
+const LAST_SEEN_RESOLUTION_S = 300;
+
+function bumpLastSeen(db, row, now) {
+  if (row.last_seen_at && now - row.last_seen_at < LAST_SEEN_RESOLUTION_S) return;
+  /* v8 ignore next 2 — fire-and-forget catch on a best-effort D1
+     UPDATE; lazy-promise rejection isn't deterministically observable. */
+  db.prepare(`UPDATE sessions SET last_seen_at = ?1 WHERE token_hash = ?2`)
+    .bind(now, row.token_hash).run().catch(() => {});
+}
+
 // Returns { session, user, account } or null if no valid session.
 export async function getCurrentSession(env, request) {
   if (!hasAccountsDB(env)) return null;
@@ -212,7 +224,7 @@ export async function getCurrentSession(env, request) {
   const db = getDB(env);
   const row = await db
     .prepare(
-      `SELECT s.token_hash, s.user_id, s.account_id, s.expires_at, s.revoked_at,
+      `SELECT s.token_hash, s.user_id, s.account_id, s.expires_at, s.revoked_at, s.last_seen_at,
               u.email, u.name, u.email_verified_at,
               a.id AS account_id_full, a.name AS account_name, a.plan, a.monthly_cap_usd
        FROM sessions s
@@ -226,13 +238,7 @@ export async function getCurrentSession(env, request) {
   const now = Math.floor(Date.now() / 1000);
   if (row.revoked_at) return null;
   if (row.expires_at < now) return null;
-  // Bump last_seen (fire-and-forget — don't block the request).
-  /* v8 ignore next 4 — fire-and-forget catch on a best-effort D1
-     UPDATE; lazy-promise rejection isn't deterministically observable
-     from vitest. The ternary on row.account_id_full is also covered
-     by tests but v8 doesn't trace lazy promise paths cleanly. */
-  db.prepare(`UPDATE sessions SET last_seen_at = ?1 WHERE token_hash = ?2`)
-    .bind(now, tokenHash).run().catch(() => {});
+  bumpLastSeen(db, row, now);
   return {
     session: {
       tokenHash: row.token_hash,
