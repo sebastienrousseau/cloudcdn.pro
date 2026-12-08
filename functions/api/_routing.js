@@ -8,7 +8,9 @@
  * reserved against tenant slugs in the same change.
  */
 
-// Cloudflare continent code -> /global/<region>/ directory.
+// Cloudflare continent code -> region name. The /global/<region>/ geo
+// route was removed in v0.0.32 (no region directories ever existed);
+// the names stay reserved so it can return without a slug collision.
 export const CONTINENT_MAP = Object.freeze({
   EU: "europe",
   AS: "asia",

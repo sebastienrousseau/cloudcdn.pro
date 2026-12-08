@@ -12,7 +12,7 @@
  */
 
 import { createTrace, recordMetric } from "./api/_shared.js";
-import { CONTINENT_MAP, LOCALES } from "./api/_routing.js";
+import { LOCALES } from "./api/_routing.js";
 import { applyTenantHeaders } from "./api/storage/_content-policy.js";
 
 // ── Canonical host ──
@@ -519,12 +519,7 @@ async function routeRequest(context) {
     return legacyStockRedirect(rawUrl, pathStart);
   }
 
-  // ── 5. Geo-routing ──
-  if (path.length > 8 && path.charCodeAt(1) === 103 && path.startsWith("/global/")) {
-    return handleGeoRoute(context, env, request, rawUrl, pathStart, path, qmark);
-  }
-
-  // ── 6. Clients pillar — rewrite to /clients/ ──
+  // ── 5. Clients pillar — rewrite to /clients/ ──
   return serveClientAsset(context, path);
 }
 
@@ -583,21 +578,4 @@ function tenantResponse(path, response) {
   const tenant = isAssetPath(path) ? tagAsset(path, response) : new Response(response.body, response);
   applyTenantHeaders(tenant.headers);
   return tenant;
-}
-
-async function handleGeoRoute(context, env, request, rawUrl, pathStart, path, qmark) {
-  const continent = request.cf?.continent || "NA";
-  const region = CONTINENT_MAP[continent] || "north-america";
-  const rest = path.slice(8); // "/global/".length === 8
-
-  const rewrittenUrl = rawUrl.slice(0, pathStart) + "/" + region + "/" + rest + (qmark === -1 ? "" : rawUrl.slice(qmark));
-  let response = await env.ASSETS.fetch(new Request(rewrittenUrl, request));
-
-  if (response.status === 404) {
-    response = await context.next();
-  }
-
-  const newResponse = new Response(response.body, response);
-  newResponse.headers.set("X-CDN-Region", region);
-  return newResponse;
 }
