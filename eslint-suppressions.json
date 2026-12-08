@@ -366,7 +366,7 @@
   },
   "functions/api/logs/_workers_logs_bridge.js": {
     "complexity": {
-      "count": 3
+      "count": 2
     }
   },
   "functions/api/logs/tail.js": {

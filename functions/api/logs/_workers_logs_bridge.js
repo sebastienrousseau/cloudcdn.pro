@@ -67,25 +67,27 @@ export async function createTailSession(env, { fetchImpl = fetch } = {}) {
  * payload: { outcome, eventTimestamp, event: { request: { url, ... } },
  * logs: [{ message: [...], level }], exceptions: [...] }.
  *
- * Strategy: any of (a) the request URL path includes the account UUID,
- * (b) any log message includes the account UUID, (c) the request
- * carries an `cf-account-id` header that matches.
+ * Strategy: exact structured match only. An event belongs to the
+ * account when one of its log lines is the JSON that log.*() writes
+ * with `accountId` equal to it (pass { accountId } in the log meta).
+ * Substring matches on URLs or text, and the client-supplied
+ * cf-account-id header, could hand one tenant's events to another.
  */
+function logAccountId(message) {
+  if (typeof message !== "string" || !message.startsWith("{")) return null;
+  try {
+    const parsed = JSON.parse(message);
+    return typeof parsed?.accountId === "string" ? parsed.accountId : null;
+  } catch {
+    return null;
+  }
+}
+
 export function eventBelongsToAccount(event, accountId) {
   if (!event || !accountId) return false;
-  const needle = String(accountId);
-  const requestUrl = event.event?.request?.url || "";
-  if (typeof requestUrl === "string" && requestUrl.includes(needle)) return true;
-  const headers = event.event?.request?.headers || {};
-  if (headers["cf-account-id"] === needle) return true;
   const logs = Array.isArray(event.logs) ? event.logs : [];
-  for (const l of logs) {
-    const msgs = Array.isArray(l?.message) ? l.message : [];
-    for (const m of msgs) {
-      if (typeof m === "string" && m.includes(needle)) return true;
-    }
-  }
-  return false;
+  return logs.some((l) => (Array.isArray(l?.message) ? l.message : [])
+    .some((m) => logAccountId(m) === String(accountId)));
 }
 
 /**

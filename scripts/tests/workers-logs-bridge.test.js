@@ -79,21 +79,22 @@ describe('eventBelongsToAccount', () => {
     expect(mod.eventBelongsToAccount(null, 'a')).toBe(false);
     expect(mod.eventBelongsToAccount({}, '')).toBe(false);
   });
-  it('matches request URL containing the account id', () => {
-    const ev = { event: { request: { url: 'https://cloudcdn.pro/api/x?acct=my-acct-123' } } };
-    expect(mod.eventBelongsToAccount(ev, 'my-acct-123')).toBe(true);
-  });
-  it('matches the cf-account-id header', () => {
-    const ev = { event: { request: { headers: { 'cf-account-id': 'acct-x' }, url: 'https://example.com/' } } };
-    expect(mod.eventBelongsToAccount(ev, 'acct-x')).toBe(true);
-  });
-  it('matches a log message containing the account id', () => {
-    const ev = { logs: [{ message: ['user acct-y signed in'] }] };
+  // Exact structured match only: a substring in a URL or log line, or a
+  // client-supplied cf-account-id header, would hand one tenant's events
+  // to another (log.*() writes JSON lines; pass { accountId } in meta).
+  it('matches a JSON log line whose accountId equals the account', () => {
+    const ev = { logs: [{ message: [JSON.stringify({ level: 'info', code: 'X', accountId: 'acct-y' })] }] };
     expect(mod.eventBelongsToAccount(ev, 'acct-y')).toBe(true);
   });
-  it('false when none match', () => {
-    const ev = { event: { request: { url: 'https://x' } }, logs: [{ message: ['nope'] }] };
-    expect(mod.eventBelongsToAccount(ev, 'acct-z')).toBe(false);
+  it.each([
+    ['an account id inside the request URL', { event: { request: { url: 'https://cloudcdn.pro/api/x?acct=acct-y' } } }],
+    ['a client-supplied cf-account-id header', { event: { request: { headers: { 'cf-account-id': 'acct-y' }, url: 'https://x/' } } }],
+    ['the id as a substring of a plain log line', { logs: [{ message: ['user acct-y signed in'] }] }],
+    ['a longer id that starts with it', { logs: [{ message: [JSON.stringify({ accountId: 'acct-y2' })] }] }],
+    ['the id under another JSON key', { logs: [{ message: [JSON.stringify({ target: 'acct-y' })] }] }],
+    ['a line that only looks like JSON', { logs: [{ message: ['{accountId: acct-y'] }] }],
+  ])('does not match %s', (_label, ev) => {
+    expect(mod.eventBelongsToAccount(ev, 'acct-y')).toBe(false);
   });
   it('tolerates non-string log messages', () => {
     const ev = { logs: [{ message: [{ foo: 'bar' }, null, 42] }] };
