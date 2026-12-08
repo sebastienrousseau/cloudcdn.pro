@@ -40,6 +40,18 @@ into the *sprints* used during development.
   opens. Violations go to the new `POST /api/csp-report`, which counts
   them by directive and blocked origin in Analytics Engine and keeps
   no URL or address.
+- **Dashboard Trusted Types**: The dashboard's own CSP replaced the
+  baseline without `default-src` or reporting. It now starts from the
+  baseline (plus `blob:` and `data:` images for upload previews) and
+  enforces Trusted Types: the browser refuses any string written to an
+  HTML or script sink except through the `dashboard-html` policy, which
+  one escaped helper uses. Clearing an element no longer touches
+  `innerHTML`, and the search results escape the format badge.
+- **Pinned API explorer**: `/api-reference` loaded the newest Scalar
+  release from jsDelivr on every visit, so a bad publish would run at
+  once on the page. It now pins 1.86.0 (a week old when chosen, and
+  byte-identical to the npm tarball) with a sha384 integrity hash, and
+  the CSP lets scripts load from that release's folder only.
 - **Passkeys**: Registration stored whatever public key the browser
   sent, with only the challenge checked, so a script holding a valid
   challenge could register a key it never proved it held. Sign-in did

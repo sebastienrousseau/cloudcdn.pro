@@ -65,7 +65,8 @@ need it. The same logic also runs ad-hoc during PR review.)
 The Scalar API explorer on `/api-reference` ships its own ARIA semantics
 that surface some axe-core violations (`aria-allowed-attr`,
 `aria-required-children`, `scrollable-region-focusable`, plus its own
-contrast issues). These are inside `<script src="https://cdn.jsdelivr.net/npm/@scalar/api-reference">`
+contrast issues). These are inside the pinned Scalar bundle (`@scalar/api-reference`
+from jsDelivr, see `cdn/en/api-reference/index.html`)
 — we don't control the markup. We track them in the audit output but
 don't gate the build on them; fixing them requires forking Scalar or
 waiting for upstream.
