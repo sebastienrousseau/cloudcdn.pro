@@ -13,6 +13,31 @@ into the *sprints* used during development.
 
 ## [Unreleased]
 
+## [0.0.33]
+
+### Added
+
+- **Site images**: 154 images for thirteen of the maintainer's sites,
+  at the paths the sites reference or will reference, so they no longer
+  load from their own origins or 404:
+  - New tenants: `askiso/v1/` (logo, favicon, social card), `iceunit/v1/`
+    (logo, favicon, social card, hero, banner), `open-sans/` (logo,
+    banners, social card, favicon), `rousseau/v1/` (rousseau-agent.com
+    logo, favicon, icons, chat poster, social card), `uon/v1/logos/` and
+    `whitecollarboxingtraining/v1/` (icons, logo, banners, coach
+    portraits and six boxing photographs).
+  - Existing tenants: the per-page 1200x630 Open Graph cards and the
+    fallback `images/screenshot.png` for `hsh`, `kyberlib`, `rlg`,
+    `static-site-generator` and `vrd`; the favicon set, icons, banner
+    and app image for `password-generator-pro`; the banner, favicon,
+    logo and feature icons for `skeletonic`.
+  - WebP and AVIF variants of the 110 new PNGs, made with the
+    `compress-images` settings.
+- **Reserved slugs**: `askiso`, `iceunit`, `open-sans`, `rousseau`,
+  `uon` and `whitecollarboxingtraining` join
+  `functions/api/_legacy-tenants.json`, so no self-service account can
+  claim them.
+
 ## [0.0.32]
 
 ### Security
