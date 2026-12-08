@@ -81,6 +81,35 @@ without them via in-process fallbacks.
 | `WEBHOOK_QUEUE` | Cloudflare Queue | Optional webhook delivery with exponential backoff (1s → 5s → 25s → 125s) and a DLQ. It is intentionally unbound for v0.0.1; `dispatchWebhook()` instead performs one background delivery attempt through `waitUntil()`. |
 | `AUDIT_LOG_KV` | KV namespace (alias) | Distinct KV for audit log entries. When unset, audit entries co-locate in `RATE_KV` — fine in practice; separate them only if you need stricter retention or access policies on the audit trail specifically. |
 
+## Account sign-up and sign-in (optional)
+
+Self-serve accounts stay closed while `LAUNCH_PUBLIC` is `"0"`. Each
+OAuth provider is offered only when all of its variables are set.
+
+| Variable | Kind | Purpose |
+|---|---|---|
+| `GOOGLE_OAUTH_CLIENT_ID` / `GOOGLE_OAUTH_CLIENT_SECRET` | Var / Secret | Google sign-in. |
+| `GITHUB_OAUTH_CLIENT_ID` / `GITHUB_OAUTH_CLIENT_SECRET` | Var / Secret | GitHub sign-in. |
+| `APPLE_OAUTH_CLIENT_ID`, `APPLE_OAUTH_TEAM_ID`, `APPLE_OAUTH_KEY_ID` | Var | Sign in with Apple: Services ID, team ID and key ID. |
+| `APPLE_OAUTH_PRIVATE_KEY` | Secret | The Apple `.p8` key (PKCS#8 PEM) used to sign the client secret JWT. |
+| `TURNSTILE_SECRET_KEY` | Secret | Turnstile siteverify key for sign-up. Unset: verification passes in local dev and fails closed when `STRICT_AUTH=1`. |
+| `SIGNUP_REVEAL_SECRET` | Secret | Encrypts the one-time cookie that shows a new account its API key. Falls back to `DASHBOARD_SECRET`, then `DASHBOARD_PASSWORD`. |
+| `RESEND_API_KEY` | Secret | Resend key for transactional email (verification, resets). Unset: no email is sent and the call reports it. |
+| `RESEND_FROM` | Var | Sender address. Defaults to `CloudCDN <no-reply@cloudcdn.pro>`. |
+
+## Tuning and integrations (optional)
+
+| Variable | Kind | Purpose |
+|---|---|---|
+| `AI_DAILY_BUDGET` | Var | Workers AI calls allowed per UTC day before the budget breaker trips. Default `9000`. |
+| `AI_CB_TTL_SEC` | Var | Seconds the AI circuit breaker stays open once tripped. Default `60`. |
+| `SIGNED_URL_MAX_TTL_SECONDS` | Var | Longest lifetime `/api/signed` will mint. Default one year (`31536000`). |
+| `CLOUDCDN_HOST` | Var | The only host `/api/insights/cache-explain` may probe (SSRF guard). Default `cloudcdn.pro`. |
+| `CLOUDFLARE_ACCOUNT_ID` | Var | With `CLOUDFLARE_API_TOKEN` (and Account Analytics read), lets quota checks read month-to-date usage from Analytics Engine SQL. |
+| `CF_API_TOKEN` / `CF_ACCOUNT_ID` | Secret / Var | Workers Logs bridge for `/api/logs/tail`. Token needs Workers Scripts Read and Workers Tail Edit. Unset: the tail falls back to polling audit events. |
+| `LOGS_SCRIPT_NAME` | Var | Worker script the logs bridge tails. Default `cloudcdn-pro`. |
+| `RESET_SECRET` | Secret | On the usage-meter Worker: required bearer for its admin `/reset`. Set it; unset leaves reset open to anything holding the binding. |
+
 ## Stratos CLI environment
 
 The Stratos command-line client reads its own set of environment

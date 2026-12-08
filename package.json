@@ -38,9 +38,10 @@
     "lint:links": "node scripts/link-check.mjs",
     "check:semver": "node scripts/semver-check.mjs",
     "check:pkg": "node scripts/generate-pkg.mjs --check",
+    "lint:env": "node scripts/check-env-docs.mjs",
     "test:fuzz": "node fuzz/replay.mjs",
     "check:edge": "node scripts/check-edge-headers.mjs",
-    "check": "npm run lint && npm run lint:spdx && npm run lint:readme && npm run lint:links && npm run check:semver && npm run check:pkg && npm run dist:responsive:check && npm run test:fuzz && npm run test:audit && npm --prefix mcp audit --audit-level=high && npm run test:coverage && npm --prefix mcp run test:coverage"
+    "check": "npm run lint && npm run lint:spdx && npm run lint:readme && npm run lint:links && npm run check:semver && npm run check:pkg && npm run lint:env && npm run dist:responsive:check && npm run test:fuzz && npm run test:audit && npm --prefix mcp audit --audit-level=high && npm run test:coverage && npm --prefix mcp run test:coverage"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
