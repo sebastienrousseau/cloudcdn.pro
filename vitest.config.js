@@ -53,6 +53,7 @@ export default defineConfig({
         'functions/api/storage/_content-policy.js',
         'functions/_middleware.js',
         'functions/api/_shared.js',
+        'functions/api/_rate_limit.js',
         'functions/api/auth/_lib.js',
         'functions/api/auth/_oauth.js',
         'functions/api/auth/_oauth_state.js',

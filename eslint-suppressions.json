@@ -236,20 +236,6 @@
       "count": 1
     }
   },
-  "functions/api/auth/password/login.js": {
-    "complexity": {
-      "count": 1
-    },
-    "local/halstead-difficulty": {
-      "count": 1
-    },
-    "max-lines-per-function": {
-      "count": 1
-    },
-    "sonarjs/cognitive-complexity": {
-      "count": 1
-    }
-  },
   "functions/api/auth/signup.js": {
     "complexity": {
       "count": 1

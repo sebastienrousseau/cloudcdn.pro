@@ -33,8 +33,28 @@
  *      PRs #42, #43) KV path.
  *
  * The HTTP surface is internal — the DO only ever receives requests from
- * `checkRateLimit` and uses the URL path as the dispatch.
+ * `checkRateLimit` and uses the URL path as the dispatch: `POST /increment`
+ * (check-and-count) and `POST /peek` (read-only, for `peekRateLimit`).
+ * A DO Worker deployed before `/peek` existed answers it 404, and
+ * `peekRateLimit` then falls back to the KV counter, so redeploy
+ * `workers/rate-limiter` to get the atomic read.
  */
+
+// Returns { limit, windowMs } or { error: Response }.
+async function parseLimits(request) {
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return { error: Response.json({ error: 'invalid body' }, { status: 400 }) };
+  }
+  const limit = Number.isFinite(body?.limit) ? body.limit : 0;
+  const windowMs = Number.isFinite(body?.windowSeconds) ? body.windowSeconds * 1000 : 0;
+  if (limit <= 0 || windowMs <= 0) {
+    return { error: Response.json({ error: 'limit and windowSeconds must be positive' }, { status: 400 }) };
+  }
+  return { limit, windowMs };
+}
 
 export class RateLimiterDO {
   constructor(state, env) {
@@ -44,55 +64,58 @@ export class RateLimiterDO {
 
   async fetch(request) {
     const url = new URL(request.url);
-    if (url.pathname !== '/increment' || request.method !== 'POST') {
+    const isPeek = url.pathname === '/peek';
+    if ((url.pathname !== '/increment' && !isPeek) || request.method !== 'POST') {
       return new Response('not found', { status: 404 });
     }
 
-    let body;
-    try {
-      body = await request.json();
-    } catch {
-      return Response.json({ error: 'invalid body' }, { status: 400 });
-    }
-
-    const limit = Number.isFinite(body?.limit) ? body.limit : 0;
-    const windowMs = Number.isFinite(body?.windowSeconds) ? body.windowSeconds * 1000 : 0;
-    if (limit <= 0 || windowMs <= 0) {
-      return Response.json({ error: 'limit and windowSeconds must be positive' }, { status: 400 });
-    }
+    const parsed = await parseLimits(request);
+    if (parsed.error) return parsed.error;
+    const { limit, windowMs } = parsed;
 
     // blockConcurrencyWhile serialises this entire decision against any other
     // concurrent fetch on the same DO instance — the atomicity primitive.
-    return this.state.blockConcurrencyWhile(async () => {
-      const now = Date.now();
-      const stored = (await this.state.storage.get('window')) || null;
+    return this.state.blockConcurrencyWhile(() => (isPeek
+      ? this.peek(limit, windowMs)
+      : this.increment(limit, windowMs)));
+  }
 
-      // Roll the window over if we've crossed the boundary.
-      const windowStart = stored && now - stored.start < windowMs ? stored.start : now;
-      const priorCount = stored && stored.start === windowStart ? stored.count : 0;
+  async currentWindow(windowMs) {
+    const now = Date.now();
+    const stored = (await this.state.storage.get('window')) || null;
+    // Roll the window over if we've crossed the boundary.
+    const start = stored && now - stored.start < windowMs ? stored.start : now;
+    const count = stored && stored.start === start ? stored.count : 0;
+    return { start, count, resetAt: Math.floor((start + windowMs) / 1000) };
+  }
 
-      if (priorCount >= limit) {
-        return Response.json({
-          allowed: false,
-          limit,
-          remaining: 0,
-          resetAt: Math.floor((windowStart + windowMs) / 1000),
-        });
-      }
-
-      const nextCount = priorCount + 1;
-      await this.state.storage.put('window', { start: windowStart, count: nextCount });
-      // Self-clean: drop the row once the window expires so the namespace
-      // doesn't grow unbounded over time.
-      await this.state.storage.setAlarm(windowStart + windowMs + 1000);
-
-      return Response.json({
-        allowed: true,
-        limit,
-        remaining: limit - nextCount,
-        resetAt: Math.floor((windowStart + windowMs) / 1000),
-      });
+  // Read-only view of the counter: lets a caller ask "is this key locked?"
+  // without spending an attempt (password login checks the per-account
+  // failure lockout before it verifies the password).
+  async peek(limit, windowMs) {
+    const { count, resetAt } = await this.currentWindow(windowMs);
+    return Response.json({
+      allowed: count < limit,
+      limit,
+      remaining: Math.max(limit - count, 0),
+      resetAt,
+      count,
     });
+  }
+
+  async increment(limit, windowMs) {
+    const { start, count: priorCount, resetAt } = await this.currentWindow(windowMs);
+    if (priorCount >= limit) {
+      return Response.json({ allowed: false, limit, remaining: 0, resetAt });
+    }
+
+    const nextCount = priorCount + 1;
+    await this.state.storage.put('window', { start, count: nextCount });
+    // Self-clean: drop the row once the window expires so the namespace
+    // doesn't grow unbounded over time.
+    await this.state.storage.setAlarm(start + windowMs + 1000);
+
+    return Response.json({ allowed: true, limit, remaining: limit - nextCount, resetAt });
   }
 
   async alarm() {

@@ -326,15 +326,16 @@ describe('POST /api/auth/email/otp/verify', () => {
       ACCOUNTS_DB: {
         prepare: vi.fn((sql) => ({
           bind: vi.fn(() => ({
-            first: vi.fn(async () => ({
-              id: 'r1', code_hash: 'definitely-not-the-right-hash', attempts: 0,
-              expires_at: Math.floor(Date.now() / 1000) + 100,
-              consumed_at: null,
-            })),
-            run: vi.fn(async () => {
-              if (sql.includes('attempts = attempts + 1')) updateCalls.push(true);
-              return { success: true };
+            // The attempt is claimed with UPDATE ... RETURNING via first().
+            first: vi.fn(async () => {
+              if (sql.includes('attempts = attempts + 1')) { updateCalls.push(true); return { attempts: 1 }; }
+              return {
+                id: 'r1', code_hash: 'definitely-not-the-right-hash', attempts: 0,
+                expires_at: Math.floor(Date.now() / 1000) + 100,
+                consumed_at: null,
+              };
             }),
+            run: vi.fn(async () => ({ success: true })),
           })),
         })),
         batch: vi.fn(),
