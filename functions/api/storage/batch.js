@@ -14,6 +14,7 @@
 import { fetchWithTimeout, log, cdnOrigin } from '../_shared.js';
 import { authenticateStorage, accountOwnsStoragePath } from './_auth.js';
 import { resolveStoragePath } from './_path.js';
+import { refuseUpload, unsupportedMediaMessage } from './_content-policy.js';
 
 const CORS_HEADERS = {
   'Access-Control-Allow-Origin': '*',
@@ -37,6 +38,45 @@ export function normalizeStoragePath(path) {
   const segments = resolved.split('/');
   if (segments.length < 2 || !STORAGE_ROOTS.has(segments[0])) return null;
   return resolved;
+}
+
+/**
+ * Decode a batch file's content for the content policy. Only SVG text is
+ * inspected, so other types skip decoding. Undecodable base64 yields
+ * null, which the SVG check refuses.
+ */
+function batchFileBytes(file, path) {
+  if (!path.toLowerCase().endsWith('.svg')) return '';
+  if (file.encoding === 'utf-8') return String(file.content);
+  try {
+    return Uint8Array.from(atob(file.content), (c) => c.charCodeAt(0));
+  } catch {
+    return Uint8Array.of(0);
+  }
+}
+
+/**
+ * 415 response for the first file the content policy refuses, or null.
+ */
+function refuseBatchFile(file, path) {
+  const reason = refuseUpload(path, { bytes: batchFileBytes(file, path) });
+  if (!reason) return null;
+  return new Response(JSON.stringify({
+    HttpCode: 415, Message: `File ${path}: ${unsupportedMediaMessage(reason)}`,
+  }), { status: 415, headers: CORS_HEADERS });
+}
+
+/**
+ * 403 response for the first file outside the caller's zones, or null.
+ */
+async function forbiddenFile(env, principal, files) {
+  for (const file of files) {
+    if (await accountOwnsStoragePath(env, principal, file.path)) continue;
+    return new Response(JSON.stringify({ HttpCode: 403, Message: `This API key does not have access to the storage zone for ${file.path}.` }), {
+      status: 403, headers: CORS_HEADERS,
+    });
+  }
+  return null;
 }
 
 function ghHeaders(token) {
@@ -108,16 +148,13 @@ export async function onRequestPost(context) {
         Message: `File ${file.path} exceeds the maximum allowed size of ${MAX_FILE_SIZE / 1048576} MB. Reduce the file size by compressing or resizing the asset before uploading. For large files, consider splitting into smaller chunks or using a different storage backend.`,
       }), { status: 413, headers: CORS_HEADERS });
     }
+    const refused = refuseBatchFile(file, canonicalPath);
+    if (refused) return refused;
     validatedFiles.push({ ...file, path: canonicalPath });
   }
 
-  for (const file of validatedFiles) {
-    if (!await accountOwnsStoragePath(env, principal, file.path)) {
-      return new Response(JSON.stringify({ HttpCode: 403, Message: `This API key does not have access to the storage zone for ${file.path}.` }), {
-        status: 403, headers: CORS_HEADERS,
-      });
-    }
-  }
+  const forbidden = await forbiddenFile(env, principal, validatedFiles);
+  if (forbidden) return forbidden;
 
   const repo = env.GITHUB_REPO;
   const headers = ghHeaders(env.GITHUB_TOKEN);

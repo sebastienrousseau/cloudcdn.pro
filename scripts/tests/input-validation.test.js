@@ -263,8 +263,9 @@ describe('Input Validation — Script tags in all fields', () => {
       waitUntil: vi.fn(),
     };
     const res = await batchModule.onRequestPost(ctx);
-    // File content with script tags is allowed (it's just data), but should not crash
-    expect([201, 400, 500]).toContain(res.status);
+    // An SVG carrying <script> is active content on the dashboard origin
+    // (S-04), so the batch is refused before anything reaches GitHub.
+    expect(res.status).toBe(415);
   });
 
   it('storage path with script tag returns 400', async () => {

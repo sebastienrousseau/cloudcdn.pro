@@ -13,6 +13,7 @@
 
 import { createTrace, recordMetric } from "./api/_shared.js";
 import { CONTINENT_MAP, LOCALES } from "./api/_routing.js";
+import { applyTenantHeaders } from "./api/storage/_content-policy.js";
 
 // ── Canonical host ──
 // The Pages project's default address serves the same deployment as the
@@ -493,14 +494,11 @@ async function routeRequest(context) {
 
   // ── 4. Stocks pillar — serve directly ──
   if (path.length > 8 && path.charCodeAt(1) === 115 && path.startsWith("/stocks/")) {
-    return serveAsset(context, env, request, path);
+    return serveAsset(context, path);
   }
   // Legacy /stock/ → /stocks/ redirect
   if (path.length > 7 && path.charCodeAt(1) === 115 && path.startsWith("/stock/")) {
-    return Response.redirect(
-      rawUrl.slice(0, pathStart) + "/stocks" + path.slice(6) + (qmark === -1 ? "" : rawUrl.slice(qmark)),
-      301
-    );
+    return legacyStockRedirect(rawUrl, pathStart);
   }
 
   // ── 5. Geo-routing ──
@@ -509,18 +507,30 @@ async function routeRequest(context) {
   }
 
   // ── 6. Clients pillar — rewrite to /clients/ ──
-  const clientUrl = rawUrl.slice(0, pathStart) + "/clients" + path + (qmark === -1 ? "" : rawUrl.slice(qmark));
-  const response = await env.ASSETS.fetch(new Request(clientUrl, request));
+  return serveClientAsset(context, path);
+}
 
-  if (response.status === 404) {
-    return context.next();
-  }
+/**
+ * Clients pillar. A tenant file is served with the sandbox CSP (S-04);
+ * a miss falls through to the static deploy, which only gets the
+ * sandbox when the request names /clients/ directly.
+ */
+async function serveClientAsset(context, path) {
+  const rawUrl = context.request.url;
+  const pathStart = rawUrl.indexOf("/", rawUrl.indexOf("//") + 2);
+  const clientUrl = rawUrl.slice(0, pathStart) + "/clients" + rawUrl.slice(pathStart);
+  const response = await context.env.ASSETS.fetch(new Request(clientUrl, context.request));
+  if (response.status !== 404) return tenantResponse(path, response);
+  const fallthrough = await context.next();
+  return path.startsWith("/clients/") ? tenantResponse("", fallthrough) : fallthrough;
+}
 
-  if (isAssetPath(path)) {
-    const tagged = tagAsset(path, response);
-    return tagged;
-  }
-  return response;
+/**
+ * Legacy /stock/... → /stocks/... (301), keeping the query string.
+ * "/stock".length === 6, so the tail after it starts with "/".
+ */
+function legacyStockRedirect(rawUrl, pathStart) {
+  return Response.redirect(rawUrl.slice(0, pathStart) + "/stocks" + rawUrl.slice(pathStart + 6), 301);
 }
 
 /**
@@ -541,12 +551,20 @@ function tagAsset(path, response) {
   return newResponse;
 }
 
-async function serveAsset(context, env, request, path) {
-  const response = await context.next();
-  if (isAssetPath(path)) {
-    return tagAsset(path, response);
-  }
-  return response;
+async function serveAsset(context, path) {
+  return tenantResponse(path, await context.next());
+}
+
+/**
+ * Tenant content (clients and stocks pillars): stamp the sandbox CSP and
+ * nosniff so a stored HTML page or scripted SVG cannot run on this
+ * origin, and keep the Cache-Tag on asset paths. Leaves CORP to the
+ * global envelope and the zone transform rule.
+ */
+function tenantResponse(path, response) {
+  const tenant = isAssetPath(path) ? tagAsset(path, response) : new Response(response.body, response);
+  applyTenantHeaders(tenant.headers);
+  return tenant;
 }
 
 async function handleGeoRoute(context, env, request, rawUrl, pathStart, path, qmark) {

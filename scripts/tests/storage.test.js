@@ -616,7 +616,7 @@ describe('Storage API', () => {
         .mockResolvedValueOnce(new Response('', { status: 404 }))
         .mockResolvedValueOnce(new Response(JSON.stringify({ content: {} }), { status: 201 }));
 
-      const ctx = makeContext('PUT', ['clients', 'test', 'empty.txt'], {
+      const ctx = makeContext('PUT', ['clients', 'test', 'empty.png'], {
         accessKey: 'test-key-123',
         body: content,
         env: { STORAGE_KEY: 'test-key-123', GITHUB_TOKEN: 'ghp_test', GITHUB_REPO: 'user/repo' },
@@ -800,7 +800,7 @@ describe('Storage API', () => {
         .mockResolvedValueOnce(new Response('', { status: 404 }))
         .mockResolvedValueOnce(new Response(JSON.stringify({ content: {} }), { status: 201 }));
 
-      const ctx = makeContext('PUT', ['clients', 'test', 'verified.txt'], {
+      const ctx = makeContext('PUT', ['clients', 'test', 'verified.png'], {
         accessKey: 'test-key-123',
         body: content.buffer,
         headers: { Checksum: hashHex },

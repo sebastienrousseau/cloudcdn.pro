@@ -18,6 +18,7 @@
 import { getManifest, fetchWithTimeout, log, cdnOrigin } from '../_shared.js';
 import { authenticateStorage, accountOwnsStoragePath, accountStorageSlugs } from './_auth.js';
 import { resolveStoragePath, githubContentsUrl } from './_path.js';
+import { applyTenantHeaders, refuseUpload, unsupportedMediaMessage } from './_content-policy.js';
 import { dispatchWebhook } from '../webhooks.js';
 
 const CORS_HEADERS = {
@@ -40,6 +41,13 @@ function unauthorized() {
 function forbidden() {
   return new Response(JSON.stringify({ HttpCode: 403, Message: 'This API key does not have access to the requested storage zone.' }), {
     status: 403,
+    headers: CORS_HEADERS,
+  });
+}
+
+function unsupportedMedia(reason) {
+  return new Response(JSON.stringify({ HttpCode: 415, Message: unsupportedMediaMessage(reason) }), {
+    status: 415,
     headers: CORS_HEADERS,
   });
 }
@@ -240,7 +248,7 @@ async function downloadFile(env, request, filePath) {
       });
     }
 
-    const headers = new Headers(res.headers);
+    const headers = applyTenantHeaders(new Headers(res.headers));
     headers.set('Access-Control-Allow-Origin', '*');
     return new Response(res.body, { status: 200, headers });
   } catch {
@@ -248,6 +256,31 @@ async function downloadFile(env, request, filePath) {
       status: 500, headers: CORS_HEADERS,
     });
   }
+}
+
+/**
+ * Compare an optional Checksum header with the body's SHA-256.
+ * Returns a 400 response on mismatch, null otherwise.
+ */
+async function checksumMismatch(body, checksumHeader) {
+  if (!checksumHeader) return null;
+  const hashBuffer = await crypto.subtle.digest('SHA-256', body);
+  const hashHex = [...new Uint8Array(hashBuffer)]
+    .map(b => b.toString(16).padStart(2, '0'))
+    .join('')
+    .toUpperCase();
+  if (hashHex === checksumHeader.toUpperCase()) return null;
+  return new Response(JSON.stringify({
+    HttpCode: 400,
+    Message: 'The SHA-256 checksum provided in the Checksum header does not match the computed hash of the uploaded file body. Verify the file was not corrupted during transfer and the hash is correct.',
+    Expected: checksumHeader.toUpperCase(),
+    Received: hashHex,
+  }), { status: 400, headers: CORS_HEADERS });
+}
+
+function physicalStoragePath(storagePath) {
+  if (storagePath.startsWith('stocks/') || storagePath.startsWith('clients/')) return storagePath;
+  return 'clients/' + storagePath;
 }
 
 /**
@@ -294,27 +327,14 @@ export async function onRequestPut(context) {
     }), { status: 413, headers: CORS_HEADERS });
   }
 
-  if (checksumHeader) {
-    const hashBuffer = await crypto.subtle.digest('SHA-256', body);
-    const hashHex = [...new Uint8Array(hashBuffer)]
-      .map(b => b.toString(16).padStart(2, '0'))
-      .join('')
-      .toUpperCase();
-    if (hashHex !== checksumHeader.toUpperCase()) {
-      return new Response(JSON.stringify({
-        HttpCode: 400,
-        Message: 'The SHA-256 checksum provided in the Checksum header does not match the computed hash of the uploaded file body. Verify the file was not corrupted during transfer and the hash is correct.',
-        Expected: checksumHeader.toUpperCase(),
-        Received: hashHex,
-      }), { status: 400, headers: CORS_HEADERS });
-    }
-  }
+  const checksumError = await checksumMismatch(body, checksumHeader);
+  if (checksumError) return checksumError;
 
-  // Determine physical path
-  let physicalPath = storagePath;
-  if (!storagePath.startsWith('stocks/') && !storagePath.startsWith('clients/')) {
-    physicalPath = 'clients/' + storagePath;
-  }
+  // Refuse active content (S-04): tenant files share the dashboard origin.
+  const refusal = refuseUpload(storagePath, { contentType: request.headers.get('Content-Type'), bytes: body });
+  if (refusal) return unsupportedMedia(refusal);
+
+  const physicalPath = physicalStoragePath(storagePath);
 
   // Upload via GitHub API if configured
   if (env.GITHUB_TOKEN && env.GITHUB_REPO) {

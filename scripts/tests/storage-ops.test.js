@@ -359,7 +359,7 @@ describe('Storage Operations — Extended', () => {
         .mockResolvedValueOnce(new Response('', { status: 404 }))
         .mockResolvedValueOnce(new Response(JSON.stringify({ content: {} }), { status: 201 }));
 
-      const ctx = makeContext('PUT', ['clients', 'test', 'file.txt'], {
+      const ctx = makeContext('PUT', ['clients', 'test', 'file.png'], {
         accessKey: 'test-key',
         body: content.buffer,
         githubToken: 'ghp_test',

@@ -50,6 +50,7 @@ export default defineConfig({
         'functions/api/storage/_auth.js',
         'functions/api/_reserved.js',
         'functions/api/_routing.js',
+        'functions/api/storage/_content-policy.js',
         'functions/_middleware.js',
         'functions/api/_shared.js',
         'functions/api/auth/_lib.js',

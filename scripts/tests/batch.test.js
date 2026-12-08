@@ -564,7 +564,7 @@ describe('Batch Upload API', () => {
 
       const ctx = makeContext({
         accessKey: 'test-key-123',
-        body: { files: [{ path: 'clients/test/data.json', content: '{"hello":"world"}', encoding: 'utf-8' }] },
+        body: { files: [{ path: 'clients/test/logo.svg', content: '<svg xmlns="http://www.w3.org/2000/svg"/>', encoding: 'utf-8' }] },
         env: { STORAGE_KEY: 'test-key-123', GITHUB_TOKEN: 'ghp_test', GITHUB_REPO: 'user/repo' },
       });
       const res = await onRequestPost(ctx);
