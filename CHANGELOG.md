@@ -15,37 +15,124 @@ into the *sprints* used during development.
 
 ## [0.0.32]
 
+### Security
+
+- **Tenant slugs**: A new account could claim a slug already used by a
+  `clients/*` tenant, a locale, a region or a route prefix such as
+  `api`, and then write to or read that tree. Reserved names now live
+  in one module, legacy tenants are generated from git, onboarding
+  checks slugs across all accounts (deleted ones included), and storage
+  ownership refuses reserved slugs. Migration `0003` makes
+  `lower(slug)` unique across accounts.
+- **Scopes and purge**: A `write` scope satisfied every scope check.
+  Scopes now match exactly: `read` grants `assets:read`,
+  `insights:read` and `storage:read`; `write` grants `storage:write`.
+  Account keys purge only their own zones' URLs and `project-<slug>`
+  tags, with a per-account daily limit, and asset listings and metadata
+  show only owned zones.
+- **Active content**: Tenant storage accepted HTML, JavaScript, XML,
+  PDF and scripted SVG on the site's own origin. Uploads (single, batch
+  and the SVG pipeline) are now limited to an allowlist and refused
+  with 415, and `/clients/*` and `/stocks/*` are served with a
+  sandboxing CSP.
+- **OAuth account linking**: An OAuth sign-in linked to an existing
+  account by email even when either side was unverified, so an
+  attacker could pre-register a victim's email. Linking now needs a
+  provider-verified email and a locally verified one; OAuth adds a
+  `__Host-oauth_state` cookie and PKCE (Google, GitHub).
+- **Lockout and OTP**: The per-email lockout was checked after the
+  password, so a correct guess passed a locked account, and OTP
+  attempts could race past the limit. The lockout is checked first
+  through a read-only `/peek`, and OTP attempts are claimed atomically.
+- **Fail closed**: Login, OTP, sign-up, passkey and AI limiters return
+  503 when their store is down instead of letting traffic through; the
+  AI budget is counted atomically in the UsageMeter DO.
+- **Deep health checks**: `GET /api/health?deep=1` needs the AccountKey
+  and also probes D1, the UsageMeter and the auth hasher.
+- **Reveal cookie key**: Under `STRICT_AUTH`, the sign-up reveal cookie
+  is never signed with the built-in development key.
+- **MCP server**: Read-only by default (`CLOUDCDN_MCP_ALLOW_WRITES=1`
+  enables writes); 15 s timeouts, bounded retries, no redirects and
+  https-only base URLs; token and webhook secrets are written to a
+  local 0600 file instead of returned to the model; tool annotations
+  on every tool; CI rejects invisible Unicode in `mcp/`.
+
+### Breaking
+
+- API keys holding `write` lose implicit `purge:write`,
+  `pipeline:write`, `ai:read`, `zones:*`, `webhooks:*`, `assets:read`
+  and `insights:read`. Create keys with the scopes they need.
+- Tenant uploads outside the allowlist (including `json`, `txt` and
+  `pdf`) are refused with 415.
+- OAuth sign-in no longer links to an account whose email is
+  unverified (409 `account_link_required`).
+- MCP: 8 tools that could not work are removed (`signed_url_generate`,
+  `deploy_function`, `remove_background`, `explain_cache_miss`, the
+  four `account_*`); storage tools need `CLOUDCDN_STORAGE_KEY`;
+  `cache_purge` takes exactly one mode; `purge_cache` and
+  `get_analytics` are deprecated aliases.
+- Node.js 22 or later is required (repository and MCP server).
+
 ### Added
 
-- **Read-only `ACCESS_KEY`**: `ACCESS_KEY` now authenticates the read
+- **Read-only `ACCESS_KEY`**: `ACCESS_KEY` authenticates the read
   endpoints it was documented for (`/api/assets`, `/api/insights/*`,
   `/api/transform`, `/api/ai/*`) and is refused by storage writes.
-  Before, it was never read, and the `AccessKey` header only matched the
-  `STORAGE_KEY` write key.
 - **Public `/dist/` catalogue**: The software catalogue no longer asks
   for a dashboard login. Its data and installers were already public.
+- **Env var check**: `npm run lint:env` fails when code reads an
+  environment variable `SECRETS.md` does not document; 21 were missing.
+
+### Changed
+
+- **Tested deploys**: `deploy.yml` waits for the Tests run on the same
+  commit to pass. All workflows use Node 24; `mise.toml` pins it.
+- **Deprecations**: `GET /api/logs` (no writer) carries `Deprecation`
+  and `Sunset` (2027-03-08) headers pointing to `/api/logs/tail`.
+- **`/global/*`** geo routing is removed: no region directories ever
+  existed, so every request was a 404.
 
 ### Fixed
 
 - **Truthful offer**: The pricing, FAQ, limits, comparison and
   compliance pages and the Concierge's answers no longer advertise Pro
   or Enterprise tiers, trials, SLAs, SSO/SAML, a DPA or dead inboxes.
-  They describe the open-source, self-hostable service and the data it
-  processes. The 99 stale translations of the rewritten pages are
-  removed, so those pages show English until they are re-translated.
+  The 99 stale translations of the rewritten pages are removed, so
+  those pages show English until they are re-translated.
 - **Concierge index**: `sync-knowledge.yml` indexes `cdn/en/content`
-  (the old `cdn/content` path no longer exists), and the sync deletes
-  chunks left over from a longer earlier index.
+  and deletes chunks left over from a longer earlier index.
 - **Contacts**: Security reports go to GitHub private vulnerability
-  reporting and `security.txt`. `security@`, `support@` and the PGP key
-  that did not exist are removed from `MAINTAINERS.md`, `SUPPORT.md`,
-  `SECURITY.md` and the OpenAPI spec. The spec documents
-  `/api/transform` as authenticated.
-- **MCP help**: `--help`, the man page and `docs/packaging.md` name
-  `CLOUDCDN_BASE_URL`.
+  reporting and `security.txt`; dead addresses and a missing PGP key
+  are removed from the docs and the OpenAPI spec.
+- **Trace ids on cached responses**: Cacheable responses no longer
+  carry `X-Trace-Id`/`traceparent`, which the edge cache handed to
+  every later client.
+- **Manifest**: `/api/assets` no longer reorders the shared cached
+  manifest; zone and storage listings reuse the cache; an error page is
+  never cached as the manifest.
+- **MCP tools**: Storage, transform, AI, chat, stream, purge and
+  webhook tools now send the right path, auth and body.
 - **Shared assets after deploy**: CI purges `/cdn/shared/` and
-  `/shared/` by prefix after each deploy once a `CLOUDFLARE_PURGE_TOKEN`
-  secret exists.
+  `/shared/` by prefix once a `CLOUDFLARE_PURGE_TOKEN` secret exists.
+
+### Performance
+
+- `/api/transform` checks its minute, hour and day limits in one
+  Durable Object call, and the limiter arms its cleanup alarm once per
+  window instead of on every request.
+- API key `last_used_at` and session `last_seen_at` are written at most
+  every 5 minutes instead of on every request.
+- The deployed `manifest.json` is minified (880 KB to 714 KB).
+
+### Operator actions
+
+1. Before applying `migrations/0003_slug_uniqueness.sql`, run the
+   duplicate-slug query in its header against the remote D1.
+2. Redeploy `workers/rate-limiter` for `/peek` and `/increment-many`.
+   Until then Pages falls back to per-tier and KV checks, and the
+   login lockout reads the KV counter.
+3. With `STRICT_AUTH=1`, bind `RATE_KV` or `RATE_LIMITER`, and set one
+   of `SIGNUP_REVEAL_SECRET`, `DASHBOARD_SECRET`, `DASHBOARD_PASSWORD`.
 
 ## [0.0.31]
 
