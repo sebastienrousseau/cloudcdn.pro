@@ -27,10 +27,11 @@ STRICT_AUTH = "1"
 # `wrangler pages secret put` — see docs/pipeline-setup.md.
 GITHUB_REPO = "sebastienrousseau/cloudcdn.pro"
 
-# Phase 0 sign-up gate. While "0", /api/auth/signup returns 503 even if
-# Cloudflare Access is bypassed. Flip to "1" only when ready to open
-# public sign-ups. Local dev: override with `wrangler pages dev --var LAUNCH_PUBLIC=1`.
-LAUNCH_PUBLIC = "0"
+# Sign-up gate. "1" opens self-serve sign-up, OAuth sign-in and passkey
+# registration (opened in v0.0.33). Set it back to "0" to close them: the
+# endpoints then return 503 launch_gated. Local dev: override with
+# `wrangler pages dev --var LAUNCH_PUBLIC=0`.
+LAUNCH_PUBLIC = "1"
 
 # OAuth client IDs are public (they appear in the sign-in redirect). The
 # matching secrets are bound with `wrangler pages secret put` (SECRETS.md).

@@ -83,7 +83,8 @@ without them via in-process fallbacks.
 
 ## Account sign-up and sign-in (optional)
 
-Self-serve accounts stay closed while `LAUNCH_PUBLIC` is `"0"`. Each
+Self-serve accounts are open while `LAUNCH_PUBLIC` is `"1"` (the
+committed value since v0.0.33) and closed while it is `"0"`. Each
 OAuth provider is offered only when all of its variables are set.
 
 | Variable | Kind | Purpose |

@@ -24,7 +24,7 @@ The account system stores data in Cloudflare D1:
 - **Consents:** consent type, policy version and the country of the request.
 - **Audit events:** action, IP address and user agent.
 
-Self-serve sign-up is not open on the hosted service (the sign-up endpoints return `503 launch_gated`).
+Self-serve sign-up is open on the hosted service, so it holds this data for every account created through it.
 
 ### Audit log
 

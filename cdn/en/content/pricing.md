@@ -12,7 +12,7 @@ CloudCDN has no paid plans. There is no Free, Pro or Enterprise tier, no subscri
 
 cloudcdn.pro serves the assets committed to the public GitHub repository (github.com/sebastienrousseau/cloudcdn.pro) from Cloudflare's edge network. Changes reach the site through that repository.
 
-Self-serve sign-up is not open: the sign-up, OAuth and passkey-registration endpoints return `503 launch_gated` while the deployment flag `LAUNCH_PUBLIC` is `"0"`, which is its value in the committed configuration.
+Self-serve sign-up is open: the deployment flag `LAUNCH_PUBLIC` is `"1"` in the committed configuration. Setting it to `"0"` closes the sign-up, OAuth and passkey-registration endpoints, which then return `503 launch_gated`.
 
 ## Limits that exist
 
