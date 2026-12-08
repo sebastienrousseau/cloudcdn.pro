@@ -203,9 +203,29 @@ describe('main', () => {
       const upsertCalls = calls.filter(([url]) => url.includes('/vectorize/'));
       expect(embedCalls.length).toBeGreaterThanOrEqual(1);
       expect(upsertCalls.length).toBeGreaterThanOrEqual(1);
+      // Chunks left over from a longer earlier sync are deleted.
+      const deletes = calls.filter(([url]) => url.endsWith('/delete_by_ids'));
+      expect(deletes.length).toBeGreaterThanOrEqual(1);
+      const ids = deletes.flatMap(([, init]) => JSON.parse(init.body).ids);
+      expect(ids[0]).toBe('chunk-2');
+      expect(ids).not.toContain('chunk-1');
+      expect(ids.at(-1)).toBe('chunk-1999');
     } finally {
       delete process.env.CLOUDFLARE_ACCOUNT_ID;
       delete process.env.CLOUDFLARE_API_TOKEN;
+    }
+  });
+});
+
+describe('deleteStaleVectors', async () => {
+  const { deleteStaleVectors } = await import('../sync-knowledge.mjs');
+  it('throws when Vectorize refuses the delete', async () => {
+    const orig = globalThis.fetch;
+    globalThis.fetch = vi.fn().mockResolvedValue({ json: () => Promise.resolve({ success: false, errors: ['x'] }) });
+    try {
+      await expect(deleteStaleVectors(1990, 'https://api', 't')).rejects.toThrow('Delete failed');
+    } finally {
+      globalThis.fetch = orig;
     }
   });
 });

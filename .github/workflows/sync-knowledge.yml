@@ -6,7 +6,8 @@ on:
   push:
     branches: [main]
     paths:
-      - 'cdn/content/**'
+      - 'cdn/en/content/**'
+      - 'scripts/sync-knowledge.mjs'
   workflow_dispatch:
 
 # Top-level least-privilege default. The sync job only reads the repo
@@ -30,4 +31,4 @@ jobs:
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-        run: node scripts/sync-knowledge.mjs cdn/content
+        run: node scripts/sync-knowledge.mjs cdn/en/content
