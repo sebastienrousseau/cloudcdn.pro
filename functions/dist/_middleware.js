@@ -6,6 +6,7 @@
  */
 
 import { hmacVerifyCached, parseCookies } from '../api/_shared.js';
+import { parseAdminSession } from '../api/_session.js';
 
 const SESSION_COOKIE = 'cdn_session';
 
@@ -45,29 +46,19 @@ export async function onRequest(context) {
   const cookies = parseCookies(request.headers.get('Cookie'));
   const session = cookies[SESSION_COOKIE];
 
-  if (session) {
-    const dot = session.lastIndexOf('.');
-    if (dot > 0) {
-      const token = session.slice(0, dot);
-      const sig = session.slice(dot + 1);
-      if (token && sig) {
-        const valid = await hmacVerifyCached(secret, token, sig);
-        const expires = parseInt(token, 10);
-        if (valid && expires > Date.now() / 1000) {
-          // Rewrite /dist/* to /cdn/en/dist/*. Keep the trailing slash
-          // on directory paths — do NOT append index.html. Pages'
-          // asset binding 308-redirects explicit index.html paths to
-          // the directory form, and that 308 bounces the browser to
-          // /cdn/en/dist/, where the public middleware's
-          // /cdn/<locale>/... canonicalisation (PR #32) 301s it back
-          // to /dist/, looping for authenticated users. Same trap PR #36
-          // fixed in the dashboard auth path.
-          const rewritten = new URL(request.url);
-          rewritten.pathname = '/cdn/en' + url.pathname;
-          return env.ASSETS.fetch(new Request(rewritten.toString(), request));
-        }
-      }
-    }
+  const parsed = parseAdminSession(session);
+  if (parsed && await hmacVerifyCached(secret, parsed.token, parsed.sig)) {
+    // Rewrite /dist/* to /cdn/en/dist/*. Keep the trailing slash
+    // on directory paths — do NOT append index.html. Pages'
+    // asset binding 308-redirects explicit index.html paths to
+    // the directory form, and that 308 bounces the browser to
+    // /cdn/en/dist/, where the public middleware's
+    // /cdn/<locale>/... canonicalisation (PR #32) 301s it back
+    // to /dist/, looping for authenticated users. Same trap PR #36
+    // fixed in the dashboard auth path.
+    const rewritten = new URL(request.url);
+    rewritten.pathname = '/cdn/en' + url.pathname;
+    return env.ASSETS.fetch(new Request(rewritten.toString(), request));
   }
 
   return Response.redirect(new URL('/dashboard/login', url.origin).toString(), 302);

@@ -65,7 +65,7 @@ async function hmacSign(secret, data) {
 }
 
 async function makeSessionCookie(secret, expiresUnix) {
-  const token = String(expiresUnix);
+  const token = `${expiresUnix}.${'ab'.repeat(16)}`;
   const sig = await hmacSign(secret, token);
   return `cdn_session=${token}.${sig}`;
 }

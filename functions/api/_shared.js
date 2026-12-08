@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0 OR MIT
 
 import { safeEqual } from './_secrets.js';
+import { parseAdminSession } from './_session.js';
 
 /**
  * Shared utilities — performance-critical path.
@@ -221,17 +222,8 @@ export async function authenticateAccess(request, env) {
   if (secret) {
     const cookies = parseCookies(request.headers?.get?.('Cookie'));
     const session = cookies[SESSION_COOKIE];
-    if (session) {
-      const dot = session.lastIndexOf('.');
-      if (dot > 0) {
-        const token = session.slice(0, dot);
-        const sig = session.slice(dot + 1);
-        if (token && sig) {
-          const valid = await hmacVerifyCached(secret, token, sig);
-          if (valid && parseInt(token, 10) > Date.now() / 1000) return true;
-        }
-      }
-    }
+    const parsed = parseAdminSession(session);
+    if (parsed && await hmacVerifyCached(secret, parsed.token, parsed.sig)) return true;
   }
 
   if (!env.STORAGE_KEY && !env.DASHBOARD_SECRET && !env.DASHBOARD_PASSWORD) {

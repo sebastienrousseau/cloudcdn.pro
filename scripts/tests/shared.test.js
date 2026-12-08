@@ -983,7 +983,7 @@ describe('Shared utilities', () => {
       // negative paths (missing/invalid cookie); this covers the happy path.
       const { authenticateAccess, hmacSign } = await import('../../functions/api/_shared.js');
       const expires = Math.floor(Date.now() / 1000) + 3600;
-      const nonce = 'abc123';
+      const nonce = 'ab'.repeat(16);
       const token = `${expires}.${nonce}`;
       const sig = await hmacSign('test-secret-access', token);
       const cookie = `cdn_session=${token}.${sig}`;

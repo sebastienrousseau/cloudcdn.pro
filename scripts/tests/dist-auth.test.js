@@ -48,7 +48,7 @@ describe('Dist Auth Middleware', () => {
 
   it('valid session cookie passes through', async () => {
     const secret = 'test-secret-123';
-    const futureExpiry = String(Math.floor(Date.now() / 1000) + 3600);
+    const futureExpiry = `${Math.floor(Date.now() / 1000) + 3600}.${'ab'.repeat(16)}`;
     const sig = await hmacSign(secret, futureExpiry);
     const cookie = `cdn_session=${futureExpiry}.${sig}`;
 
@@ -63,7 +63,7 @@ describe('Dist Auth Middleware', () => {
     // /cdn/<locale>/... canonicalisation. Same trap fixed for the
     // dashboard auth path in PR #36; this is the dist sibling.
     const secret = 'test-secret-123';
-    const futureExpiry = String(Math.floor(Date.now() / 1000) + 3600);
+    const futureExpiry = `${Math.floor(Date.now() / 1000) + 3600}.${'ab'.repeat(16)}`;
     const sig = await hmacSign(secret, futureExpiry);
     const cookie = `cdn_session=${futureExpiry}.${sig}`;
 
@@ -76,7 +76,7 @@ describe('Dist Auth Middleware', () => {
 
   it('expired session redirects to login', async () => {
     const secret = 'test-secret-123';
-    const pastExpiry = String(Math.floor(Date.now() / 1000) - 3600);
+    const pastExpiry = `${Math.floor(Date.now() / 1000) - 3600}.${'ab'.repeat(16)}`;
     const sig = await hmacSign(secret, pastExpiry);
     const cookie = `cdn_session=${pastExpiry}.${sig}`;
 
@@ -88,7 +88,7 @@ describe('Dist Auth Middleware', () => {
 
   it('tampered session signature redirects to login', async () => {
     const secret = 'test-secret-123';
-    const futureExpiry = String(Math.floor(Date.now() / 1000) + 3600);
+    const futureExpiry = `${Math.floor(Date.now() / 1000) + 3600}.${'ab'.repeat(16)}`;
     const cookie = `cdn_session=${futureExpiry}.tampered-signature-abc`;
 
     const ctx = makeCtx({ secret, cookie });
@@ -117,7 +117,7 @@ describe('Dist Auth Middleware', () => {
 
   it('uses DASHBOARD_PASSWORD as fallback for DASHBOARD_SECRET', async () => {
     const password = 'my-password';
-    const futureExpiry = String(Math.floor(Date.now() / 1000) + 3600);
+    const futureExpiry = `${Math.floor(Date.now() / 1000) + 3600}.${'ab'.repeat(16)}`;
     const sig = await hmacSign(password, futureExpiry);
     const cookie = `cdn_session=${futureExpiry}.${sig}`;
 
@@ -139,7 +139,7 @@ describe('Dist Auth Middleware', () => {
   // --- Extended tests ---
   it('expired cookie with correct signature redirects', async () => {
     const secret = 'test-secret-123';
-    const pastExpiry = String(Math.floor(Date.now() / 1000) - 3600);
+    const pastExpiry = `${Math.floor(Date.now() / 1000) - 3600}.${'ab'.repeat(16)}`;
     const sig = await hmacSign(secret, pastExpiry);
     const cookie = `cdn_session=${pastExpiry}.${sig}`;
     const ctx = makeCtx({ secret, cookie });
@@ -149,7 +149,7 @@ describe('Dist Auth Middleware', () => {
 
   it('cookie with wrong signature redirects', async () => {
     const secret = 'test-secret-123';
-    const futureExpiry = String(Math.floor(Date.now() / 1000) + 3600);
+    const futureExpiry = `${Math.floor(Date.now() / 1000) + 3600}.${'ab'.repeat(16)}`;
     const wrongSig = 'deadbeef'.repeat(8);
     const cookie = `cdn_session=${futureExpiry}.${wrongSig}`;
     const ctx = makeCtx({ secret, cookie });
@@ -179,7 +179,7 @@ describe('Dist Auth Middleware', () => {
 
   it('cookie with extra cookies still works', async () => {
     const secret = 'test-secret-123';
-    const futureExpiry = String(Math.floor(Date.now() / 1000) + 3600);
+    const futureExpiry = `${Math.floor(Date.now() / 1000) + 3600}.${'ab'.repeat(16)}`;
     const sig = await hmacSign(secret, futureExpiry);
     const cookie = `other_cookie=foo; cdn_session=${futureExpiry}.${sig}; another=bar`;
     const ctx = makeCtx({ secret, cookie });
