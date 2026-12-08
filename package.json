@@ -32,7 +32,7 @@
     "lint:csp": "echo '\\nPublic CSP:' && curl -sI https://cloudcdn.pro/ | grep -i content-security-policy && echo '\\nDashboard CSP:' && curl -sI https://cloudcdn.pro/dashboard/login | grep -i content-security-policy",
     "prepare": "husky",
     "release:preflight": "node scripts/release/preflight.mjs",
-    "lint": "eslint .",
+    "lint": "eslint . && node scripts/check-mcp-unicode.mjs",
     "lint:prune": "eslint . --prune-suppressions",
     "lint:readme": "bash scripts/readme-check.sh",
     "lint:spdx": "node scripts/spdx-check.mjs",
