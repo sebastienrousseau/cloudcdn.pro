@@ -21,7 +21,7 @@ import {
 } from './_shared.js';
 import { addUsageIfBelow } from './usage_meter_do.js';
 import { matchedBotUa } from './transform.js';
-import fallbackData from './chat-fallback.json';
+import fallbackData from './chat-fallback.json' with { type: 'json' };
 
 const MONTHLY_LIMIT = 1000;
 // Per-client limits: the monthly quota is global, so one address must

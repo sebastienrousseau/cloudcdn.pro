@@ -14,7 +14,7 @@
  * `git ls-files clients` by scripts/generate-legacy-tenants.mjs.
  */
 
-import legacyTenants from './_legacy-tenants.json';
+import legacyTenants from './_legacy-tenants.json' with { type: 'json' };
 import { CONTINENT_MAP, LOCALES } from './_routing.js';
 
 // Repository directories and route prefixes served by the edge.
