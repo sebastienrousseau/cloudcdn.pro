@@ -820,16 +820,16 @@ describe('GET /api/transform', () => {
     // RATE_KV mock that returns `count` for keys matching the given
     // tier prefix and null for everything else — exercises one tier at
     // a time without tripping the others.
-    function tierMock(prefix, count) {
+    function tierMock(tier, count) {
       return {
-        get: vi.fn(async (key) => key.startsWith(prefix) ? String(count) : null),
+        get: vi.fn(async (key) => key.endsWith(`:${tier}`) ? String(count) : null),
         put: vi.fn(),
       };
     }
 
     it('returns 429 rate_limit_exceeded_minute when over the 60/min cap', async () => {
       const ctx = makeContext('?url=/x.png', {
-        RATE_KV: tierMock('rl:transform:m:', 61),
+        RATE_KV: tierMock('minute', 61),
         USAGE_METER: meterAccepting(),
       });
       const res = await onRequestGet(ctx);
@@ -841,7 +841,7 @@ describe('GET /api/transform', () => {
 
     it('returns 429 rate_limit_exceeded_hour when minute OK but hour over 1k', async () => {
       const ctx = makeContext('?url=/x.png', {
-        RATE_KV: tierMock('rl:transform:h:', 1001),
+        RATE_KV: tierMock('hour', 1001),
         USAGE_METER: meterAccepting(),
       });
       const res = await onRequestGet(ctx);
@@ -851,7 +851,7 @@ describe('GET /api/transform', () => {
 
     it('returns 429 rate_limit_exceeded_day when minute+hour OK but day over 5k', async () => {
       const ctx = makeContext('?url=/x.png', {
-        RATE_KV: tierMock('rl:transform:d:', 5001),
+        RATE_KV: tierMock('day', 5001),
         USAGE_METER: meterAccepting(),
       });
       const res = await onRequestGet(ctx);

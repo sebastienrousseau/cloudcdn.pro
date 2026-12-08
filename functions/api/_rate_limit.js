@@ -91,6 +91,45 @@ export async function checkRateLimit(envOrKv, key, limit, windowSeconds, { failC
 }
 
 /**
+ * Several windows for one key (e.g. per-minute, per-hour and per-day for
+ * one IP): { allowed, limit, remaining, resetAt, tier? }, with `tier`
+ * naming the window that denied. With the Durable Object this is one
+ * atomic call that charges no tier when any is exhausted. Without it, or
+ * when the DO is an older deploy without /increment-many, each tier is
+ * checked in turn under `<key>:<tier name>`.
+ *
+ * @param {object} env
+ * @param {string} key
+ * @param {{ name: string, limit: number, windowSeconds: number }[]} tiers
+ * @param {{ failClosed?: boolean }} [opts]
+ */
+export async function checkRateLimits(env, key, tiers, { failClosed = false } = {}) {
+  if (env && hasDo(env)) {
+    const viaDo = await callDoMany(env, key, tiers);
+    if (viaDo) return viaDo;
+  }
+  let tightest = { ...OPEN };
+  for (const t of tiers) {
+    const rl = await checkRateLimit(env, `${key}:${t.name}`, t.limit, t.windowSeconds, { failClosed });
+    if (!rl.allowed) return { ...rl, tier: t.name };
+    if (tightest.remaining === undefined || rl.remaining < tightest.remaining) tightest = rl;
+  }
+  return tightest;
+}
+
+async function callDoMany(env, key, tiers) {
+  try {
+    const stub = env.RATE_LIMITER.get(env.RATE_LIMITER.idFromName(key));
+    const res = await stub.fetch('https://rate-limiter.internal/increment-many', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ tiers }),
+    });
+    return res.ok ? await res.json() : null;
+  } catch { return null; /* DO unavailable — fall back per tier */ }
+}
+
+/**
  * Read a counter without spending from it: { allowed, limit, remaining }.
  * `allowed: false` means the key is already at its limit (locked). Used
  * to refuse a locked account BEFORE checking its password, so a correct

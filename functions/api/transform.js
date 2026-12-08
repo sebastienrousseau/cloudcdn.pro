@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Sebastien Rousseau
 // SPDX-License-Identifier: Apache-2.0 OR MIT
 
-import { legacyErrorJson, checkRateLimit, authenticateAny, headFromGet } from './_shared.js';
+import { legacyErrorJson, checkRateLimits, authenticateAny, headFromGet } from './_shared.js';
 import { hasAccountsDB, getCurrentSession } from './auth/_lib.js';
 import { addUsageIfBelow } from './usage_meter_do.js';
 import { sameOriginAssetUrl } from './_urls.js';
@@ -24,6 +24,11 @@ const MONTHLY_LIMIT = 50000;
 const PER_IP_MIN  = 60;
 const PER_IP_HOUR = 1000;
 const PER_IP_DAY  = 5000;
+const TRANSFORM_TIERS = Object.freeze([
+  { name: 'minute', limit: PER_IP_MIN, windowSeconds: 60 },
+  { name: 'hour', limit: PER_IP_HOUR, windowSeconds: 3600 },
+  { name: 'day', limit: PER_IP_DAY, windowSeconds: 86400 },
+]);
 
 // Allowed Referer hostnames. Empty Referer is ALSO allowed
 // (no-referrer-policy clients, direct API users) — see isAllowedReferer.
@@ -294,22 +299,16 @@ export async function onRequestGet(context) {
   //   60/min  — bursts (today's pattern, ~10k/min from 1 IP)
   //   1k/hr   — sustained-at-cap (60/min × 60 min = 3600/hr, blocked)
   //   5k/day  — slow drip (200/hr would sneak past 1k/hr but caps at 5k/day)
-  // All checks route through checkRateLimit (DO-preferred, KV-fallback),
-  // atomic + free of KV write quota.
+  // One Durable Object call decides all three atomically (P-10); without
+  // the DO, checkRateLimits falls back to one check per tier.
   const ip = context.request.headers?.get?.('cf-connecting-ip') || 'unknown';
-  const tiers = [
-    { key: `rl:transform:m:${ip}`, limit: PER_IP_MIN,  window: 60,    label: 'minute' },
-    { key: `rl:transform:h:${ip}`, limit: PER_IP_HOUR, window: 3600,  label: 'hour'   },
-    { key: `rl:transform:d:${ip}`, limit: PER_IP_DAY,  window: 86400, label: 'day'    },
-  ];
-  for (const t of tiers) {
-    const rl = await checkRateLimit(context.env, t.key, t.limit, t.window);
-    if (!rl.allowed) {
-      return legacyErrorJson(429, `rate_limit_exceeded_${t.label}`, {
-        extra: { message: `Too many transform requests from this IP. Limit: ${t.limit}/${t.label}.` },
-        retryAfter: t.window,
-      });
-    }
+  const rl = await checkRateLimits(context.env, `rl:transform:${ip}`, TRANSFORM_TIERS);
+  if (!rl.allowed) {
+    const t = TRANSFORM_TIERS.find((x) => x.name === rl.tier) || TRANSFORM_TIERS[0];
+    return legacyErrorJson(429, `rate_limit_exceeded_${t.name}`, {
+      extra: { message: `Too many transform requests from this IP. Limit: ${t.limit}/${t.name}.` },
+      retryAfter: t.windowSeconds,
+    });
   }
 
   // --- Layer 4: atomic monthly soft limit via UsageMeterDO ---

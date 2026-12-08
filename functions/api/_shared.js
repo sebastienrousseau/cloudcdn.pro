@@ -258,7 +258,7 @@ export async function authenticateAny(request, env) {
 // ── Rate Limiting ──
 // checkRateLimit (DO preferred, KV fallback) and peekRateLimit live in
 // ./_rate_limit.js; re-exported here so callers keep one import.
-export { checkRateLimit, peekRateLimit } from './_rate_limit.js';
+export { checkRateLimit, checkRateLimits, peekRateLimit } from './_rate_limit.js';
 
 // ── Audit log ──
 //
