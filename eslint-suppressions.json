@@ -515,26 +515,6 @@
       "count": 1
     }
   },
-  "mcp/lib/tools/account.js": {
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "mcp/lib/tools/ai.js": {
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "mcp/lib/tools/core.js": {
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "mcp/lib/tools/delivery.js": {
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
   "mcp/lib/tools/insights.js": {
     "max-lines-per-function": {
       "count": 1
