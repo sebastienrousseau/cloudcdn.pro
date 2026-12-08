@@ -271,7 +271,7 @@ describe('POST /api/auth/passkey/register/begin', () => {
       }),
     });
     const res = await registerBeginModule.onRequestPost({
-      request: makeRequest({ cookie: 'cdn_session=tok' }), env,
+      request: makeRequest({ cookie: '__Host-cdn_session=tok' }), env,
     });
     expect(res.status).toBe(200);
     const opts = await res.json();
@@ -343,7 +343,7 @@ describe('POST /api/auth/passkey/register/complete', () => {
     expect(body.apiKey.reveal_via).toBe('POST /api/auth/signup/reveal');
     expect(body.redirectTo).toBe('/onboarding');
     const setCookie = res.headers.get('set-cookie');
-    expect(setCookie).toContain('cdn_session=');
+    expect(setCookie).toContain('__Host-cdn_session=');
     expect(setCookie).toContain('cdn_signup_reveal=');
   });
 
@@ -417,7 +417,7 @@ describe('POST /api/auth/passkey/register/complete', () => {
     const challenge = await passkeysSourceModule.issueChallenge(env.DASHBOARD_SECRET, 'register');
     const res = await registerCompleteModule.onRequestPost({
       request: makeRequest({
-        cookie: 'cdn_session=tok',
+        cookie: '__Host-cdn_session=tok',
         body: { credentialId: 'AAAAAAAA', publicKey: 'BBBBBBBB', challenge, name: 'YubiKey' },
       }),
       env,
@@ -558,7 +558,7 @@ describe('POST /api/auth/passkey/auth/complete', () => {
     expect(body.user.email).toBe('p@ex.com');
     expect(body.account.id).toBe('a1');
     expect(body.verification).toBe('ES256');
-    expect(res.headers.get('set-cookie')).toContain('cdn_session=');
+    expect(res.headers.get('set-cookie')).toContain('__Host-cdn_session=');
     expect(res.headers.get('X-Passkey-Verification')).toBe('ES256');
   });
 

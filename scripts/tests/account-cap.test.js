@@ -28,7 +28,7 @@ function makeD1({ firstSeq = [], runImpl } = {}) {
   };
 }
 
-function makeReq({ method = 'GET', body, cookie = 'cdn_session=tok' } = {}) {
+function makeReq({ method = 'GET', body, cookie = '__Host-cdn_session=tok' } = {}) {
   const headers = new Headers();
   if (cookie) headers.set('cookie', cookie);
   headers.set('cf-connecting-ip', '203.0.113.1');

@@ -128,7 +128,7 @@
         "how do i resize",
         "why do i get a 401 from transform"
       ],
-      "answer": "Call `/api/transform?url=/path/to/image.png&w=800&fit=cover&format=auto&q=80`. It **requires authentication** (signed-in `cdn_session` cookie, or an `AccountKey`/`AccessKey` header). Parameters: `w`/`h` (1-8192), `fit`, `format` (auto/webp/avif/png/jpeg), `q` (1-100), `blur` (1-250), `sharpen` (1-10), `gravity`.",
+      "answer": "Call `/api/transform?url=/path/to/image.png&w=800&fit=cover&format=auto&q=80`. It **requires authentication** (signed-in `__Host-cdn_session` cookie, or an `AccountKey`/`AccessKey` header). Parameters: `w`/`h` (1-8192), `fit`, `format` (auto/webp/avif/png/jpeg), `q` (1-100), `blur` (1-250), `sharpen` (1-10), `gravity`.",
       "sources": ["api-reference.md", "limits.md"],
       "followUps": ["How does format=auto work?", "What's the transform limit?", "Show me a face-crop example"]
     },
@@ -258,7 +258,7 @@
         "what personal data is processed",
         "how do i ask a privacy question"
       ],
-      "answer": "CloudCDN makes **no compliance claim and offers no DPA**. What it processes: per-request path, status and country in Analytics Engine; short-lived IP-keyed rate-limit counters; for accounts, email plus session IP and user agent in D1; an audit log with IP and user agent kept 90 days. Signed-in users get a `cdn_session` cookie.",
+      "answer": "CloudCDN makes **no compliance claim and offers no DPA**. What it processes: per-request path, status and country in Analytics Engine; short-lived IP-keyed rate-limit counters; for accounts, email plus session IP and user agent in D1; an audit log with IP and user agent kept 90 days. Signed-in users get a `__Host-cdn_session` cookie.",
       "sources": ["compliance.md", "faq.md"],
       "followUps": ["Where is data stored?", "How do I ask a privacy question?", "Is my data secure?"]
     },

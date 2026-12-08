@@ -442,7 +442,7 @@ export class CloudCDNClient {
    * @throws {CloudCDNError}
    */
   async listPasskeys(opts: { signal?: AbortSignal; timeoutMs?: number } = {}): Promise<unknown> {
-    return this._request('GET', `/api/passkeys`, { scheme: 'SessionCookie', signal: opts.signal, timeoutMs: opts.timeoutMs }) as Promise<unknown>;
+    return this._request('GET', `/api/passkeys`, { scheme: 'AdminSessionCookie', signal: opts.signal, timeoutMs: opts.timeoutMs }) as Promise<unknown>;
   }
 
   /**
@@ -470,7 +470,7 @@ export class CloudCDNClient {
   /**
    * Complete passkey authentication — [POST /api/passkeys/auth/complete]
    *
-   * Verifies the assertion. On success, sets the `cdn_session` cookie (HMAC-signed, HttpOnly, Secure, 7-day TTL).
+   * Verifies the assertion. On success, sets the `__Host-cdn_admin` cookie (HMAC-signed, HttpOnly, Secure, 7-day TTL).
    *
    * @throws {CloudCDNError}
    */
@@ -486,7 +486,7 @@ export class CloudCDNClient {
    * @throws {CloudCDNError}
    */
   async passkeyRegisterBegin(opts: { signal?: AbortSignal; timeoutMs?: number } = {}): Promise<unknown> {
-    return this._request('POST', `/api/passkeys/register/begin`, { scheme: 'SessionCookie', signal: opts.signal, timeoutMs: opts.timeoutMs }) as Promise<unknown>;
+    return this._request('POST', `/api/passkeys/register/begin`, { scheme: 'AdminSessionCookie', signal: opts.signal, timeoutMs: opts.timeoutMs }) as Promise<unknown>;
   }
 
   /**
@@ -497,7 +497,7 @@ export class CloudCDNClient {
    * @throws {CloudCDNError}
    */
   async passkeyRegisterComplete(opts: { body?: Record<string, unknown>; signal?: AbortSignal; timeoutMs?: number } = {}): Promise<unknown> {
-    return this._request('POST', `/api/passkeys/register/complete`, { scheme: 'SessionCookie', body: opts.body, signal: opts.signal, timeoutMs: opts.timeoutMs }) as Promise<unknown>;
+    return this._request('POST', `/api/passkeys/register/complete`, { scheme: 'AdminSessionCookie', body: opts.body, signal: opts.signal, timeoutMs: opts.timeoutMs }) as Promise<unknown>;
   }
 
   /**
@@ -508,7 +508,7 @@ export class CloudCDNClient {
    * @throws {CloudCDNError}
    */
   async revokePasskey(opts: { query?: RevokePasskeyQuery; signal?: AbortSignal; timeoutMs?: number } = {}): Promise<unknown> {
-    return this._request('DELETE', `/api/passkeys`, { scheme: 'SessionCookie', query: opts.query as Record<string, string | number | boolean | undefined>, signal: opts.signal, timeoutMs: opts.timeoutMs }) as Promise<unknown>;
+    return this._request('DELETE', `/api/passkeys`, { scheme: 'AdminSessionCookie', query: opts.query as Record<string, string | number | boolean | undefined>, signal: opts.signal, timeoutMs: opts.timeoutMs }) as Promise<unknown>;
   }
 
   /**

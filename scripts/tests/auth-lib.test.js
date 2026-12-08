@@ -55,7 +55,7 @@ describe('parseCookies', () => {
   });
 
   it('parses a single cookie', () => {
-    expect(lib.parseCookies('cdn_session=abc')).toEqual({ cdn_session: 'abc' });
+    expect(lib.parseCookies('__Host-cdn_session=abc')).toEqual({ '__Host-cdn_session': 'abc' });
   });
 
   it('parses multiple cookies with whitespace tolerance', () => {
@@ -71,7 +71,7 @@ describe('sessionCookieHeader + clearedSessionCookieHeader', () => {
   it('sessionCookieHeader has the expected flags', () => {
     const exp = Math.floor(Date.now() / 1000) + 3600;
     const header = lib.sessionCookieHeader('tok123', exp);
-    expect(header).toMatch(/^cdn_session=tok123/);
+    expect(header).toMatch(/^__Host-cdn_session=tok123/);
     expect(header).toContain('Path=/');
     expect(header).toContain('HttpOnly');
     expect(header).toContain('Secure');
@@ -81,7 +81,7 @@ describe('sessionCookieHeader + clearedSessionCookieHeader', () => {
 
   it('clearedSessionCookieHeader sets Max-Age=0 and empty value', () => {
     const h = lib.clearedSessionCookieHeader();
-    expect(h).toMatch(/^cdn_session=;/);
+    expect(h).toMatch(/^__Host-cdn_session=;/);
     expect(h).toContain('Max-Age=0');
   });
 });
@@ -331,7 +331,7 @@ describe('mintSession + createApiKey + getCurrentSession', () => {
   });
 
   it('getCurrentSession returns null without ACCOUNTS_DB', async () => {
-    const req = { headers: new Headers({ cookie: 'cdn_session=anything' }) };
+    const req = { headers: new Headers({ cookie: '__Host-cdn_session=anything' }) };
     expect(await lib.getCurrentSession({}, req)).toBeNull();
   });
 
@@ -358,7 +358,7 @@ describe('mintSession + createApiKey + getCurrentSession', () => {
         })),
       },
     };
-    const req = { headers: new Headers({ cookie: 'cdn_session=t' }) };
+    const req = { headers: new Headers({ cookie: '__Host-cdn_session=t' }) };
     expect(await lib.getCurrentSession(env, req)).toBeNull();
   });
 });

@@ -970,7 +970,7 @@ describe('GET /api/transform', () => {
   });
 
   // ── Auth gate (Layer 0) ────────────────────────────────────────
-  // /api/transform is no longer public. cdn_session cookie OR
+  // /api/transform is no longer public. __Host-cdn_session cookie OR
   // AccountKey/AccessKey header is required. PR added 2026-06-23.
   describe('authentication gate', () => {
     function meterAccepting() {
@@ -1026,7 +1026,7 @@ describe('GET /api/transform', () => {
       }
     });
 
-    it('returns 200 when a valid cdn_session cookie + D1 session row exists', async () => {
+    it('returns 200 when a valid __Host-cdn_session cookie + D1 session row exists', async () => {
       globalThis.fetch = vi.fn().mockResolvedValue(new Response('img', { status: 200 }));
       try {
         const now = Math.floor(Date.now() / 1000);
@@ -1039,7 +1039,7 @@ describe('GET /api/transform', () => {
             account_id_full: 'a1', account_name: 'A', plan: 'free', monthly_cap_usd: 0,
           }),
           USAGE_METER: meterAccepting(),
-        }, { 'cookie': 'cdn_session=abc.signature' });
+        }, { 'cookie': '__Host-cdn_session=abc.signature' });
         const res = await onRequestGet(ctx);
         expect(res.status).toBe(200);
       } finally {
@@ -1047,11 +1047,11 @@ describe('GET /api/transform', () => {
       }
     });
 
-    it('returns 401 when the cdn_session cookie does not match a D1 row', async () => {
+    it('returns 401 when the __Host-cdn_session cookie does not match a D1 row', async () => {
       const ctx = makeContext('?url=/x.png', {
         STRICT_AUTH: '1',
         ACCOUNTS_DB: dbReturningSession(null), // no matching session
-      }, { 'cookie': 'cdn_session=stale.signature' });
+      }, { 'cookie': '__Host-cdn_session=stale.signature' });
       const res = await onRequestGet(ctx);
       expect(res.status).toBe(401);
     });

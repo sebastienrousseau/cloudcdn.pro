@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0 OR MIT
 
 import { safeEqual } from './_secrets.js';
-import { parseAdminSession } from './_session.js';
+import { parseAdminSession, ADMIN_SESSION_COOKIE } from './_session.js';
 
 /**
  * Shared utilities — performance-critical path.
@@ -122,7 +122,6 @@ function timingSafeEqual(a, b) {
 
 // ── Auth ──
 
-const SESSION_COOKIE = 'cdn_session';
 
 export function parseCookies(header) {
   if (!header) return {};
@@ -223,7 +222,7 @@ export async function authenticateAccess(request, env) {
   const secret = env.DASHBOARD_SECRET || env.DASHBOARD_PASSWORD;
   if (secret) {
     const cookies = parseCookies(request.headers?.get?.('Cookie'));
-    const session = cookies[SESSION_COOKIE];
+    const session = cookies[ADMIN_SESSION_COOKIE];
     const parsed = parseAdminSession(session);
     if (parsed && await hmacVerifyCached(secret, parsed.token, parsed.sig)) return true;
   }

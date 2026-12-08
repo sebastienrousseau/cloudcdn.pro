@@ -67,7 +67,7 @@ async function hmacSign(secret, data) {
 async function makeSessionCookie(secret, expiresUnix) {
   const token = `${expiresUnix}.${'ab'.repeat(16)}`;
   const sig = await hmacSign(secret, token);
-  return `cdn_session=${token}.${sig}`;
+  return `__Host-cdn_admin=${token}.${sig}`;
 }
 
 describe('Dashboard Auth Middleware', () => {
@@ -135,7 +135,7 @@ describe('Dashboard Auth Middleware', () => {
       expect(res.status).toBe(302);
       expect(res.headers.get('Location')).toBe('/dashboard/setup-passkey');
       const setCookie = res.headers.get('Set-Cookie');
-      expect(setCookie).toContain('cdn_session=');
+      expect(setCookie).toContain('__Host-cdn_admin=');
       expect(setCookie).toContain('HttpOnly');
       expect(setCookie).toContain('Secure');
       expect(setCookie).toContain('SameSite=Strict');
@@ -243,7 +243,7 @@ describe('Dashboard Auth Middleware', () => {
     it('redirects to login with tampered signature', async () => {
       const secret = 'secret123';
       const futureExpiry = Math.floor(Date.now() / 1000) + 3600;
-      const cookie = `cdn_session=${futureExpiry}.deadbeefcafebabe0000000000000000`;
+      const cookie = `__Host-cdn_admin=${futureExpiry}.deadbeefcafebabe0000000000000000`;
 
       const ctx = makeContext({
         pathname: '/dashboard/',
@@ -259,7 +259,7 @@ describe('Dashboard Auth Middleware', () => {
     it('redirects to login with completely invalid cookie format', async () => {
       const ctx = makeContext({
         pathname: '/dashboard/',
-        cookie: 'cdn_session=garbage-with-no-dot',
+        cookie: '__Host-cdn_admin=garbage-with-no-dot',
         env: { DASHBOARD_PASSWORD: 'secret123' },
       });
       const res = await onRequest(ctx);
@@ -488,7 +488,7 @@ describe('Dashboard Auth Middleware', () => {
       const res = await onRequest(ctx);
       expect(res.status).toBe(302);
       const setCookie = res.headers.get('Set-Cookie');
-      expect(setCookie).toContain('cdn_session=');
+      expect(setCookie).toContain('__Host-cdn_admin=');
     });
   });
 });

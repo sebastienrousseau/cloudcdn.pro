@@ -127,7 +127,7 @@ git push
 `/api/transform` returns an error instead of an image.
 
 ### Cause
-- `401 unauthenticated`: the endpoint requires a signed-in `cdn_session` cookie or an `AccountKey` or `AccessKey` header.
+- `401 unauthenticated`: the endpoint requires a signed-in `__Host-cdn_session` cookie or an `AccountKey` or `AccessKey` header.
 - `403 hotlink_blocked`: the request carried a Referer from another site.
 - `429`: a per-IP limit (60 per minute, 1,000 per hour, 5,000 per day) or the service-wide 50,000 per month limit was reached.
 

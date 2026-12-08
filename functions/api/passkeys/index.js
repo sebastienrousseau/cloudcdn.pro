@@ -19,7 +19,7 @@
 
 import { hmacSign, hmacVerifyCached, parseCookies } from '../_shared.js';
 import { safeEqual } from '../_secrets.js';
-import { parseAdminSession } from '../_session.js';
+import { parseAdminSession, ADMIN_SESSION_COOKIE, LEGACY_SESSION_CLEARS } from '../_session.js';
 
 // Stateless challenge TTL — matches the legacy KV expirationTtl.
 const CHALLENGE_TTL_SECONDS = 300;
@@ -233,7 +233,6 @@ const CORS = {
   'Content-Type': 'application/json',
 };
 
-const SESSION_COOKIE = 'cdn_session';
 
 async function authenticateAdmin(request, env) {
   // Check AccountKey header
@@ -244,7 +243,7 @@ async function authenticateAdmin(request, env) {
   const secret = env.DASHBOARD_SECRET || env.DASHBOARD_PASSWORD;
   if (secret) {
     const cookies = parseCookies(request.headers.get('Cookie'));
-    const session = cookies[SESSION_COOKIE];
+    const session = cookies[ADMIN_SESSION_COOKIE];
     const parsed = parseAdminSession(session);
     if (parsed && await hmacVerifyCached(secret, parsed.token, parsed.sig)) return true;
   }
@@ -532,12 +531,11 @@ async function authComplete(request, env) {
   // the array form below. We set the canonical Path=/ session, plus:
   //   - a non-HttpOnly indicator cookie for the dashboard's login/logout
   //     UI toggle (matches the password-login flow).
-  //   - a Max-Age=0 cookie at Path=/dashboard to clear any stale session
-  //     left over from pre-fix deploys (Slice 2 of Sprint 12).
+  //   - Max-Age=0 copies of the pre-v0.0.33 shared cdn_session cookie.
   const setCookies = [
-    `cdn_session=${token}.${sig}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=604800`,
+    `${ADMIN_SESSION_COOKIE}=${token}.${sig}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=604800`,
     `cdn_logged_in=1; Path=/; Secure; SameSite=Strict; Max-Age=604800`,
-    `cdn_session=; Path=/dashboard; HttpOnly; Secure; SameSite=Strict; Max-Age=0`,
+    ...LEGACY_SESSION_CLEARS,
   ];
 
   const responseHeaders = new Headers(CORS);

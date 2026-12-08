@@ -392,7 +392,7 @@ class CloudCDNClient:
         Raises:
             CloudCDNError: For any non-2xx response.
         """
-        return self._request('GET', f'/api/passkeys', scheme='SessionCookie', timeout=timeout)
+        return self._request('GET', f'/api/passkeys', scheme='AdminSessionCookie', timeout=timeout)
 
     def list_tokens(self, *, timeout: Optional[float] = None) -> Any:
         """List API tokens (redacted) -- [GET /api/tokens].
@@ -423,7 +423,7 @@ class CloudCDNClient:
     def passkey_auth_complete(self, *, body: Optional[dict] = None, timeout: Optional[float] = None) -> Any:
         """Complete passkey authentication -- [POST /api/passkeys/auth/complete].
 
-        Verifies the assertion. On success, sets the `cdn_session` cookie (HMAC-signed, HttpOnly, Secure, 7-day TTL).
+        Verifies the assertion. On success, sets the `__Host-cdn_admin` cookie (HMAC-signed, HttpOnly, Secure, 7-day TTL).
 
         Args:
             body: Request body (JSON-serialised).
@@ -447,7 +447,7 @@ class CloudCDNClient:
         Raises:
             CloudCDNError: For any non-2xx response.
         """
-        return self._request('POST', f'/api/passkeys/register/begin', scheme='SessionCookie', timeout=timeout)
+        return self._request('POST', f'/api/passkeys/register/begin', scheme='AdminSessionCookie', timeout=timeout)
 
     def passkey_register_complete(self, *, body: Optional[dict] = None, timeout: Optional[float] = None) -> Any:
         """Complete passkey registration -- [POST /api/passkeys/register/complete].
@@ -463,7 +463,7 @@ class CloudCDNClient:
         Raises:
             CloudCDNError: For any non-2xx response.
         """
-        return self._request('POST', f'/api/passkeys/register/complete', scheme='SessionCookie', json_body=body, timeout=timeout)
+        return self._request('POST', f'/api/passkeys/register/complete', scheme='AdminSessionCookie', json_body=body, timeout=timeout)
 
     def revoke_passkey(self, *, query: Optional[dict] = None, timeout: Optional[float] = None) -> Any:
         """Revoke a passkey -- [DELETE /api/passkeys].
@@ -479,7 +479,7 @@ class CloudCDNClient:
         Raises:
             CloudCDNError: For any non-2xx response.
         """
-        return self._request('DELETE', f'/api/passkeys', scheme='SessionCookie', params=query, timeout=timeout)
+        return self._request('DELETE', f'/api/passkeys', scheme='AdminSessionCookie', params=query, timeout=timeout)
 
     def revoke_token(self, *, query: Optional[dict] = None, timeout: Optional[float] = None) -> Any:
         """Revoke an API token -- [DELETE /api/tokens].

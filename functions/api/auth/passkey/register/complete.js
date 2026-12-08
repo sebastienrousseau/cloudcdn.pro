@@ -22,7 +22,7 @@
  *
  * Response 201 (signup) / 200 (add-device):
  *   { user, account, apiKey?: {prefix, scopes, reveal_via} }
- *   Set-Cookie: cdn_session=…, cdn_signup_reveal=… (signup only)
+ *   Set-Cookie: __Host-cdn_session=…, cdn_signup_reveal=… (signup only)
  */
 
 import {

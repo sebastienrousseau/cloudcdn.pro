@@ -19,7 +19,7 @@ https://cloudcdn.pro/akande/images/banners/banner-akande.webp
 
 `GET /api/transform?url={path}&{options}` resizes and converts an asset on the fly through Cloudflare image resizing. `url` is a path on this site (for example `/project/images/logo.png`); absolute URLs are rejected.
 
-**Authentication:** required. Send a signed-in `cdn_session` cookie, or an `AccountKey` or `AccessKey` header. Anonymous requests get `401 unauthenticated`. Requests with a Referer from another site get `403 hotlink_blocked`.
+**Authentication:** required. Send a signed-in `__Host-cdn_session` cookie, or an `AccountKey` or `AccessKey` header. Anonymous requests get `401 unauthenticated`. Requests with a Referer from another site get `403 hotlink_blocked`.
 
 **Limits:** 50,000 transforms per month for the whole service, and 60 per minute, 1,000 per hour and 5,000 per day per IP. Public pages should use the pre-generated responsive WebP files instead.
 

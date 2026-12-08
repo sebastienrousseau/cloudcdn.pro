@@ -222,11 +222,11 @@ createToken() {
 }
 
 # List registered passkeys  [GET /api/passkeys]
-# Auth: SessionCookie (set the matching env var above)
+# Auth: AdminSessionCookie (set the matching env var above)
 listPasskeys() {
   local url="$CLOUDCDN_BASE_URL/api/passkeys"
   curl -sS --fail-with-body \
-    $(__cloudcdn_auth_flag 'SessionCookie') \
+    $(__cloudcdn_auth_flag 'AdminSessionCookie') \
     "$url"
 }
 
@@ -259,30 +259,30 @@ passkeyAuthComplete() {
 }
 
 # Start passkey registration — get a challenge  [POST /api/passkeys/register/begin]
-# Auth: SessionCookie (set the matching env var above)
+# Auth: AdminSessionCookie (set the matching env var above)
 passkeyRegisterBegin() {
   local url="$CLOUDCDN_BASE_URL/api/passkeys/register/begin"
   curl -sS --fail-with-body \
     -X POST \
-    $(__cloudcdn_auth_flag 'SessionCookie') \
+    $(__cloudcdn_auth_flag 'AdminSessionCookie') \
     "$url"
 }
 
 # Complete passkey registration  [POST /api/passkeys/register/complete]
-# Auth: SessionCookie (set the matching env var above)
+# Auth: AdminSessionCookie (set the matching env var above)
 # Args: json_body
 passkeyRegisterComplete() {
   local url="$CLOUDCDN_BASE_URL/api/passkeys/register/complete"
   curl -sS --fail-with-body \
     -X POST \
-    $(__cloudcdn_auth_flag 'SessionCookie') \
+    $(__cloudcdn_auth_flag 'AdminSessionCookie') \
     -H 'Content-Type: application/json' \
     -d "${1}" \
     "$url"
 }
 
 # Revoke a passkey  [DELETE /api/passkeys]
-# Auth: SessionCookie (set the matching env var above)
+# Auth: AdminSessionCookie (set the matching env var above)
 # Args: query_string
 # Sample: revokePasskey  'project=akande&limit=5'
 revokePasskey() {
@@ -291,7 +291,7 @@ revokePasskey() {
   [[ -n "$qs" ]] && url+="?$qs"
   curl -sS --fail-with-body \
     -X DELETE \
-    $(__cloudcdn_auth_flag 'SessionCookie') \
+    $(__cloudcdn_auth_flag 'AdminSessionCookie') \
     "$url"
 }
 

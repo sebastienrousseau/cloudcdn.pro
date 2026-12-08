@@ -68,7 +68,7 @@ function onboardingEnv(rows = []) {
 }
 
 function onboardingRequest(name) {
-  const headers = new Headers({ cookie: 'cdn_session=tok', 'cf-connecting-ip': '203.0.113.1' });
+  const headers = new Headers({ cookie: '__Host-cdn_session=tok', 'cf-connecting-ip': '203.0.113.1' });
   return {
     method: 'POST', url: 'https://cloudcdn.pro/api/auth/onboarding/zone', headers,
     cf: { country: 'US' },

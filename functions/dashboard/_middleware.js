@@ -10,9 +10,10 @@
  */
 
 import { hmacSign, hmacVerify, hmacVerifyCached, parseCookies } from '../api/_shared.js';
-import { parseAdminSession } from '../api/_session.js';
+import { parseAdminSession, ADMIN_SESSION_COOKIE, LEGACY_SESSION_CLEARS } from '../api/_session.js';
 
-const SESSION_COOKIE = 'cdn_session';
+const SESSION_COOKIE = ADMIN_SESSION_COOKIE;
+const CLEAR_LEGACY = LEGACY_SESSION_CLEARS;
 const SESSION_TTL = 60 * 60 * 24 * 7; // 7 days
 
 const LOGIN_HTML = `<!DOCTYPE html>
@@ -227,8 +228,7 @@ async function handleRequest(context) {
       loginRes.headers.append('Set-Cookie', cookie);
       // Non-HttpOnly indicator cookie for JS-based UI (login/logout toggle)
       loginRes.headers.append('Set-Cookie', `cdn_logged_in=1; Path=/; Secure; SameSite=Strict; Max-Age=${SESSION_TTL}`);
-      // Clear any stale cookie with old Path=/dashboard
-      loginRes.headers.append('Set-Cookie', `${SESSION_COOKIE}=; Path=/dashboard; HttpOnly; Secure; SameSite=Strict; Max-Age=0`);
+      for (const c of CLEAR_LEGACY) loginRes.headers.append('Set-Cookie', c);
       return loginRes;
     }
 
@@ -254,11 +254,11 @@ async function handleRequest(context) {
     });
   }
 
-  // Handle logout — clears cookies on both old (Path=/dashboard) and new (Path=/) paths
+  // Handle logout: clears the admin cookie and any pre-v0.0.33 copies
   if (url.pathname === '/dashboard/logout') {
     const res = new Response(null, { status: 302, headers: { 'Location': '/dashboard/login' } });
     res.headers.append('Set-Cookie', `${SESSION_COOKIE}=; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=0`);
-    res.headers.append('Set-Cookie', `${SESSION_COOKIE}=; Path=/dashboard; HttpOnly; Secure; SameSite=Strict; Max-Age=0`);
+    for (const c of CLEAR_LEGACY) res.headers.append('Set-Cookie', c);
     res.headers.append('Set-Cookie', `cdn_logged_in=; Path=/; Secure; SameSite=Strict; Max-Age=0`);
     return res;
   }

@@ -52,7 +52,7 @@ Call `/api/transform` with the asset's path in `url` and the options as query pa
 ```
 https://cloudcdn.pro/api/transform?url=/project/image.png&w=800&h=600&fit=cover&format=auto&q=80
 ```
-The endpoint requires authentication: a signed-in `cdn_session` cookie, or an `AccountKey` or `AccessKey` header. Anonymous requests get `401`. Requests with a Referer from another site get `403`. Limits: 50,000 transforms per month for the whole service, and 60 per minute, 1,000 per hour and 5,000 per day per IP.
+The endpoint requires authentication: a signed-in `__Host-cdn_session` cookie, or an `AccountKey` or `AccessKey` header. Anonymous requests get `401`. Requests with a Referer from another site get `403`. Limits: 50,000 transforms per month for the whole service, and 60 per minute, 1,000 per hour and 5,000 per day per IP.
 
 Public pages should use the pre-generated responsive WebP files instead.
 

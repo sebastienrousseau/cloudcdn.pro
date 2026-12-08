@@ -38,7 +38,8 @@ The question is sent to Cloudflare Workers AI to find matching documentation and
 
 The site sets cookies only for signed-in users:
 
-- `cdn_session`: the session cookie (HttpOnly, Secure).
+- `__Host-cdn_session`: the account session cookie (HttpOnly, Secure).
+- `__Host-cdn_admin`: the operator dashboard session cookie (HttpOnly, Secure).
 - `cdn_logged_in`: a non-secret indicator so the page can show sign-in state.
 
 There is no cookie banner and no third-party tracking or advertising script.

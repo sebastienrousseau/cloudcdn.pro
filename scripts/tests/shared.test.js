@@ -988,7 +988,7 @@ describe('Shared utilities', () => {
       const nonce = 'ab'.repeat(16);
       const token = `${expires}.${nonce}`;
       const sig = await hmacSign('test-secret-access', token);
-      const cookie = `cdn_session=${token}.${sig}`;
+      const cookie = `__Host-cdn_admin=${token}.${sig}`;
       const request = { headers: new Headers({ Cookie: cookie }) };
       const env = { DASHBOARD_SECRET: 'test-secret-access' };
       expect(await authenticateAccess(request, env)).toBe(true);
@@ -1076,13 +1076,13 @@ describe('Shared utilities', () => {
 
     it('authenticateAccess returns false on a session cookie with no dot', async () => {
       const { authenticateAccess } = await import('../../functions/api/_shared.js');
-      const request = { headers: new Headers({ Cookie: 'cdn_session=nodot' }) };
+      const request = { headers: new Headers({ Cookie: '__Host-cdn_admin=nodot' }) };
       expect(await authenticateAccess(request, { DASHBOARD_SECRET: 'x' })).toBe(false);
     });
 
     it('authenticateAccess returns false on a session cookie with empty sig', async () => {
       const { authenticateAccess } = await import('../../functions/api/_shared.js');
-      const request = { headers: new Headers({ Cookie: 'cdn_session=token.' }) };
+      const request = { headers: new Headers({ Cookie: '__Host-cdn_admin=token.' }) };
       expect(await authenticateAccess(request, { DASHBOARD_SECRET: 'x' })).toBe(false);
     });
 

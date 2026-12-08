@@ -17,7 +17,7 @@
  *   }
  *
  * Response 200: { user, account, session, verification }
- *   Set-Cookie: cdn_session=…
+ *   Set-Cookie: __Host-cdn_session=…
  *
  * On verification failure: 401 invalid_assertion.
  */

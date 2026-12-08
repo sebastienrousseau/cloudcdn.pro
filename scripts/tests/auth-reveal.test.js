@@ -58,14 +58,14 @@ describe('POST /api/auth/signup/reveal', () => {
 
   it('returns 401 with no active session', async () => {
     const env = freshEnv(null);
-    const res = await revealModule.onRequestPost({ request: makeRequest({ cookie: 'cdn_session=anything' }), env });
+    const res = await revealModule.onRequestPost({ request: makeRequest({ cookie: '__Host-cdn_session=anything' }), env });
     expect(res.status).toBe(401);
     expect((await res.json()).error.code).toBe('unauthenticated');
   });
 
   it('returns 404 when no reveal cookie is present', async () => {
     const env = freshEnv(VALID_SESSION_ROW);
-    const res = await revealModule.onRequestPost({ request: makeRequest({ cookie: 'cdn_session=tok' }), env });
+    const res = await revealModule.onRequestPost({ request: makeRequest({ cookie: '__Host-cdn_session=tok' }), env });
     expect(res.status).toBe(404);
     expect((await res.json()).error.code).toBe('not_found');
   });
@@ -79,7 +79,7 @@ describe('POST /api/auth/signup/reveal', () => {
     // Flip one character in the signature.
     const tampered = goodSigned.slice(0, -1) + (goodSigned.slice(-1) === '0' ? '1' : '0');
     const res = await revealModule.onRequestPost({
-      request: makeRequest({ cookie: `cdn_session=tok; cdn_signup_reveal=${tampered}` }),
+      request: makeRequest({ cookie: `__Host-cdn_session=tok; cdn_signup_reveal=${tampered}` }),
       env,
     });
     expect(res.status).toBe(404);
@@ -100,7 +100,7 @@ describe('POST /api/auth/signup/reveal', () => {
     const sig = await hmacSign('test-secret-for-hmac', payloadB64);
     const signed = `${payloadB64}.${sig}`;
     const res = await revealModule.onRequestPost({
-      request: makeRequest({ cookie: `cdn_session=tok; cdn_signup_reveal=${signed}` }),
+      request: makeRequest({ cookie: `__Host-cdn_session=tok; cdn_signup_reveal=${signed}` }),
       env,
     });
     expect(res.status).toBe(404);
@@ -113,7 +113,7 @@ describe('POST /api/auth/signup/reveal', () => {
       apiKeyFullKey: 'cdn_test_x', apiKeyScopes: ['read'],
     });
     const res = await revealModule.onRequestPost({
-      request: makeRequest({ cookie: `cdn_session=tok; cdn_signup_reveal=${signed}` }),
+      request: makeRequest({ cookie: `__Host-cdn_session=tok; cdn_signup_reveal=${signed}` }),
       env,
     });
     expect(res.status).toBe(404);
@@ -128,7 +128,7 @@ describe('POST /api/auth/signup/reveal', () => {
       apiKeyScopes: ['read', 'write'],
     });
     const res = await revealModule.onRequestPost({
-      request: makeRequest({ cookie: `cdn_session=tok; cdn_signup_reveal=${signed}` }),
+      request: makeRequest({ cookie: `__Host-cdn_session=tok; cdn_signup_reveal=${signed}` }),
       env,
     });
     expect(res.status).toBe(200);

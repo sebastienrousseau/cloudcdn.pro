@@ -245,7 +245,7 @@ describe('Passkeys API', () => {
       const res = await onRequestPost(ctx);
       expect(res.status).toBe(200);
       const cookie = res.headers.get('Set-Cookie');
-      expect(cookie).toContain('cdn_session=');
+      expect(cookie).toContain('__Host-cdn_admin=');
       expect(cookie).toContain('HttpOnly');
       expect(cookie).toContain('Secure');
       expect(cookie).toContain('SameSite=Strict');
@@ -283,7 +283,7 @@ describe('Passkeys API', () => {
       });
       const res = await onRequestPost(ctx);
       expect(res.status).toBe(200);
-      expect(res.headers.get('Set-Cookie')).toContain('cdn_session=');
+      expect(res.headers.get('Set-Cookie')).toContain('__Host-cdn_admin=');
       // The failure is surfaced via header so it's visible in logs.
       expect(res.headers.get('X-Passkey-Counter-Save')).toContain('KV put() limit exceeded');
     });

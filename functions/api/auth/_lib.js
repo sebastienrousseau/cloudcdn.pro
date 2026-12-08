@@ -18,7 +18,9 @@ import { jsonResponse, appendAuditLog as legacyAuditLog, hmacSign, hmacVerify, c
 
 // ── Constants ─────────────────────────────────────────────────────
 
-export const SESSION_COOKIE = "cdn_session";
+// The account (D1) session. __Host- means Secure, Path=/ and no Domain,
+// so no subdomain or plain-HTTP page can set or shadow it.
+export const SESSION_COOKIE = "__Host-cdn_session";
 export const SESSION_TTL_SECONDS = 60 * 60 * 24 * 7;   // 7 days
 export const LOGIN_RATE_LIMIT = 5;                      // per IP per 15 min
 export const LOGIN_RATE_WINDOW = 15 * 60;
