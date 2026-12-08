@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "CloudCDN API",
-    "description": "# CloudCDN API\n\nOpen-source asset delivery and digital asset management (DAM) on Cloudflare's edge network. Apache-2.0 OR MIT; no paid plans.\n\n## Quickstart\n\n```bash\n# List all assets\ncurl -H 'AccessKey: YOUR_KEY' https://<your-zone>.cloudcdn.pro/api/assets\n\n# Upload a file\ncurl -X PUT -H 'AccessKey: YOUR_KEY' \\\n  -T logo.svg \\\n  https://<your-zone>.cloudcdn.pro/api/storage/clients/myproject/v1/logos/logo.svg\n\n# Transform an image\ncurl 'https://<your-zone>.cloudcdn.pro/api/transform?url=/myproject/v1/logos/logo.svg&w=400&format=webp'\n```\n\n## Authentication\n\nCloudCDN uses two separate API keys to isolate data-plane and control-plane access:\n\n| Key | Header | Scope |\n|-----|--------|-------|\n| **AccessKey** | `AccessKey` | Storage, Assets — upload, download, browse |\n| **AccountKey** | `AccountKey` | Core, Insights — zones, domains, rules, analytics |\n\nPass the key in the request header:\n\n```bash\ncurl -H 'AccessKey: sk_live_abc123' https://<your-zone>.cloudcdn.pro/api/assets\n```\n\nPublic endpoints (Transform, Auto-format, Search, Chat) require no authentication.\n\n## Base URL\n\n| Environment | URL |\n|-------------|-----|\n| Production | `https://cloudcdn.pro` |\n| Local Dev | `http://localhost:8788` |\n\n## Client Libraries\n\nPre-built client libraries for every endpoint. Copy-paste ready.\n\n### JavaScript (ES Module)\n\n```javascript\nimport { listAssets, storageUpload, transformImage } from './clients/javascript.js';\n\n// List all SVG assets\nconst result = await listAssets({ format: 'svg', per_page: 50 });\nconsole.log(result.Data);\n\n// Upload a file\nawait storageUpload('clients/myproject/v1/logos/logo.svg', fileBuffer);\n\n// Transform on the fly\nconst img = await transformImage({ url: '/myproject/v1/logos/logo.svg', w: 400, format: 'webp' });\n```\n\n[Download javascript.js](/api-reference/clients/javascript.js)\n\n### TypeScript\n\n```typescript\nimport { listAssets, type ListAssetsParams } from './clients/typescript';\n\nconst params: ListAssetsParams = { project: 'akande', format: 'svg' };\nconst result = await listAssets(params);\n```\n\n[Download typescript.ts](/api-reference/clients/typescript.ts)\n\n### Python\n\n```python\nfrom clients.python import list_assets, storage_upload\n\nassets = list_assets(project='akande', format='svg')\nfor asset in assets['Data']:\n    print(asset['Path'])\n```\n\n[Download python.py](/api-reference/clients/python.py)\n\n### cURL\n\n```bash\n# List all SVG assets\ncurl -s -H 'AccessKey: sk_live_abc123' \\\n  'https://<your-zone>.cloudcdn.pro/api/assets?format=svg&per_page=50'\n\n# Upload a file\ncurl -X PUT -H 'AccessKey: sk_live_abc123' \\\n  -H 'Content-Type: image/svg+xml' \\\n  -T ./logo.svg \\\n  'https://<your-zone>.cloudcdn.pro/api/storage/clients/myproject/v1/logos/logo.svg'\n\n# Transform an image (public — no key needed)\ncurl -o thumbnail.webp \\\n  'https://<your-zone>.cloudcdn.pro/api/transform?url=/myproject/v1/logos/logo.svg&w=400&format=webp'\n\n# Create a zone\ncurl -X POST -H 'AccountKey: ak_live_xyz789' \\\n  -H 'Content-Type: application/json' \\\n  -d '{\"Name\": \"newclient\"}' \\\n  'https://<your-zone>.cloudcdn.pro/api/core/zones'\n\n# Purge cache by tag\ncurl -X POST -H 'x-api-key: pk_live_purge' \\\n  -H 'Content-Type: application/json' \\\n  -d '{\"tags\": [\"project-akande\"]}' \\\n  'https://<your-zone>.cloudcdn.pro/api/purge'\n```\n\n### Shell Helper\n\nSource the shell client for reusable functions:\n\n```bash\nsource clients/curl.sh\nexport CLOUDCDN_ACCESS_KEY='sk_live_abc123'\nlistAssets   # calls GET /api/assets\n```\n\n[Download curl.sh](/api-reference/clients/curl.sh)\n\n## Errors\n\nEvery error from `/api/*` is an RFC 9457 Problem Details object, sent as `application/problem+json`:\n\n```json\n{\n  \"type\": \"https://cloudcdn.pro/problems/invalid-parameter\",\n  \"title\": \"Bad Request\",\n  \"status\": 400,\n  \"detail\": \"The width must be between 1 and 4096.\",\n  \"instance\": \"urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736\",\n  \"error\": { \"code\": \"InvalidParameter\", \"message\": \"The width must be between 1 and 4096.\" }\n}\n```\n\n- `type` names the problem: `https://cloudcdn.pro/problems/<code>` when the endpoint has a machine-readable code, else `about:blank`. Branch on `type` (or `status`), not on `detail`.\n- `title` is the HTTP status phrase; `detail` says what went wrong for this request.\n- `instance` holds the trace id, the same value as the `X-Request-ID` response header. Quote it when you report a problem: it finds the request in the logs.\n- The endpoint's own members follow as extensions: `error` (an object with `code` and `message`, or a string on older endpoints) and the legacy `HttpCode` and `Message`. `HttpCode` and `Message` are deprecated and will be removed no earlier than 2027-12-08; read `status` and `detail` instead.\n\nSend a W3C `traceparent` header and the API continues your trace: `X-Request-ID` and `instance` then carry your trace id. Every `/api/*` response carries `X-API-Version`.\n\n## Rate Limits\n\n| Endpoint | Limit |\n|----------|-------|\n| Image Transform | 50,000/month |\n| Cache Purge | 100/day |\n| Chat Concierge | 1,000/month |\n| Storage Upload | No hard limit (GitHub API rate applies) |\n| Asset Catalog | No limit (manifest cached 30s) |\n\n## API Planes\n\n| Plane | Prefix | Purpose |\n|-------|--------|---------|\n| **Storage** | `/api/storage/` | File upload, download, delete, batch |\n| **Core** | `/api/core/` | Zones, domains, rules, statistics |\n| **Assets** | `/api/assets` | Read-only catalog, metadata |\n| **Insights** | `/api/insights/` | Analytics, top assets, geo, errors |\n| **Delivery** | `/api/transform`, `/api/auto`, `/api/signed`, `/api/stream`, `/api/purge` | Edge transforms, format negotiation, signed URLs, HLS, cache |\n| **AI** | `/api/search`, `/api/chat` | Semantic search, RAG concierge |",
+    "description": "# CloudCDN API\n\nOpen-source asset delivery and digital asset management (DAM) on Cloudflare's edge network. Apache-2.0 OR MIT; no paid plans.\n\n## Quickstart\n\n```bash\n# List all assets\ncurl -H 'AccessKey: YOUR_KEY' https://<your-zone>.cloudcdn.pro/api/assets\n\n# Upload a file\ncurl -X PUT -H 'AccessKey: YOUR_KEY' \\\n  -T logo.svg \\\n  https://<your-zone>.cloudcdn.pro/api/storage/clients/myproject/v1/logos/logo.svg\n\n# Transform an image\ncurl 'https://<your-zone>.cloudcdn.pro/api/transform?url=/myproject/v1/logos/logo.svg&w=400&format=webp'\n```\n\n## Authentication\n\nCloudCDN uses two separate API keys to isolate data-plane and control-plane access:\n\n| Key | Header | Scope |\n|-----|--------|-------|\n| **AccessKey** | `AccessKey` | Storage, Assets — upload, download, browse |\n| **AccountKey** | `AccountKey` | Core, Insights — zones, domains, rules, analytics |\n\nPass the key in the request header:\n\n```bash\ncurl -H 'AccessKey: sk_live_abc123' https://<your-zone>.cloudcdn.pro/api/assets\n```\n\nPublic endpoints (Transform, Auto-format, Search, Chat) require no authentication.\n\n## Base URL\n\n| Environment | URL |\n|-------------|-----|\n| Production | `https://cloudcdn.pro` |\n| Local Dev | `http://localhost:8788` |\n\n## Client Libraries\n\nPre-built client libraries for every endpoint. Copy-paste ready.\n\n### JavaScript (ES Module)\n\n```javascript\nimport { listAssets, storageUpload, transformImage } from './clients/javascript.js';\n\n// List all SVG assets\nconst result = await listAssets({ format: 'svg', per_page: 50 });\nconsole.log(result.Data);\n\n// Upload a file\nawait storageUpload('clients/myproject/v1/logos/logo.svg', fileBuffer);\n\n// Transform on the fly\nconst img = await transformImage({ url: '/myproject/v1/logos/logo.svg', w: 400, format: 'webp' });\n```\n\n[Download javascript.js](/api-reference/clients/javascript.js)\n\n### TypeScript\n\n```typescript\nimport { listAssets, type ListAssetsParams } from './clients/typescript';\n\nconst params: ListAssetsParams = { project: 'akande', format: 'svg' };\nconst result = await listAssets(params);\n```\n\n[Download typescript.ts](/api-reference/clients/typescript.ts)\n\n### Python\n\n```python\nfrom clients.python import list_assets, storage_upload\n\nassets = list_assets(project='akande', format='svg')\nfor asset in assets['Data']:\n    print(asset['Path'])\n```\n\n[Download python.py](/api-reference/clients/python.py)\n\n### cURL\n\n```bash\n# List all SVG assets\ncurl -s -H 'AccessKey: sk_live_abc123' \\\n  'https://<your-zone>.cloudcdn.pro/api/assets?format=svg&per_page=50'\n\n# Upload a file\ncurl -X PUT -H 'AccessKey: sk_live_abc123' \\\n  -H 'Content-Type: image/svg+xml' \\\n  -T ./logo.svg \\\n  'https://<your-zone>.cloudcdn.pro/api/storage/clients/myproject/v1/logos/logo.svg'\n\n# Transform an image (public — no key needed)\ncurl -o thumbnail.webp \\\n  'https://<your-zone>.cloudcdn.pro/api/transform?url=/myproject/v1/logos/logo.svg&w=400&format=webp'\n\n# Create a zone\ncurl -X POST -H 'AccountKey: ak_live_xyz789' \\\n  -H 'Content-Type: application/json' \\\n  -d '{\"Name\": \"newclient\"}' \\\n  'https://<your-zone>.cloudcdn.pro/api/core/zones'\n\n# Purge cache by tag\ncurl -X POST -H 'x-api-key: pk_live_purge' \\\n  -H 'Content-Type: application/json' \\\n  -d '{\"tags\": [\"project-akande\"]}' \\\n  'https://<your-zone>.cloudcdn.pro/api/purge'\n```\n\n### Shell Helper\n\nSource the shell client for reusable functions:\n\n```bash\nsource clients/curl.sh\nexport CLOUDCDN_ACCESS_KEY='sk_live_abc123'\nlistAssets   # calls GET /api/assets\n```\n\n[Download curl.sh](/api-reference/clients/curl.sh)\n\n## Errors\n\nEvery error from `/api/*` is an RFC 9457 Problem Details object, sent as `application/problem+json`:\n\n```json\n{\n  \"type\": \"https://cloudcdn.pro/problems/invalid-parameter\",\n  \"title\": \"Bad Request\",\n  \"status\": 400,\n  \"detail\": \"The width must be between 1 and 4096.\",\n  \"instance\": \"urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736\",\n  \"error\": { \"code\": \"InvalidParameter\", \"message\": \"The width must be between 1 and 4096.\" }\n}\n```\n\n- `type` names the problem: `https://cloudcdn.pro/problems/<code>` when the endpoint has a machine-readable code, else `about:blank`. Branch on `type` (or `status`), not on `detail`.\n- `title` is the HTTP status phrase; `detail` says what went wrong for this request.\n- `instance` holds the trace id, the same value as the `X-Request-ID` response header. Quote it when you report a problem: it finds the request in the logs.\n- The endpoint's own members follow as extensions: `error` (an object with `code` and `message`, or a string on older endpoints) and the legacy `HttpCode` and `Message`. `HttpCode` and `Message` are deprecated and will be removed no earlier than 2027-12-08; read `status` and `detail` instead.\n\nSend a W3C `traceparent` header and the API continues your trace: `X-Request-ID` and `instance` then carry your trace id. Every `/api/*` response carries `X-API-Version`.\n\n## HEAD requests\n\nEvery GET operation also answers HEAD with the same status and headers and no body (RFC 9110), so uptime monitors and `curl -I` work. HEAD is listed separately only where it differs, as for storage metadata.\n\n## Rate Limits\n\n| Endpoint | Limit |\n|----------|-------|\n| Image Transform | 50,000/month |\n| Cache Purge | 100/day |\n| Chat Concierge | 1,000/month |\n| Storage Upload | No hard limit (GitHub API rate applies) |\n| Asset Catalog | No limit (manifest cached 30s) |\n\n## API Planes\n\n| Plane | Prefix | Purpose |\n|-------|--------|---------|\n| **Storage** | `/api/storage/` | File upload, download, delete, batch |\n| **Core** | `/api/core/` | Zones, domains, rules, statistics |\n| **Assets** | `/api/assets` | Read-only catalog, metadata |\n| **Insights** | `/api/insights/` | Analytics, top assets, geo, errors |\n| **Delivery** | `/api/transform`, `/api/auto`, `/api/signed`, `/api/stream`, `/api/purge` | Edge transforms, format negotiation, signed URLs, HLS, cache |\n| **AI** | `/api/search`, `/api/chat` | Semantic search, RAG concierge |",
     "version": "2026-04-01",
     "contact": {
       "name": "CloudCDN issues",
@@ -64,6 +64,10 @@
     {
       "name": "Webhooks",
       "description": "Webhook registration, listing, and revocation."
+    },
+    {
+      "name": "Account",
+      "description": "API keys and the monthly spend cap of the signed-in account. Session-cookie routes for the dashboard."
     }
   ],
   "x-tagGroups": [
@@ -92,6 +96,7 @@
       "name": "Operations Plane",
       "tags": [
         "Auth",
+        "Account",
         "Webhooks",
         "Operations"
       ]
@@ -2312,6 +2317,40 @@
           }
         },
         "additionalProperties": true
+      },
+      "AccountErrorResponse": {
+        "type": "object",
+        "description": "Error body of the account routes (`/api/auth/*`, `/api/account/*`, `/api/assets/process`, `/api/insights/cache-explain`): a machine-readable `code` and a `message`, plus route-specific members such as `retryAfter`. Sent inside an RFC 9457 problem whose `type` is `https://cloudcdn.pro/problems/<code>`.",
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "type": "object",
+            "required": [
+              "code",
+              "message"
+            ],
+            "additionalProperties": true,
+            "properties": {
+              "code": {
+                "type": "string",
+                "description": "Machine-readable error code, in snake_case.",
+                "example": "invalid_input"
+              },
+              "message": {
+                "type": "string",
+                "description": "What went wrong, in plain words.",
+                "example": "Request body must be JSON."
+              },
+              "retryAfter": {
+                "type": "integer",
+                "description": "Seconds to wait before retrying (rate limits only).",
+                "example": 60
+              }
+            }
+          }
+        }
       }
     },
     "responses": {
@@ -13894,6 +13933,4735 @@
           }
         },
         "description": "Permanently removes a webhook by ID. Future deliveries for the subscribed events stop immediately."
+      }
+    },
+    "/api/auth/session": {
+      "get": {
+        "operationId": "getAuthSession",
+        "summary": "Read the current session",
+        "description": "Returns who the `__Host-cdn_session` cookie belongs to. Always 200: without a valid session the body is `{ \"authenticated\": false }`, so the sign-in pages can call it without handling an error.",
+        "tags": [
+          "Auth"
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "The session state.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "authenticated": true,
+                  "user": {
+                    "id": "usr_01JD6Z8K3M",
+                    "email": "ada@example.com",
+                    "name": null,
+                    "emailVerifiedAt": 1796688000
+                  },
+                  "account": {
+                    "id": "acc_01JD6Z8K3N",
+                    "name": "ada@example.com",
+                    "plan": "free",
+                    "monthlyCapUsd": 0
+                  },
+                  "session": {
+                    "expiresAt": 1797292800
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error: an unexpected failure at the edge."
+          }
+        },
+        "x-omitted-responses": {
+          "400": "This route takes no input to validate.",
+          "429": "Only the zone's rate-limiting rule applies (GET and HEAD, 100 requests per 10 seconds per IP); it answers with Cloudflare's own 429 page."
+        }
+      },
+      "delete": {
+        "operationId": "deleteAuthSession",
+        "summary": "Sign out",
+        "description": "Revokes the session in D1 and clears the session and indicator cookies. Idempotent: signing out without a session also answers 200.",
+        "tags": [
+          "Auth"
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Signed out.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "authenticated": false
+                }
+              }
+            },
+            "headers": {
+              "Set-Cookie": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Expired `__Host-cdn_session` and `cdn_logged_in` cookies."
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error: an unexpected failure at the edge."
+          }
+        },
+        "x-omitted-responses": {
+          "400": "This route takes no input to validate.",
+          "429": "This route has no rate limiter of its own, and the zone's rule covers only GET and HEAD.",
+          "502": "This route calls no upstream service; a failed database call is a 500."
+        }
+      }
+    },
+    "/api/auth/signup": {
+      "post": {
+        "operationId": "signUp",
+        "summary": "Create an account with email and password",
+        "description": "Creates the user, its account and a first API key, and signs the new user in. The key's secret is never in this body: fetch it once with `POST /api/auth/signup/reveal`. Checks a Cloudflare Turnstile token, a honeypot field, a minimum fill time and the Have I Been Pwned range API. Closed until `LAUNCH_PUBLIC=1`.",
+        "tags": [
+          "Auth"
+        ],
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "email": {
+                    "type": "string",
+                    "format": "email",
+                    "maxLength": 254,
+                    "example": "ada@example.com"
+                  },
+                  "password": {
+                    "type": "string",
+                    "minLength": 12,
+                    "maxLength": 1024,
+                    "format": "password"
+                  },
+                  "consents": {
+                    "type": "object",
+                    "required": [
+                      "tos"
+                    ],
+                    "properties": {
+                      "tos": {
+                        "type": "boolean",
+                        "const": true
+                      },
+                      "marketing": {
+                        "type": "boolean"
+                      }
+                    }
+                  },
+                  "turnstile": {
+                    "type": "string",
+                    "description": "Cloudflare Turnstile response token."
+                  },
+                  "ts_elapsed_ms": {
+                    "type": "integer",
+                    "description": "Milliseconds the form was open; very fast submissions are rejected."
+                  },
+                  "company_website": {
+                    "type": "string",
+                    "description": "Honeypot: leave empty."
+                  }
+                },
+                "required": [
+                  "email",
+                  "password",
+                  "consents"
+                ]
+              },
+              "example": {
+                "email": "ada@example.com",
+                "password": "correct horse battery staple",
+                "consents": {
+                  "tos": true
+                },
+                "turnstile": "0.AAAAAA...",
+                "ts_elapsed_ms": 9100
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Account created and signed in.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "user": {
+                    "id": "usr_01JD6Z8K3M",
+                    "email": "ada@example.com",
+                    "name": null
+                  },
+                  "account": {
+                    "id": "acc_01JD6Z8K3N",
+                    "name": "ada@example.com",
+                    "plan": "free",
+                    "monthlyCapUsd": 0
+                  },
+                  "apiKey": {
+                    "prefix": "cdn_live_a1b2c3",
+                    "scopes": [
+                      "read",
+                      "write"
+                    ],
+                    "reveal_via": "POST /api/auth/signup/reveal"
+                  },
+                  "redirectTo": "/onboarding"
+                }
+              }
+            },
+            "headers": {
+              "Set-Cookie": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "`__Host-cdn_session` (HttpOnly, Secure, SameSite=Lax) and the readable `cdn_logged_in` indicator; sign-up also sets the one-shot `cdn_signup_reveal` cookie."
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request: invalid input, or a failed bot or breached-password check.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AccountErrorResponse"
+                    }
+                  ]
+                },
+                "examples": {
+                  "invalid_input": {
+                    "summary": "Request body must be JSON.",
+                    "value": {
+                      "type": "https://cloudcdn.pro/problems/invalid-input",
+                      "title": "Bad Request",
+                      "status": 400,
+                      "detail": "Request body must be JSON.",
+                      "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                      "error": {
+                        "code": "invalid_input",
+                        "message": "Request body must be JSON."
+                      }
+                    }
+                  },
+                  "invalid_input_2": {
+                    "summary": "Valid email required.",
+                    "value": {
+                      "type": "https://cloudcdn.pro/problems/invalid-input",
+                      "title": "Bad Request",
+                      "status": 400,
+                      "detail": "Valid email required.",
+                      "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                      "error": {
+                        "code": "invalid_input",
+                        "message": "Valid email required."
+                      }
+                    }
+                  },
+                  "bot_detected": {
+                    "summary": "Submission rejected.",
+                    "value": {
+                      "type": "https://cloudcdn.pro/problems/bot-detected",
+                      "title": "Bad Request",
+                      "status": 400,
+                      "detail": "Submission rejected.",
+                      "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                      "error": {
+                        "code": "bot_detected",
+                        "message": "Submission rejected."
+                      }
+                    }
+                  },
+                  "turnstile_failed": {
+                    "summary": "Human-verification check failed. Refresh and try again.",
+                    "value": {
+                      "type": "https://cloudcdn.pro/problems/turnstile-failed",
+                      "title": "Bad Request",
+                      "status": 400,
+                      "detail": "Human-verification check failed. Refresh and try again.",
+                      "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                      "error": {
+                        "code": "turnstile_failed",
+                        "message": "Human-verification check failed. Refresh and try again."
+                      }
+                    }
+                  },
+                  "pwned_password": {
+                    "summary": "That password has appeared in known data breaches. Pick a different one.",
+                    "value": {
+                      "type": "https://cloudcdn.pro/problems/pwned-password",
+                      "title": "Bad Request",
+                      "status": 400,
+                      "detail": "That password has appeared in known data breaches. Pick a different one.",
+                      "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                      "error": {
+                        "code": "pwned_password",
+                        "message": "That password has appeared in known data breaches. Pick a different one."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict: the email already has an account.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AccountErrorResponse"
+                    }
+                  ]
+                },
+                "example": {
+                  "type": "https://cloudcdn.pro/problems/email-exists",
+                  "title": "Conflict",
+                  "status": 409,
+                  "detail": "An account with that email already exists.",
+                  "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                  "error": {
+                    "code": "email_exists",
+                    "message": "An account with that email already exists."
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests: this route's limiter refused the request. Wait `retryAfter` seconds.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AccountErrorResponse"
+                    }
+                  ]
+                },
+                "example": {
+                  "type": "https://cloudcdn.pro/problems/rate-limited",
+                  "title": "Too Many Requests",
+                  "status": 429,
+                  "detail": "Too many sign-up attempts. Try again later.",
+                  "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                  "error": {
+                    "code": "rate_limited",
+                    "message": "Too many sign-up attempts. Try again later.",
+                    "retryAfter": 3600
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error: a database write failed.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AccountErrorResponse"
+                    }
+                  ]
+                },
+                "example": {
+                  "type": "https://cloudcdn.pro/problems/internal",
+                  "title": "Internal Server Error",
+                  "status": 500,
+                  "detail": "Account creation failed. Please retry.",
+                  "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                  "error": {
+                    "code": "internal",
+                    "message": "Account creation failed. Please retry."
+                  }
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Bad Gateway: the Turnstile or Have I Been Pwned check could not be reached."
+          },
+          "503": {
+            "description": "Service Unavailable: a required binding or the abuse limiter is not available.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AccountErrorResponse"
+                    }
+                  ]
+                },
+                "examples": {
+                  "launch_gated": {
+                    "summary": "Sign-up is not open yet.",
+                    "value": {
+                      "type": "https://cloudcdn.pro/problems/launch-gated",
+                      "title": "Service Unavailable",
+                      "status": 503,
+                      "detail": "Sign-up is not open yet.",
+                      "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                      "error": {
+                        "code": "launch_gated",
+                        "message": "Sign-up is not open yet."
+                      }
+                    }
+                  },
+                  "infra_missing": {
+                    "summary": "Auth bindings not configured.",
+                    "value": {
+                      "type": "https://cloudcdn.pro/problems/infra-missing",
+                      "title": "Service Unavailable",
+                      "status": 503,
+                      "detail": "Auth bindings not configured.",
+                      "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                      "error": {
+                        "code": "infra_missing",
+                        "message": "Auth bindings not configured."
+                      }
+                    }
+                  },
+                  "rate_limit_unavailable": {
+                    "summary": "Abuse protection is temporarily unavailable. Try again shortly.",
+                    "value": {
+                      "type": "https://cloudcdn.pro/problems/rate-limit-unavailable",
+                      "title": "Service Unavailable",
+                      "status": 503,
+                      "detail": "Abuse protection is temporarily unavailable. Try again shortly.",
+                      "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                      "error": {
+                        "code": "rate_limit_unavailable",
+                        "message": "Abuse protection is temporarily unavailable. Try again shortly.",
+                        "retryAfter": 30
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/signup/reveal": {
+      "post": {
+        "operationId": "revealSignupApiKey",
+        "summary": "Reveal the sign-up API key once",
+        "description": "Returns the full secret of the API key made at sign-up, then clears the signed `cdn_signup_reveal` cookie, so a second call answers 404. Needs the new session.",
+        "tags": [
+          "Auth"
+        ],
+        "security": [
+          {
+            "SessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The key, shown once.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "user": {
+                    "id": "usr_01JD6Z8K3M",
+                    "email": "ada@example.com",
+                    "name": null,
+                    "emailVerifiedAt": 1796688000
+                  },
+                  "account": {
+                    "id": "acc_01JD6Z8K3N",
+                    "name": "ada@example.com",
+                    "plan": "free",
+                    "monthlyCapUsd": 0
+                  },
+                  "apiKey": {
+                    "id": "key_01JD6Z8K3P",
+                    "prefix": "cdn_live_a1b2c3",
+                    "fullKey": "cdn_live_a1b2c3_4n0th3rS3cr3tV4lu3",
+                    "scopes": [
+                      "read",
+                      "write"
+                    ],
+                    "revealed_once": true
+                  }
+                }
+              }
+            },
+            "headers": {
+              "Set-Cookie": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Expired `cdn_signup_reveal` cookie."
+              }
+            }
+          },
+          "401": {
+            "description": "No valid `__Host-cdn_session` cookie.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AccountErrorResponse"
+                    }
+                  ]
+                },
+                "example": {
+                  "type": "https://cloudcdn.pro/problems/unauthenticated",
+                  "title": "Unauthorized",
+                  "status": 401,
+                  "detail": "Sign in first.",
+                  "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                  "error": {
+                    "code": "unauthenticated",
+                    "message": "Sign in first."
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found: no reveal cookie, or it was already used.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AccountErrorResponse"
+                    }
+                  ]
+                },
+                "example": {
+                  "type": "https://cloudcdn.pro/problems/not-found",
+                  "title": "Not Found",
+                  "status": 404,
+                  "detail": "No reveal token available.",
+                  "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                  "error": {
+                    "code": "not_found",
+                    "message": "No reveal token available."
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error: an unexpected failure at the edge."
+          },
+          "503": {
+            "description": "Service Unavailable: a required binding or the abuse limiter is not available.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AccountErrorResponse"
+                    }
+                  ]
+                },
+                "example": {
+                  "type": "https://cloudcdn.pro/problems/infra-missing",
+                  "title": "Service Unavailable",
+                  "status": 503,
+                  "detail": "Auth bindings not configured.",
+                  "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                  "error": {
+                    "code": "infra_missing",
+                    "message": "Auth bindings not configured."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-omitted-responses": {
+          "400": "This route takes no input to validate.",
+          "429": "This route has no rate limiter of its own, and the zone's rule covers only GET and HEAD.",
+          "502": "This route calls no upstream service; a failed database call is a 500."
+        }
+      }
+    },
+    "/api/auth/password/login": {
+      "post": {
+        "operationId": "passwordLogin",
+        "summary": "Sign in with email and password",
+        "description": "Verifies the password and sets the session cookie. Limited per IP and, after repeated failures, per account: a locked account refuses even the right password for 15 minutes, with the same answer either way.",
+        "tags": [
+          "Auth"
+        ],
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "email": {
+                    "type": "string",
+                    "format": "email",
+                    "maxLength": 254,
+                    "example": "ada@example.com"
+                  },
+                  "password": {
+                    "type": "string",
+                    "format": "password"
+                  }
+                },
+                "required": [
+                  "email",
+                  "password"
+                ]
+              },
+              "example": {
+                "email": "ada@example.com",
+                "password": "correct horse battery staple"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Signed in.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "user": {
+                    "id": "usr_01JD6Z8K3M",
+                    "email": "ada@example.com",
+                    "name": null,
+                    "emailVerifiedAt": 1796688000
+                  },
+                  "account": {
+                    "id": "acc_01JD6Z8K3N",
+                    "name": "ada@example.com",
+                    "plan": "free",
+                    "monthlyCapUsd": 0
+                  },
+                  "session": {
+                    "expiresAt": 1797292800
+                  }
+                }
+              }
+            },
+            "headers": {
+              "Set-Cookie": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "`__Host-cdn_session` (HttpOnly, Secure, SameSite=Lax) and the readable `cdn_logged_in` indicator; sign-up also sets the one-shot `cdn_signup_reveal` cookie."
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request: missing or malformed credentials.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AccountErrorResponse"
+                    }
+                  ]
+                },
+                "examples": {
+                  "invalid_input": {
+                    "summary": "Request body must be JSON.",
+                    "value": {
+                      "type": "https://cloudcdn.pro/problems/invalid-input",
+                      "title": "Bad Request",
+                      "status": 400,
+                      "detail": "Request body must be JSON.",
+                      "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                      "error": {
+                        "code": "invalid_input",
+                        "message": "Request body must be JSON."
+                      }
+                    }
+                  },
+                  "invalid_input_2": {
+                    "summary": "Email and password required.",
+                    "value": {
+                      "type": "https://cloudcdn.pro/problems/invalid-input",
+                      "title": "Bad Request",
+                      "status": 400,
+                      "detail": "Email and password required.",
+                      "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                      "error": {
+                        "code": "invalid_input",
+                        "message": "Email and password required."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Wrong email or password.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AccountErrorResponse"
+                    }
+                  ]
+                },
+                "example": {
+                  "type": "https://cloudcdn.pro/problems/invalid-credentials",
+                  "title": "Unauthorized",
+                  "status": 401,
+                  "detail": "Email or password incorrect.",
+                  "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                  "error": {
+                    "code": "invalid_credentials",
+                    "message": "Email or password incorrect."
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests: this route's limiter refused the request. Wait `retryAfter` seconds.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AccountErrorResponse"
+                    }
+                  ]
+                },
+                "example": {
+                  "type": "https://cloudcdn.pro/problems/rate-limited",
+                  "title": "Too Many Requests",
+                  "status": 429,
+                  "detail": "Too many failed login attempts for this account. Try again in 15 minutes.",
+                  "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                  "error": {
+                    "code": "rate_limited",
+                    "message": "Too many failed login attempts for this account. Try again in 15 minutes.",
+                    "retryAfter": 900
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error: an unexpected failure at the edge."
+          },
+          "503": {
+            "description": "Service Unavailable: a required binding or the abuse limiter is not available.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AccountErrorResponse"
+                    }
+                  ]
+                },
+                "examples": {
+                  "infra_missing": {
+                    "summary": "Auth bindings not configured.",
+                    "value": {
+                      "type": "https://cloudcdn.pro/problems/infra-missing",
+                      "title": "Service Unavailable",
+                      "status": 503,
+                      "detail": "Auth bindings not configured.",
+                      "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                      "error": {
+                        "code": "infra_missing",
+                        "message": "Auth bindings not configured."
+                      }
+                    }
+                  },
+                  "rate_limit_unavailable": {
+                    "summary": "Abuse protection is temporarily unavailable. Try again shortly.",
+                    "value": {
+                      "type": "https://cloudcdn.pro/problems/rate-limit-unavailable",
+                      "title": "Service Unavailable",
+                      "status": 503,
+                      "detail": "Abuse protection is temporarily unavailable. Try again shortly.",
+                      "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                      "error": {
+                        "code": "rate_limit_unavailable",
+                        "message": "Abuse protection is temporarily unavailable. Try again shortly.",
+                        "retryAfter": 30
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-omitted-responses": {
+          "502": "This route calls no upstream service; a failed database call is a 500."
+        }
+      }
+    },
+    "/api/auth/email/otp/send": {
+      "post": {
+        "operationId": "sendEmailOtp",
+        "summary": "Email a one-time code",
+        "description": "Stores a hashed 6-digit code for 10 minutes and emails it through Resend. Limited per IP and per address.",
+        "tags": [
+          "Auth"
+        ],
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "email": {
+                    "type": "string",
+                    "format": "email",
+                    "maxLength": 254,
+                    "example": "ada@example.com"
+                  }
+                },
+                "required": [
+                  "email"
+                ]
+              },
+              "example": {
+                "email": "ada@example.com"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Code sent.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "sent": true,
+                  "expiresInSeconds": 600
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request: the email is missing or invalid.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AccountErrorResponse"
+                    }
+                  ]
+                },
+                "examples": {
+                  "invalid_input": {
+                    "summary": "Request body must be JSON.",
+                    "value": {
+                      "type": "https://cloudcdn.pro/problems/invalid-input",
+                      "title": "Bad Request",
+                      "status": 400,
+                      "detail": "Request body must be JSON.",
+                      "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                      "error": {
+                        "code": "invalid_input",
+                        "message": "Request body must be JSON."
+                      }
+                    }
+                  },
+                  "invalid_input_2": {
+                    "summary": "Valid email required.",
+                    "value": {
+                      "type": "https://cloudcdn.pro/problems/invalid-input",
+                      "title": "Bad Request",
+                      "status": 400,
+                      "detail": "Valid email required.",
+                      "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                      "error": {
+                        "code": "invalid_input",
+                        "message": "Valid email required."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests: this route's limiter refused the request. Wait `retryAfter` seconds.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AccountErrorResponse"
+                    }
+                  ]
+                },
+                "example": {
+                  "type": "https://cloudcdn.pro/problems/rate-limited",
+                  "title": "Too Many Requests",
+                  "status": 429,
+                  "detail": "Too many codes requested. Try again later.",
+                  "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                  "error": {
+                    "code": "rate_limited",
+                    "message": "Too many codes requested. Try again later.",
+                    "retryAfter": 3600
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error: a database write failed.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AccountErrorResponse"
+                    }
+                  ]
+                },
+                "example": {
+                  "type": "https://cloudcdn.pro/problems/internal",
+                  "title": "Internal Server Error",
+                  "status": 500,
+                  "detail": "Could not store verification code. Retry.",
+                  "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                  "error": {
+                    "code": "internal",
+                    "message": "Could not store verification code. Retry."
+                  }
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Bad Gateway: the email provider refused the message."
+          },
+          "503": {
+            "description": "Service Unavailable: a required binding or the abuse limiter is not available.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AccountErrorResponse"
+                    }
+                  ]
+                },
+                "examples": {
+                  "infra_missing": {
+                    "summary": "Auth bindings not configured.",
+                    "value": {
+                      "type": "https://cloudcdn.pro/problems/infra-missing",
+                      "title": "Service Unavailable",
+                      "status": 503,
+                      "detail": "Auth bindings not configured.",
+                      "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                      "error": {
+                        "code": "infra_missing",
+                        "message": "Auth bindings not configured."
+                      }
+                    }
+                  },
+                  "rate_limit_unavailable": {
+                    "summary": "Abuse protection is temporarily unavailable. Try again shortly.",
+                    "value": {
+                      "type": "https://cloudcdn.pro/problems/rate-limit-unavailable",
+                      "title": "Service Unavailable",
+                      "status": 503,
+                      "detail": "Abuse protection is temporarily unavailable. Try again shortly.",
+                      "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                      "error": {
+                        "code": "rate_limit_unavailable",
+                        "message": "Abuse protection is temporarily unavailable. Try again shortly.",
+                        "retryAfter": 30
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/email/otp/verify": {
+      "post": {
+        "operationId": "verifyEmailOtp",
+        "summary": "Verify a one-time code",
+        "description": "Checks the code against the latest unexpired one for the address and marks the address verified. Each code allows a few attempts before it is spent.",
+        "tags": [
+          "Auth"
+        ],
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "email": {
+                    "type": "string",
+                    "format": "email",
+                    "maxLength": 254,
+                    "example": "ada@example.com"
+                  },
+                  "code": {
+                    "type": "string",
+                    "pattern": "^[0-9]{6}$",
+                    "example": "042137"
+                  }
+                },
+                "required": [
+                  "email",
+                  "code"
+                ]
+              },
+              "example": {
+                "email": "ada@example.com",
+                "code": "042137"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Address verified.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "verified": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request: malformed input, or a wrong, spent or expired code.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AccountErrorResponse"
+                    }
+                  ]
+                },
+                "examples": {
+                  "invalid_input": {
+                    "summary": "Request body must be JSON.",
+                    "value": {
+                      "type": "https://cloudcdn.pro/problems/invalid-input",
+                      "title": "Bad Request",
+                      "status": 400,
+                      "detail": "Request body must be JSON.",
+                      "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                      "error": {
+                        "code": "invalid_input",
+                        "message": "Request body must be JSON."
+                      }
+                    }
+                  },
+                  "invalid_input_2": {
+                    "summary": "Code must be 6 digits.",
+                    "value": {
+                      "type": "https://cloudcdn.pro/problems/invalid-input",
+                      "title": "Bad Request",
+                      "status": 400,
+                      "detail": "Code must be 6 digits.",
+                      "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                      "error": {
+                        "code": "invalid_input",
+                        "message": "Code must be 6 digits."
+                      }
+                    }
+                  },
+                  "invalid_code": {
+                    "summary": "Code is invalid or expired. Request a new one.",
+                    "value": {
+                      "type": "https://cloudcdn.pro/problems/invalid-code",
+                      "title": "Bad Request",
+                      "status": 400,
+                      "detail": "Code is invalid or expired. Request a new one.",
+                      "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                      "error": {
+                        "code": "invalid_code",
+                        "message": "Code is invalid or expired. Request a new one."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests: this route's limiter refused the request. Wait `retryAfter` seconds.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AccountErrorResponse"
+                    }
+                  ]
+                },
+                "example": {
+                  "type": "https://cloudcdn.pro/problems/rate-limited",
+                  "title": "Too Many Requests",
+                  "status": 429,
+                  "detail": "Too many verification attempts. Try again later.",
+                  "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                  "error": {
+                    "code": "rate_limited",
+                    "message": "Too many verification attempts. Try again later.",
+                    "retryAfter": 900
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error: an unexpected failure at the edge."
+          },
+          "503": {
+            "description": "Service Unavailable: a required binding or the abuse limiter is not available.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AccountErrorResponse"
+                    }
+                  ]
+                },
+                "examples": {
+                  "infra_missing": {
+                    "summary": "Auth bindings not configured.",
+                    "value": {
+                      "type": "https://cloudcdn.pro/problems/infra-missing",
+                      "title": "Service Unavailable",
+                      "status": 503,
+                      "detail": "Auth bindings not configured.",
+                      "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                      "error": {
+                        "code": "infra_missing",
+                        "message": "Auth bindings not configured."
+                      }
+                    }
+                  },
+                  "rate_limit_unavailable": {
+                    "summary": "Abuse protection is temporarily unavailable. Try again shortly.",
+                    "value": {
+                      "type": "https://cloudcdn.pro/problems/rate-limit-unavailable",
+                      "title": "Service Unavailable",
+                      "status": 503,
+                      "detail": "Abuse protection is temporarily unavailable. Try again shortly.",
+                      "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                      "error": {
+                        "code": "rate_limit_unavailable",
+                        "message": "Abuse protection is temporarily unavailable. Try again shortly.",
+                        "retryAfter": 30
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-omitted-responses": {
+          "502": "This route calls no upstream service; a failed database call is a 500."
+        }
+      }
+    },
+    "/api/auth/oauth/{provider}/begin": {
+      "get": {
+        "operationId": "oauthBegin",
+        "summary": "Start an OAuth sign-in",
+        "description": "Redirects the browser to the provider with a CSRF `state`, a PKCE challenge where the provider supports it, and an OpenID nonce. The state is also bound to the browser in a `__Host-oauth_state` cookie.",
+        "tags": [
+          "Auth"
+        ],
+        "security": [],
+        "parameters": [
+          {
+            "name": "provider",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "google",
+                "github",
+                "apple"
+              ]
+            },
+            "description": "Identity provider."
+          }
+        ],
+        "responses": {
+          "302": {
+            "description": "Redirect to the provider's consent page.",
+            "headers": {
+              "Location": {
+                "schema": {
+                  "type": "string",
+                  "format": "uri"
+                },
+                "description": "The provider's authorization URL."
+              },
+              "Set-Cookie": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "`__Host-oauth_state` binding the state to this browser (SameSite=None for Apple's form_post)."
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found: the provider is not one of google, github or apple.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AccountErrorResponse"
+                    }
+                  ]
+                },
+                "example": {
+                  "type": "https://cloudcdn.pro/problems/unknown-provider",
+                  "title": "Not Found",
+                  "status": 404,
+                  "detail": "Unknown OAuth provider: example",
+                  "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                  "error": {
+                    "code": "unknown_provider",
+                    "message": "Unknown OAuth provider: example"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error: an unexpected failure at the edge."
+          },
+          "503": {
+            "description": "Service Unavailable: a required binding or the abuse limiter is not available.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AccountErrorResponse"
+                    }
+                  ]
+                },
+                "examples": {
+                  "launch_gated": {
+                    "summary": "Sign-up is not open yet.",
+                    "value": {
+                      "type": "https://cloudcdn.pro/problems/launch-gated",
+                      "title": "Service Unavailable",
+                      "status": 503,
+                      "detail": "Sign-up is not open yet.",
+                      "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                      "error": {
+                        "code": "launch_gated",
+                        "message": "Sign-up is not open yet."
+                      }
+                    }
+                  },
+                  "infra_missing": {
+                    "summary": "Auth bindings not configured.",
+                    "value": {
+                      "type": "https://cloudcdn.pro/problems/infra-missing",
+                      "title": "Service Unavailable",
+                      "status": 503,
+                      "detail": "Auth bindings not configured.",
+                      "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                      "error": {
+                        "code": "infra_missing",
+                        "message": "Auth bindings not configured."
+                      }
+                    }
+                  },
+                  "provider_not_configured": {
+                    "summary": "github OAuth is not configured.",
+                    "value": {
+                      "type": "https://cloudcdn.pro/problems/provider-not-configured",
+                      "title": "Service Unavailable",
+                      "status": 503,
+                      "detail": "github OAuth is not configured.",
+                      "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                      "error": {
+                        "code": "provider_not_configured",
+                        "message": "github OAuth is not configured."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-omitted-responses": {
+          "400": "The only input is the path's provider; an unknown one is a 404.",
+          "429": "Only the zone's rate-limiting rule applies (GET and HEAD, 100 requests per 10 seconds per IP); it answers with Cloudflare's own 429 page."
+        },
+        "x-client-libs": false
+      }
+    },
+    "/api/auth/oauth/{provider}/callback": {
+      "get": {
+        "operationId": "oauthCallback",
+        "summary": "Finish an OAuth sign-in",
+        "description": "The provider redirects here. Checks the state against the browser's cookie in constant time and consumes it, exchanges the code (with the PKCE verifier), reads the verified email, then finds or creates the user and signs them in.",
+        "tags": [
+          "Auth"
+        ],
+        "security": [],
+        "parameters": [
+          {
+            "name": "provider",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "google",
+                "github",
+                "apple"
+              ]
+            },
+            "description": "Identity provider."
+          },
+          {
+            "name": "code",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Authorization code from the provider."
+          },
+          {
+            "name": "state",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "The state sent by `/begin`."
+          },
+          {
+            "name": "error",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Set by the provider when sign-in failed or was cancelled."
+          }
+        ],
+        "responses": {
+          "302": {
+            "description": "Signed in. New users go to `/onboarding` (with the `cdn_signup_reveal` cookie), returning users to `/dashboard/`. A provider-side error such as a cancelled consent redirects to `/sign-up#oauth_error=<reason>` instead.",
+            "headers": {
+              "Location": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "`/onboarding`, `/dashboard/` or `/sign-up#oauth_error=<reason>`."
+              },
+              "Set-Cookie": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "`__Host-cdn_session` (HttpOnly, Secure, SameSite=Lax) and the readable `cdn_logged_in` indicator; sign-up also sets the one-shot `cdn_signup_reveal` cookie."
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request: missing parameters, a state that does not match this browser, or no email from the provider.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AccountErrorResponse"
+                    }
+                  ]
+                },
+                "examples": {
+                  "invalid_callback": {
+                    "summary": "Missing code or state.",
+                    "value": {
+                      "type": "https://cloudcdn.pro/problems/invalid-callback",
+                      "title": "Bad Request",
+                      "status": 400,
+                      "detail": "Missing code or state.",
+                      "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                      "error": {
+                        "code": "invalid_callback",
+                        "message": "Missing code or state."
+                      }
+                    }
+                  },
+                  "invalid_state": {
+                    "summary": "CSRF state mismatch, try again from /sign-up.",
+                    "value": {
+                      "type": "https://cloudcdn.pro/problems/invalid-state",
+                      "title": "Bad Request",
+                      "status": 400,
+                      "detail": "CSRF state mismatch, try again from /sign-up.",
+                      "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                      "error": {
+                        "code": "invalid_state",
+                        "message": "CSRF state mismatch, try again from /sign-up."
+                      }
+                    }
+                  },
+                  "no_email": {
+                    "summary": "github did not return an email address. Add an email to your github account and try again.",
+                    "value": {
+                      "type": "https://cloudcdn.pro/problems/no-email",
+                      "title": "Bad Request",
+                      "status": 400,
+                      "detail": "github did not return an email address. Add an email to your github account and try again.",
+                      "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                      "error": {
+                        "code": "no_email",
+                        "message": "github did not return an email address. Add an email to your github account and try again."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found: the provider is not one of google, github or apple.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AccountErrorResponse"
+                    }
+                  ]
+                },
+                "example": {
+                  "type": "https://cloudcdn.pro/problems/unknown-provider",
+                  "title": "Not Found",
+                  "status": 404,
+                  "detail": "Unknown OAuth provider: example",
+                  "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                  "error": {
+                    "code": "unknown_provider",
+                    "message": "Unknown OAuth provider: example"
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict: an account with this email exists and cannot be linked safely, because one side has not verified the email. Nothing is created.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AccountErrorResponse"
+                    }
+                  ]
+                },
+                "example": {
+                  "type": "https://cloudcdn.pro/problems/account-link-required",
+                  "title": "Conflict",
+                  "status": 409,
+                  "detail": "An account with this email already exists. Sign in with your existing method instead.",
+                  "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                  "error": {
+                    "code": "account_link_required",
+                    "message": "An account with this email already exists. Sign in with your existing method instead."
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error: a database write failed.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AccountErrorResponse"
+                    }
+                  ]
+                },
+                "example": {
+                  "type": "https://cloudcdn.pro/problems/internal",
+                  "title": "Internal Server Error",
+                  "status": 500,
+                  "detail": "Account provisioning failed.",
+                  "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                  "error": {
+                    "code": "internal",
+                    "message": "Account provisioning failed."
+                  }
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Bad Gateway: the code exchange or user-info call to the provider failed.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AccountErrorResponse"
+                    }
+                  ]
+                },
+                "example": {
+                  "type": "https://cloudcdn.pro/problems/provider-error",
+                  "title": "Bad Gateway",
+                  "status": 502,
+                  "detail": "Could not complete OAuth handshake.",
+                  "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                  "error": {
+                    "code": "provider_error",
+                    "message": "Could not complete OAuth handshake."
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable: a required binding or the abuse limiter is not available.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AccountErrorResponse"
+                    }
+                  ]
+                },
+                "examples": {
+                  "launch_gated": {
+                    "summary": "Sign-up is not open yet.",
+                    "value": {
+                      "type": "https://cloudcdn.pro/problems/launch-gated",
+                      "title": "Service Unavailable",
+                      "status": 503,
+                      "detail": "Sign-up is not open yet.",
+                      "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                      "error": {
+                        "code": "launch_gated",
+                        "message": "Sign-up is not open yet."
+                      }
+                    }
+                  },
+                  "infra_missing": {
+                    "summary": "Auth bindings not configured.",
+                    "value": {
+                      "type": "https://cloudcdn.pro/problems/infra-missing",
+                      "title": "Service Unavailable",
+                      "status": 503,
+                      "detail": "Auth bindings not configured.",
+                      "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                      "error": {
+                        "code": "infra_missing",
+                        "message": "Auth bindings not configured."
+                      }
+                    }
+                  },
+                  "provider_not_configured": {
+                    "summary": "github OAuth is not configured.",
+                    "value": {
+                      "type": "https://cloudcdn.pro/problems/provider-not-configured",
+                      "title": "Service Unavailable",
+                      "status": 503,
+                      "detail": "github OAuth is not configured.",
+                      "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                      "error": {
+                        "code": "provider_not_configured",
+                        "message": "github OAuth is not configured."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-omitted-responses": {
+          "429": "Only the zone's rate-limiting rule applies (GET and HEAD, 100 requests per 10 seconds per IP); it answers with Cloudflare's own 429 page."
+        },
+        "x-client-libs": false
+      },
+      "post": {
+        "operationId": "oauthCallbackFormPost",
+        "summary": "Finish an OAuth sign-in (form post)",
+        "description": "The same as the GET callback for providers that answer with `response_mode=form_post` (Apple): `code`, `state` and `error` arrive as form fields.",
+        "tags": [
+          "Auth"
+        ],
+        "security": [],
+        "parameters": [
+          {
+            "name": "provider",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "google",
+                "github",
+                "apple"
+              ]
+            },
+            "description": "Identity provider."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "code": {
+                    "type": "string"
+                  },
+                  "state": {
+                    "type": "string"
+                  },
+                  "error": {
+                    "type": "string"
+                  },
+                  "id_token": {
+                    "type": "string"
+                  },
+                  "user": {
+                    "type": "string",
+                    "description": "JSON with the user's name, sent by Apple on first consent only."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "302": {
+            "description": "Signed in. New users go to `/onboarding` (with the `cdn_signup_reveal` cookie), returning users to `/dashboard/`. A provider-side error such as a cancelled consent redirects to `/sign-up#oauth_error=<reason>` instead.",
+            "headers": {
+              "Location": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "`/onboarding`, `/dashboard/` or `/sign-up#oauth_error=<reason>`."
+              },
+              "Set-Cookie": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "`__Host-cdn_session` (HttpOnly, Secure, SameSite=Lax) and the readable `cdn_logged_in` indicator; sign-up also sets the one-shot `cdn_signup_reveal` cookie."
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request: missing parameters, a state that does not match this browser, or no email from the provider.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AccountErrorResponse"
+                    }
+                  ]
+                },
+                "examples": {
+                  "invalid_callback": {
+                    "summary": "Missing code or state.",
+                    "value": {
+                      "type": "https://cloudcdn.pro/problems/invalid-callback",
+                      "title": "Bad Request",
+                      "status": 400,
+                      "detail": "Missing code or state.",
+                      "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                      "error": {
+                        "code": "invalid_callback",
+                        "message": "Missing code or state."
+                      }
+                    }
+                  },
+                  "invalid_state": {
+                    "summary": "CSRF state mismatch, try again from /sign-up.",
+                    "value": {
+                      "type": "https://cloudcdn.pro/problems/invalid-state",
+                      "title": "Bad Request",
+                      "status": 400,
+                      "detail": "CSRF state mismatch, try again from /sign-up.",
+                      "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                      "error": {
+                        "code": "invalid_state",
+                        "message": "CSRF state mismatch, try again from /sign-up."
+                      }
+                    }
+                  },
+                  "no_email": {
+                    "summary": "github did not return an email address. Add an email to your github account and try again.",
+                    "value": {
+                      "type": "https://cloudcdn.pro/problems/no-email",
+                      "title": "Bad Request",
+                      "status": 400,
+                      "detail": "github did not return an email address. Add an email to your github account and try again.",
+                      "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                      "error": {
+                        "code": "no_email",
+                        "message": "github did not return an email address. Add an email to your github account and try again."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found: the provider is not one of google, github or apple.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AccountErrorResponse"
+                    }
+                  ]
+                },
+                "example": {
+                  "type": "https://cloudcdn.pro/problems/unknown-provider",
+                  "title": "Not Found",
+                  "status": 404,
+                  "detail": "Unknown OAuth provider: example",
+                  "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                  "error": {
+                    "code": "unknown_provider",
+                    "message": "Unknown OAuth provider: example"
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict: an account with this email exists and cannot be linked safely, because one side has not verified the email. Nothing is created.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AccountErrorResponse"
+                    }
+                  ]
+                },
+                "example": {
+                  "type": "https://cloudcdn.pro/problems/account-link-required",
+                  "title": "Conflict",
+                  "status": 409,
+                  "detail": "An account with this email already exists. Sign in with your existing method instead.",
+                  "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                  "error": {
+                    "code": "account_link_required",
+                    "message": "An account with this email already exists. Sign in with your existing method instead."
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error: a database write failed.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AccountErrorResponse"
+                    }
+                  ]
+                },
+                "example": {
+                  "type": "https://cloudcdn.pro/problems/internal",
+                  "title": "Internal Server Error",
+                  "status": 500,
+                  "detail": "Account provisioning failed.",
+                  "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                  "error": {
+                    "code": "internal",
+                    "message": "Account provisioning failed."
+                  }
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Bad Gateway: the code exchange or user-info call to the provider failed.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AccountErrorResponse"
+                    }
+                  ]
+                },
+                "example": {
+                  "type": "https://cloudcdn.pro/problems/provider-error",
+                  "title": "Bad Gateway",
+                  "status": 502,
+                  "detail": "Could not complete OAuth handshake.",
+                  "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                  "error": {
+                    "code": "provider_error",
+                    "message": "Could not complete OAuth handshake."
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable: a required binding or the abuse limiter is not available.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AccountErrorResponse"
+                    }
+                  ]
+                },
+                "examples": {
+                  "launch_gated": {
+                    "summary": "Sign-up is not open yet.",
+                    "value": {
+                      "type": "https://cloudcdn.pro/problems/launch-gated",
+                      "title": "Service Unavailable",
+                      "status": 503,
+                      "detail": "Sign-up is not open yet.",
+                      "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                      "error": {
+                        "code": "launch_gated",
+                        "message": "Sign-up is not open yet."
+                      }
+                    }
+                  },
+                  "infra_missing": {
+                    "summary": "Auth bindings not configured.",
+                    "value": {
+                      "type": "https://cloudcdn.pro/problems/infra-missing",
+                      "title": "Service Unavailable",
+                      "status": 503,
+                      "detail": "Auth bindings not configured.",
+                      "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                      "error": {
+                        "code": "infra_missing",
+                        "message": "Auth bindings not configured."
+                      }
+                    }
+                  },
+                  "provider_not_configured": {
+                    "summary": "github OAuth is not configured.",
+                    "value": {
+                      "type": "https://cloudcdn.pro/problems/provider-not-configured",
+                      "title": "Service Unavailable",
+                      "status": 503,
+                      "detail": "github OAuth is not configured.",
+                      "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                      "error": {
+                        "code": "provider_not_configured",
+                        "message": "github OAuth is not configured."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-omitted-responses": {
+          "429": "This route has no rate limiter of its own, and the zone's rule covers only GET and HEAD."
+        },
+        "x-client-libs": false
+      }
+    },
+    "/api/auth/passkey/auth/begin": {
+      "post": {
+        "operationId": "accountPasskeyAuthBegin",
+        "summary": "Start a passkey sign-in",
+        "description": "Returns WebAuthn `PublicKeyCredentialRequestOptions` with a challenge this server signs (no state is stored). With an `email`, `allowCredentials` lists that user's passkeys; an unknown email gets the same empty list, so the answer reveals nothing about which addresses have accounts.",
+        "tags": [
+          "Auth"
+        ],
+        "security": [],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "email": {
+                    "type": "string",
+                    "format": "email",
+                    "maxLength": 254,
+                    "example": "ada@example.com"
+                  }
+                }
+              },
+              "example": {
+                "email": "ada@example.com"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Request options.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "rpId": "cloudcdn.pro",
+                  "challenge": "eyJ0IjoiYXV0aCIsImUiOjE3OTY2ODgwNjB9.c2lnbmF0dXJl",
+                  "allowCredentials": [
+                    {
+                      "type": "public-key",
+                      "id": "AbCdEf0123",
+                      "transports": [
+                        "internal",
+                        "hybrid"
+                      ]
+                    }
+                  ],
+                  "userVerification": "preferred",
+                  "timeout": 60000
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests: this route's limiter refused the request. Wait `retryAfter` seconds.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AccountErrorResponse"
+                    }
+                  ]
+                },
+                "example": {
+                  "type": "https://cloudcdn.pro/problems/rate-limited",
+                  "title": "Too Many Requests",
+                  "status": 429,
+                  "detail": "Too many passkey requests. Try again later.",
+                  "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                  "error": {
+                    "code": "rate_limited",
+                    "message": "Too many passkey requests. Try again later.",
+                    "retryAfter": 60
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error: an unexpected failure at the edge."
+          },
+          "503": {
+            "description": "Service Unavailable: a required binding or the abuse limiter is not available.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AccountErrorResponse"
+                    }
+                  ]
+                },
+                "examples": {
+                  "infra_missing": {
+                    "summary": "Auth bindings not configured.",
+                    "value": {
+                      "type": "https://cloudcdn.pro/problems/infra-missing",
+                      "title": "Service Unavailable",
+                      "status": 503,
+                      "detail": "Auth bindings not configured.",
+                      "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                      "error": {
+                        "code": "infra_missing",
+                        "message": "Auth bindings not configured."
+                      }
+                    }
+                  },
+                  "rate_limit_unavailable": {
+                    "summary": "Abuse protection is temporarily unavailable. Try again shortly.",
+                    "value": {
+                      "type": "https://cloudcdn.pro/problems/rate-limit-unavailable",
+                      "title": "Service Unavailable",
+                      "status": 503,
+                      "detail": "Abuse protection is temporarily unavailable. Try again shortly.",
+                      "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                      "error": {
+                        "code": "rate_limit_unavailable",
+                        "message": "Abuse protection is temporarily unavailable. Try again shortly.",
+                        "retryAfter": 30
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-omitted-responses": {
+          "400": "A missing or malformed body is treated as no email.",
+          "502": "This route calls no upstream service; a failed database call is a 500."
+        }
+      }
+    },
+    "/api/auth/passkey/auth/complete": {
+      "post": {
+        "operationId": "accountPasskeyAuthComplete",
+        "summary": "Finish a passkey sign-in",
+        "description": "Verifies the assertion with `@simplewebauthn/server`: signature, relying-party ID hash, origin, user presence, a challenge this server signed, and a signature counter that never goes backwards. Signs the user in.",
+        "tags": [
+          "Auth"
+        ],
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "response": {
+                    "$ref": "#/components/schemas/AuthenticationResponseJSON"
+                  }
+                },
+                "required": [
+                  "response"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Signed in.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "user": {
+                    "id": "usr_01JD6Z8K3M",
+                    "email": "ada@example.com",
+                    "name": null,
+                    "emailVerifiedAt": 1796688000
+                  },
+                  "account": {
+                    "id": "acc_01JD6Z8K3N",
+                    "name": "ada@example.com",
+                    "plan": "free",
+                    "monthlyCapUsd": 0
+                  },
+                  "session": {
+                    "expiresAt": 1797292800
+                  },
+                  "verification": "verified"
+                }
+              }
+            },
+            "headers": {
+              "Set-Cookie": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "`__Host-cdn_session` (HttpOnly, Secure, SameSite=Lax) and the readable `cdn_logged_in` indicator; sign-up also sets the one-shot `cdn_signup_reveal` cookie."
+              },
+              "X-Passkey-Verification": {
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "verified"
+                  ]
+                },
+                "description": "How the assertion was checked."
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request: no PublicKeyCredential JSON.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AccountErrorResponse"
+                    }
+                  ]
+                },
+                "examples": {
+                  "invalid_input": {
+                    "summary": "Request body must be JSON.",
+                    "value": {
+                      "type": "https://cloudcdn.pro/problems/invalid-input",
+                      "title": "Bad Request",
+                      "status": 400,
+                      "detail": "Request body must be JSON.",
+                      "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                      "error": {
+                        "code": "invalid_input",
+                        "message": "Request body must be JSON."
+                      }
+                    }
+                  },
+                  "invalid_input_2": {
+                    "summary": "response (the PublicKeyCredential JSON) is required.",
+                    "value": {
+                      "type": "https://cloudcdn.pro/problems/invalid-input",
+                      "title": "Bad Request",
+                      "status": 400,
+                      "detail": "response (the PublicKeyCredential JSON) is required.",
+                      "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                      "error": {
+                        "code": "invalid_input",
+                        "message": "response (the PublicKeyCredential JSON) is required."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized: unknown passkey, or an assertion that failed verification.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AccountErrorResponse"
+                    }
+                  ]
+                },
+                "examples": {
+                  "unknown_credential": {
+                    "summary": "Passkey not recognised.",
+                    "value": {
+                      "type": "https://cloudcdn.pro/problems/unknown-credential",
+                      "title": "Unauthorized",
+                      "status": 401,
+                      "detail": "Passkey not recognised.",
+                      "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                      "error": {
+                        "code": "unknown_credential",
+                        "message": "Passkey not recognised."
+                      }
+                    }
+                  },
+                  "invalid_assertion": {
+                    "summary": "Unexpected authentication response challenge",
+                    "value": {
+                      "type": "https://cloudcdn.pro/problems/invalid-assertion",
+                      "title": "Unauthorized",
+                      "status": 401,
+                      "detail": "Unexpected authentication response challenge",
+                      "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                      "error": {
+                        "code": "invalid_assertion",
+                        "message": "Unexpected authentication response challenge"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error: an unexpected failure at the edge."
+          },
+          "503": {
+            "description": "Service Unavailable: a required binding or the abuse limiter is not available.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AccountErrorResponse"
+                    }
+                  ]
+                },
+                "example": {
+                  "type": "https://cloudcdn.pro/problems/infra-missing",
+                  "title": "Service Unavailable",
+                  "status": 503,
+                  "detail": "Auth bindings not configured.",
+                  "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                  "error": {
+                    "code": "infra_missing",
+                    "message": "Auth bindings not configured."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-omitted-responses": {
+          "429": "This route has no rate limiter of its own, and the zone's rule covers only GET and HEAD. Each assertion needs a fresh signed challenge from `/begin`, which is limited.",
+          "502": "This route calls no upstream service; a failed database call is a 500."
+        }
+      }
+    },
+    "/api/auth/passkey/register/begin": {
+      "post": {
+        "operationId": "accountPasskeyRegisterBegin",
+        "summary": "Start a passkey registration",
+        "description": "Returns WebAuthn `PublicKeyCredentialCreationOptions`. Signed in, it adds a device to the current user and excludes their existing passkeys; signed out, it starts a passkey-only sign-up for `email`. Closed until `LAUNCH_PUBLIC=1`.",
+        "tags": [
+          "Auth"
+        ],
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "email": {
+                    "type": "string",
+                    "format": "email",
+                    "maxLength": 254,
+                    "example": "ada@example.com",
+                    "description": "Required when signed out (passkey sign-up)."
+                  }
+                }
+              },
+              "example": {
+                "email": "ada@example.com"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Creation options.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "rp": {
+                    "name": "CloudCDN",
+                    "id": "cloudcdn.pro"
+                  },
+                  "user": {
+                    "id": "dXNyXzAxSkQ2WjhLM00",
+                    "name": "ada@example.com",
+                    "displayName": "ada@example.com"
+                  },
+                  "challenge": "eyJ0IjoicmVnIiwiZSI6MTc5NjY4ODA2MH0.c2lnbmF0dXJl",
+                  "pubKeyCredParams": [
+                    {
+                      "type": "public-key",
+                      "alg": -7
+                    },
+                    {
+                      "type": "public-key",
+                      "alg": -257
+                    }
+                  ],
+                  "authenticatorSelection": {
+                    "residentKey": "preferred",
+                    "userVerification": "preferred"
+                  },
+                  "timeout": 60000,
+                  "attestation": "none",
+                  "excludeCredentials": []
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request: no body, or no email when signed out.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AccountErrorResponse"
+                    }
+                  ]
+                },
+                "examples": {
+                  "invalid_input": {
+                    "summary": "Request body must be JSON.",
+                    "value": {
+                      "type": "https://cloudcdn.pro/problems/invalid-input",
+                      "title": "Bad Request",
+                      "status": 400,
+                      "detail": "Request body must be JSON.",
+                      "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                      "error": {
+                        "code": "invalid_input",
+                        "message": "Request body must be JSON."
+                      }
+                    }
+                  },
+                  "invalid_input_2": {
+                    "summary": "Email required to start passkey signup.",
+                    "value": {
+                      "type": "https://cloudcdn.pro/problems/invalid-input",
+                      "title": "Bad Request",
+                      "status": 400,
+                      "detail": "Email required to start passkey signup.",
+                      "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                      "error": {
+                        "code": "invalid_input",
+                        "message": "Email required to start passkey signup."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict: signed out, and the email already has an account.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AccountErrorResponse"
+                    }
+                  ]
+                },
+                "example": {
+                  "type": "https://cloudcdn.pro/problems/email-exists",
+                  "title": "Conflict",
+                  "status": 409,
+                  "detail": "An account with that email already exists. Sign in with passkey instead.",
+                  "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                  "error": {
+                    "code": "email_exists",
+                    "message": "An account with that email already exists. Sign in with passkey instead."
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests: this route's limiter refused the request. Wait `retryAfter` seconds.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AccountErrorResponse"
+                    }
+                  ]
+                },
+                "example": {
+                  "type": "https://cloudcdn.pro/problems/rate-limited",
+                  "title": "Too Many Requests",
+                  "status": 429,
+                  "detail": "Too many passkey requests. Try again later.",
+                  "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                  "error": {
+                    "code": "rate_limited",
+                    "message": "Too many passkey requests. Try again later.",
+                    "retryAfter": 60
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error: an unexpected failure at the edge."
+          },
+          "503": {
+            "description": "Service Unavailable: a required binding or the abuse limiter is not available.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AccountErrorResponse"
+                    }
+                  ]
+                },
+                "examples": {
+                  "launch_gated": {
+                    "summary": "Sign-up is not open yet.",
+                    "value": {
+                      "type": "https://cloudcdn.pro/problems/launch-gated",
+                      "title": "Service Unavailable",
+                      "status": 503,
+                      "detail": "Sign-up is not open yet.",
+                      "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                      "error": {
+                        "code": "launch_gated",
+                        "message": "Sign-up is not open yet."
+                      }
+                    }
+                  },
+                  "infra_missing": {
+                    "summary": "Auth bindings not configured.",
+                    "value": {
+                      "type": "https://cloudcdn.pro/problems/infra-missing",
+                      "title": "Service Unavailable",
+                      "status": 503,
+                      "detail": "Auth bindings not configured.",
+                      "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                      "error": {
+                        "code": "infra_missing",
+                        "message": "Auth bindings not configured."
+                      }
+                    }
+                  },
+                  "rate_limit_unavailable": {
+                    "summary": "Abuse protection is temporarily unavailable. Try again shortly.",
+                    "value": {
+                      "type": "https://cloudcdn.pro/problems/rate-limit-unavailable",
+                      "title": "Service Unavailable",
+                      "status": 503,
+                      "detail": "Abuse protection is temporarily unavailable. Try again shortly.",
+                      "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                      "error": {
+                        "code": "rate_limit_unavailable",
+                        "message": "Abuse protection is temporarily unavailable. Try again shortly.",
+                        "retryAfter": 30
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-omitted-responses": {
+          "502": "This route calls no upstream service; a failed database call is a 500."
+        }
+      }
+    },
+    "/api/auth/passkey/register/complete": {
+      "post": {
+        "operationId": "accountPasskeyRegisterComplete",
+        "summary": "Finish a passkey registration",
+        "description": "Verifies the attestation (relying-party ID hash, origin, user presence, a challenge this server signed) and stores the credential. Signed in, it adds the device (200). Signed out, it creates the user, account and first API key and signs in (201), as `POST /api/auth/signup` does. Closed until `LAUNCH_PUBLIC=1`.",
+        "tags": [
+          "Auth"
+        ],
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "response": {
+                    "$ref": "#/components/schemas/RegistrationResponseJSON"
+                  },
+                  "name": {
+                    "type": "string",
+                    "maxLength": 64,
+                    "description": "A label for the device."
+                  },
+                  "email": {
+                    "type": "string",
+                    "format": "email",
+                    "maxLength": 254,
+                    "example": "ada@example.com",
+                    "description": "Required when signed out (passkey sign-up)."
+                  }
+                },
+                "required": [
+                  "response"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Device added to the signed-in user.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "ok": true,
+                  "mode": "add-device"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Account created and signed in.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "user": {
+                    "id": "usr_01JD6Z8K3M",
+                    "email": "ada@example.com",
+                    "name": null
+                  },
+                  "account": {
+                    "id": "acc_01JD6Z8K3N",
+                    "name": "ada@example.com",
+                    "plan": "free",
+                    "monthlyCapUsd": 0
+                  },
+                  "apiKey": {
+                    "prefix": "cdn_live_a1b2c3",
+                    "scopes": [
+                      "read",
+                      "write"
+                    ],
+                    "reveal_via": "POST /api/auth/signup/reveal"
+                  },
+                  "redirectTo": "/onboarding"
+                }
+              }
+            },
+            "headers": {
+              "Set-Cookie": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "`__Host-cdn_session` (HttpOnly, Secure, SameSite=Lax) and the readable `cdn_logged_in` indicator; sign-up also sets the one-shot `cdn_signup_reveal` cookie."
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request: no credential, an attestation that failed verification, or no email when signed out.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AccountErrorResponse"
+                    }
+                  ]
+                },
+                "examples": {
+                  "invalid_input": {
+                    "summary": "Request body must be JSON.",
+                    "value": {
+                      "type": "https://cloudcdn.pro/problems/invalid-input",
+                      "title": "Bad Request",
+                      "status": 400,
+                      "detail": "Request body must be JSON.",
+                      "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                      "error": {
+                        "code": "invalid_input",
+                        "message": "Request body must be JSON."
+                      }
+                    }
+                  },
+                  "invalid_input_2": {
+                    "summary": "response (the PublicKeyCredential JSON) is required.",
+                    "value": {
+                      "type": "https://cloudcdn.pro/problems/invalid-input",
+                      "title": "Bad Request",
+                      "status": 400,
+                      "detail": "response (the PublicKeyCredential JSON) is required.",
+                      "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                      "error": {
+                        "code": "invalid_input",
+                        "message": "response (the PublicKeyCredential JSON) is required."
+                      }
+                    }
+                  },
+                  "invalid_registration": {
+                    "summary": "Unexpected registration response origin",
+                    "value": {
+                      "type": "https://cloudcdn.pro/problems/invalid-registration",
+                      "title": "Bad Request",
+                      "status": 400,
+                      "detail": "Unexpected registration response origin",
+                      "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                      "error": {
+                        "code": "invalid_registration",
+                        "message": "Unexpected registration response origin"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict: the email already has an account.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AccountErrorResponse"
+                    }
+                  ]
+                },
+                "example": {
+                  "type": "https://cloudcdn.pro/problems/email-exists",
+                  "title": "Conflict",
+                  "status": 409,
+                  "detail": "An account with that email already exists.",
+                  "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                  "error": {
+                    "code": "email_exists",
+                    "message": "An account with that email already exists."
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error: a database write failed.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AccountErrorResponse"
+                    }
+                  ]
+                },
+                "example": {
+                  "type": "https://cloudcdn.pro/problems/internal",
+                  "title": "Internal Server Error",
+                  "status": 500,
+                  "detail": "Account provisioning failed. Please retry.",
+                  "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                  "error": {
+                    "code": "internal",
+                    "message": "Account provisioning failed. Please retry."
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable: a required binding or the abuse limiter is not available.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AccountErrorResponse"
+                    }
+                  ]
+                },
+                "examples": {
+                  "launch_gated": {
+                    "summary": "Sign-up is not open yet.",
+                    "value": {
+                      "type": "https://cloudcdn.pro/problems/launch-gated",
+                      "title": "Service Unavailable",
+                      "status": 503,
+                      "detail": "Sign-up is not open yet.",
+                      "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                      "error": {
+                        "code": "launch_gated",
+                        "message": "Sign-up is not open yet."
+                      }
+                    }
+                  },
+                  "infra_missing": {
+                    "summary": "Auth bindings not configured.",
+                    "value": {
+                      "type": "https://cloudcdn.pro/problems/infra-missing",
+                      "title": "Service Unavailable",
+                      "status": 503,
+                      "detail": "Auth bindings not configured.",
+                      "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                      "error": {
+                        "code": "infra_missing",
+                        "message": "Auth bindings not configured."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-omitted-responses": {
+          "429": "This route has no rate limiter of its own, and the zone's rule covers only GET and HEAD. Each attestation needs a fresh signed challenge from `/begin`, which is limited.",
+          "502": "This route calls no upstream service; a failed database call is a 500."
+        }
+      }
+    },
+    "/api/auth/onboarding/zone": {
+      "get": {
+        "operationId": "listOnboardingZones",
+        "summary": "List the account's zones",
+        "description": "The zones made by the onboarding wizard, oldest first.",
+        "tags": [
+          "Auth"
+        ],
+        "security": [
+          {
+            "SessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The zones.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "zones": [
+                    {
+                      "id": "zon_01JD6Z8K3Q",
+                      "name": "Marketing site",
+                      "slug": "marketing-site",
+                      "originUrl": "https://www.example.com",
+                      "edgeHostname": "marketing-site.cloudcdn.pro",
+                      "originStatus": "reachable",
+                      "live": false,
+                      "createdAt": 1796688000
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No valid `__Host-cdn_session` cookie.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AccountErrorResponse"
+                    }
+                  ]
+                },
+                "example": {
+                  "type": "https://cloudcdn.pro/problems/unauthenticated",
+                  "title": "Unauthorized",
+                  "status": 401,
+                  "detail": "Sign in first.",
+                  "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                  "error": {
+                    "code": "unauthenticated",
+                    "message": "Sign in first."
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The session's user has no account.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AccountErrorResponse"
+                    }
+                  ]
+                },
+                "example": {
+                  "type": "https://cloudcdn.pro/problems/no-account",
+                  "title": "Forbidden",
+                  "status": 403,
+                  "detail": "No account associated with this session.",
+                  "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                  "error": {
+                    "code": "no_account",
+                    "message": "No account associated with this session."
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error: an unexpected failure at the edge."
+          },
+          "503": {
+            "description": "Service Unavailable: a required binding or the abuse limiter is not available.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AccountErrorResponse"
+                    }
+                  ]
+                },
+                "example": {
+                  "type": "https://cloudcdn.pro/problems/infra-missing",
+                  "title": "Service Unavailable",
+                  "status": 503,
+                  "detail": "Auth bindings not configured.",
+                  "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                  "error": {
+                    "code": "infra_missing",
+                    "message": "Auth bindings not configured."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-omitted-responses": {
+          "400": "This route takes no input to validate.",
+          "429": "Only the zone's rate-limiting rule applies (GET and HEAD, 100 requests per 10 seconds per IP); it answers with Cloudflare's own 429 page."
+        }
+      },
+      "post": {
+        "operationId": "createOnboardingZone",
+        "summary": "Create a zone",
+        "description": "Creates a zone for the account with a unique slug derived from `name`, and probes `originUrl` once to report `originStatus`. The zone is not live until it is activated.",
+        "tags": [
+          "Auth"
+        ],
+        "security": [
+          {
+            "SessionCookie": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64
+                  },
+                  "originUrl": {
+                    "type": "string",
+                    "format": "uri",
+                    "description": "Optional http(s) origin."
+                  }
+                },
+                "required": [
+                  "name"
+                ]
+              },
+              "example": {
+                "name": "Marketing site",
+                "originUrl": "https://www.example.com"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Zone created.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "zone": {
+                    "id": "zon_01JD6Z8K3Q",
+                    "name": "Marketing site",
+                    "slug": "marketing-site",
+                    "originUrl": "https://www.example.com",
+                    "edgeHostname": "marketing-site.cloudcdn.pro",
+                    "originStatus": "reachable",
+                    "live": false,
+                    "createdAt": 1796688000
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request: invalid name or origin URL.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AccountErrorResponse"
+                    }
+                  ]
+                },
+                "examples": {
+                  "invalid_input": {
+                    "summary": "Request body must be JSON.",
+                    "value": {
+                      "type": "https://cloudcdn.pro/problems/invalid-input",
+                      "title": "Bad Request",
+                      "status": 400,
+                      "detail": "Request body must be JSON.",
+                      "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                      "error": {
+                        "code": "invalid_input",
+                        "message": "Request body must be JSON."
+                      }
+                    }
+                  },
+                  "invalid_input_2": {
+                    "summary": "Name must be 1-64 characters.",
+                    "value": {
+                      "type": "https://cloudcdn.pro/problems/invalid-input",
+                      "title": "Bad Request",
+                      "status": 400,
+                      "detail": "Name must be 1-64 characters.",
+                      "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                      "error": {
+                        "code": "invalid_input",
+                        "message": "Name must be 1-64 characters."
+                      }
+                    }
+                  },
+                  "invalid_input_3": {
+                    "summary": "Origin URL must be http:// or https://.",
+                    "value": {
+                      "type": "https://cloudcdn.pro/problems/invalid-input",
+                      "title": "Bad Request",
+                      "status": 400,
+                      "detail": "Origin URL must be http:// or https://.",
+                      "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                      "error": {
+                        "code": "invalid_input",
+                        "message": "Origin URL must be http:// or https://."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No valid `__Host-cdn_session` cookie.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AccountErrorResponse"
+                    }
+                  ]
+                },
+                "example": {
+                  "type": "https://cloudcdn.pro/problems/unauthenticated",
+                  "title": "Unauthorized",
+                  "status": 401,
+                  "detail": "Sign in first.",
+                  "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                  "error": {
+                    "code": "unauthenticated",
+                    "message": "Sign in first."
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The session's user has no account.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AccountErrorResponse"
+                    }
+                  ]
+                },
+                "example": {
+                  "type": "https://cloudcdn.pro/problems/no-account",
+                  "title": "Forbidden",
+                  "status": 403,
+                  "detail": "No account associated with this session.",
+                  "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                  "error": {
+                    "code": "no_account",
+                    "message": "No account associated with this session."
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict: no unique slug could be allocated for the name.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AccountErrorResponse"
+                    }
+                  ]
+                },
+                "example": {
+                  "type": "https://cloudcdn.pro/problems/slug-conflict",
+                  "title": "Conflict",
+                  "status": 409,
+                  "detail": "Could not allocate a unique slug. Pick a different name.",
+                  "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                  "error": {
+                    "code": "slug_conflict",
+                    "message": "Could not allocate a unique slug. Pick a different name."
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error: a database write failed.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AccountErrorResponse"
+                    }
+                  ]
+                },
+                "example": {
+                  "type": "https://cloudcdn.pro/problems/internal",
+                  "title": "Internal Server Error",
+                  "status": 500,
+                  "detail": "Could not provision zone. Please retry.",
+                  "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                  "error": {
+                    "code": "internal",
+                    "message": "Could not provision zone. Please retry."
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable: a required binding or the abuse limiter is not available.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AccountErrorResponse"
+                    }
+                  ]
+                },
+                "example": {
+                  "type": "https://cloudcdn.pro/problems/infra-missing",
+                  "title": "Service Unavailable",
+                  "status": 503,
+                  "detail": "Auth bindings not configured.",
+                  "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                  "error": {
+                    "code": "infra_missing",
+                    "message": "Auth bindings not configured."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-omitted-responses": {
+          "429": "This route has no rate limiter of its own, and the zone's rule covers only GET and HEAD.",
+          "502": "An unreachable origin is reported in `originStatus`, not as an error."
+        }
+      }
+    },
+    "/api/account/api-keys": {
+      "get": {
+        "operationId": "listAccountApiKeys",
+        "summary": "List the account's API keys",
+        "description": "Every key of the account, newest first, revoked ones included. Secrets are never returned: only the prefix.",
+        "tags": [
+          "Account"
+        ],
+        "security": [
+          {
+            "SessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The keys.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "keys": [
+                    {
+                      "id": "key_01JD6Z8K3P",
+                      "name": "CI deploys",
+                      "prefix": "cdn_live_a1b2c3",
+                      "scopes": [
+                        "storage:write",
+                        "purge:write"
+                      ],
+                      "createdAt": 1796688000,
+                      "lastUsedAt": 1796774400,
+                      "expiresAt": null,
+                      "revokedAt": null,
+                      "createdByUserId": "usr_01JD6Z8K3M"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No valid `__Host-cdn_session` cookie.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AccountErrorResponse"
+                    }
+                  ]
+                },
+                "example": {
+                  "type": "https://cloudcdn.pro/problems/unauthenticated",
+                  "title": "Unauthorized",
+                  "status": 401,
+                  "detail": "Sign in first.",
+                  "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                  "error": {
+                    "code": "unauthenticated",
+                    "message": "Sign in first."
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The session's user has no account.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AccountErrorResponse"
+                    }
+                  ]
+                },
+                "example": {
+                  "type": "https://cloudcdn.pro/problems/no-account",
+                  "title": "Forbidden",
+                  "status": 403,
+                  "detail": "No account associated with this session.",
+                  "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                  "error": {
+                    "code": "no_account",
+                    "message": "No account associated with this session."
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error: an unexpected failure at the edge."
+          },
+          "503": {
+            "description": "Service Unavailable: a required binding or the abuse limiter is not available.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AccountErrorResponse"
+                    }
+                  ]
+                },
+                "example": {
+                  "type": "https://cloudcdn.pro/problems/infra-missing",
+                  "title": "Service Unavailable",
+                  "status": 503,
+                  "detail": "Auth bindings not configured.",
+                  "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                  "error": {
+                    "code": "infra_missing",
+                    "message": "Auth bindings not configured."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-omitted-responses": {
+          "400": "This route takes no input to validate.",
+          "429": "Only the zone's rate-limiting rule applies (GET and HEAD, 100 requests per 10 seconds per IP); it answers with Cloudflare's own 429 page."
+        }
+      },
+      "post": {
+        "operationId": "createAccountApiKey",
+        "summary": "Create an API key",
+        "description": "Creates a scoped key. The full secret is in this response only; store it now. At most 50 active keys per account. Without `scopes` the key gets `read` and `write`.",
+        "tags": [
+          "Account"
+        ],
+        "security": [
+          {
+            "SessionCookie": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100
+                  },
+                  "scopes": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "storage:read",
+                        "storage:write",
+                        "assets:read",
+                        "insights:read",
+                        "zones:read",
+                        "zones:write",
+                        "purge:write",
+                        "pipeline:write",
+                        "webhooks:read",
+                        "webhooks:write",
+                        "ai:read",
+                        "read",
+                        "write"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "name"
+                ]
+              },
+              "example": {
+                "name": "CI deploys",
+                "scopes": [
+                  "storage:write",
+                  "purge:write"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Key created; `fullKey` is shown once.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "key": {
+                    "id": "key_01JD6Z8K3P",
+                    "name": "CI deploys",
+                    "prefix": "cdn_live_a1b2c3",
+                    "fullKey": "cdn_live_a1b2c3_4n0th3rS3cr3tV4lu3",
+                    "scopes": [
+                      "storage:write",
+                      "purge:write"
+                    ],
+                    "reveal_warning": "Save this now, it is not retrievable later."
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request: invalid name or scopes, or the key limit is reached.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AccountErrorResponse"
+                    }
+                  ]
+                },
+                "examples": {
+                  "invalid_input": {
+                    "summary": "Request body must be JSON.",
+                    "value": {
+                      "type": "https://cloudcdn.pro/problems/invalid-input",
+                      "title": "Bad Request",
+                      "status": 400,
+                      "detail": "Request body must be JSON.",
+                      "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                      "error": {
+                        "code": "invalid_input",
+                        "message": "Request body must be JSON."
+                      }
+                    }
+                  },
+                  "invalid_input_2": {
+                    "summary": "Invalid scopes: admin",
+                    "value": {
+                      "type": "https://cloudcdn.pro/problems/invalid-input",
+                      "title": "Bad Request",
+                      "status": 400,
+                      "detail": "Invalid scopes: admin",
+                      "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                      "error": {
+                        "code": "invalid_input",
+                        "message": "Invalid scopes: admin"
+                      }
+                    }
+                  },
+                  "limit_reached": {
+                    "summary": "Maximum 50 active keys per account.",
+                    "value": {
+                      "type": "https://cloudcdn.pro/problems/limit-reached",
+                      "title": "Bad Request",
+                      "status": 400,
+                      "detail": "Maximum 50 active keys per account.",
+                      "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                      "error": {
+                        "code": "limit_reached",
+                        "message": "Maximum 50 active keys per account."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No valid `__Host-cdn_session` cookie.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AccountErrorResponse"
+                    }
+                  ]
+                },
+                "example": {
+                  "type": "https://cloudcdn.pro/problems/unauthenticated",
+                  "title": "Unauthorized",
+                  "status": 401,
+                  "detail": "Sign in first.",
+                  "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                  "error": {
+                    "code": "unauthenticated",
+                    "message": "Sign in first."
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The session's user has no account.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AccountErrorResponse"
+                    }
+                  ]
+                },
+                "example": {
+                  "type": "https://cloudcdn.pro/problems/no-account",
+                  "title": "Forbidden",
+                  "status": 403,
+                  "detail": "No account associated with this session.",
+                  "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                  "error": {
+                    "code": "no_account",
+                    "message": "No account associated with this session."
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error: an unexpected failure at the edge."
+          },
+          "503": {
+            "description": "Service Unavailable: a required binding or the abuse limiter is not available.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AccountErrorResponse"
+                    }
+                  ]
+                },
+                "example": {
+                  "type": "https://cloudcdn.pro/problems/infra-missing",
+                  "title": "Service Unavailable",
+                  "status": 503,
+                  "detail": "Auth bindings not configured.",
+                  "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                  "error": {
+                    "code": "infra_missing",
+                    "message": "Auth bindings not configured."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-omitted-responses": {
+          "429": "This route has no rate limiter of its own, and the zone's rule covers only GET and HEAD.",
+          "502": "This route calls no upstream service; a failed database call is a 500."
+        }
+      },
+      "delete": {
+        "operationId": "revokeAccountApiKey",
+        "summary": "Revoke an API key",
+        "description": "Revokes the key at once. Idempotent: revoking an unknown or already revoked key of this account also answers 200.",
+        "tags": [
+          "Account"
+        ],
+        "security": [
+          {
+            "SessionCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "The key's id."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Revoked.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "revoked": true,
+                  "id": "key_01JD6Z8K3P"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request: no `id`.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AccountErrorResponse"
+                    }
+                  ]
+                },
+                "example": {
+                  "type": "https://cloudcdn.pro/problems/invalid-input",
+                  "title": "Bad Request",
+                  "status": 400,
+                  "detail": "?id= required.",
+                  "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                  "error": {
+                    "code": "invalid_input",
+                    "message": "?id= required."
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No valid `__Host-cdn_session` cookie.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AccountErrorResponse"
+                    }
+                  ]
+                },
+                "example": {
+                  "type": "https://cloudcdn.pro/problems/unauthenticated",
+                  "title": "Unauthorized",
+                  "status": 401,
+                  "detail": "Sign in first.",
+                  "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                  "error": {
+                    "code": "unauthenticated",
+                    "message": "Sign in first."
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The session's user has no account.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AccountErrorResponse"
+                    }
+                  ]
+                },
+                "example": {
+                  "type": "https://cloudcdn.pro/problems/no-account",
+                  "title": "Forbidden",
+                  "status": 403,
+                  "detail": "No account associated with this session.",
+                  "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                  "error": {
+                    "code": "no_account",
+                    "message": "No account associated with this session."
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error: an unexpected failure at the edge."
+          },
+          "503": {
+            "description": "Service Unavailable: a required binding or the abuse limiter is not available.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AccountErrorResponse"
+                    }
+                  ]
+                },
+                "example": {
+                  "type": "https://cloudcdn.pro/problems/infra-missing",
+                  "title": "Service Unavailable",
+                  "status": 503,
+                  "detail": "Auth bindings not configured.",
+                  "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                  "error": {
+                    "code": "infra_missing",
+                    "message": "Auth bindings not configured."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-omitted-responses": {
+          "429": "This route has no rate limiter of its own, and the zone's rule covers only GET and HEAD.",
+          "502": "This route calls no upstream service; a failed database call is a 500."
+        }
+      }
+    },
+    "/api/account/cap": {
+      "get": {
+        "operationId": "getAccountSpendCap",
+        "summary": "Read the monthly spend cap",
+        "description": "The account's cap in US dollars. `0` means degrade-only: past the free allowance requests get 402 and nothing is ever billed.",
+        "tags": [
+          "Account"
+        ],
+        "security": [
+          {
+            "SessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The cap.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "monthlyCapUsd": 0,
+                  "capMode": "degrade_only",
+                  "capDescription": "Your account will return 402 Payment Required instead of incurring any overage. You will never be billed without explicitly opting in."
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No valid `__Host-cdn_session` cookie.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AccountErrorResponse"
+                    }
+                  ]
+                },
+                "example": {
+                  "type": "https://cloudcdn.pro/problems/unauthenticated",
+                  "title": "Unauthorized",
+                  "status": 401,
+                  "detail": "Sign in first.",
+                  "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                  "error": {
+                    "code": "unauthenticated",
+                    "message": "Sign in first."
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The session's user has no account.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AccountErrorResponse"
+                    }
+                  ]
+                },
+                "example": {
+                  "type": "https://cloudcdn.pro/problems/no-account",
+                  "title": "Forbidden",
+                  "status": 403,
+                  "detail": "No account associated with this session.",
+                  "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                  "error": {
+                    "code": "no_account",
+                    "message": "No account associated with this session."
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error: an unexpected failure at the edge."
+          },
+          "503": {
+            "description": "Service Unavailable: a required binding or the abuse limiter is not available.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AccountErrorResponse"
+                    }
+                  ]
+                },
+                "example": {
+                  "type": "https://cloudcdn.pro/problems/infra-missing",
+                  "title": "Service Unavailable",
+                  "status": 503,
+                  "detail": "Auth bindings not configured.",
+                  "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                  "error": {
+                    "code": "infra_missing",
+                    "message": "Auth bindings not configured."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-omitted-responses": {
+          "400": "This route takes no input to validate.",
+          "429": "Only the zone's rate-limiting rule applies (GET and HEAD, 100 requests per 10 seconds per IP); it answers with Cloudflare's own 429 page."
+        }
+      },
+      "patch": {
+        "operationId": "setAccountSpendCap",
+        "summary": "Set the monthly spend cap",
+        "description": "Sets the cap (a whole number of US dollars, 0 to 1,000,000) and records the change in the audit log.",
+        "tags": [
+          "Account"
+        ],
+        "security": [
+          {
+            "SessionCookie": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "monthlyCapUsd": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1000000
+                  }
+                },
+                "required": [
+                  "monthlyCapUsd"
+                ]
+              },
+              "example": {
+                "monthlyCapUsd": 50
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Cap updated.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "monthlyCapUsd": 50,
+                  "capMode": "hard_cap_with_opt_in_overage",
+                  "previousCapUsd": 0
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request: not a whole number in range.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AccountErrorResponse"
+                    }
+                  ]
+                },
+                "examples": {
+                  "invalid_input": {
+                    "summary": "Request body must be JSON.",
+                    "value": {
+                      "type": "https://cloudcdn.pro/problems/invalid-input",
+                      "title": "Bad Request",
+                      "status": 400,
+                      "detail": "Request body must be JSON.",
+                      "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                      "error": {
+                        "code": "invalid_input",
+                        "message": "Request body must be JSON."
+                      }
+                    }
+                  },
+                  "invalid_input_2": {
+                    "summary": "monthlyCapUsd must be an integer between 0 and 1000000.",
+                    "value": {
+                      "type": "https://cloudcdn.pro/problems/invalid-input",
+                      "title": "Bad Request",
+                      "status": 400,
+                      "detail": "monthlyCapUsd must be an integer between 0 and 1000000.",
+                      "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                      "error": {
+                        "code": "invalid_input",
+                        "message": "monthlyCapUsd must be an integer between 0 and 1000000."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No valid `__Host-cdn_session` cookie.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AccountErrorResponse"
+                    }
+                  ]
+                },
+                "example": {
+                  "type": "https://cloudcdn.pro/problems/unauthenticated",
+                  "title": "Unauthorized",
+                  "status": 401,
+                  "detail": "Sign in first.",
+                  "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                  "error": {
+                    "code": "unauthenticated",
+                    "message": "Sign in first."
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The session's user has no account.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AccountErrorResponse"
+                    }
+                  ]
+                },
+                "example": {
+                  "type": "https://cloudcdn.pro/problems/no-account",
+                  "title": "Forbidden",
+                  "status": 403,
+                  "detail": "No account associated with this session.",
+                  "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                  "error": {
+                    "code": "no_account",
+                    "message": "No account associated with this session."
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error: a database write failed.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AccountErrorResponse"
+                    }
+                  ]
+                },
+                "example": {
+                  "type": "https://cloudcdn.pro/problems/internal",
+                  "title": "Internal Server Error",
+                  "status": 500,
+                  "detail": "Could not update cap. Please retry.",
+                  "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                  "error": {
+                    "code": "internal",
+                    "message": "Could not update cap. Please retry."
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable: a required binding or the abuse limiter is not available.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AccountErrorResponse"
+                    }
+                  ]
+                },
+                "example": {
+                  "type": "https://cloudcdn.pro/problems/infra-missing",
+                  "title": "Service Unavailable",
+                  "status": 503,
+                  "detail": "Auth bindings not configured.",
+                  "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                  "error": {
+                    "code": "infra_missing",
+                    "message": "Auth bindings not configured."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-omitted-responses": {
+          "429": "This route has no rate limiter of its own, and the zone's rule covers only GET and HEAD.",
+          "502": "This route calls no upstream service; a failed database call is a 500."
+        }
+      }
+    },
+    "/api/assets/process": {
+      "post": {
+        "operationId": "processAsset",
+        "summary": "Run the asset pipeline on one image",
+        "description": "One call instead of several: moderates the source image, then returns transform URLs for each format and crop, and a signed URL. In `eager` mode it also runs alt-text and smart-crop and returns their results. An unsafe image is refused. Counts towards the account's spend cap.",
+        "tags": [
+          "Assets"
+        ],
+        "security": [
+          {
+            "SessionCookie": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "url": {
+                    "type": "string",
+                    "format": "uri",
+                    "description": "An absolute https://cloudcdn.pro/ image URL."
+                  },
+                  "mode": {
+                    "type": "string",
+                    "enum": [
+                      "urls",
+                      "eager"
+                    ],
+                    "default": "urls"
+                  },
+                  "formats": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "avif",
+                        "webp",
+                        "jxl",
+                        "png",
+                        "jpeg"
+                      ]
+                    },
+                    "default": [
+                      "avif",
+                      "webp"
+                    ]
+                  },
+                  "crops": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "16:9",
+                        "9:16",
+                        "1:1",
+                        "4:3",
+                        "3:2"
+                      ]
+                    },
+                    "default": [
+                      "16:9",
+                      "9:16",
+                      "1:1"
+                    ]
+                  },
+                  "signedTtlSeconds": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 86400,
+                    "default": 3600
+                  }
+                },
+                "required": [
+                  "url"
+                ]
+              },
+              "example": {
+                "url": "https://cloudcdn.pro/stocks/images/harbour.webp",
+                "mode": "urls",
+                "formats": [
+                  "avif",
+                  "webp"
+                ],
+                "crops": [
+                  "16:9"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The pipeline's URLs and results.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "source": {
+                    "url": "https://cloudcdn.pro/stocks/images/harbour.webp"
+                  },
+                  "moderation": {
+                    "verdict": "safe"
+                  },
+                  "variants": {
+                    "avif": {
+                      "url": "https://cloudcdn.pro/api/transform?url=%2Fstocks%2Fimages%2Fharbour.webp&format=avif"
+                    },
+                    "webp": {
+                      "url": "https://cloudcdn.pro/api/transform?url=%2Fstocks%2Fimages%2Fharbour.webp&format=webp"
+                    }
+                  },
+                  "crops": {
+                    "16:9": {
+                      "url": "https://cloudcdn.pro/api/ai/smart-crop?url=%2Fstocks%2Fimages%2Fharbour.webp&aspect=16%3A9"
+                    }
+                  },
+                  "aiAssisted": {},
+                  "signed": {
+                    "url": "https://cloudcdn.pro/stocks/images/harbour.webp?exp=1796691600&sig=3f2a",
+                    "expiresAt": 1796691600
+                  },
+                  "mode": "urls"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request: the URL is not a cloudcdn.pro image.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AccountErrorResponse"
+                    }
+                  ]
+                },
+                "examples": {
+                  "invalid_input": {
+                    "summary": "Request body must be JSON.",
+                    "value": {
+                      "type": "https://cloudcdn.pro/problems/invalid-input",
+                      "title": "Bad Request",
+                      "status": 400,
+                      "detail": "Request body must be JSON.",
+                      "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                      "error": {
+                        "code": "invalid_input",
+                        "message": "Request body must be JSON."
+                      }
+                    }
+                  },
+                  "invalid_input_2": {
+                    "summary": "url must be an absolute https://cloudcdn.pro/... image URL.",
+                    "value": {
+                      "type": "https://cloudcdn.pro/problems/invalid-input",
+                      "title": "Bad Request",
+                      "status": 400,
+                      "detail": "url must be an absolute https://cloudcdn.pro/... image URL.",
+                      "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                      "error": {
+                        "code": "invalid_input",
+                        "message": "url must be an absolute https://cloudcdn.pro/... image URL."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No valid `__Host-cdn_session` cookie.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AccountErrorResponse"
+                    }
+                  ]
+                },
+                "example": {
+                  "type": "https://cloudcdn.pro/problems/unauthenticated",
+                  "title": "Unauthorized",
+                  "status": 401,
+                  "detail": "Sign in first.",
+                  "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                  "error": {
+                    "code": "unauthenticated",
+                    "message": "Sign in first."
+                  }
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required: the account reached its monthly spend cap. `Retry-After` gives the seconds to the next UTC month.",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Seconds until the cap resets."
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AccountErrorResponse"
+                    }
+                  ]
+                },
+                "example": {
+                  "type": "https://cloudcdn.pro/problems/spend-cap-reached",
+                  "title": "Payment Required",
+                  "status": 402,
+                  "detail": "Account acc_01JD6Z8K3N reached its monthly spend cap of $0. Requests will resume at the next UTC calendar-month boundary.",
+                  "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                  "error": {
+                    "code": "spend_cap_reached",
+                    "message": "Account acc_01JD6Z8K3N reached its monthly spend cap of $0. Requests will resume at the next UTC calendar-month boundary.",
+                    "monthlyCapUsd": 0,
+                    "monthToDateUsageUsd": 0.01,
+                    "retryAfterSeconds": 1814400
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The session's user has no account.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AccountErrorResponse"
+                    }
+                  ]
+                },
+                "example": {
+                  "type": "https://cloudcdn.pro/problems/no-account",
+                  "title": "Forbidden",
+                  "status": 403,
+                  "detail": "No account associated with this session.",
+                  "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                  "error": {
+                    "code": "no_account",
+                    "message": "No account associated with this session."
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content: moderation refused the image.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AccountErrorResponse"
+                    }
+                  ]
+                },
+                "example": {
+                  "type": "https://cloudcdn.pro/problems/content-moderation-block",
+                  "title": "Unprocessable Content",
+                  "status": 422,
+                  "detail": "Source image rejected: unsafe content.",
+                  "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                  "error": {
+                    "code": "content_moderation_block",
+                    "message": "Source image rejected: unsafe content."
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests: this route's limiter refused the request. Wait `retryAfter` seconds.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AccountErrorResponse"
+                    }
+                  ]
+                },
+                "example": {
+                  "type": "https://cloudcdn.pro/problems/rate-limited",
+                  "title": "Too Many Requests",
+                  "status": 429,
+                  "detail": "Too many process requests. Slow down.",
+                  "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                  "error": {
+                    "code": "rate_limited",
+                    "message": "Too many process requests. Slow down.",
+                    "retryAfter": 60
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error: an unexpected failure at the edge."
+          },
+          "502": {
+            "description": "Bad Gateway: Workers AI failed during an eager run."
+          },
+          "503": {
+            "description": "Service Unavailable: a required binding or the abuse limiter is not available.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AccountErrorResponse"
+                    }
+                  ]
+                },
+                "example": {
+                  "type": "https://cloudcdn.pro/problems/infra-missing",
+                  "title": "Service Unavailable",
+                  "status": 503,
+                  "detail": "Auth bindings not configured.",
+                  "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                  "error": {
+                    "code": "infra_missing",
+                    "message": "Auth bindings not configured."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/insights/cache-explain": {
+      "get": {
+        "operationId": "explainCache",
+        "summary": "Explain a URL's cache result",
+        "description": "Probes the URL with HEAD and explains the answer: the `cf-cache-status`, age and cache headers, which routing branch served it, its cache tags (what a tag purge would clear), the trace ids, a verdict and suggestions.",
+        "tags": [
+          "Insights"
+        ],
+        "security": [
+          {
+            "SessionCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "url",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uri"
+            },
+            "description": "A cloudcdn.pro URL to probe."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The explanation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "url": "https://cloudcdn.pro/stocks/images/harbour.webp",
+                  "status": 200,
+                  "cacheStatus": "HIT",
+                  "age": 5120,
+                  "cacheControl": "public, max-age=31536000, immutable",
+                  "etag": "\"a1b2c3\"",
+                  "cacheTag": "stocks,images,webp",
+                  "routing": {
+                    "pillar": "stocks",
+                    "note": "Stock images pillar"
+                  },
+                  "trace": {
+                    "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                    "traceparent": "00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01",
+                    "cfRay": "8f1d2c3b4a5e6f70-LHR",
+                    "server": "cloudflare"
+                  },
+                  "verdict": "hit_fresh",
+                  "suggestions": [
+                    "Edge cache served the response from the local PoP. No origin fetch."
+                  ],
+                  "probedAt": "2026-12-08T10:00:00.000Z"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request: missing, malformed or off-site URL.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AccountErrorResponse"
+                    }
+                  ]
+                },
+                "examples": {
+                  "invalid_input": {
+                    "summary": "url query parameter required.",
+                    "value": {
+                      "type": "https://cloudcdn.pro/problems/invalid-input",
+                      "title": "Bad Request",
+                      "status": 400,
+                      "detail": "url query parameter required.",
+                      "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                      "error": {
+                        "code": "invalid_input",
+                        "message": "url query parameter required."
+                      }
+                    }
+                  },
+                  "invalid_input_2": {
+                    "summary": "url must be on https://cloudcdn.pro.",
+                    "value": {
+                      "type": "https://cloudcdn.pro/problems/invalid-input",
+                      "title": "Bad Request",
+                      "status": 400,
+                      "detail": "url must be on https://cloudcdn.pro.",
+                      "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                      "error": {
+                        "code": "invalid_input",
+                        "message": "url must be on https://cloudcdn.pro."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No valid `__Host-cdn_session` cookie.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AccountErrorResponse"
+                    }
+                  ]
+                },
+                "example": {
+                  "type": "https://cloudcdn.pro/problems/unauthenticated",
+                  "title": "Unauthorized",
+                  "status": 401,
+                  "detail": "Sign in first.",
+                  "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                  "error": {
+                    "code": "unauthenticated",
+                    "message": "Sign in first."
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests: this route's limiter refused the request. Wait `retryAfter` seconds.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AccountErrorResponse"
+                    }
+                  ]
+                },
+                "example": {
+                  "type": "https://cloudcdn.pro/problems/rate-limited",
+                  "title": "Too Many Requests",
+                  "status": 429,
+                  "detail": "Too many cache-explain requests. Slow down.",
+                  "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                  "error": {
+                    "code": "rate_limited",
+                    "message": "Too many cache-explain requests. Slow down.",
+                    "retryAfter": 60
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error: an unexpected failure at the edge."
+          },
+          "502": {
+            "description": "Bad Gateway: the HEAD probe failed.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AccountErrorResponse"
+                    }
+                  ]
+                },
+                "example": {
+                  "type": "https://cloudcdn.pro/problems/probe-failed",
+                  "title": "Bad Gateway",
+                  "status": 502,
+                  "detail": "HEAD probe failed: network connection lost",
+                  "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                  "error": {
+                    "code": "probe_failed",
+                    "message": "HEAD probe failed: network connection lost"
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable: a required binding or the abuse limiter is not available.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AccountErrorResponse"
+                    }
+                  ]
+                },
+                "example": {
+                  "type": "https://cloudcdn.pro/problems/infra-missing",
+                  "title": "Service Unavailable",
+                  "status": 503,
+                  "detail": "Auth bindings not configured.",
+                  "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                  "error": {
+                    "code": "infra_missing",
+                    "message": "Auth bindings not configured."
+                  }
+                }
+              }
+            }
+          }
+        }
       }
     }
   }

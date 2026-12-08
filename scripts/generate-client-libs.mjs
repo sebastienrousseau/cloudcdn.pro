@@ -48,12 +48,16 @@ const AUTH_OPTION = {
   BearerToken: "bearerToken",
 };
 
-/** Gather every operation from the spec into a flat, generator-friendly list. */
+/**
+ * Gather every operation from the spec into a flat, generator-friendly list.
+ * Operations marked `x-client-libs: false` (browser redirect steps such as
+ * the OAuth begin and callback) are documented but get no wrapper.
+ */
 function collectOperations(spec) {
   const ops = [];
   for (const [pathTemplate, methods] of Object.entries(spec.paths)) {
     for (const [method, op] of Object.entries(methods)) {
-      if (!op.operationId) continue;
+      if (!op.operationId || op["x-client-libs"] === false) continue;
       const params = op.parameters || [];
       const pathParams = params.filter((p) => p.in === "path");
       const queryParams = params.filter((p) => p.in === "query");
@@ -413,12 +417,10 @@ function generateJavaScript(spec, ops) {
     if (op.authOption) clientOpts.push(`${op.authOption}: opts.${op.authOption}`);
     const callArgs = [...op.pathParams.map((p) => p.name), "opts"];
 
+    // One line per wrapper keeps the single-file client under the
+    // 500-line ceiling as the API grows.
     w(`/** ${op.summary || op.operationId} [${op.method} ${op.pathTemplate}] */`);
-    w(`export async function ${jsOpName}(${params.join(", ")}) {`);
-    w(`  const c = new CloudCDNClient({ ${clientOpts.join(", ")} });`);
-    w(`  return c.${jsOpName}(${callArgs.join(", ")});`);
-    w(`}`);
-    w("");
+    w(`export async function ${jsOpName}(${params.join(", ")}) { return new CloudCDNClient({ ${clientOpts.join(", ")} }).${jsOpName}(${callArgs.join(", ")}); }`);
   }
 
   return out.join("\n");

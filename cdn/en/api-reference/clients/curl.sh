@@ -175,6 +175,68 @@ smartCropPost() {
 }
 
 # ---------------------------------------------------------------------------
+# Account
+# ---------------------------------------------------------------------------
+
+# Create an API key  [POST /api/account/api-keys]
+# Auth: SessionCookie (set the matching env var above)
+# Args: json_body
+createAccountApiKey() {
+  local url="$CLOUDCDN_BASE_URL/api/account/api-keys"
+  curl -sS --fail-with-body \
+    -X POST \
+    $(__cloudcdn_auth_flag 'SessionCookie') \
+    -H 'Content-Type: application/json' \
+    -d "${1}" \
+    "$url"
+}
+
+# Read the monthly spend cap  [GET /api/account/cap]
+# Auth: SessionCookie (set the matching env var above)
+getAccountSpendCap() {
+  local url="$CLOUDCDN_BASE_URL/api/account/cap"
+  curl -sS --fail-with-body \
+    $(__cloudcdn_auth_flag 'SessionCookie') \
+    "$url"
+}
+
+# List the account's API keys  [GET /api/account/api-keys]
+# Auth: SessionCookie (set the matching env var above)
+listAccountApiKeys() {
+  local url="$CLOUDCDN_BASE_URL/api/account/api-keys"
+  curl -sS --fail-with-body \
+    $(__cloudcdn_auth_flag 'SessionCookie') \
+    "$url"
+}
+
+# Revoke an API key  [DELETE /api/account/api-keys]
+# Auth: SessionCookie (set the matching env var above)
+# Args: query_string
+# Sample: revokeAccountApiKey  'project=akande&limit=5'
+revokeAccountApiKey() {
+  local url="$CLOUDCDN_BASE_URL/api/account/api-keys"
+  local qs="${1:-}"
+  [[ -n "$qs" ]] && url+="?$qs"
+  curl -sS --fail-with-body \
+    -X DELETE \
+    $(__cloudcdn_auth_flag 'SessionCookie') \
+    "$url"
+}
+
+# Set the monthly spend cap  [PATCH /api/account/cap]
+# Auth: SessionCookie (set the matching env var above)
+# Args: json_body
+setAccountSpendCap() {
+  local url="$CLOUDCDN_BASE_URL/api/account/cap"
+  curl -sS --fail-with-body \
+    -X PATCH \
+    $(__cloudcdn_auth_flag 'SessionCookie') \
+    -H 'Content-Type: application/json' \
+    -d "${1}" \
+    "$url"
+}
+
+# ---------------------------------------------------------------------------
 # Assets
 # ---------------------------------------------------------------------------
 
@@ -204,9 +266,79 @@ listAssets() {
     "$url"
 }
 
+# Run the asset pipeline on one image  [POST /api/assets/process]
+# Auth: SessionCookie (set the matching env var above)
+# Args: json_body
+processAsset() {
+  local url="$CLOUDCDN_BASE_URL/api/assets/process"
+  curl -sS --fail-with-body \
+    -X POST \
+    $(__cloudcdn_auth_flag 'SessionCookie') \
+    -H 'Content-Type: application/json' \
+    -d "${1}" \
+    "$url"
+}
+
 # ---------------------------------------------------------------------------
 # Auth
 # ---------------------------------------------------------------------------
+
+# Start a passkey sign-in  [POST /api/auth/passkey/auth/begin]
+# Args: json_body
+accountPasskeyAuthBegin() {
+  local url="$CLOUDCDN_BASE_URL/api/auth/passkey/auth/begin"
+  curl -sS --fail-with-body \
+    -X POST \
+    -H 'Content-Type: application/json' \
+    -d "${1}" \
+    "$url"
+}
+
+# Finish a passkey sign-in  [POST /api/auth/passkey/auth/complete]
+# Args: json_body
+accountPasskeyAuthComplete() {
+  local url="$CLOUDCDN_BASE_URL/api/auth/passkey/auth/complete"
+  curl -sS --fail-with-body \
+    -X POST \
+    -H 'Content-Type: application/json' \
+    -d "${1}" \
+    "$url"
+}
+
+# Start a passkey registration  [POST /api/auth/passkey/register/begin]
+# Args: json_body
+accountPasskeyRegisterBegin() {
+  local url="$CLOUDCDN_BASE_URL/api/auth/passkey/register/begin"
+  curl -sS --fail-with-body \
+    -X POST \
+    -H 'Content-Type: application/json' \
+    -d "${1}" \
+    "$url"
+}
+
+# Finish a passkey registration  [POST /api/auth/passkey/register/complete]
+# Args: json_body
+accountPasskeyRegisterComplete() {
+  local url="$CLOUDCDN_BASE_URL/api/auth/passkey/register/complete"
+  curl -sS --fail-with-body \
+    -X POST \
+    -H 'Content-Type: application/json' \
+    -d "${1}" \
+    "$url"
+}
+
+# Create a zone  [POST /api/auth/onboarding/zone]
+# Auth: SessionCookie (set the matching env var above)
+# Args: json_body
+createOnboardingZone() {
+  local url="$CLOUDCDN_BASE_URL/api/auth/onboarding/zone"
+  curl -sS --fail-with-body \
+    -X POST \
+    $(__cloudcdn_auth_flag 'SessionCookie') \
+    -H 'Content-Type: application/json' \
+    -d "${1}" \
+    "$url"
+}
 
 # Create a scoped API token  [POST /api/tokens]
 # Auth: AccountKey (set the matching env var above)
@@ -218,6 +350,30 @@ createToken() {
     $(__cloudcdn_auth_flag 'AccountKey') \
     -H 'Content-Type: application/json' \
     -d "${1}" \
+    "$url"
+}
+
+# Sign out  [DELETE /api/auth/session]
+deleteAuthSession() {
+  local url="$CLOUDCDN_BASE_URL/api/auth/session"
+  curl -sS --fail-with-body \
+    -X DELETE \
+    "$url"
+}
+
+# Read the current session  [GET /api/auth/session]
+getAuthSession() {
+  local url="$CLOUDCDN_BASE_URL/api/auth/session"
+  curl -sS --fail-with-body \
+    "$url"
+}
+
+# List the account's zones  [GET /api/auth/onboarding/zone]
+# Auth: SessionCookie (set the matching env var above)
+listOnboardingZones() {
+  local url="$CLOUDCDN_BASE_URL/api/auth/onboarding/zone"
+  curl -sS --fail-with-body \
+    $(__cloudcdn_auth_flag 'SessionCookie') \
     "$url"
 }
 
@@ -281,6 +437,27 @@ passkeyRegisterComplete() {
     "$url"
 }
 
+# Sign in with email and password  [POST /api/auth/password/login]
+# Args: json_body
+passwordLogin() {
+  local url="$CLOUDCDN_BASE_URL/api/auth/password/login"
+  curl -sS --fail-with-body \
+    -X POST \
+    -H 'Content-Type: application/json' \
+    -d "${1}" \
+    "$url"
+}
+
+# Reveal the sign-up API key once  [POST /api/auth/signup/reveal]
+# Auth: SessionCookie (set the matching env var above)
+revealSignupApiKey() {
+  local url="$CLOUDCDN_BASE_URL/api/auth/signup/reveal"
+  curl -sS --fail-with-body \
+    -X POST \
+    $(__cloudcdn_auth_flag 'SessionCookie') \
+    "$url"
+}
+
 # Revoke a passkey  [DELETE /api/passkeys]
 # Auth: AdminSessionCookie (set the matching env var above)
 # Args: query_string
@@ -306,6 +483,39 @@ revokeToken() {
   curl -sS --fail-with-body \
     -X DELETE \
     $(__cloudcdn_auth_flag 'AccountKey') \
+    "$url"
+}
+
+# Email a one-time code  [POST /api/auth/email/otp/send]
+# Args: json_body
+sendEmailOtp() {
+  local url="$CLOUDCDN_BASE_URL/api/auth/email/otp/send"
+  curl -sS --fail-with-body \
+    -X POST \
+    -H 'Content-Type: application/json' \
+    -d "${1}" \
+    "$url"
+}
+
+# Create an account with email and password  [POST /api/auth/signup]
+# Args: json_body
+signUp() {
+  local url="$CLOUDCDN_BASE_URL/api/auth/signup"
+  curl -sS --fail-with-body \
+    -X POST \
+    -H 'Content-Type: application/json' \
+    -d "${1}" \
+    "$url"
+}
+
+# Verify a one-time code  [POST /api/auth/email/otp/verify]
+# Args: json_body
+verifyEmailOtp() {
+  local url="$CLOUDCDN_BASE_URL/api/auth/email/otp/verify"
+  curl -sS --fail-with-body \
+    -X POST \
+    -H 'Content-Type: application/json' \
+    -d "${1}" \
     "$url"
 }
 
@@ -526,6 +736,19 @@ verifySignedUrl() {
 # ---------------------------------------------------------------------------
 # Insights
 # ---------------------------------------------------------------------------
+
+# Explain a URL's cache result  [GET /api/insights/cache-explain]
+# Auth: SessionCookie (set the matching env var above)
+# Args: query_string
+# Sample: explainCache  'project=akande&limit=5'
+explainCache() {
+  local url="$CLOUDCDN_BASE_URL/api/insights/cache-explain"
+  local qs="${1:-}"
+  [[ -n "$qs" ]] && url+="?$qs"
+  curl -sS --fail-with-body \
+    $(__cloudcdn_auth_flag 'SessionCookie') \
+    "$url"
+}
 
 # Get analytics report  [GET /api/analytics]
 # Auth: AnalyticsKey (set the matching env var above)

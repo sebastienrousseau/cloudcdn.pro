@@ -166,6 +166,84 @@ export class CloudCDNClient {
   }
 
   /**
+   * Create an API key — [POST /api/account/api-keys]
+   *
+   * Creates a scoped key. The full secret is in this response only; store it now. At most 50 active keys per account. Without `scopes` the key gets `read` and `write`.
+   *
+   * @param {object} [opts]
+   * @param {object} [opts.body] - Request body.
+   * @param {AbortSignal} [opts.signal]
+   * @param {number} [opts.timeoutMs]
+   * @returns {Promise<unknown>}
+   * @throws {CloudCDNError}
+   */
+  async createAccountApiKey(opts = {}) {
+    return this._request('POST', `/api/account/api-keys`, { scheme: 'SessionCookie', body: opts.body, signal: opts.signal, timeoutMs: opts.timeoutMs });
+  }
+
+  /**
+   * Read the monthly spend cap — [GET /api/account/cap]
+   *
+   * The account's cap in US dollars. `0` means degrade-only: past the free allowance requests get 402 and nothing is ever billed.
+   *
+   * @param {object} [opts]
+   * @param {AbortSignal} [opts.signal]
+   * @param {number} [opts.timeoutMs]
+   * @returns {Promise<unknown>}
+   * @throws {CloudCDNError}
+   */
+  async getAccountSpendCap(opts = {}) {
+    return this._request('GET', `/api/account/cap`, { scheme: 'SessionCookie', signal: opts.signal, timeoutMs: opts.timeoutMs });
+  }
+
+  /**
+   * List the account's API keys — [GET /api/account/api-keys]
+   *
+   * Every key of the account, newest first, revoked ones included. Secrets are never returned: only the prefix.
+   *
+   * @param {object} [opts]
+   * @param {AbortSignal} [opts.signal]
+   * @param {number} [opts.timeoutMs]
+   * @returns {Promise<unknown>}
+   * @throws {CloudCDNError}
+   */
+  async listAccountApiKeys(opts = {}) {
+    return this._request('GET', `/api/account/api-keys`, { scheme: 'SessionCookie', signal: opts.signal, timeoutMs: opts.timeoutMs });
+  }
+
+  /**
+   * Revoke an API key — [DELETE /api/account/api-keys]
+   *
+   * Revokes the key at once. Idempotent: revoking an unknown or already revoked key of this account also answers 200.
+   *
+   * @param {object} [opts]
+   * @param {object} [opts.query] - Query parameters.
+   * @param {AbortSignal} [opts.signal]
+   * @param {number} [opts.timeoutMs]
+   * @returns {Promise<unknown>}
+   * @throws {CloudCDNError}
+   */
+  async revokeAccountApiKey(opts = {}) {
+    return this._request('DELETE', `/api/account/api-keys`, { scheme: 'SessionCookie', query: opts.query, signal: opts.signal, timeoutMs: opts.timeoutMs });
+  }
+
+  /**
+   * Set the monthly spend cap — [PATCH /api/account/cap]
+   *
+   * Sets the cap (a whole number of US dollars, 0 to 1,000,000) and records the change in the audit log.
+   *
+   * @param {object} [opts]
+   * @param {object} [opts.body] - Request body.
+   * @param {AbortSignal} [opts.signal]
+   * @param {number} [opts.timeoutMs]
+   * @returns {Promise<unknown>}
+   * @throws {CloudCDNError}
+   */
+  async setAccountSpendCap(opts = {}) {
+    return this._request('PATCH', `/api/account/cap`, { scheme: 'SessionCookie', body: opts.body, signal: opts.signal, timeoutMs: opts.timeoutMs });
+  }
+
+  /**
    * Generate alt text (GET) — [GET /api/ai/alt-text]
    *
    * @param {object} [opts]
@@ -358,6 +436,92 @@ export class CloudCDNClient {
   }
 
   /**
+   * Run the asset pipeline on one image — [POST /api/assets/process]
+   *
+   * @param {object} [opts]
+   * @param {object} [opts.body] - Request body.
+   * @param {AbortSignal} [opts.signal]
+   * @param {number} [opts.timeoutMs]
+   * @returns {Promise<unknown>}
+   * @throws {CloudCDNError}
+   */
+  async processAsset(opts = {}) {
+    return this._request('POST', `/api/assets/process`, { scheme: 'SessionCookie', body: opts.body, signal: opts.signal, timeoutMs: opts.timeoutMs });
+  }
+
+  /**
+   * Start a passkey sign-in — [POST /api/auth/passkey/auth/begin]
+   *
+   * @param {object} [opts]
+   * @param {object} [opts.body] - Request body.
+   * @param {AbortSignal} [opts.signal]
+   * @param {number} [opts.timeoutMs]
+   * @returns {Promise<unknown>}
+   * @throws {CloudCDNError}
+   */
+  async accountPasskeyAuthBegin(opts = {}) {
+    return this._request('POST', `/api/auth/passkey/auth/begin`, { body: opts.body, signal: opts.signal, timeoutMs: opts.timeoutMs });
+  }
+
+  /**
+   * Finish a passkey sign-in — [POST /api/auth/passkey/auth/complete]
+   *
+   * @param {object} [opts]
+   * @param {object} [opts.body] - Request body.
+   * @param {AbortSignal} [opts.signal]
+   * @param {number} [opts.timeoutMs]
+   * @returns {Promise<unknown>}
+   * @throws {CloudCDNError}
+   */
+  async accountPasskeyAuthComplete(opts = {}) {
+    return this._request('POST', `/api/auth/passkey/auth/complete`, { body: opts.body, signal: opts.signal, timeoutMs: opts.timeoutMs });
+  }
+
+  /**
+   * Start a passkey registration — [POST /api/auth/passkey/register/begin]
+   *
+   * @param {object} [opts]
+   * @param {object} [opts.body] - Request body.
+   * @param {AbortSignal} [opts.signal]
+   * @param {number} [opts.timeoutMs]
+   * @returns {Promise<unknown>}
+   * @throws {CloudCDNError}
+   */
+  async accountPasskeyRegisterBegin(opts = {}) {
+    return this._request('POST', `/api/auth/passkey/register/begin`, { body: opts.body, signal: opts.signal, timeoutMs: opts.timeoutMs });
+  }
+
+  /**
+   * Finish a passkey registration — [POST /api/auth/passkey/register/complete]
+   *
+   * @param {object} [opts]
+   * @param {object} [opts.body] - Request body.
+   * @param {AbortSignal} [opts.signal]
+   * @param {number} [opts.timeoutMs]
+   * @returns {Promise<unknown>}
+   * @throws {CloudCDNError}
+   */
+  async accountPasskeyRegisterComplete(opts = {}) {
+    return this._request('POST', `/api/auth/passkey/register/complete`, { body: opts.body, signal: opts.signal, timeoutMs: opts.timeoutMs });
+  }
+
+  /**
+   * Create a zone — [POST /api/auth/onboarding/zone]
+   *
+   * Creates a zone for the account with a unique slug derived from `name`, and probes `originUrl` once to report `originStatus`. The zone is not live until it is activated.
+   *
+   * @param {object} [opts]
+   * @param {object} [opts.body] - Request body.
+   * @param {AbortSignal} [opts.signal]
+   * @param {number} [opts.timeoutMs]
+   * @returns {Promise<unknown>}
+   * @throws {CloudCDNError}
+   */
+  async createOnboardingZone(opts = {}) {
+    return this._request('POST', `/api/auth/onboarding/zone`, { scheme: 'SessionCookie', body: opts.body, signal: opts.signal, timeoutMs: opts.timeoutMs });
+  }
+
+  /**
    * Create a scoped API token — [POST /api/tokens]
    *
    * Mints a new API token with the given scopes. The plaintext token is returned **once** in the response — store it; it cannot be retrieved again. SHA-256 hashed at rest.
@@ -371,6 +535,51 @@ export class CloudCDNClient {
    */
   async createToken(opts = {}) {
     return this._request('POST', `/api/tokens`, { scheme: 'AccountKey', body: opts.body, signal: opts.signal, timeoutMs: opts.timeoutMs });
+  }
+
+  /**
+   * Sign out — [DELETE /api/auth/session]
+   *
+   * Revokes the session in D1 and clears the session and indicator cookies. Idempotent: signing out without a session also answers 200.
+   *
+   * @param {object} [opts]
+   * @param {AbortSignal} [opts.signal]
+   * @param {number} [opts.timeoutMs]
+   * @returns {Promise<unknown>}
+   * @throws {CloudCDNError}
+   */
+  async deleteAuthSession(opts = {}) {
+    return this._request('DELETE', `/api/auth/session`, { signal: opts.signal, timeoutMs: opts.timeoutMs });
+  }
+
+  /**
+   * Read the current session — [GET /api/auth/session]
+   *
+   * Returns who the `__Host-cdn_session` cookie belongs to. Always 200: without a valid session the body is `{ "authenticated": false }`, so the sign-in pages can call it without handling an error.
+   *
+   * @param {object} [opts]
+   * @param {AbortSignal} [opts.signal]
+   * @param {number} [opts.timeoutMs]
+   * @returns {Promise<unknown>}
+   * @throws {CloudCDNError}
+   */
+  async getAuthSession(opts = {}) {
+    return this._request('GET', `/api/auth/session`, { signal: opts.signal, timeoutMs: opts.timeoutMs });
+  }
+
+  /**
+   * List the account's zones — [GET /api/auth/onboarding/zone]
+   *
+   * The zones made by the onboarding wizard, oldest first.
+   *
+   * @param {object} [opts]
+   * @param {AbortSignal} [opts.signal]
+   * @param {number} [opts.timeoutMs]
+   * @returns {Promise<unknown>}
+   * @throws {CloudCDNError}
+   */
+  async listOnboardingZones(opts = {}) {
+    return this._request('GET', `/api/auth/onboarding/zone`, { scheme: 'SessionCookie', signal: opts.signal, timeoutMs: opts.timeoutMs });
   }
 
   /**
@@ -462,6 +671,35 @@ export class CloudCDNClient {
   }
 
   /**
+   * Sign in with email and password — [POST /api/auth/password/login]
+   *
+   * @param {object} [opts]
+   * @param {object} [opts.body] - Request body.
+   * @param {AbortSignal} [opts.signal]
+   * @param {number} [opts.timeoutMs]
+   * @returns {Promise<unknown>}
+   * @throws {CloudCDNError}
+   */
+  async passwordLogin(opts = {}) {
+    return this._request('POST', `/api/auth/password/login`, { body: opts.body, signal: opts.signal, timeoutMs: opts.timeoutMs });
+  }
+
+  /**
+   * Reveal the sign-up API key once — [POST /api/auth/signup/reveal]
+   *
+   * Returns the full secret of the API key made at sign-up, then clears the signed `cdn_signup_reveal` cookie, so a second call answers 404. Needs the new session.
+   *
+   * @param {object} [opts]
+   * @param {AbortSignal} [opts.signal]
+   * @param {number} [opts.timeoutMs]
+   * @returns {Promise<unknown>}
+   * @throws {CloudCDNError}
+   */
+  async revealSignupApiKey(opts = {}) {
+    return this._request('POST', `/api/auth/signup/reveal`, { scheme: 'SessionCookie', signal: opts.signal, timeoutMs: opts.timeoutMs });
+  }
+
+  /**
    * Revoke a passkey — [DELETE /api/passkeys]
    *
    * Permanently revokes a passkey by ID. The credential is removed from KV; subsequent authentication attempts with it fail.
@@ -491,6 +729,52 @@ export class CloudCDNClient {
    */
   async revokeToken(opts = {}) {
     return this._request('DELETE', `/api/tokens`, { scheme: 'AccountKey', query: opts.query, signal: opts.signal, timeoutMs: opts.timeoutMs });
+  }
+
+  /**
+   * Email a one-time code — [POST /api/auth/email/otp/send]
+   *
+   * Stores a hashed 6-digit code for 10 minutes and emails it through Resend. Limited per IP and per address.
+   *
+   * @param {object} [opts]
+   * @param {object} [opts.body] - Request body.
+   * @param {AbortSignal} [opts.signal]
+   * @param {number} [opts.timeoutMs]
+   * @returns {Promise<unknown>}
+   * @throws {CloudCDNError}
+   */
+  async sendEmailOtp(opts = {}) {
+    return this._request('POST', `/api/auth/email/otp/send`, { body: opts.body, signal: opts.signal, timeoutMs: opts.timeoutMs });
+  }
+
+  /**
+   * Create an account with email and password — [POST /api/auth/signup]
+   *
+   * @param {object} [opts]
+   * @param {object} [opts.body] - Request body.
+   * @param {AbortSignal} [opts.signal]
+   * @param {number} [opts.timeoutMs]
+   * @returns {Promise<unknown>}
+   * @throws {CloudCDNError}
+   */
+  async signUp(opts = {}) {
+    return this._request('POST', `/api/auth/signup`, { body: opts.body, signal: opts.signal, timeoutMs: opts.timeoutMs });
+  }
+
+  /**
+   * Verify a one-time code — [POST /api/auth/email/otp/verify]
+   *
+   * Checks the code against the latest unexpired one for the address and marks the address verified. Each code allows a few attempts before it is spent.
+   *
+   * @param {object} [opts]
+   * @param {object} [opts.body] - Request body.
+   * @param {AbortSignal} [opts.signal]
+   * @param {number} [opts.timeoutMs]
+   * @returns {Promise<unknown>}
+   * @throws {CloudCDNError}
+   */
+  async verifyEmailOtp(opts = {}) {
+    return this._request('POST', `/api/auth/email/otp/verify`, { body: opts.body, signal: opts.signal, timeoutMs: opts.timeoutMs });
   }
 
   /**
@@ -760,6 +1044,20 @@ export class CloudCDNClient {
    */
   async verifySignedUrl(opts = {}) {
     return this._request('GET', `/api/signed`, { query: opts.query, raw: true, signal: opts.signal, timeoutMs: opts.timeoutMs });
+  }
+
+  /**
+   * Explain a URL's cache result — [GET /api/insights/cache-explain]
+   *
+   * @param {object} [opts]
+   * @param {object} [opts.query] - Query parameters.
+   * @param {AbortSignal} [opts.signal]
+   * @param {number} [opts.timeoutMs]
+   * @returns {Promise<unknown>}
+   * @throws {CloudCDNError}
+   */
+  async explainCache(opts = {}) {
+    return this._request('GET', `/api/insights/cache-explain`, { scheme: 'SessionCookie', query: opts.query, signal: opts.signal, timeoutMs: opts.timeoutMs });
   }
 
   /**
@@ -1058,356 +1356,161 @@ export class CloudCDNClient {
 // plus the auth key(s) the operation needs. They're shorthand for
 // `new CloudCDNClient({...}).operationId(...)` — fine for one-shot calls.
 
+/** Create an API key [POST /api/account/api-keys] */
+export async function createAccountApiKey(opts = {}) { return new CloudCDNClient({ baseUrl: opts.baseUrl }).createAccountApiKey(opts); }
+/** Read the monthly spend cap [GET /api/account/cap] */
+export async function getAccountSpendCap(opts = {}) { return new CloudCDNClient({ baseUrl: opts.baseUrl }).getAccountSpendCap(opts); }
+/** List the account's API keys [GET /api/account/api-keys] */
+export async function listAccountApiKeys(opts = {}) { return new CloudCDNClient({ baseUrl: opts.baseUrl }).listAccountApiKeys(opts); }
+/** Revoke an API key [DELETE /api/account/api-keys] */
+export async function revokeAccountApiKey(opts = {}) { return new CloudCDNClient({ baseUrl: opts.baseUrl }).revokeAccountApiKey(opts); }
+/** Set the monthly spend cap [PATCH /api/account/cap] */
+export async function setAccountSpendCap(opts = {}) { return new CloudCDNClient({ baseUrl: opts.baseUrl }).setAccountSpendCap(opts); }
 /** Generate alt text (GET) [GET /api/ai/alt-text] */
-export async function altTextGet(opts = {}) {
-  const c = new CloudCDNClient({ baseUrl: opts.baseUrl, accountKey: opts.accountKey });
-  return c.altTextGet(opts);
-}
-
+export async function altTextGet(opts = {}) { return new CloudCDNClient({ baseUrl: opts.baseUrl, accountKey: opts.accountKey }).altTextGet(opts); }
 /** Generate alt text (POST) [POST /api/ai/alt-text] */
-export async function altTextPost(opts = {}) {
-  const c = new CloudCDNClient({ baseUrl: opts.baseUrl, accountKey: opts.accountKey });
-  return c.altTextPost(opts);
-}
-
+export async function altTextPost(opts = {}) { return new CloudCDNClient({ baseUrl: opts.baseUrl, accountKey: opts.accountKey }).altTextPost(opts); }
 /** Remove image background (not yet implemented) [GET /api/ai/background-remove] */
-export async function backgroundRemoveGet(opts = {}) {
-  const c = new CloudCDNClient({ baseUrl: opts.baseUrl, accountKey: opts.accountKey });
-  return c.backgroundRemoveGet(opts);
-}
-
+export async function backgroundRemoveGet(opts = {}) { return new CloudCDNClient({ baseUrl: opts.baseUrl, accountKey: opts.accountKey }).backgroundRemoveGet(opts); }
 /** Remove image background (not yet implemented) [POST /api/ai/background-remove] */
-export async function backgroundRemovePost(opts = {}) {
-  const c = new CloudCDNClient({ baseUrl: opts.baseUrl, accountKey: opts.accountKey });
-  return c.backgroundRemovePost(opts);
-}
-
+export async function backgroundRemovePost(opts = {}) { return new CloudCDNClient({ baseUrl: opts.baseUrl, accountKey: opts.accountKey }).backgroundRemovePost(opts); }
 /** AI Chat Concierge [POST /api/chat] */
-export async function chatConcierge(opts = {}) {
-  const c = new CloudCDNClient({ baseUrl: opts.baseUrl });
-  return c.chatConcierge(opts);
-}
-
+export async function chatConcierge(opts = {}) { return new CloudCDNClient({ baseUrl: opts.baseUrl }).chatConcierge(opts); }
 /** Service health and binding status [GET /api/health] */
-export async function healthCheck(opts = {}) {
-  const c = new CloudCDNClient({ baseUrl: opts.baseUrl });
-  return c.healthCheck(opts);
-}
-
+export async function healthCheck(opts = {}) { return new CloudCDNClient({ baseUrl: opts.baseUrl }).healthCheck(opts); }
 /** AI image moderation (GET) [GET /api/ai/moderate] */
-export async function moderateGet(opts = {}) {
-  const c = new CloudCDNClient({ baseUrl: opts.baseUrl, accountKey: opts.accountKey });
-  return c.moderateGet(opts);
-}
-
+export async function moderateGet(opts = {}) { return new CloudCDNClient({ baseUrl: opts.baseUrl, accountKey: opts.accountKey }).moderateGet(opts); }
 /** AI image moderation (POST) [POST /api/ai/moderate] */
-export async function moderatePost(opts = {}) {
-  const c = new CloudCDNClient({ baseUrl: opts.baseUrl, accountKey: opts.accountKey });
-  return c.moderatePost(opts);
-}
-
+export async function moderatePost(opts = {}) { return new CloudCDNClient({ baseUrl: opts.baseUrl, accountKey: opts.accountKey }).moderatePost(opts); }
 /** Semantic asset search [GET /api/search] */
-export async function searchAssets(opts = {}) {
-  const c = new CloudCDNClient({ baseUrl: opts.baseUrl });
-  return c.searchAssets(opts);
-}
-
+export async function searchAssets(opts = {}) { return new CloudCDNClient({ baseUrl: opts.baseUrl }).searchAssets(opts); }
 /** AI smart-crop gravity (GET) [GET /api/ai/smart-crop] */
-export async function smartCropGet(opts = {}) {
-  const c = new CloudCDNClient({ baseUrl: opts.baseUrl, accountKey: opts.accountKey });
-  return c.smartCropGet(opts);
-}
-
+export async function smartCropGet(opts = {}) { return new CloudCDNClient({ baseUrl: opts.baseUrl, accountKey: opts.accountKey }).smartCropGet(opts); }
 /** AI smart-crop gravity (POST) [POST /api/ai/smart-crop] */
-export async function smartCropPost(opts = {}) {
-  const c = new CloudCDNClient({ baseUrl: opts.baseUrl, accountKey: opts.accountKey });
-  return c.smartCropPost(opts);
-}
-
+export async function smartCropPost(opts = {}) { return new CloudCDNClient({ baseUrl: opts.baseUrl, accountKey: opts.accountKey }).smartCropPost(opts); }
 /** Get asset metadata [GET /api/assets/metadata] */
-export async function getAssetMetadata(opts = {}) {
-  const c = new CloudCDNClient({ baseUrl: opts.baseUrl, accessKey: opts.accessKey });
-  return c.getAssetMetadata(opts);
-}
-
+export async function getAssetMetadata(opts = {}) { return new CloudCDNClient({ baseUrl: opts.baseUrl, accessKey: opts.accessKey }).getAssetMetadata(opts); }
 /** List assets [GET /api/assets] */
-export async function listAssets(opts = {}) {
-  const c = new CloudCDNClient({ baseUrl: opts.baseUrl, accessKey: opts.accessKey });
-  return c.listAssets(opts);
-}
-
+export async function listAssets(opts = {}) { return new CloudCDNClient({ baseUrl: opts.baseUrl, accessKey: opts.accessKey }).listAssets(opts); }
+/** Run the asset pipeline on one image [POST /api/assets/process] */
+export async function processAsset(opts = {}) { return new CloudCDNClient({ baseUrl: opts.baseUrl }).processAsset(opts); }
+/** Start a passkey sign-in [POST /api/auth/passkey/auth/begin] */
+export async function accountPasskeyAuthBegin(opts = {}) { return new CloudCDNClient({ baseUrl: opts.baseUrl }).accountPasskeyAuthBegin(opts); }
+/** Finish a passkey sign-in [POST /api/auth/passkey/auth/complete] */
+export async function accountPasskeyAuthComplete(opts = {}) { return new CloudCDNClient({ baseUrl: opts.baseUrl }).accountPasskeyAuthComplete(opts); }
+/** Start a passkey registration [POST /api/auth/passkey/register/begin] */
+export async function accountPasskeyRegisterBegin(opts = {}) { return new CloudCDNClient({ baseUrl: opts.baseUrl }).accountPasskeyRegisterBegin(opts); }
+/** Finish a passkey registration [POST /api/auth/passkey/register/complete] */
+export async function accountPasskeyRegisterComplete(opts = {}) { return new CloudCDNClient({ baseUrl: opts.baseUrl }).accountPasskeyRegisterComplete(opts); }
+/** Create a zone [POST /api/auth/onboarding/zone] */
+export async function createOnboardingZone(opts = {}) { return new CloudCDNClient({ baseUrl: opts.baseUrl }).createOnboardingZone(opts); }
 /** Create a scoped API token [POST /api/tokens] */
-export async function createToken(opts = {}) {
-  const c = new CloudCDNClient({ baseUrl: opts.baseUrl, accountKey: opts.accountKey });
-  return c.createToken(opts);
-}
-
+export async function createToken(opts = {}) { return new CloudCDNClient({ baseUrl: opts.baseUrl, accountKey: opts.accountKey }).createToken(opts); }
+/** Sign out [DELETE /api/auth/session] */
+export async function deleteAuthSession(opts = {}) { return new CloudCDNClient({ baseUrl: opts.baseUrl }).deleteAuthSession(opts); }
+/** Read the current session [GET /api/auth/session] */
+export async function getAuthSession(opts = {}) { return new CloudCDNClient({ baseUrl: opts.baseUrl }).getAuthSession(opts); }
+/** List the account's zones [GET /api/auth/onboarding/zone] */
+export async function listOnboardingZones(opts = {}) { return new CloudCDNClient({ baseUrl: opts.baseUrl }).listOnboardingZones(opts); }
 /** List registered passkeys [GET /api/passkeys] */
-export async function listPasskeys(opts = {}) {
-  const c = new CloudCDNClient({ baseUrl: opts.baseUrl });
-  return c.listPasskeys(opts);
-}
-
+export async function listPasskeys(opts = {}) { return new CloudCDNClient({ baseUrl: opts.baseUrl }).listPasskeys(opts); }
 /** List API tokens (redacted) [GET /api/tokens] */
-export async function listTokens(opts = {}) {
-  const c = new CloudCDNClient({ baseUrl: opts.baseUrl, accountKey: opts.accountKey });
-  return c.listTokens(opts);
-}
-
+export async function listTokens(opts = {}) { return new CloudCDNClient({ baseUrl: opts.baseUrl, accountKey: opts.accountKey }).listTokens(opts); }
 /** Start passkey authentication — get a challenge [POST /api/passkeys/auth/begin] */
-export async function passkeyAuthBegin(opts = {}) {
-  const c = new CloudCDNClient({ baseUrl: opts.baseUrl });
-  return c.passkeyAuthBegin(opts);
-}
-
+export async function passkeyAuthBegin(opts = {}) { return new CloudCDNClient({ baseUrl: opts.baseUrl }).passkeyAuthBegin(opts); }
 /** Complete passkey authentication [POST /api/passkeys/auth/complete] */
-export async function passkeyAuthComplete(opts = {}) {
-  const c = new CloudCDNClient({ baseUrl: opts.baseUrl });
-  return c.passkeyAuthComplete(opts);
-}
-
+export async function passkeyAuthComplete(opts = {}) { return new CloudCDNClient({ baseUrl: opts.baseUrl }).passkeyAuthComplete(opts); }
 /** Start passkey registration — get a challenge [POST /api/passkeys/register/begin] */
-export async function passkeyRegisterBegin(opts = {}) {
-  const c = new CloudCDNClient({ baseUrl: opts.baseUrl });
-  return c.passkeyRegisterBegin(opts);
-}
-
+export async function passkeyRegisterBegin(opts = {}) { return new CloudCDNClient({ baseUrl: opts.baseUrl }).passkeyRegisterBegin(opts); }
 /** Complete passkey registration [POST /api/passkeys/register/complete] */
-export async function passkeyRegisterComplete(opts = {}) {
-  const c = new CloudCDNClient({ baseUrl: opts.baseUrl });
-  return c.passkeyRegisterComplete(opts);
-}
-
+export async function passkeyRegisterComplete(opts = {}) { return new CloudCDNClient({ baseUrl: opts.baseUrl }).passkeyRegisterComplete(opts); }
+/** Sign in with email and password [POST /api/auth/password/login] */
+export async function passwordLogin(opts = {}) { return new CloudCDNClient({ baseUrl: opts.baseUrl }).passwordLogin(opts); }
+/** Reveal the sign-up API key once [POST /api/auth/signup/reveal] */
+export async function revealSignupApiKey(opts = {}) { return new CloudCDNClient({ baseUrl: opts.baseUrl }).revealSignupApiKey(opts); }
 /** Revoke a passkey [DELETE /api/passkeys] */
-export async function revokePasskey(opts = {}) {
-  const c = new CloudCDNClient({ baseUrl: opts.baseUrl });
-  return c.revokePasskey(opts);
-}
-
+export async function revokePasskey(opts = {}) { return new CloudCDNClient({ baseUrl: opts.baseUrl }).revokePasskey(opts); }
 /** Revoke an API token [DELETE /api/tokens] */
-export async function revokeToken(opts = {}) {
-  const c = new CloudCDNClient({ baseUrl: opts.baseUrl, accountKey: opts.accountKey });
-  return c.revokeToken(opts);
-}
-
+export async function revokeToken(opts = {}) { return new CloudCDNClient({ baseUrl: opts.baseUrl, accountKey: opts.accountKey }).revokeToken(opts); }
+/** Email a one-time code [POST /api/auth/email/otp/send] */
+export async function sendEmailOtp(opts = {}) { return new CloudCDNClient({ baseUrl: opts.baseUrl }).sendEmailOtp(opts); }
+/** Create an account with email and password [POST /api/auth/signup] */
+export async function signUp(opts = {}) { return new CloudCDNClient({ baseUrl: opts.baseUrl }).signUp(opts); }
+/** Verify a one-time code [POST /api/auth/email/otp/verify] */
+export async function verifyEmailOtp(opts = {}) { return new CloudCDNClient({ baseUrl: opts.baseUrl }).verifyEmailOtp(opts); }
 /** Add custom domain to zone [POST /api/core/zones/{id}/domains] */
-export async function addDomain(id, opts = {}) {
-  const c = new CloudCDNClient({ baseUrl: opts.baseUrl, accountKey: opts.accountKey });
-  return c.addDomain(id, opts);
-}
-
+export async function addDomain(id, opts = {}) { return new CloudCDNClient({ baseUrl: opts.baseUrl, accountKey: opts.accountKey }).addDomain(id, opts); }
 /** Audit log reader [GET /api/core/audit-logs] */
-export async function auditLogs(opts = {}) {
-  const c = new CloudCDNClient({ baseUrl: opts.baseUrl, accountKey: opts.accountKey });
-  return c.auditLogs(opts);
-}
-
+export async function auditLogs(opts = {}) { return new CloudCDNClient({ baseUrl: opts.baseUrl, accountKey: opts.accountKey }).auditLogs(opts); }
 /** Create a new zone [POST /api/core/zones] */
-export async function createZone(opts = {}) {
-  const c = new CloudCDNClient({ baseUrl: opts.baseUrl, accountKey: opts.accountKey });
-  return c.createZone(opts);
-}
-
+export async function createZone(opts = {}) { return new CloudCDNClient({ baseUrl: opts.baseUrl, accountKey: opts.accountKey }).createZone(opts); }
 /** Delete zone [DELETE /api/core/zones/{id}] */
-export async function deleteZone(id, opts = {}) {
-  const c = new CloudCDNClient({ baseUrl: opts.baseUrl, accountKey: opts.accountKey });
-  return c.deleteZone(id, opts);
-}
-
+export async function deleteZone(id, opts = {}) { return new CloudCDNClient({ baseUrl: opts.baseUrl, accountKey: opts.accountKey }).deleteZone(id, opts); }
 /** Read edge rules [GET /api/core/rules] */
-export async function getRules(opts = {}) {
-  const c = new CloudCDNClient({ baseUrl: opts.baseUrl, accountKey: opts.accountKey });
-  return c.getRules(opts);
-}
-
+export async function getRules(opts = {}) { return new CloudCDNClient({ baseUrl: opts.baseUrl, accountKey: opts.accountKey }).getRules(opts); }
 /** Get edge statistics [GET /api/core/statistics] */
-export async function getStatistics(opts = {}) {
-  const c = new CloudCDNClient({ baseUrl: opts.baseUrl, accountKey: opts.accountKey });
-  return c.getStatistics(opts);
-}
-
+export async function getStatistics(opts = {}) { return new CloudCDNClient({ baseUrl: opts.baseUrl, accountKey: opts.accountKey }).getStatistics(opts); }
 /** Get zone details [GET /api/core/zones/{id}] */
-export async function getZone(id, opts = {}) {
-  const c = new CloudCDNClient({ baseUrl: opts.baseUrl, accountKey: opts.accountKey });
-  return c.getZone(id, opts);
-}
-
+export async function getZone(id, opts = {}) { return new CloudCDNClient({ baseUrl: opts.baseUrl, accountKey: opts.accountKey }).getZone(id, opts); }
 /** List all zones [GET /api/core/zones] */
-export async function listZones(opts = {}) {
-  const c = new CloudCDNClient({ baseUrl: opts.baseUrl, accountKey: opts.accountKey });
-  return c.listZones(opts);
-}
-
+export async function listZones(opts = {}) { return new CloudCDNClient({ baseUrl: opts.baseUrl, accountKey: opts.accountKey }).listZones(opts); }
 /** Update edge rules [POST /api/core/rules] */
-export async function updateRules(opts = {}) {
-  const c = new CloudCDNClient({ baseUrl: opts.baseUrl, accountKey: opts.accountKey });
-  return c.updateRules(opts);
-}
-
+export async function updateRules(opts = {}) { return new CloudCDNClient({ baseUrl: opts.baseUrl, accountKey: opts.accountKey }).updateRules(opts); }
 /** Automatic format negotiation [GET /api/auto] */
-export async function autoFormat(opts = {}) {
-  const c = new CloudCDNClient({ baseUrl: opts.baseUrl });
-  return c.autoFormat(opts);
-}
-
+export async function autoFormat(opts = {}) { return new CloudCDNClient({ baseUrl: opts.baseUrl }).autoFormat(opts); }
 /** Path-based automatic format negotiation [GET /api/auto/{path}] */
-export async function autoFormatPath(path, opts = {}) {
-  const c = new CloudCDNClient({ baseUrl: opts.baseUrl });
-  return c.autoFormatPath(path, opts);
-}
-
+export async function autoFormatPath(path, opts = {}) { return new CloudCDNClient({ baseUrl: opts.baseUrl }).autoFormatPath(path, opts); }
 /** Content-addressable placeholder hash [GET /api/blurhash] */
-export async function blurhash(opts = {}) {
-  const c = new CloudCDNClient({ baseUrl: opts.baseUrl });
-  return c.blurhash(opts);
-}
-
+export async function blurhash(opts = {}) { return new CloudCDNClient({ baseUrl: opts.baseUrl }).blurhash(opts); }
 /** Low-quality image placeholder [GET /api/lqip] */
-export async function lqip(opts = {}) {
-  const c = new CloudCDNClient({ baseUrl: opts.baseUrl });
-  return c.lqip(opts);
-}
-
+export async function lqip(opts = {}) { return new CloudCDNClient({ baseUrl: opts.baseUrl }).lqip(opts); }
 /** Scaffold a zone or stock asset from a single SVG [POST /api/pipeline] */
-export async function pipelineIngest(opts = {}) {
-  const c = new CloudCDNClient({ baseUrl: opts.baseUrl, accountKey: opts.accountKey });
-  return c.pipelineIngest(opts);
-}
-
+export async function pipelineIngest(opts = {}) { return new CloudCDNClient({ baseUrl: opts.baseUrl, accountKey: opts.accountKey }).pipelineIngest(opts); }
 /** Purge CDN cache [POST /api/purge] */
-export async function purgeCache(opts = {}) {
-  const c = new CloudCDNClient({ baseUrl: opts.baseUrl, purgeKey: opts.purgeKey });
-  return c.purgeCache(opts);
-}
-
+export async function purgeCache(opts = {}) { return new CloudCDNClient({ baseUrl: opts.baseUrl, purgeKey: opts.purgeKey }).purgeCache(opts); }
 /** HLS video streaming [GET /api/stream] */
-export async function streamVideo(opts = {}) {
-  const c = new CloudCDNClient({ baseUrl: opts.baseUrl });
-  return c.streamVideo(opts);
-}
-
+export async function streamVideo(opts = {}) { return new CloudCDNClient({ baseUrl: opts.baseUrl }).streamVideo(opts); }
 /** Transform image [GET /api/transform] */
-export async function transformImage(opts = {}) {
-  const c = new CloudCDNClient({ baseUrl: opts.baseUrl, accessKey: opts.accessKey });
-  return c.transformImage(opts);
-}
-
+export async function transformImage(opts = {}) { return new CloudCDNClient({ baseUrl: opts.baseUrl, accessKey: opts.accessKey }).transformImage(opts); }
 /** Verify signed URL [GET /api/signed] */
-export async function verifySignedUrl(opts = {}) {
-  const c = new CloudCDNClient({ baseUrl: opts.baseUrl });
-  return c.verifySignedUrl(opts);
-}
-
+export async function verifySignedUrl(opts = {}) { return new CloudCDNClient({ baseUrl: opts.baseUrl }).verifySignedUrl(opts); }
+/** Explain a URL's cache result [GET /api/insights/cache-explain] */
+export async function explainCache(opts = {}) { return new CloudCDNClient({ baseUrl: opts.baseUrl }).explainCache(opts); }
 /** Get analytics report [GET /api/analytics] */
-export async function getAnalytics(opts = {}) {
-  const c = new CloudCDNClient({ baseUrl: opts.baseUrl, analyticsKey: opts.analyticsKey });
-  return c.getAnalytics(opts);
-}
-
+export async function getAnalytics(opts = {}) { return new CloudCDNClient({ baseUrl: opts.baseUrl, analyticsKey: opts.analyticsKey }).getAnalytics(opts); }
 /** Error tracking [GET /api/insights/errors] */
-export async function getErrors(opts = {}) {
-  const c = new CloudCDNClient({ baseUrl: opts.baseUrl, accountKey: opts.accountKey });
-  return c.getErrors(opts);
-}
-
+export async function getErrors(opts = {}) { return new CloudCDNClient({ baseUrl: opts.baseUrl, accountKey: opts.accountKey }).getErrors(opts); }
 /** Geographic distribution [GET /api/insights/geography] */
-export async function getGeography(opts = {}) {
-  const c = new CloudCDNClient({ baseUrl: opts.baseUrl, accountKey: opts.accountKey });
-  return c.getGeography(opts);
-}
-
+export async function getGeography(opts = {}) { return new CloudCDNClient({ baseUrl: opts.baseUrl, accountKey: opts.accountKey }).getGeography(opts); }
 /** Analytics summary [GET /api/insights/summary] */
-export async function getInsightsSummary(opts = {}) {
-  const c = new CloudCDNClient({ baseUrl: opts.baseUrl, accountKey: opts.accountKey });
-  return c.getInsightsSummary(opts);
-}
-
+export async function getInsightsSummary(opts = {}) { return new CloudCDNClient({ baseUrl: opts.baseUrl, accountKey: opts.accountKey }).getInsightsSummary(opts); }
 /** Top requested assets [GET /api/insights/top-assets] */
-export async function getTopAssets(opts = {}) {
-  const c = new CloudCDNClient({ baseUrl: opts.baseUrl, accountKey: opts.accountKey });
-  return c.getTopAssets(opts);
-}
-
+export async function getTopAssets(opts = {}) { return new CloudCDNClient({ baseUrl: opts.baseUrl, accountKey: opts.accountKey }).getTopAssets(opts); }
 /** Per-asset analytics [GET /api/insights/asset] */
-export async function insightsAsset(opts = {}) {
-  const c = new CloudCDNClient({ baseUrl: opts.baseUrl, accountKey: opts.accountKey });
-  return c.insightsAsset(opts);
-}
-
+export async function insightsAsset(opts = {}) { return new CloudCDNClient({ baseUrl: opts.baseUrl, accountKey: opts.accountKey }).insightsAsset(opts); }
 /** Record analytics hit [POST /api/analytics] */
-export async function trackAnalytics(opts = {}) {
-  const c = new CloudCDNClient({ baseUrl: opts.baseUrl });
-  return c.trackAnalytics(opts);
-}
-
+export async function trackAnalytics(opts = {}) { return new CloudCDNClient({ baseUrl: opts.baseUrl }).trackAnalytics(opts); }
 /** Get a single-use ticket for the log tail [POST /api/logs/ticket] */
-export async function createLogTailTicket(opts = {}) {
-  const c = new CloudCDNClient({ baseUrl: opts.baseUrl });
-  return c.createLogTailTicket(opts);
-}
-
+export async function createLogTailTicket(opts = {}) { return new CloudCDNClient({ baseUrl: opts.baseUrl }).createLogTailTicket(opts); }
 /** Stream or fetch operational logs [GET /api/logs] */
-export async function getLogs(opts = {}) {
-  const c = new CloudCDNClient({ baseUrl: opts.baseUrl, accountKey: opts.accountKey });
-  return c.getLogs(opts);
-}
-
+export async function getLogs(opts = {}) { return new CloudCDNClient({ baseUrl: opts.baseUrl, accountKey: opts.accountKey }).getLogs(opts); }
 /** Receive Content-Security-Policy violation reports [POST /api/csp-report] */
-export async function reportCspViolation(opts = {}) {
-  const c = new CloudCDNClient({ baseUrl: opts.baseUrl });
-  return c.reportCspViolation(opts);
-}
-
+export async function reportCspViolation(opts = {}) { return new CloudCDNClient({ baseUrl: opts.baseUrl }).reportCspViolation(opts); }
 /** Tail your account's events over a WebSocket [GET /api/logs/tail] */
-export async function tailLogs(opts = {}) {
-  const c = new CloudCDNClient({ baseUrl: opts.baseUrl });
-  return c.tailLogs(opts);
-}
-
+export async function tailLogs(opts = {}) { return new CloudCDNClient({ baseUrl: opts.baseUrl }).tailLogs(opts); }
 /** Batch upload files [POST /api/storage/batch] */
-export async function storageBatchUpload(opts = {}) {
-  const c = new CloudCDNClient({ baseUrl: opts.baseUrl, accessKey: opts.accessKey });
-  return c.storageBatchUpload(opts);
-}
-
+export async function storageBatchUpload(opts = {}) { return new CloudCDNClient({ baseUrl: opts.baseUrl, accessKey: opts.accessKey }).storageBatchUpload(opts); }
 /** Delete file [DELETE /api/storage/{path}] */
-export async function storageDelete(path, opts = {}) {
-  const c = new CloudCDNClient({ baseUrl: opts.baseUrl, accessKey: opts.accessKey });
-  return c.storageDelete(path, opts);
-}
-
+export async function storageDelete(path, opts = {}) { return new CloudCDNClient({ baseUrl: opts.baseUrl, accessKey: opts.accessKey }).storageDelete(path, opts); }
 /** List directory or download file [GET /api/storage/{path}] */
-export async function storageGetOrList(path, opts = {}) {
-  const c = new CloudCDNClient({ baseUrl: opts.baseUrl, accessKey: opts.accessKey });
-  return c.storageGetOrList(path, opts);
-}
-
+export async function storageGetOrList(path, opts = {}) { return new CloudCDNClient({ baseUrl: opts.baseUrl, accessKey: opts.accessKey }).storageGetOrList(path, opts); }
 /** File metadata (HEAD) [HEAD /api/storage/{path}] */
-export async function storageHead(path, opts = {}) {
-  const c = new CloudCDNClient({ baseUrl: opts.baseUrl, accessKey: opts.accessKey });
-  return c.storageHead(path, opts);
-}
-
+export async function storageHead(path, opts = {}) { return new CloudCDNClient({ baseUrl: opts.baseUrl, accessKey: opts.accessKey }).storageHead(path, opts); }
 /** Upload file [PUT /api/storage/{path}] */
-export async function storageUpload(path, opts = {}) {
-  const c = new CloudCDNClient({ baseUrl: opts.baseUrl, accessKey: opts.accessKey });
-  return c.storageUpload(path, opts);
-}
-
+export async function storageUpload(path, opts = {}) { return new CloudCDNClient({ baseUrl: opts.baseUrl, accessKey: opts.accessKey }).storageUpload(path, opts); }
 /** Delete a webhook [DELETE /api/webhooks] */
-export async function deleteWebhook(opts = {}) {
-  const c = new CloudCDNClient({ baseUrl: opts.baseUrl, accountKey: opts.accountKey });
-  return c.deleteWebhook(opts);
-}
-
+export async function deleteWebhook(opts = {}) { return new CloudCDNClient({ baseUrl: opts.baseUrl, accountKey: opts.accountKey }).deleteWebhook(opts); }
 /** List registered webhooks [GET /api/webhooks] */
-export async function listWebhooks(opts = {}) {
-  const c = new CloudCDNClient({ baseUrl: opts.baseUrl, accountKey: opts.accountKey });
-  return c.listWebhooks(opts);
-}
-
+export async function listWebhooks(opts = {}) { return new CloudCDNClient({ baseUrl: opts.baseUrl, accountKey: opts.accountKey }).listWebhooks(opts); }
 /** Register a webhook [POST /api/webhooks] */
-export async function registerWebhook(opts = {}) {
-  const c = new CloudCDNClient({ baseUrl: opts.baseUrl, accountKey: opts.accountKey });
-  return c.registerWebhook(opts);
-}
+export async function registerWebhook(opts = {}) { return new CloudCDNClient({ baseUrl: opts.baseUrl, accountKey: opts.accountKey }).registerWebhook(opts); }

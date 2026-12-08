@@ -73,17 +73,23 @@ describe('Client library generator', () => {
     const spec = JSON.parse(fs.readFileSync(specPath, 'utf-8'));
 
     let endpointCount = 0;
+    const browserOnly = [];
     for (const methods of Object.values(spec.paths)) {
-      for (const method of Object.keys(methods)) {
-        if (method !== 'options') endpointCount++;
+      for (const [method, op] of Object.entries(methods)) {
+        if (method === 'options') continue;
+        if (op['x-client-libs'] === false) browserOnly.push(op.operationId);
+        else endpointCount++;
       }
     }
+    expect(browserOnly.length).toBeGreaterThan(0);
 
     await main(specPath, tmpDir);
 
     const js = fs.readFileSync(path.join(tmpDir, 'javascript.js'), 'utf-8');
     const fnCount = (js.match(/export async function/g) || []).length;
     expect(fnCount).toBe(endpointCount);
+    // Browser redirect steps are documented but get no wrapper.
+    for (const id of browserOnly) expect(js).not.toMatch(new RegExp(`\\b${id}\\(`));
   });
 
   // --- Extended client-libs tests ---

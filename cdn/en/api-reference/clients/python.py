@@ -154,6 +154,80 @@ class CloudCDNClient:
             return resp.json()
         return resp
 
+    def create_account_api_key(self, *, body: Optional[dict] = None, timeout: Optional[float] = None) -> Any:
+        """Create an API key -- [POST /api/account/api-keys].
+
+        Creates a scoped key. The full secret is in this response only; store it now. At most 50 active keys per account. Without `scopes` the key gets `read` and `write`.
+
+        Args:
+            body: Request body (JSON-serialised).
+            timeout: Per-call timeout in seconds (overrides the client default).
+
+        Returns: Parsed JSON or raw ``requests.Response`` for non-JSON.
+
+        Raises:
+            CloudCDNError: For any non-2xx response.
+        """
+        return self._request('POST', f'/api/account/api-keys', scheme='SessionCookie', json_body=body, timeout=timeout)
+
+    def get_account_spend_cap(self, *, timeout: Optional[float] = None) -> Any:
+        """Read the monthly spend cap -- [GET /api/account/cap].
+
+        The account's cap in US dollars. `0` means degrade-only: past the free allowance requests get 402 and nothing is ever billed.
+
+
+        Returns: Parsed JSON or raw ``requests.Response`` for non-JSON.
+
+        Raises:
+            CloudCDNError: For any non-2xx response.
+        """
+        return self._request('GET', f'/api/account/cap', scheme='SessionCookie', timeout=timeout)
+
+    def list_account_api_keys(self, *, timeout: Optional[float] = None) -> Any:
+        """List the account's API keys -- [GET /api/account/api-keys].
+
+        Every key of the account, newest first, revoked ones included. Secrets are never returned: only the prefix.
+
+
+        Returns: Parsed JSON or raw ``requests.Response`` for non-JSON.
+
+        Raises:
+            CloudCDNError: For any non-2xx response.
+        """
+        return self._request('GET', f'/api/account/api-keys', scheme='SessionCookie', timeout=timeout)
+
+    def revoke_account_api_key(self, *, query: Optional[dict] = None, timeout: Optional[float] = None) -> Any:
+        """Revoke an API key -- [DELETE /api/account/api-keys].
+
+        Revokes the key at once. Idempotent: revoking an unknown or already revoked key of this account also answers 200.
+
+        Args:
+            query: Query parameters.
+            timeout: Per-call timeout in seconds (overrides the client default).
+
+        Returns: Parsed JSON or raw ``requests.Response`` for non-JSON.
+
+        Raises:
+            CloudCDNError: For any non-2xx response.
+        """
+        return self._request('DELETE', f'/api/account/api-keys', scheme='SessionCookie', params=query, timeout=timeout)
+
+    def set_account_spend_cap(self, *, body: Optional[dict] = None, timeout: Optional[float] = None) -> Any:
+        """Set the monthly spend cap -- [PATCH /api/account/cap].
+
+        Sets the cap (a whole number of US dollars, 0 to 1,000,000) and records the change in the audit log.
+
+        Args:
+            body: Request body (JSON-serialised).
+            timeout: Per-call timeout in seconds (overrides the client default).
+
+        Returns: Parsed JSON or raw ``requests.Response`` for non-JSON.
+
+        Raises:
+            CloudCDNError: For any non-2xx response.
+        """
+        return self._request('PATCH', f'/api/account/cap', scheme='SessionCookie', json_body=body, timeout=timeout)
+
     def alt_text_get(self, *, query: Optional[dict] = None, timeout: Optional[float] = None) -> Any:
         """Generate alt text (GET) -- [GET /api/ai/alt-text].
 
@@ -368,6 +442,102 @@ class CloudCDNClient:
         """
         return self._request('GET', f'/api/assets', scheme='AccessKey', params=query, timeout=timeout)
 
+    def process_asset(self, *, body: Optional[dict] = None, timeout: Optional[float] = None) -> Any:
+        """Run the asset pipeline on one image -- [POST /api/assets/process].
+
+        One call instead of several: moderates the source image, then returns transform URLs for each format and crop, and a signed URL. In `eager` mode it also runs alt-text and smart-crop and returns their results. An unsafe image is refused. Counts towards the account's spend cap.
+
+        Args:
+            body: Request body (JSON-serialised).
+            timeout: Per-call timeout in seconds (overrides the client default).
+
+        Returns: Parsed JSON or raw ``requests.Response`` for non-JSON.
+
+        Raises:
+            CloudCDNError: For any non-2xx response.
+        """
+        return self._request('POST', f'/api/assets/process', scheme='SessionCookie', json_body=body, timeout=timeout)
+
+    def account_passkey_auth_begin(self, *, body: Optional[dict] = None, timeout: Optional[float] = None) -> Any:
+        """Start a passkey sign-in -- [POST /api/auth/passkey/auth/begin].
+
+        Returns WebAuthn `PublicKeyCredentialRequestOptions` with a challenge this server signs (no state is stored). With an `email`, `allowCredentials` lists that user's passkeys; an unknown email gets the same empty list, so the answer reveals nothing about which addresses have accounts.
+
+        Args:
+            body: Request body (JSON-serialised).
+            timeout: Per-call timeout in seconds (overrides the client default).
+
+        Returns: Parsed JSON or raw ``requests.Response`` for non-JSON.
+
+        Raises:
+            CloudCDNError: For any non-2xx response.
+        """
+        return self._request('POST', f'/api/auth/passkey/auth/begin', json_body=body, timeout=timeout)
+
+    def account_passkey_auth_complete(self, *, body: Optional[dict] = None, timeout: Optional[float] = None) -> Any:
+        """Finish a passkey sign-in -- [POST /api/auth/passkey/auth/complete].
+
+        Verifies the assertion with `@simplewebauthn/server`: signature, relying-party ID hash, origin, user presence, a challenge this server signed, and a signature counter that never goes backwards. Signs the user in.
+
+        Args:
+            body: Request body (JSON-serialised).
+            timeout: Per-call timeout in seconds (overrides the client default).
+
+        Returns: Parsed JSON or raw ``requests.Response`` for non-JSON.
+
+        Raises:
+            CloudCDNError: For any non-2xx response.
+        """
+        return self._request('POST', f'/api/auth/passkey/auth/complete', json_body=body, timeout=timeout)
+
+    def account_passkey_register_begin(self, *, body: Optional[dict] = None, timeout: Optional[float] = None) -> Any:
+        """Start a passkey registration -- [POST /api/auth/passkey/register/begin].
+
+        Returns WebAuthn `PublicKeyCredentialCreationOptions`. Signed in, it adds a device to the current user and excludes their existing passkeys; signed out, it starts a passkey-only sign-up for `email`. Closed until `LAUNCH_PUBLIC=1`.
+
+        Args:
+            body: Request body (JSON-serialised).
+            timeout: Per-call timeout in seconds (overrides the client default).
+
+        Returns: Parsed JSON or raw ``requests.Response`` for non-JSON.
+
+        Raises:
+            CloudCDNError: For any non-2xx response.
+        """
+        return self._request('POST', f'/api/auth/passkey/register/begin', json_body=body, timeout=timeout)
+
+    def account_passkey_register_complete(self, *, body: Optional[dict] = None, timeout: Optional[float] = None) -> Any:
+        """Finish a passkey registration -- [POST /api/auth/passkey/register/complete].
+
+        Verifies the attestation (relying-party ID hash, origin, user presence, a challenge this server signed) and stores the credential. Signed in, it adds the device (200). Signed out, it creates the user, account and first API key and signs in (201), as `POST /api/auth/signup` does. Closed until `LAUNCH_PUBLIC=1`.
+
+        Args:
+            body: Request body (JSON-serialised).
+            timeout: Per-call timeout in seconds (overrides the client default).
+
+        Returns: Parsed JSON or raw ``requests.Response`` for non-JSON.
+
+        Raises:
+            CloudCDNError: For any non-2xx response.
+        """
+        return self._request('POST', f'/api/auth/passkey/register/complete', json_body=body, timeout=timeout)
+
+    def create_onboarding_zone(self, *, body: Optional[dict] = None, timeout: Optional[float] = None) -> Any:
+        """Create a zone -- [POST /api/auth/onboarding/zone].
+
+        Creates a zone for the account with a unique slug derived from `name`, and probes `originUrl` once to report `originStatus`. The zone is not live until it is activated.
+
+        Args:
+            body: Request body (JSON-serialised).
+            timeout: Per-call timeout in seconds (overrides the client default).
+
+        Returns: Parsed JSON or raw ``requests.Response`` for non-JSON.
+
+        Raises:
+            CloudCDNError: For any non-2xx response.
+        """
+        return self._request('POST', f'/api/auth/onboarding/zone', scheme='SessionCookie', json_body=body, timeout=timeout)
+
     def create_token(self, *, body: Optional[dict] = None, timeout: Optional[float] = None) -> Any:
         """Create a scoped API token -- [POST /api/tokens].
 
@@ -383,6 +553,45 @@ class CloudCDNClient:
             CloudCDNError: For any non-2xx response.
         """
         return self._request('POST', f'/api/tokens', scheme='AccountKey', json_body=body, timeout=timeout)
+
+    def delete_auth_session(self, *, timeout: Optional[float] = None) -> Any:
+        """Sign out -- [DELETE /api/auth/session].
+
+        Revokes the session in D1 and clears the session and indicator cookies. Idempotent: signing out without a session also answers 200.
+
+
+        Returns: Parsed JSON or raw ``requests.Response`` for non-JSON.
+
+        Raises:
+            CloudCDNError: For any non-2xx response.
+        """
+        return self._request('DELETE', f'/api/auth/session', timeout=timeout)
+
+    def get_auth_session(self, *, timeout: Optional[float] = None) -> Any:
+        """Read the current session -- [GET /api/auth/session].
+
+        Returns who the `__Host-cdn_session` cookie belongs to. Always 200: without a valid session the body is `{ "authenticated": false }`, so the sign-in pages can call it without handling an error.
+
+
+        Returns: Parsed JSON or raw ``requests.Response`` for non-JSON.
+
+        Raises:
+            CloudCDNError: For any non-2xx response.
+        """
+        return self._request('GET', f'/api/auth/session', timeout=timeout)
+
+    def list_onboarding_zones(self, *, timeout: Optional[float] = None) -> Any:
+        """List the account's zones -- [GET /api/auth/onboarding/zone].
+
+        The zones made by the onboarding wizard, oldest first.
+
+
+        Returns: Parsed JSON or raw ``requests.Response`` for non-JSON.
+
+        Raises:
+            CloudCDNError: For any non-2xx response.
+        """
+        return self._request('GET', f'/api/auth/onboarding/zone', scheme='SessionCookie', timeout=timeout)
 
     def list_passkeys(self, *, timeout: Optional[float] = None) -> Any:
         """List registered passkeys -- [GET /api/passkeys].
@@ -468,6 +677,35 @@ class CloudCDNClient:
         """
         return self._request('POST', f'/api/passkeys/register/complete', scheme='AdminSessionCookie', json_body=body, timeout=timeout)
 
+    def password_login(self, *, body: Optional[dict] = None, timeout: Optional[float] = None) -> Any:
+        """Sign in with email and password -- [POST /api/auth/password/login].
+
+        Verifies the password and sets the session cookie. Limited per IP and, after repeated failures, per account: a locked account refuses even the right password for 15 minutes, with the same answer either way.
+
+        Args:
+            body: Request body (JSON-serialised).
+            timeout: Per-call timeout in seconds (overrides the client default).
+
+        Returns: Parsed JSON or raw ``requests.Response`` for non-JSON.
+
+        Raises:
+            CloudCDNError: For any non-2xx response.
+        """
+        return self._request('POST', f'/api/auth/password/login', json_body=body, timeout=timeout)
+
+    def reveal_signup_api_key(self, *, timeout: Optional[float] = None) -> Any:
+        """Reveal the sign-up API key once -- [POST /api/auth/signup/reveal].
+
+        Returns the full secret of the API key made at sign-up, then clears the signed `cdn_signup_reveal` cookie, so a second call answers 404. Needs the new session.
+
+
+        Returns: Parsed JSON or raw ``requests.Response`` for non-JSON.
+
+        Raises:
+            CloudCDNError: For any non-2xx response.
+        """
+        return self._request('POST', f'/api/auth/signup/reveal', scheme='SessionCookie', timeout=timeout)
+
     def revoke_passkey(self, *, query: Optional[dict] = None, timeout: Optional[float] = None) -> Any:
         """Revoke a passkey -- [DELETE /api/passkeys].
 
@@ -499,6 +737,54 @@ class CloudCDNClient:
             CloudCDNError: For any non-2xx response.
         """
         return self._request('DELETE', f'/api/tokens', scheme='AccountKey', params=query, timeout=timeout)
+
+    def send_email_otp(self, *, body: Optional[dict] = None, timeout: Optional[float] = None) -> Any:
+        """Email a one-time code -- [POST /api/auth/email/otp/send].
+
+        Stores a hashed 6-digit code for 10 minutes and emails it through Resend. Limited per IP and per address.
+
+        Args:
+            body: Request body (JSON-serialised).
+            timeout: Per-call timeout in seconds (overrides the client default).
+
+        Returns: Parsed JSON or raw ``requests.Response`` for non-JSON.
+
+        Raises:
+            CloudCDNError: For any non-2xx response.
+        """
+        return self._request('POST', f'/api/auth/email/otp/send', json_body=body, timeout=timeout)
+
+    def sign_up(self, *, body: Optional[dict] = None, timeout: Optional[float] = None) -> Any:
+        """Create an account with email and password -- [POST /api/auth/signup].
+
+        Creates the user, its account and a first API key, and signs the new user in. The key's secret is never in this body: fetch it once with `POST /api/auth/signup/reveal`. Checks a Cloudflare Turnstile token, a honeypot field, a minimum fill time and the Have I Been Pwned range API. Closed until `LAUNCH_PUBLIC=1`.
+
+        Args:
+            body: Request body (JSON-serialised).
+            timeout: Per-call timeout in seconds (overrides the client default).
+
+        Returns: Parsed JSON or raw ``requests.Response`` for non-JSON.
+
+        Raises:
+            CloudCDNError: For any non-2xx response.
+        """
+        return self._request('POST', f'/api/auth/signup', json_body=body, timeout=timeout)
+
+    def verify_email_otp(self, *, body: Optional[dict] = None, timeout: Optional[float] = None) -> Any:
+        """Verify a one-time code -- [POST /api/auth/email/otp/verify].
+
+        Checks the code against the latest unexpired one for the address and marks the address verified. Each code allows a few attempts before it is spent.
+
+        Args:
+            body: Request body (JSON-serialised).
+            timeout: Per-call timeout in seconds (overrides the client default).
+
+        Returns: Parsed JSON or raw ``requests.Response`` for non-JSON.
+
+        Raises:
+            CloudCDNError: For any non-2xx response.
+        """
+        return self._request('POST', f'/api/auth/email/otp/verify', json_body=body, timeout=timeout)
 
     def add_domain(self, id: str, *, body: Optional[dict] = None, timeout: Optional[float] = None) -> Any:
         """Add custom domain to zone -- [POST /api/core/zones/{id}/domains].
@@ -782,6 +1068,22 @@ class CloudCDNClient:
             CloudCDNError: For any non-2xx response.
         """
         return self._request('GET', f'/api/signed', params=query, raw=True, timeout=timeout)
+
+    def explain_cache(self, *, query: Optional[dict] = None, timeout: Optional[float] = None) -> Any:
+        """Explain a URL's cache result -- [GET /api/insights/cache-explain].
+
+        Probes the URL with HEAD and explains the answer: the `cf-cache-status`, age and cache headers, which routing branch served it, its cache tags (what a tag purge would clear), the trace ids, a verdict and suggestions.
+
+        Args:
+            query: Query parameters.
+            timeout: Per-call timeout in seconds (overrides the client default).
+
+        Returns: Parsed JSON or raw ``requests.Response`` for non-JSON.
+
+        Raises:
+            CloudCDNError: For any non-2xx response.
+        """
+        return self._request('GET', f'/api/insights/cache-explain', scheme='SessionCookie', params=query, timeout=timeout)
 
     def get_analytics(self, *, query: Optional[dict] = None, timeout: Optional[float] = None) -> Any:
         """Get analytics report -- [GET /api/analytics].
