@@ -12,6 +12,7 @@
  */
 
 import { createTrace, recordMetric } from "./api/_shared.js";
+import { CONTINENT_MAP, LOCALES } from "./api/_routing.js";
 
 // ── Canonical host ──
 // The Pages project's default address serves the same deployment as the
@@ -26,28 +27,12 @@ const PAGES_DEV_HOST = "cloudcdn-pro.pages.dev";
 // Pre-compiled extension check — faster than regex for hot path
 const ASSET_EXT = new Set(["webp", "avif", "jxl", "png", "svg", "ico", "mp4"]);
 
-const CONTINENT_MAP = {
-  EU: "europe",
-  AS: "asia",
-  NA: "north-america",
-  SA: "south-america",
-  AF: "africa",
-  OC: "oceania",
-  AN: "antarctica",
-};
-
 // Prefixes that have their own Functions middleware — must use context.next()
 const FUNCTIONS_PREFIXES = ["/dashboard/", "/dist/"];
 // Prefixes served from /cdn/ root (language-agnostic)
 const SHARED_PREFIXES = ["/shared/"];
 // Prefixes served from /cdn/en/ (English by default, with locale fallback)
 const LOCALIZED_PREFIXES = ["/content/", "/api-reference/", "/sign-up/", "/onboarding/"];
-// Supported language codes — /{lang}/ serves /cdn/{lang}/index.html
-const LOCALES = new Set([
-  "en", "ar", "bn", "cs", "de", "es", "fr", "ha", "he", "hi", "id",
-  "it", "ja", "ko", "nl", "pl", "pt", "ro", "ru", "sv", "th",
-  "tl", "tr", "uk", "vi", "yo", "zh", "zh-tw",
-]);
 
 /**
  * Extract file extension from path without regex.
