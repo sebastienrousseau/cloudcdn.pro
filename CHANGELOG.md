@@ -29,6 +29,17 @@ into the *sprints* used during development.
   is Secure, on `Path=/` and without a `Domain`, so no subdomain or
   plain-HTTP page can set or shadow it. Admin login and logout expire
   the old cookie.
+- **Content-Security-Policy baseline**: Pages now start from
+  `default-src 'self'` (S-18), in the middleware and in `_headers` for
+  static paths, so frames, workers, media and fonts are same-origin
+  unless a route says otherwise. The page CSPs in `_headers` for
+  `/dashboard/*`, `/dist/*`, `/api-reference/*`, `/sign-up` and
+  `/onboarding` never applied (those pages come from Functions or
+  rewrites) and are removed; `/sign-up` and `/onboarding` now get their
+  Turnstile policy from code, so the bot check works once sign-up
+  opens. Violations go to the new `POST /api/csp-report`, which counts
+  them by directive and blocked origin in Analytics Engine and keeps
+  no URL or address.
 
 ### Breaking
 
