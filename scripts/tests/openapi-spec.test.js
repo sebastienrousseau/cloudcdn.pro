@@ -8,8 +8,6 @@ import path from 'path';
 const specPath = path.join(process.cwd(), 'cdn', 'en', 'api-reference', 'openapi.json');
 const spec = JSON.parse(fs.readFileSync(specPath, 'utf-8'));
 
-// Collect all function files to verify spec matches implementation
-const functionsDir = path.join(process.cwd(), 'functions');
 
 describe('OpenAPI Spec — Completeness', () => {
   it('is valid OpenAPI 3.1', () => {
@@ -162,86 +160,5 @@ describe('OpenAPI Spec — Code Samples', () => {
   });
 });
 
-describe('OpenAPI Spec — Matches implementation', () => {
-  // Verify every function file has a corresponding spec entry
-  const implEndpoints = new Set();
-
-  function scanDir(dir, prefix = '') {
-    if (!fs.existsSync(dir)) return;
-    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-      if (entry.name.startsWith('_')) continue; // skip middleware/shared
-      const full = path.join(dir, entry.name);
-      if (entry.isDirectory()) {
-        scanDir(full, prefix + '/' + entry.name);
-      } else if (entry.name.endsWith('.js')) {
-        const content = fs.readFileSync(full, 'utf-8');
-        const methods = [];
-        if (content.includes('onRequestGet')) methods.push('get');
-        if (content.includes('onRequestPost')) methods.push('post');
-        if (content.includes('onRequestPut')) methods.push('put');
-        if (content.includes('onRequestDelete')) methods.push('delete');
-        if (content.includes('onRequestHead')) methods.push('head');
-
-        let route = prefix;
-        // Handle [[path]].js and [[id]].js catch-all routes
-        const name = entry.name.replace('.js', '');
-        if (name.startsWith('[[')) {
-          route += '/{' + name.replace(/\[|\]/g, '') + '}';
-        } else if (name !== 'index') {
-          route += '/' + name;
-        }
-
-        for (const m of methods) {
-          implEndpoints.add(`${m.toUpperCase()} /api${route}`);
-        }
-      }
-    }
-  }
-
-  scanDir(path.join(functionsDir, 'api'));
-
-  const specEndpoints = new Set();
-  for (const [p, methods] of Object.entries(spec.paths)) {
-    for (const method of Object.keys(methods)) {
-      if (method === 'options') continue;
-      specEndpoints.add(`${method.toUpperCase()} ${p}`);
-    }
-  }
-
-  it('every implemented endpoint is documented in the spec', () => {
-    for (const impl of implEndpoints) {
-      // Normalize path params for matching
-      const normalized = impl.replace(/\{[^}]+\}/g, '{param}');
-      const found = [...specEndpoints].some(s =>
-        s.replace(/\{[^}]+\}/g, '{param}') === normalized
-      );
-      if (!found) {
-        // Not a hard failure for catch-all duplicates
-        console.warn(`  Implementation not in spec: ${impl}`);
-      }
-    }
-    // At minimum, all major endpoints should be covered
-    expect(specEndpoints.size).toBeGreaterThanOrEqual(20);
-  });
-
-  it('no spec endpoint is a ghost (all have implementations)', () => {
-    // Verify spec paths map to real files
-    for (const [p] of Object.entries(spec.paths)) {
-      // Convert /api/core/zones → functions/api/core/zones.js
-      const filePath = p.replace(/^\/api/, 'functions/api')
-        .replace(/\{[^}]+\}/g, '[[param]]');
-      // Check if a corresponding file or directory exists
-      const candidates = [
-        filePath + '.js',
-        filePath.replace(/\/\[\[param\]\]$/, '/[[path]].js'),
-        filePath.replace(/\/\[\[param\]\]$/, '/[[id]].js'),
-        filePath + '/index.js',
-      ];
-      const exists = candidates.some(c => fs.existsSync(path.join(process.cwd(), c)));
-      // Allow some flexibility for complex routing
-      if (!exists) {
-        console.warn(`  Spec path ${p} — no exact file match (may use parent catch-all)`);
-      }
-    }
-  });
-});
+// Spec-to-code matching (both directions, every operation) lives in
+// spec-sync.test.js.

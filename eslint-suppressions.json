@@ -656,11 +656,8 @@
     }
   },
   "scripts/tests/openapi-spec.test.js": {
-    "complexity": {
-      "count": 1
-    },
     "sonarjs/cognitive-complexity": {
-      "count": 2
+      "count": 1
     }
   },
   "scripts/tests/pipeline.test.js": {
@@ -675,14 +672,6 @@
   },
   "scripts/tests/shared.test.js": {
     "max-lines": {
-      "count": 1
-    }
-  },
-  "scripts/tests/spec-sync.test.js": {
-    "complexity": {
-      "count": 1
-    },
-    "sonarjs/cognitive-complexity": {
       "count": 1
     }
   },
