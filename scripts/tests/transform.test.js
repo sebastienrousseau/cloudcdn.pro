@@ -170,7 +170,9 @@ describe('GET /api/transform', () => {
       const ctx = makeContext('?url=/cloudcdn/v1/test.png&w=100&h=200&fit=cover&format=webp&q=80&blur=5&sharpen=2&gravity=center');
       const res = await onRequestGet(ctx);
       expect(res.status).toBe(200);
-      expect(res.headers.get('Cache-Control')).toBe('public, max-age=31536000, immutable');
+      // Every transform is authenticated, so no shared cache may keep it
+      // for the next (possibly anonymous) client.
+      expect(res.headers.get('Cache-Control')).toBe('private, max-age=31536000, immutable');
       expect(res.headers.get('Vary')).toContain('Accept');
       expect(res.headers.get('Vary')).toContain('Save-Data');
       expect(res.headers.get('Vary')).toContain('Sec-CH-Effective-Connection-Type');

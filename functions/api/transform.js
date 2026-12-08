@@ -438,7 +438,9 @@ export async function onRequestGet(context) {
     }
 
     const headers = new Headers(response.headers);
-    headers.set('Cache-Control', 'public, max-age=31536000, immutable');
+    // private: the caller authenticated, so a shared cache must not
+    // hand this response to the next client.
+    headers.set('Cache-Control', 'private, max-age=31536000, immutable');
     // Vary on every signal we read so intermediate caches don't serve a
     // high-quality variant to a Save-Data client (or vice versa).
     headers.set('Vary', 'Accept, Save-Data, Sec-CH-Effective-Connection-Type');
