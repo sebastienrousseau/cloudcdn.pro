@@ -12,7 +12,7 @@
  *
  * Usage: node scripts/build-public.mjs [--out public]
  */
-import { copyFileSync, existsSync, linkSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync } from 'node:fs';
+import { copyFileSync, existsSync, linkSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -90,6 +90,21 @@ export function missingManifestPaths(outDir) {
 }
 
 /**
+ * Replace the staged manifest.json with a minified copy: about 165 KB
+ * less to parse on every isolate's first asset request. The repository
+ * keeps the readable form. The staged file is a hard link to the
+ * repository copy, so unlink it before writing.
+ *
+ * @param {string} outDir
+ */
+function minifyManifest(outDir) {
+  const file = join(outDir, 'manifest.json');
+  const minified = JSON.stringify(JSON.parse(readFileSync(file, 'utf8')));
+  rmSync(file);
+  writeFileSync(file, minified);
+}
+
+/**
  * @param {{ root?: string, out?: string }} [opts]
  * @returns {{ out: string, forbidden: string[], missing: string[] }}
  */
@@ -97,6 +112,7 @@ export function buildPublic({ root = ROOT, out = join(ROOT, 'public') } = {}) {
   rmSync(out, { recursive: true, force: true });
   mkdirSync(out, { recursive: true });
   for (const p of PUBLIC_PATHS) stage(join(root, p), join(out, p));
+  minifyManifest(out);
   return { out, forbidden: forbiddenFiles(out), missing: missingManifestPaths(out) };
 }
 
