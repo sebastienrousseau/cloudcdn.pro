@@ -177,3 +177,24 @@ describe('signRevealPayload / verifyRevealPayload — round-trip', () => {
     expect(await lib.verifyRevealPayload(env, null)).toBeNull();
   });
 });
+
+describe('reveal signing key under STRICT_AUTH', () => {
+  const args = { userId: 'u1', accountId: 'a1', apiKeyId: 'k1', apiKeyPrefix: 'p', apiKeyFullKey: 'cdn_live_x', apiKeyScopes: ['read'] };
+
+  it('refuses to sign with the built-in dev key', async () => {
+    const lib = await import('../../functions/api/auth/_lib.js');
+    await expect(lib.signRevealPayload({ STRICT_AUTH: '1' }, args)).rejects.toThrow(/SIGNUP_REVEAL_SECRET/);
+  });
+
+  it('never accepts a cookie signed with the dev key', async () => {
+    const lib = await import('../../functions/api/auth/_lib.js');
+    const forged = await lib.signRevealPayload({}, args);
+    expect(await lib.verifyRevealPayload({ STRICT_AUTH: '1' }, forged)).toBeNull();
+  });
+
+  it('still signs and verifies with a configured secret', async () => {
+    const lib = await import('../../functions/api/auth/_lib.js');
+    const env = { STRICT_AUTH: '1', SIGNUP_REVEAL_SECRET: 's'.repeat(32) };
+    expect((await lib.verifyRevealPayload(env, await lib.signRevealPayload(env, args)))?.userId).toBe('u1');
+  });
+});

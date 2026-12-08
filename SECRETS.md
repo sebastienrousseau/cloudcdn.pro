@@ -93,7 +93,7 @@ OAuth provider is offered only when all of its variables are set.
 | `APPLE_OAUTH_CLIENT_ID`, `APPLE_OAUTH_TEAM_ID`, `APPLE_OAUTH_KEY_ID` | Var | Sign in with Apple: Services ID, team ID and key ID. |
 | `APPLE_OAUTH_PRIVATE_KEY` | Secret | The Apple `.p8` key (PKCS#8 PEM) used to sign the client secret JWT. |
 | `TURNSTILE_SECRET_KEY` | Secret | Turnstile siteverify key for sign-up. Unset: verification passes in local dev and fails closed when `STRICT_AUTH=1`. |
-| `SIGNUP_REVEAL_SECRET` | Secret | Encrypts the one-time cookie that shows a new account its API key. Falls back to `DASHBOARD_SECRET`, then `DASHBOARD_PASSWORD`. |
+| `SIGNUP_REVEAL_SECRET` | Secret | HMAC key for the one-time cookie that shows a new account its API key. Falls back to `DASHBOARD_SECRET`, then `DASHBOARD_PASSWORD`. With `STRICT_AUTH=1` one of the three must be set, or sign-up fails rather than using the public dev key. |
 | `RESEND_API_KEY` | Secret | Resend key for transactional email (verification, resets). Unset: no email is sent and the call reports it. |
 | `RESEND_FROM` | Var | Sender address. Defaults to `CloudCDN <no-reply@cloudcdn.pro>`. |
 

@@ -14,7 +14,7 @@
  * vitest.
  */
 
-import { CORS_JSON, jsonResponse, appendAuditLog as legacyAuditLog, hmacSign, hmacVerify, checkRateLimit } from "../_shared.js";
+import { CORS_JSON, jsonResponse, appendAuditLog as legacyAuditLog, hmacSign, hmacVerify, checkRateLimit, strictAuth } from "../_shared.js";
 
 // ── Constants ─────────────────────────────────────────────────────
 
@@ -267,11 +267,13 @@ export async function revokeSession(env, tokenHash) {
 // once, then clears the cookie. Replaces the earlier sessionStorage
 // pattern that CodeQL flagged as "clear-text storage of sensitive info".
 
+// Configured key, or the public dev-only key outside STRICT_AUTH. In a
+// strict deployment with no key configured this returns null: signing
+// throws and verifying refuses, rather than trusting a key anyone can read.
 function revealSecret(env) {
-  return env.SIGNUP_REVEAL_SECRET
-    || env.DASHBOARD_SECRET
-    || env.DASHBOARD_PASSWORD
-    || "cdn-dev-only-secret"; // local dev fallback; STRICT_AUTH=1 makes this irrelevant in prod
+  const configured = env.SIGNUP_REVEAL_SECRET || env.DASHBOARD_SECRET || env.DASHBOARD_PASSWORD;
+  if (configured) return configured;
+  return strictAuth(env) ? null : "cdn-dev-only-secret";
 }
 
 // Encode the payload (apiKey + accountId + userId + expiry) and HMAC-sign
@@ -281,7 +283,9 @@ export async function signRevealPayload(env, { userId, accountId, apiKeyId, apiK
   const payload = { userId, accountId, apiKeyId, apiKeyPrefix, apiKeyFullKey, apiKeyScopes, expires };
   const payloadJson = JSON.stringify(payload);
   const payloadB64 = btoa(payloadJson).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
-  const sig = await hmacSign(revealSecret(env), payloadB64);
+  const key = revealSecret(env);
+  if (!key) throw new Error("SIGNUP_REVEAL_SECRET is not set (required with STRICT_AUTH)");
+  const sig = await hmacSign(key, payloadB64);
   return `${payloadB64}.${sig}`;
 }
 
@@ -295,8 +299,8 @@ export async function verifyRevealPayload(env, cookieValue) {
   const payloadB64 = cookieValue.slice(0, dot);
   const sig = cookieValue.slice(dot + 1);
   if (!payloadB64 || !sig) return null;
-  const ok = await hmacVerify(revealSecret(env), payloadB64, sig);
-  if (!ok) return null;
+  const key = revealSecret(env);
+  if (!key || !(await hmacVerify(key, payloadB64, sig))) return null;
   try {
     const padded = payloadB64 + "=".repeat((4 - payloadB64.length % 4) % 4);
     const payloadJson = atob(padded.replace(/-/g, "+").replace(/_/g, "/"));
