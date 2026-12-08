@@ -24,6 +24,8 @@ afterEach(() => {
 describe('ai tools', () => {
   async function getTools() {
     process.env.CLOUDCDN_BASE_URL = 'https://test.cdn';
+    process.env.CLOUDCDN_ACCESS_KEY = 'read_key';
+    process.env.CLOUDCDN_ACCOUNT_KEY = 'ak_test';
     const { registerAiTools } = await import('../../lib/tools/ai.js');
     const tools = {};
     const server = {
@@ -59,41 +61,30 @@ describe('ai tools', () => {
     expect(opts.headers.AccountKey).toBeUndefined();
   });
 
-  it('generate_alt_text POSTs to /api/ai/alt-text with the url body field', async () => {
-    mockFetch({ url: '/x.png', alt: 'A red square.', source: 'ai' });
+  it('health_check deep=true asks for ?deep=1 with the AccountKey', async () => {
+    mockFetch({ status: 'ok', checks: {} });
     const tools = await getTools();
-    const result = await tools.generate_alt_text({ url: '/x.png' });
-    const parsed = parseResult(result);
-    expect(parsed.alt).toBe('A red square.');
-
-    const [url, opts] = globalThis.fetch.mock.calls[0];
-    expect(url).toContain('/api/ai/alt-text');
-    expect(opts.method).toBe('POST');
-    expect(JSON.parse(opts.body)).toEqual({ url: '/x.png' });
+    await tools.health_check({ deep: true });
+    const [raw, opts] = globalThis.fetch.mock.calls[0];
+    expect(new URL(raw).searchParams.get('deep')).toBe('1');
+    expect(opts.headers.AccountKey).toBe('ak_test');
   });
 
-  it('smart_crop POSTs to /api/ai/smart-crop', async () => {
-    mockFetch({ url: '/x.png', gravity: 'north', confidence: 'high' });
+  it.each([
+    ['generate_alt_text', '/api/ai/alt-text', { alt: 'A red square.' }],
+    ['smart_crop', '/api/ai/smart-crop', { gravity: 'north' }],
+    ['moderate_image', '/api/ai/moderate', { verdict: 'safe' }],
+  ])('%s GETs %s with the read-only AccessKey', async (name, path, data) => {
+    mockFetch(data);
     const tools = await getTools();
-    const result = await tools.smart_crop({ url: '/x.png' });
-    const parsed = parseResult(result);
-    expect(parsed.gravity).toBe('north');
-
-    const [url, opts] = globalThis.fetch.mock.calls[0];
-    expect(url).toContain('/api/ai/smart-crop');
-    expect(opts.method).toBe('POST');
-  });
-
-  it('moderate_image POSTs to /api/ai/moderate', async () => {
-    mockFetch({ url: '/x.png', verdict: 'safe', safe: true, categories: {} });
-    const tools = await getTools();
-    const result = await tools.moderate_image({ url: '/x.png' });
-    const parsed = parseResult(result);
-    expect(parsed.verdict).toBe('safe');
-    expect(parsed.safe).toBe(true);
-
-    const [url] = globalThis.fetch.mock.calls[0];
-    expect(url).toContain('/api/ai/moderate');
+    const result = await tools[name]({ url: '/x.png' });
+    expect(parseResult(result)).toEqual(data);
+    const [raw, opts] = globalThis.fetch.mock.calls[0];
+    const url = new URL(raw);
+    expect(url.pathname).toBe(path);
+    expect(url.searchParams.get('url')).toBe('/x.png');
+    expect(opts.method).toBe('GET');
+    expect(opts.headers.AccessKey).toBe('read_key');
   });
 
   it('placeholder_lqip GETs /api/lqip with url/size/blur params', async () => {
@@ -134,30 +125,47 @@ describe('ai tools', () => {
     expect(url.searchParams.has('size')).toBe(false);
   });
 
-  it('chat_ask POSTs to /api/chat with messages array', async () => {
-    mockFetch({ answer: 'Use /api/purge with tags', sources: [], confidence: 'high', source: 'ai' });
+  function mockSse(body) {
+    globalThis.fetch = vi.fn().mockResolvedValue(new Response(body, {
+      headers: { 'content-type': 'text/event-stream' },
+    }));
+  }
+
+  it('chat_ask POSTs { message } and assembles the SSE stream', async () => {
+    mockSse("event: metadata\ndata: {\"sources\":[\"faq.md\"],\"confidence\":\"high\",\"remaining\":5,\"degraded\":false,\"source\":\"ai\"}\n\nevent: token\ndata: {\"text\":\"Use /api/purge \"}\n\nevent: token\ndata: {\"text\":\"with tags.\"}\n\n: keep-alive\n\nevent: ping\ndata: {}\n\nevent: done\ndata: {\"followUps\":[\"What is a tag?\"]}\n\n");
     const tools = await getTools();
     const result = await tools.chat_ask({ question: 'how do I purge by tag' });
-    const parsed = parseResult(result);
-    expect(parsed.answer).toContain('purge');
+    expect(parseResult(result)).toEqual({
+      answer: 'Use /api/purge with tags.',
+      sources: ['faq.md'],
+      confidence: 'high',
+      source: 'ai',
+      degraded: false,
+      followUps: ['What is a tag?'],
+    });
     const [url, opts] = globalThis.fetch.mock.calls[0];
-    expect(url).toContain('/api/chat');
+    expect(url).toBe('https://test.cdn/api/chat');
     expect(opts.method).toBe('POST');
-    const body = JSON.parse(opts.body);
-    expect(body.messages).toEqual([{ role: 'user', content: 'how do I purge by tag' }]);
+    expect(JSON.parse(opts.body)).toEqual({ message: 'how do I purge by tag' });
   });
 
-  it('remove_background reports a network failure as an isError result', async () => {
-    process.env.CLOUDCDN_BASE_URL = 'https://test.cdn';
-    globalThis.fetch = vi.fn().mockRejectedValue(new Error('fetch failed'));
-    const { registerAiTools } = await import('../../lib/tools/ai.js');
-    const tools = {};
-    registerAiTools({
-      tool: (name, ...args) => { tools[name] = args.at(-1); },
-    });
-    const result = await tools.remove_background({ url: '/x.png' });
+  it('chat_ask surfaces an error event as an isError result', async () => {
+    mockSse('event: token\ndata: {"text":"partial"}\n\nevent: error\ndata: {"error":"Stream interrupted"}\n\n');
+    const tools = await getTools();
+    const result = await tools.chat_ask({ question: 'q' });
     expect(result.isError).toBe(true);
-    expect(result.content[0].text).toContain('fetch failed');
+    expect(parseResult(result).error).toBe('Stream interrupted');
+  });
+
+  it('chat_ask passes a JSON error (e.g. 429) through as an isError result', async () => {
+    globalThis.fetch = vi.fn().mockResolvedValue(new Response(JSON.stringify({ error: 'rate_limited' }), {
+      status: 429,
+      headers: { 'content-type': 'application/json', 'retry-after': '60' },
+    }));
+    const tools = await getTools();
+    const result = await tools.chat_ask({ question: 'q' });
+    expect(result.isError).toBe(true);
+    expect(parseResult(result).error).toBe('rate_limited');
   });
 
   it('turns a non-Error rejection into an isError result', async () => {
@@ -173,22 +181,8 @@ describe('ai tools', () => {
     expect(result.content[0].text).toContain('opaque-failure');
   });
 
-  it('remove_background POSTs to /api/ai/background-remove (501 stub)', async () => {
-    // Stub returns 501 with a structured body; the MCP tool should surface
-    // the body as text content rather than throwing, so the agent can read
-    // the "blocked by dependency" hint.
-    mockFetch({
-      error: { code: 'NotImplemented', message: 'Background removal requires a segmentation model...' },
-      HttpCode: 501,
-    });
+  it('no longer registers remove_background (the endpoint is a 501 stub)', async () => {
     const tools = await getTools();
-    const result = await tools.remove_background({ url: '/x.png' });
-    const parsed = parseResult(result);
-    expect(parsed.error.code).toBe('NotImplemented');
-
-    const [url, opts] = globalThis.fetch.mock.calls[0];
-    expect(url).toContain('/api/ai/background-remove');
-    expect(opts.method).toBe('POST');
-    expect(JSON.parse(opts.body)).toEqual({ url: '/x.png' });
+    expect(tools.remove_background).toBeUndefined();
   });
 });

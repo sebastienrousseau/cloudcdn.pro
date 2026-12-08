@@ -58,6 +58,14 @@ describe('api-client', () => {
     expect(opts.headers.AccessKey).toBe('test-access-key');
   });
 
+  it('sends PATCH with a JSON body', async () => {
+    const { patch } = await import('../lib/api-client.js');
+    await patch('/api/x', { a: 1 }, { auth: 'account' });
+    const [, opts] = globalThis.fetch.mock.calls[0];
+    expect(opts.method).toBe('PATCH');
+    expect(JSON.parse(opts.body)).toEqual({ a: 1 });
+  });
+
   it('sends purge auth as x-api-key', async () => {
     const { post } = await import('../lib/api-client.js');
     await post('/api/purge', { purge_everything: true }, { auth: 'purge' });

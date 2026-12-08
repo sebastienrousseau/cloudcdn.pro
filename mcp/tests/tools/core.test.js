@@ -107,4 +107,52 @@ describe('core tools', () => {
     expect(body.File).toBe('_headers');
     expect(body.Content).toContain('X-Frame-Options');
   });
+
+  it('statistics_summary forwards optional days and zone', async () => {
+    mockFetch({ Period: { Days: 30 } });
+    const tools = await getTools();
+    await tools.statistics_summary({ days: 30, zone: 'docs' });
+    const url = new URL(globalThis.fetch.mock.calls[0][0]);
+    expect(url.searchParams.get('days')).toBe('30');
+    expect(url.searchParams.get('zone')).toBe('docs');
+  });
+
+  it('get_analytics is a deprecated alias that sends the AccountKey and maps range to days', async () => {
+    mockFetch({ requests: 10 });
+    const tools = await getTools();
+    await tools.get_analytics({ zone: 'docs', range: '7d' });
+    const [raw, opts] = globalThis.fetch.mock.calls[0];
+    const url = new URL(raw);
+    expect(url.pathname).toBe('/api/core/statistics');
+    expect(opts.headers.AccountKey).toBe('ak_test');
+    expect(url.searchParams.get('days')).toBe('7');
+    expect(url.searchParams.get('zone')).toBe('docs');
+    expect(url.searchParams.has('range')).toBe(false);
+
+    for (const [range, days] of [['1h', '1'], ['24h', '1'], ['30d', '30']]) {
+      mockFetch({});
+      await tools.get_analytics({ range });
+      expect(new URL(globalThis.fetch.mock.calls[0][0]).searchParams.get('days')).toBe(days);
+    }
+    mockFetch({});
+    await tools.get_analytics({});
+    expect(new URL(globalThis.fetch.mock.calls[0][0]).searchParams.get('days')).toBe('1');
+  });
+
+  it('encodes zone ids and refuses dot segments', async () => {
+    mockFetch({});
+    const tools = await getTools();
+    await tools.zone_get({ zone_id: 'a b' });
+    expect(globalThis.fetch.mock.calls[0][0]).toBe('https://test.cdn/api/core/zones/a%20b');
+
+    mockFetch({});
+    for (const call of [
+      () => tools.zone_get({ zone_id: '..' }),
+      () => tools.zone_delete({ zone_id: '../../tokens' }),
+      () => tools.domain_add({ zone_id: '.', hostname: 'cdn.example.com' }),
+    ]) {
+      expect((await call()).isError).toBe(true);
+    }
+    expect(globalThis.fetch).not.toHaveBeenCalled();
+  });
 });

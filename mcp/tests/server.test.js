@@ -64,13 +64,12 @@ describe('MCP Server', () => {
     'insights_errors',
     'insights_asset',
     'audit_logs',
-    // Delivery (5) — includes signed_url_generate, stream_playlist
+    // Delivery (4)
     'transform_image',
     'cache_purge',
-    'signed_url_generate',
     'stream_playlist',
     'pipeline_ingest',
-    // AI (9) — includes chat_ask
+    // AI (8)
     'semantic_search',
     'health_check',
     'generate_alt_text',
@@ -79,7 +78,6 @@ describe('MCP Server', () => {
     'placeholder_lqip',
     'placeholder_blurhash',
     'chat_ask',
-    'remove_background',
     // Webhooks (3)
     'webhook_list',
     'webhook_create',
@@ -90,25 +88,16 @@ describe('MCP Server', () => {
     'token_revoke',
     // Operations (1)
     'logs_query',
-    // Account (5) — Phase 2C v1 mutation tools landing alongside the
-    // Phase 0 sign-up surface + cache-explain diagnostic.
-    'explain_cache_miss',
-    'account_cap_get',
-    'account_cap_set',
-    'account_zone_list',
-    'account_zone_provision',
-    // Account (3) — Phase 2C v2 admin mutations (AccountKey-gated).
+    // Deprecated aliases kept for compatibility (same code paths).
     'purge_cache',
-    'deploy_function',
     'get_analytics',
   ];
 
   const mutatingTools = [
     'storage_upload', 'storage_delete', 'storage_batch_upload',
     'zone_create', 'zone_delete', 'domain_add', 'rules_update',
-    'cache_purge', 'purge_cache', 'signed_url_generate', 'pipeline_ingest',
+    'cache_purge', 'purge_cache', 'pipeline_ingest',
     'webhook_create', 'webhook_delete', 'token_create', 'token_revoke',
-    'account_cap_set', 'account_zone_provision', 'deploy_function',
   ];
 
   it('registers exactly the expected tools', async () => {

@@ -39,7 +39,7 @@ export function registerTokenTools(server) {
       scopes: z.array(z.enum([
         'storage:read', 'storage:write', 'assets:read', 'insights:read',
         'zones:read', 'zones:write', 'purge:write', 'pipeline:write',
-        'webhooks:read', 'webhooks:write',
+        'webhooks:read', 'webhooks:write', 'ai:read',
       ])).describe('Permission scopes for this token'),
       expiresInDays: z.number().int().min(1).max(365).default(90).optional().describe('Token lifetime in days'),
     },

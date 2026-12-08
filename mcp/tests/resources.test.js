@@ -86,6 +86,8 @@ describe('MCP resources', () => {
     const url = new URL(globalThis.fetch.mock.calls[0][0]);
     expect(url.pathname).toBe('/api/health');
     expect(url.searchParams.get('deep')).toBe('1');
+    // Deep checks are gated on the AccountKey since v0.0.32.
+    expect(globalThis.fetch.mock.calls[0][1].headers.AccountKey).toBe('ak_test');
   });
 
   it('openapi resource pulls /api-reference/openapi.json', async () => {

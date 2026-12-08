@@ -82,11 +82,11 @@ export function registerResources(server) {
     'health',
     'cloudcdn://health',
     {
-      description: 'Live service-health snapshot — binding presence (KV / AI / Vectorize / Durable Object / Queue), per-binding latency, healthy/degraded state. Refresh on every read.',
+      description: 'Live service-health snapshot (deep checks, needs CLOUDCDN_ACCOUNT_KEY) — binding presence (KV / AI / Vectorize / Durable Object / Queue), per-binding latency, healthy/degraded state. Refresh on every read.',
       mimeType: 'application/json',
     },
     async () => {
-      const res = await api.get('/api/health', { params: { deep: 1 } });
+      const res = await api.get('/api/health', { auth: 'account', params: { deep: 1 } });
       return {
         contents: [{
           uri: 'cloudcdn://health',
