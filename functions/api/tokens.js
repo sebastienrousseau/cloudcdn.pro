@@ -246,10 +246,10 @@ export async function authenticateToken(env, request, requiredScope) {
   // Check scope
   if (!entry.scopes.includes(requiredScope)) return null;
 
-  // Update last used (non-blocking)
-  entry.lastUsedAt = new Date().toISOString();
-  /* v8 ignore next -- swallow KV write failure; lastUsedAt is best-effort */
-  saveTokenRegistry(kv, tokens).catch(() => {});
+  // No write-back here. Saving the registry snapshot read above would
+  // undo a revocation that landed in between, and it cost a KV write on
+  // every authenticated request. lastUsedAt moves to D1 with the token
+  // store (roadmap 1.2).
 
   return { kind: 'admin', tokenId: entry.id, scopes: entry.scopes };
 }

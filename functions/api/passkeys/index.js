@@ -289,6 +289,20 @@ async function saveCredentials(kv, creds) {
   await kv.put(PASSKEYS_KEY, JSON.stringify(creds));
 }
 
+/**
+ * Record a successful login against the stored credential list as it is
+ * now, not as it was when the login started, so a passkey deleted in the
+ * meantime is never written back.
+ */
+export async function recordPasskeyUse(kv, credentialId) {
+  const current = await getCredentials(kv);
+  const live = current.find(c => c.credentialId === credentialId);
+  if (!live) return;
+  live.lastUsedAt = new Date().toISOString();
+  live.signCount = (live.signCount || 0) + 1;
+  await saveCredentials(kv, current);
+}
+
 function jsonError(message, status, extra = {}) {
   return new Response(JSON.stringify({ error: message, ...extra }), { status, headers: CORS });
 }
@@ -499,11 +513,9 @@ async function authComplete(request, env) {
   // replay defense, but failing the login because KV is over quota is a
   // worse outcome than skipping a counter update. We surface the failure
   // via a response header so operators can see it in logs.
-  cred.lastUsedAt = new Date().toISOString();
-  cred.signCount++;
   let saveError = null;
   try {
-    await saveCredentials(kv, creds);
+    await recordPasskeyUse(kv, credentialId);
   } catch (err) {
     saveError = err?.message || String(err);
   }
