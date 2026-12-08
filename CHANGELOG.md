@@ -13,6 +13,15 @@ into the *sprints* used during development.
 
 ## [Unreleased]
 
+## [0.0.30]
+
+### Added
+
+- **Stock image provenance**: `stocks/images/CREDITS.md` records that
+  `digital-nodes` (the master and its four responsive variants) is an
+  AI-generated image owned by the maintainer, not a stock photograph,
+  with the SHA-256 of each file. The images themselves are unchanged.
+
 ## [0.0.29]
 
 ### Security
