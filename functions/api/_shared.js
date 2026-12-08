@@ -238,9 +238,19 @@ export function authenticateAccount(request, env) {
   return safeEqual(key, env.ACCOUNT_KEY);
 }
 
+/**
+ * Read plane: the AccessKey header may carry ACCESS_KEY (read-only,
+ * rotatable on its own) or STORAGE_KEY; a dashboard session also works.
+ * Writes use authenticateAccess, which never accepts ACCESS_KEY.
+ */
+export async function authenticateRead(request, env) {
+  if (env?.ACCESS_KEY && safeEqual(request.headers?.get?.('AccessKey'), env.ACCESS_KEY)) return true;
+  return authenticateAccess(request, env);
+}
+
 export async function authenticateAny(request, env) {
   if (authenticateAccount(request, env)) return true;
-  return authenticateAccess(request, env);
+  return authenticateRead(request, env);
 }
 
 // ── Rate Limiting ──

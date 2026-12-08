@@ -12,7 +12,7 @@
  *   - Constant memory via generator-based item yielding
  */
 
-import { getManifest, authenticateAccess, streamJsonArray, extractParams, checkRateLimit, errorResponse, rateLimitHeaders, headFromGet } from './_shared.js';
+import { getManifest, authenticateRead, streamJsonArray, extractParams, checkRateLimit, errorResponse, rateLimitHeaders, headFromGet } from './_shared.js';
 import { authorizeWithScope } from './tokens.js';
 
 const CORS = {
@@ -28,7 +28,7 @@ const MAX_PER_PAGE = 200;
 export async function onRequestGet(context) {
   const { request, env } = context;
 
-  if (!(await authorizeWithScope(request, env, 'assets:read', () => authenticateAccess(request, env)))) {
+  if (!(await authorizeWithScope(request, env, 'assets:read', () => authenticateRead(request, env)))) {
     return new Response(JSON.stringify({ HttpCode: 401, Message: 'Authentication required. Provide a valid API key in the request header. Use "AccessKey" for storage and asset operations, "AccountKey" for zone management, or a scoped Bearer token with "assets:read".' }), { status: 401, headers: CORS });
   }
 

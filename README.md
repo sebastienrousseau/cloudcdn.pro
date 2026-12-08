@@ -258,8 +258,8 @@ Runtime secrets and bindings are configured in [`wrangler.toml`](wrangler.toml) 
 | Variable / Binding | Purpose |
 | :--- | :--- |
 | `ACCOUNT_KEY` | Admin authentication for Core, Tokens, Webhooks, and Pipeline APIs |
-| `ACCESS_KEY` | Read/transform key for `/api/assets`, `/api/insights/*`, `/api/transform`, and `/api/ai/*` |
-| `STORAGE_KEY` | Write authentication for `/api/storage/*` |
+| `ACCESS_KEY` | Read-only key, sent as the `AccessKey` header, for `/api/assets`, `/api/insights/*`, `/api/transform`, and `/api/ai/*`. It cannot write to storage. |
+| `STORAGE_KEY` | Write authentication for `/api/storage/*`, also sent as the `AccessKey` header. It can read as well. |
 | `SIGNED_URL_SECRET` | HMAC-SHA256 signing secret for `/api/signed` |
 | `SIGNED_URL_MAX_TTL_SECONDS` | Longest lifetime `/api/signed` accepts, in seconds (default 31536000, 365 days) |
 | `DASHBOARD_PASSWORD` | Password fallback alongside WebAuthn passkey login |

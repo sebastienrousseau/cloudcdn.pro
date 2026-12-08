@@ -32,8 +32,8 @@ the Cloudflare Pages project settings (or are set via
 | Variable | Kind | Purpose |
 |---|---|---|
 | `ACCOUNT_KEY` | Secret | The single bootstrap admin key. Required header for `/api/passkeys/register/*`, audit-log readback, zone-create/delete. The starting trust root for the whole platform. |
-| `ACCESS_KEY` | Secret | Public-read AccessKey. Required header for `/api/assets`, `/api/insights/*`, `/api/transform`, `/api/ai/*`, etc. Distinct from `ACCOUNT_KEY` so you can rotate it independently. |
-| `STORAGE_KEY` | Secret | Write key for `/api/storage/*` upload/delete operations. Scoped to mutation paths. |
+| `ACCESS_KEY` | Secret | Read-only AccessKey for `/api/assets`, `/api/insights/*`, `/api/transform` and `/api/ai/*`. Refused by `/api/storage/*` writes. Rotate it independently of `STORAGE_KEY` and `ACCOUNT_KEY`. |
+| `STORAGE_KEY` | Secret | Write key for `/api/storage/*` upload/delete, sent in the `AccessKey` header. Also accepted wherever `ACCESS_KEY` is. |
 | `PURGE_KEY` | Secret | API key for `/api/purge`. Also accepts a scoped Bearer token with `purge:write`. |
 | `ANALYTICS_KEY` | Secret | Optional `x-api-key` for `GET /api/analytics`. Without it the AccountKey is required; the endpoint is never open in production. `POST` is a deprecated no-op until 2027-03-08. |
 
