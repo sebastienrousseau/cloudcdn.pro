@@ -1,4 +1,4 @@
-# CloudCDN — Performance
+# CloudCDN: Performance
 
 ## Edge Network
 CloudCDN is built on Cloudflare's global network:
@@ -32,7 +32,7 @@ This means:
 
 The manifest.json uses short-lived caching:
 ```
-Cache-Control: public, max-age=300
+Cache-Control: public, max-age=60, stale-while-revalidate=300
 ```
 
 ## Image Compression
@@ -87,7 +87,7 @@ Serving optimized images via CloudCDN directly improves:
 | Image compression (per PNG, CI) | ~200ms |
 | Manifest generation (10,000+ assets) | <5 seconds |
 
-Deploys use content-hash deduplication — only new or changed files are uploaded. After the initial deploy, subsequent pushes typically upload only the changed files.
+Deploys use content-hash deduplication: only new or changed files are uploaded. After the initial deploy, subsequent pushes typically upload only the changed files.
 
 ## Monitoring
 - **Cloudflare Analytics:** Available in the Cloudflare dashboard → Workers & Pages → cloudcdn-pro → Metrics.
@@ -95,10 +95,10 @@ Deploys use content-hash deduplication — only new or changed files are uploade
 - **Status:** Homepage (cloudcdn.pro) displays operational status.
 
 ## Optimization Tips
-1. **Use AVIF URLs** where possible — they're 70% smaller than PNG.
+1. **Use AVIF URLs** where possible: they're 70% smaller than PNG.
 2. **Use the `<picture>` element** for format fallback (AVIF → WebP → PNG).
 3. **Preload critical images** above the fold.
 4. **Lazy-load everything below the fold** with `loading="lazy"`.
 5. **Set explicit dimensions** on all `<img>` tags to prevent layout shift.
-6. **Use the smallest icon size needed** — don't serve 512x512 when 64x64 will do.
-7. **Pro tier:** Use `?format=auto` to let CloudCDN serve the optimal format automatically.
+6. **Use the smallest icon size needed**: don't serve 512x512 when 64x64 will do.
+7. **Transform API:** signed-in users and API key holders can call `/api/transform` with `format=auto` to let Cloudflare choose the format.
