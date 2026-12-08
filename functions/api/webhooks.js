@@ -17,6 +17,7 @@
  *   pipeline.completed
  */
 
+import { webhookHeaders } from './_webhook_sign.js';
 import { authenticateAccount, log, appendAuditLog } from './_shared.js';
 
 const CORS = {
@@ -366,23 +367,15 @@ export async function dispatchWebhook(env, event, payload) {
 
     // ── Release path: direct background delivery ──
     const deliveries = matching.map(async (webhook) => {
-      const headers = { 'Content-Type': 'application/json', 'User-Agent': 'CloudCDN-Webhook/1.0' };
-      const secret = await decryptWebhookSecret(env, webhook);
-
-      // HMAC signature if secret is configured
-      if (secret) {
-        const encoder = new TextEncoder();
-        const key = await crypto.subtle.importKey('raw', encoder.encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
-        const sig = await crypto.subtle.sign('HMAC', key, encoder.encode(body));
-        const hex = [...new Uint8Array(sig)].map(b => b.toString(16).padStart(2, '0')).join('');
-        headers['X-Webhook-Signature'] = `sha256=${hex}`;
-      }
+      const headers = await webhookHeaders(await decryptWebhookSecret(env, webhook), body);
 
       try {
         const controller = new AbortController();
         /* v8 ignore next -- timeout fires only when a webhook target stalls > 5s */
         const timeoutId = setTimeout(() => controller.abort(), 5000);
-        await fetch(webhook.url, { method: 'POST', headers, body, signal: controller.signal });
+        // Never follow a redirect: validateWebhookUrl() vetted this URL,
+        // not wherever the receiver points next.
+        await fetch(webhook.url, { method: 'POST', headers, body, redirect: 'manual', signal: controller.signal });
         clearTimeout(timeoutId);
       } catch (err) {
         log.warn('WEBHOOK_DELIVERY_FAILED', `Failed to deliver ${event} to ${webhook.url}`, { error: err.message });
