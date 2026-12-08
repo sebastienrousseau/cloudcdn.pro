@@ -14,7 +14,7 @@
  * vitest.
  */
 
-import { CORS_JSON, jsonResponse, appendAuditLog as legacyAuditLog, hmacSign, hmacVerify } from "../_shared.js";
+import { CORS_JSON, jsonResponse, appendAuditLog as legacyAuditLog, hmacSign, hmacVerify, checkRateLimit } from "../_shared.js";
 
 // ── Constants ─────────────────────────────────────────────────────
 
@@ -455,6 +455,32 @@ export function authJson(body, status = 200, extraHeaders = {}) {
 
 export function jsonError(status, code, message, extra) {
   return authJson({ error: { code, message, ...(extra || {}) } }, status);
+}
+
+// ── Fail-closed rate limiting for auth endpoints ─────────────────
+//
+// Brute-force limits on login, OTP, sign-up and passkey begin must not
+// silently switch off when their store is down, so they run with
+// { failClosed: true }: no answer from the DO or KV means 503, not a
+// free pass. With no limiter binding at all (local dev) the request
+// still proceeds unless STRICT_AUTH is set.
+
+export function limiterUnavailable() {
+  return jsonError(503, "rate_limit_unavailable",
+    "Abuse protection is temporarily unavailable. Try again shortly.", { retryAfter: 30 });
+}
+
+export function retryAfterFor(rl, windowSeconds) {
+  return rl.resetAt ? Math.max(0, rl.resetAt - Math.floor(Date.now() / 1000)) : windowSeconds;
+}
+
+// Returns null when the request may proceed, else the Response to send:
+// 503 when the limiter cannot answer, 429 when `key` is over `limit`.
+export async function authRateLimit(env, key, limit, windowSeconds, message) {
+  const rl = await checkRateLimit(env, key, limit, windowSeconds, { failClosed: true });
+  if (rl.allowed) return null;
+  if (rl.unavailable) return limiterUnavailable();
+  return jsonError(429, "rate_limited", message, { retryAfter: retryAfterFor(rl, windowSeconds) });
 }
 
 // Default re-export so the legacy json helper isn't shadowed where used.

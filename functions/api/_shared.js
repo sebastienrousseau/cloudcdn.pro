@@ -212,7 +212,7 @@ export async function hmacVerifyCached(secret, data, signature) {
  * The single STRICT_AUTH env var is the production toggle — set it
  * once in Cloudflare Pages env vars alongside the actual keys.
  */
-function strictAuth(env) {
+export function strictAuth(env) {
   return env?.STRICT_AUTH === '1' || env?.STRICT_AUTH === 'true';
 }
 
@@ -367,106 +367,22 @@ export function rateLimitHeaders(rl) {
 }
 
 // ── Workers AI quota guard ──
-// Workers AI free tier ≈ 10k neurons/day. When exhausted, calls throw 429-style
-// errors. We track usage in KV per UTC day and trip a short-lived circuit
-// breaker so downstream requests can switch to a degraded path immediately
-// without re-issuing failing AI calls.
-//
-// Approximated per-call costs (neurons). Real costs vary by token count;
-// these are conservative averages chosen to avoid under-counting bursts.
-export const AI_COST = {
-  embed_bge_base: 0.05,
-  llama_8b_fast: 6,
-};
-
-const AI_DAILY_BUDGET_DEFAULT = 9000;
-const AI_CB_TTL_SEC_DEFAULT = 60;
-
-function aiBudgetKeys() {
-  const d = new Date();
-  const day = `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}-${String(d.getUTCDate()).padStart(2, '0')}`;
-  return { usageKey: `ai:neurons:${day}`, breakerKey: 'ai:cb:open' };
-}
-
-function aiBudgetCapacity(env) {
-  const raw = env?.AI_DAILY_BUDGET;
-  const n = raw ? parseInt(raw, 10) : NaN;
-  return Number.isFinite(n) && n > 0 ? n : AI_DAILY_BUDGET_DEFAULT;
-}
-
-function aiBudgetBreakerTtl(env) {
-  const raw = env?.AI_CB_TTL_SEC;
-  const n = raw ? parseInt(raw, 10) : NaN;
-  return Number.isFinite(n) && n > 0 ? n : AI_CB_TTL_SEC_DEFAULT;
-}
+// AI_COST, aiBudgetState/Charge/Trip and isAiQuotaError live in
+// ./_ai_budget.js (UsageMeterDO-backed counter, KV fallback, fail
+// closed); re-exported here so callers keep one import.
+export {
+  AI_COST, aiBudgetState, aiBudgetCharge, aiBudgetTrip, isAiQuotaError,
+} from './_ai_budget.js';
 
 /**
- * Returns current quota state without mutating it.
- * Cheap enough to call on every AI-dependent request.
+ * For a refused checkRateLimit(..., { failClosed: true }) result: 503
+ * when the limiter store could not answer, else `onLimited()` (the
+ * caller's own 429). Keeps the extra branch out of the handlers.
  */
-export async function aiBudgetState(env) {
-  const kv = env?.RATE_KV;
-  const capacity = aiBudgetCapacity(env);
-  if (!kv) return { used: 0, capacity, circuitOpen: false, exhausted: false };
-  const { usageKey, breakerKey } = aiBudgetKeys();
-  let used = 0;
-  let circuitOpen = false;
-  try {
-    const [u, b] = await Promise.all([kv.get(usageKey), kv.get(breakerKey)]);
-    used = parseFloat(u) || 0;
-    circuitOpen = b === '1';
-  } catch { /* KV transient — treat as available */ }
-  return { used, capacity, circuitOpen, exhausted: circuitOpen || used >= capacity };
-}
-
-/**
- * Charge neurons against today's budget. Non-blocking semantics — callers should
- * await but ignore failures; KV write errors must not fail the user request.
- */
-export async function aiBudgetCharge(env, neurons) {
-  const kv = env?.RATE_KV;
-  if (!kv || !(neurons > 0)) return;
-  const { usageKey } = aiBudgetKeys();
-  try {
-    const prior = parseFloat(await kv.get(usageKey)) || 0;
-    // 2-day TTL handles cross-day requests in flight at midnight UTC.
-    await kv.put(usageKey, String(prior + neurons), { expirationTtl: 86400 * 2 });
-  } catch { /* swallow */ }
-}
-
-/**
- * Open the circuit so subsequent requests in the next window skip the AI
- * call entirely. Called when a request observes a quota error directly.
- */
-export async function aiBudgetTrip(env, reason = 'quota') {
-  const kv = env?.RATE_KV;
-  if (!kv) return;
-  const { breakerKey } = aiBudgetKeys();
-  try {
-    await kv.put(breakerKey, '1', { expirationTtl: aiBudgetBreakerTtl(env) });
-  } catch { /* swallow */ }
-  log.warn('ai_circuit_open', 'Workers AI circuit breaker tripped', { reason });
-}
-
-/**
- * Heuristically detect Workers AI quota / capacity errors so we can trip the
- * breaker on them specifically rather than on every transient failure.
- *
- * Workers AI surfaces quota issues through several shapes: thrown Errors with
- * status 429, AiError instances with codes 3040/7006/9001, or messages
- * containing "capacity", "quota", "rate", or "too many".
- */
-export function isAiQuotaError(err) {
-  if (!err) return false;
-  const status = err.status ?? err.statusCode ?? err.code;
-  if (status === 429 || status === '429') return true;
-  if (status === 3040 || status === 7006 || status === 9001) return true;
-  const msg = String(err.message || err).toLowerCase();
-  return msg.includes('quota')
-    || msg.includes('capacity')
-    || msg.includes('too many')
-    || msg.includes('rate limit')
-    || msg.includes('exceeded');
+export function rateLimitRefusal(rl, onLimited) {
+  if (!rl.unavailable) return onLimited();
+  return errorResponse(503, 'RateLimitUnavailable',
+    'Abuse protection is temporarily unavailable. Try again shortly.', { retryAfter: '30' });
 }
 
 // ── Response cache (Workers Cache API) ──

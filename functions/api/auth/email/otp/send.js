@@ -15,12 +15,11 @@
  *                (always 200 + same body whether the email exists or
  *                 not — prevents account enumeration)
  * Response 429:  { error: { code: "rate_limited", retryAfter } }
- * Response 503:  bindings missing
+ * Response 503:  bindings missing | rate_limit_unavailable
  */
 
-import { checkRateLimit } from "../../../_shared.js";
 import {
-  hasAccountsDB, getDB, uuid, sha256Hex,
+  hasAccountsDB, getDB, uuid, sha256Hex, authRateLimit,
   AUTH_CORS, jsonError, authJson,
 } from "../../_lib.js";
 import { sendTransactionalEmail, buildOtpEmail } from "../../_email.js";
@@ -67,20 +66,12 @@ export async function onRequestPost(context) {
   }
 
   // Per-IP rate limit first (cheap), then per-email.
-  if (ip) {
-    const rlIp = await checkRateLimit(env, `otp:ip:${ip}`, PER_IP_LIMIT, PER_IP_WINDOW);
-    if (!rlIp.allowed) {
-      return jsonError(429, "rate_limited", "Too many requests. Try again later.", {
-        retryAfter: rlIp.resetAt ? Math.max(0, rlIp.resetAt - Math.floor(Date.now() / 1000)) : PER_IP_WINDOW,
-      });
-    }
-  }
-  const rlEmail = await checkRateLimit(env, `otp:email:${email}`, PER_EMAIL_LIMIT, PER_EMAIL_WINDOW);
-  if (!rlEmail.allowed) {
-    return jsonError(429, "rate_limited", "Too many codes requested for this email. Try again later.", {
-      retryAfter: rlEmail.resetAt ? Math.max(0, rlEmail.resetAt - Math.floor(Date.now() / 1000)) : PER_EMAIL_WINDOW,
-    });
-  }
+  // Both fail closed (503) when the limiter store cannot answer.
+  const limited = (ip && await authRateLimit(env, `otp:ip:${ip}`, PER_IP_LIMIT, PER_IP_WINDOW,
+    "Too many requests. Try again later."))
+    || await authRateLimit(env, `otp:email:${email}`, PER_EMAIL_LIMIT, PER_EMAIL_WINDOW,
+      "Too many codes requested for this email. Try again later.");
+  if (limited) return limited;
 
   const code = generateSixDigitOtp();
   const codeHash = await sha256Hex(`${email}:${code}`); // bind hash to email so the table is per-account

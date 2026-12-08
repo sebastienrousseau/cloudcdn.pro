@@ -27,10 +27,11 @@
  *   2. Uncomment the `[[durable_objects.bindings]]` stanza in the repo-root
  *      `wrangler.toml` (the one with `script_name = "cloudcdn-rate-limiter"`).
  *
- *   3. No code change on the Pages side. `checkRateLimit` in `_shared.js`
- *      already auto-detects `env.RATE_LIMITER` and routes through this DO
- *      when present; otherwise it falls back to the (fail-open since
- *      PRs #42, #43) KV path.
+ *   3. No code change on the Pages side. `checkRateLimit` (`_rate_limit.js`,
+ *      re-exported by `_shared.js`) auto-detects `env.RATE_LIMITER` and
+ *      routes through this DO when present; otherwise it falls back to the
+ *      KV path, which fails open by default and closed for callers that
+ *      pass `{ failClosed: true }` (auth and AI endpoints).
  *
  * The HTTP surface is internal — the DO only ever receives requests from
  * `checkRateLimit` and uses the URL path as the dispatch: `POST /increment`

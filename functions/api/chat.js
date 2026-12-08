@@ -17,7 +17,7 @@
 import {
   AI_COST, aiBudgetState, aiBudgetCharge, aiBudgetTrip, isAiQuotaError,
   normalizeQuery, hashString, buildCacheKey, cacheGet, cacheSet,
-  errorResponse, checkRateLimit,
+  errorResponse, checkRateLimit, rateLimitRefusal,
 } from './_shared.js';
 import { addUsageIfBelow } from './usage_meter_do.js';
 import { matchedBotUa } from './transform.js';
@@ -254,9 +254,9 @@ export async function onRequestPost(context) {
   }
 
   const ip = context.request.headers?.get?.('cf-connecting-ip') || 'unknown';
-  const rl = await checkRateLimit(context.env, `rl:chat:${ip}`, PER_IP_LIMIT, PER_IP_WINDOW_SEC);
+  const rl = await checkRateLimit(context.env, `rl:chat:${ip}`, PER_IP_LIMIT, PER_IP_WINDOW_SEC, { failClosed: true });
   if (!rl.allowed) {
-    return errorResponse(429, 'rate_limited', 'Too many questions from this address. Try again in a minute.');
+    return rateLimitRefusal(rl, () => errorResponse(429, 'rate_limited', 'Too many questions from this address. Try again in a minute.'));
   }
 
   const parsed = await readChatBody(context.request);

@@ -23,7 +23,7 @@
 import { hasAccountsDB, AUTH_CORS, jsonError, authJson } from "../../_lib.js";
 import {
   rpId, challengeSecret, issueChallenge, CHALLENGE_TYPE_AUTH,
-  getCredentialDescriptorsByEmail,
+  getCredentialDescriptorsByEmail, passkeyBeginLimited,
 } from "../_lib.js";
 
 export async function onRequestOptions() {
@@ -33,6 +33,8 @@ export async function onRequestOptions() {
 export async function onRequestPost(context) {
   const { request, env } = context;
   if (!hasAccountsDB(env)) return jsonError(503, "infra_missing", "Auth bindings not configured.");
+  const limited = await passkeyBeginLimited(env, request);
+  if (limited) return limited;
 
   let body;
   try { body = await request.json(); }

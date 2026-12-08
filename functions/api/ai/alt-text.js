@@ -35,7 +35,7 @@
 
 import {
   aiBudgetState, aiBudgetCharge, aiBudgetTrip, isAiQuotaError,
-  checkRateLimit, errorResponse, log, rateLimitHeaders,
+  checkRateLimit, rateLimitRefusal, errorResponse, log, rateLimitHeaders,
   hashString, buildCacheKey, cacheGet, cacheSet,
 } from '../_shared.js';
 import { authorizeWithScope } from '../tokens.js';
@@ -89,9 +89,9 @@ async function handle(context, url) {
   }
 
   const ip = request.headers.get('cf-connecting-ip') || 'unknown';
-  const rl = await checkRateLimit(env, `rl:alt-text:${ip}`, ALT_TEXT_RATE_LIMIT, 60);
+  const rl = await checkRateLimit(env, `rl:alt-text:${ip}`, ALT_TEXT_RATE_LIMIT, 60, { failClosed: true });
   if (!rl.allowed) {
-    return errorResponse(429, 'TooManyRequests', `Rate limit exceeded. Maximum ${ALT_TEXT_RATE_LIMIT} alt-text generations per minute per IP.`, { retryAfter: '60', limit: rl.limit });
+    return rateLimitRefusal(rl, () => errorResponse(429, 'TooManyRequests', `Rate limit exceeded. Maximum ${ALT_TEXT_RATE_LIMIT} alt-text generations per minute per IP.`, { retryAfter: '60', limit: rl.limit }));
   }
 
   if (!url || typeof url !== 'string' || url.length === 0) {

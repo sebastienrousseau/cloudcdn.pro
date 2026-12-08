@@ -194,7 +194,9 @@ describe('POST /api/chat', () => {
     await readFullStream(res);
   });
 
-  it('handles RATE_KV.get error gracefully', async () => {
+  // S-14: the per-IP limiter fails closed. A KV error no longer lets the
+  // request through to Workers AI; it answers 503 RateLimitUnavailable.
+  it('fails closed (503) when RATE_KV.get errors', async () => {
     const stream = makeAIStream(['data: {"response":"ok"}\n\ndata: [DONE]\n\n']);
     const ctx = makeContext({
       body: { message: 'hello' },
@@ -212,11 +214,12 @@ describe('POST /api/chat', () => {
       },
     });
     const res = await onRequestPost(ctx);
-    expect(res.status).toBe(200);
-    await readFullStream(res);
+    expect(res.status).toBe(503);
+    expect((await res.json()).error.code).toBe('RateLimitUnavailable');
+    expect(ctx.env.AI.run).not.toHaveBeenCalled();
   });
 
-  it('handles RATE_KV.put error gracefully', async () => {
+  it('fails closed (503) when RATE_KV.put errors', async () => {
     const stream = makeAIStream(['data: {"response":"ok"}\n\ndata: [DONE]\n\n']);
     const ctx = makeContext({
       body: { message: 'hello' },
@@ -234,8 +237,9 @@ describe('POST /api/chat', () => {
       },
     });
     const res = await onRequestPost(ctx);
-    expect(res.status).toBe(200);
-    await readFullStream(res);
+    expect(res.status).toBe(503);
+    expect((await res.json()).error.code).toBe('RateLimitUnavailable');
+    expect(ctx.env.AI.run).not.toHaveBeenCalled();
   });
 
   // --- AI error → graceful curated fallback (Layer 3) ---

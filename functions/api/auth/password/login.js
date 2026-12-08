@@ -22,13 +22,14 @@
  *   400 invalid_input
  *   401 invalid_credentials
  *   429 rate_limited
- *   503 infra_missing
+ *   503 infra_missing | rate_limit_unavailable (limiter store down)
  */
 
 import { checkRateLimit, peekRateLimit } from "../../_shared.js";
 import {
   hasAccountsDB, getDB, verifyPassword, mintSession,
   sessionCookieHeader, loggedInIndicatorCookie, auditEvent,
+  authRateLimit, limiterUnavailable,
   LOGIN_RATE_LIMIT, LOGIN_RATE_WINDOW, AUTH_CORS, jsonError,
 } from "../_lib.js";
 
@@ -52,11 +53,17 @@ function clientIp(request) {
 
 async function ipLimited(env, ip) {
   if (!ip) return null;
-  const rl = await checkRateLimit(env, `login:${ip}`, LOGIN_RATE_LIMIT, LOGIN_RATE_WINDOW);
-  if (rl.allowed) return null;
-  return jsonError(429, "rate_limited", "Too many login attempts. Try again in 15 minutes.", {
-    retryAfter: rl.resetAt ? Math.max(0, rl.resetAt - Math.floor(Date.now() / 1000)) : LOGIN_RATE_WINDOW,
-  });
+  return authRateLimit(env, `login:${ip}`, LOGIN_RATE_LIMIT, LOGIN_RATE_WINDOW,
+    "Too many login attempts. Try again in 15 minutes.");
+}
+
+// Lockout BEFORE the password check: while the account is locked, even
+// the correct password is refused (and no hash is verified). Fails
+// closed: a lockout we cannot read is treated as unavailable.
+async function accountLocked(env, email) {
+  const lock = await peekRateLimit(env, `login-fail:${email}`, ACCOUNT_FAIL_LIMIT, ACCOUNT_FAIL_WINDOW, { failClosed: true });
+  if (lock.allowed) return null;
+  return lock.unavailable ? limiterUnavailable() : lockedResponse();
 }
 
 // Same 429 shape as the per-IP limit, and the same body whether the
@@ -150,10 +157,8 @@ export async function onRequestPost(context) {
   if (creds.error) return creds.error;
   const { email, password } = creds;
 
-  // Lockout BEFORE the password check: while the account is locked, even
-  // the correct password is refused (and no hash is verified).
-  const lock = await peekRateLimit(env, `login-fail:${email}`, ACCOUNT_FAIL_LIMIT, ACCOUNT_FAIL_WINDOW);
-  if (!lock.allowed) return lockedResponse();
+  const locked = await accountLocked(env, email);
+  if (locked) return locked;
 
   const row = await findUser(getDB(env), email);
   if (!row) {

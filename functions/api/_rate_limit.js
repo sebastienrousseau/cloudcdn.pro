@@ -15,11 +15,24 @@
 //
 // Both backends return the same shape: { allowed, limit, remaining, resetAt? }.
 //
+// Failure policy. By default a store error lets the request through (a
+// brief lapse in enforcement beats a hard outage for cheap endpoints).
+// Security-sensitive callers (login, OTP, sign-up, passkey begin, AI)
+// pass { failClosed: true } and get { allowed: false, unavailable: true }
+// when no store can answer, which they turn into a 503. With NO binding
+// configured at all (wrangler pages dev, unit tests) both modes stay
+// permissive, except under STRICT_AUTH, where failClosed refuses too.
+//
 // Callers may pass either an env object (preferred — enables DO detection) or
 // a bare KV namespace (legacy signature, retained for backwards compatibility
 // in tests). The helper sniffs the shape and dispatches accordingly.
 //
 // Re-exported from _shared.js, which is where callers import it from.
+
+import { strictAuth } from './_shared.js';
+
+const OPEN = Object.freeze({ allowed: true });
+const UNAVAILABLE = Object.freeze({ allowed: false, unavailable: true });
 
 function looksLikeKv(x) {
   return !!x && typeof x.get === 'function' && typeof x.put === 'function';
@@ -27,6 +40,17 @@ function looksLikeKv(x) {
 
 function hasDo(env) {
   return !!env.RATE_LIMITER && typeof env.RATE_LIMITER.idFromName === 'function';
+}
+
+// What to answer when no store could decide.
+function storeDown(failClosed) {
+  return failClosed ? { ...UNAVAILABLE } : { ...OPEN };
+}
+
+// No limiter binding at all: local dev / tests stay permissive unless
+// STRICT_AUTH says this is a deployment that must enforce.
+function noBindings(env, failClosed) {
+  return storeDown(failClosed && strictAuth(env));
 }
 
 // POST to the per-key DO. Returns the parsed body, or null when the DO
@@ -43,63 +67,64 @@ async function callDo(env, path, key, limit, windowSeconds) {
   } catch { return null; /* DO unavailable — fall through */ }
 }
 
-export async function checkRateLimit(envOrKv, key, limit, windowSeconds) {
+// Shared dispatch for check (/increment) and peek (/peek): DO first,
+// then the KV implementation, with the failure policy above.
+async function viaStores(env, { path, kvFn, key, limit, windowSeconds, failClosed }) {
+  if (!hasDo(env) && !env.RATE_KV) return noBindings(env, failClosed);
+  if (hasDo(env)) {
+    const viaDo = await callDo(env, path, key, limit, windowSeconds);
+    if (viaDo) return viaDo;
+  }
+  return kvFn(env.RATE_KV, key, limit, windowSeconds, failClosed);
+}
+
+export async function checkRateLimit(envOrKv, key, limit, windowSeconds, { failClosed = false } = {}) {
   // Permissive when nothing is wired up — keeps local dev painless.
-  if (!envOrKv) return { allowed: true };
+  if (!envOrKv) return { ...OPEN };
 
   // Legacy signature: caller passed a KV namespace directly.
   if (looksLikeKv(envOrKv)) {
-    return checkRateLimitKv(envOrKv, key, limit, windowSeconds);
+    return checkRateLimitKv(envOrKv, key, limit, windowSeconds, failClosed);
   }
 
-  // Modern signature: caller passed env. Prefer the DO when available.
-  if (hasDo(envOrKv)) {
-    const viaDo = await callDo(envOrKv, '/increment', key, limit, windowSeconds);
-    if (viaDo) return viaDo;
-  }
-
-  return checkRateLimitKv(envOrKv.RATE_KV, key, limit, windowSeconds);
+  return viaStores(envOrKv, { path: '/increment', kvFn: checkRateLimitKv, key, limit, windowSeconds, failClosed });
 }
 
 /**
  * Read a counter without spending from it: { allowed, limit, remaining }.
  * `allowed: false` means the key is already at its limit (locked). Used
  * to refuse a locked account BEFORE checking its password, so a correct
- * guess cannot slip through a lockout.
+ * guess cannot slip through a lockout. Same { failClosed } policy as
+ * checkRateLimit.
  */
-export async function peekRateLimit(env, key, limit, windowSeconds) {
-  if (!env) return { allowed: true };
-  if (hasDo(env)) {
-    const viaDo = await callDo(env, '/peek', key, limit, windowSeconds);
-    if (viaDo) return viaDo;
-  }
-  return peekRateLimitKv(env.RATE_KV, key, limit);
+export async function peekRateLimit(env, key, limit, windowSeconds, { failClosed = false } = {}) {
+  if (!env) return { ...OPEN };
+  return viaStores(env, { path: '/peek', kvFn: peekRateLimitKv, key, limit, windowSeconds, failClosed });
 }
 
-async function peekRateLimitKv(kv, key, limit) {
-  if (!kv) return { allowed: true };
+async function peekRateLimitKv(kv, key, limit, _windowSeconds, failClosed) {
+  if (!kv) return storeDown(failClosed);
   try {
     const count = parseInt(await kv.get(key) || '0', 10);
     return { allowed: count < limit, limit, remaining: Math.max(limit - count, 0) };
   } catch {
-    return { allowed: true };
+    return storeDown(failClosed);
   }
 }
 
-async function checkRateLimitKv(kv, key, limit, windowSeconds) {
-  if (!kv) return { allowed: true };
-  // KV failures (most commonly: free-tier daily put-quota exhaustion) must
-  // not 5xx user requests. Fail open — the worst case is a brief lapse in
-  // rate-limit enforcement, which is strictly preferable to a hard outage.
-  // The Durable Object limiter (RATE_LIMITER binding) avoids this class of
-  // failure entirely; activate it in wrangler.toml when quota becomes a
-  // real concern.
+async function checkRateLimitKv(kv, key, limit, windowSeconds, failClosed) {
+  // Only reached without KV when a DO is bound but failed.
+  if (!kv) return storeDown(failClosed);
+  // KV failures (most commonly: free-tier daily put-quota exhaustion)
+  // fail open by default, so cheap endpoints don't 5xx; failClosed
+  // callers get `unavailable` instead. The Durable Object limiter
+  // (RATE_LIMITER binding) avoids this class of failure entirely.
   try {
     const count = parseInt(await kv.get(key) || '0', 10);
     if (count >= limit) return { allowed: false, limit, remaining: 0 };
     await kv.put(key, String(count + 1), { expirationTtl: windowSeconds });
     return { allowed: true, limit, remaining: limit - count - 1 };
   } catch {
-    return { allowed: true };
+    return storeDown(failClosed);
   }
 }

@@ -54,6 +54,7 @@ export default defineConfig({
         'functions/_middleware.js',
         'functions/api/_shared.js',
         'functions/api/_rate_limit.js',
+        'functions/api/_ai_budget.js',
         'functions/api/auth/_lib.js',
         'functions/api/auth/_oauth.js',
         'functions/api/auth/_oauth_state.js',

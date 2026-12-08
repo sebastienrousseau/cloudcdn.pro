@@ -110,12 +110,9 @@
   },
   "functions/api/_shared.js": {
     "complexity": {
-      "count": 5
+      "count": 4
     },
     "local/halstead-difficulty": {
-      "count": 1
-    },
-    "max-lines": {
       "count": 1
     }
   },
@@ -194,11 +191,6 @@
   "functions/api/auth/_lib.js": {
     "complexity": {
       "count": 3
-    }
-  },
-  "functions/api/auth/email/otp/send.js": {
-    "complexity": {
-      "count": 1
     }
   },
   "functions/api/auth/email/otp/verify.js": {

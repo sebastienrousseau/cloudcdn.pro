@@ -37,12 +37,12 @@
  *   409 email_exists
  *   429 rate_limited
  *   503 launch_gated               — LAUNCH_PUBLIC=0
+ *   503 rate_limit_unavailable     — limiter store down (fails closed)
  *   500 internal
  */
 
-import { checkRateLimit } from "../_shared.js";
 import {
-  hasAccountsDB, getDB, uuid, hashPassword, isPasswordPwned, verifyTurnstile,
+  hasAccountsDB, getDB, uuid, hashPassword, isPasswordPwned, verifyTurnstile, authRateLimit,
   scoreSignupAttempt, recordSignupAttempt, auditEvent, mintSession,
   sessionCookieHeader, loggedInIndicatorCookie, createApiKey,
   signRevealPayload, revealCookieHeader,
@@ -71,14 +71,12 @@ export async function onRequestPost(context) {
   }
 
   // Rate-limit per IP using the existing helper.
-  if (ip) {
-    const rl = await checkRateLimit(env, `signup:${ip}`, SIGNUP_RATE_LIMIT, SIGNUP_RATE_WINDOW);
-    if (!rl.allowed) {
-      await recordSignupAttempt(env, { ip, outcome: "rate_limited" });
-      return jsonError(429, "rate_limited", "Too many sign-up attempts. Try again later.", {
-        retryAfter: rl.resetAt ? Math.max(0, rl.resetAt - Math.floor(Date.now() / 1000)) : SIGNUP_RATE_WINDOW,
-      });
-    }
+  // Fails closed (503) when the limiter store cannot answer.
+  const ipLimited = ip && await authRateLimit(env, `signup:${ip}`, SIGNUP_RATE_LIMIT, SIGNUP_RATE_WINDOW,
+    "Too many sign-up attempts. Try again later.");
+  if (ipLimited) {
+    await recordSignupAttempt(env, { ip, outcome: "rate_limited" });
+    return ipLimited;
   }
 
   let body;
@@ -134,10 +132,11 @@ export async function onRequestPost(context) {
   // that away creates a worse UX (legit users won't know to sign in
   // instead) than the residual enumeration leak. The rate limit
   // is what makes the leak operationally useless.
-  const signupEmailRl = await checkRateLimit(env, `signup-email:${email}`, 3, 24 * 60 * 60);
-  if (!signupEmailRl.allowed) {
+  const emailLimited = await authRateLimit(env, `signup-email:${email}`, 3, 24 * 60 * 60,
+    "Too many signup attempts for this email. Try again in 24 hours.");
+  if (emailLimited) {
     await recordSignupAttempt(env, { email, ip, outcome: "rate_limited" });
-    return jsonError(429, "rate_limited", "Too many signup attempts for this email. Try again in 24 hours.", { retryAfter: 24 * 60 * 60 });
+    return emailLimited;
   }
 
   // Email uniqueness.

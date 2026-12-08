@@ -837,10 +837,12 @@ describe('Shared utilities', () => {
       const state = await aiBudgetState({});
       expect(state).toEqual({ used: 0, capacity: 9000, circuitOpen: false, exhausted: false });
     });
-    it('treats KV errors as available', async () => {
+    // S-14: an unreadable budget fails closed (callers degrade).
+    it('treats KV errors as exhausted', async () => {
       const kv = { get: vi.fn().mockRejectedValue(new Error('KV down')) };
       const state = await aiBudgetState({ RATE_KV: kv });
-      expect(state.exhausted).toBe(false);
+      expect(state.exhausted).toBe(true);
+      expect(state.unavailable).toBe(true);
     });
   });
 

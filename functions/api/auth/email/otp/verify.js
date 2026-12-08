@@ -16,12 +16,11 @@
  * Response 400:  invalid_input | invalid_code (5 attempts max per row,
  *                then the row is invalidated)
  * Response 429:  rate_limited
- * Response 503:  bindings missing
+ * Response 503:  bindings missing | rate_limit_unavailable
  */
 
-import { checkRateLimit } from "../../../_shared.js";
 import {
-  hasAccountsDB, getDB, sha256Hex, auditEvent,
+  hasAccountsDB, getDB, sha256Hex, auditEvent, authRateLimit,
   AUTH_CORS, jsonError, authJson,
 } from "../../_lib.js";
 
@@ -53,14 +52,10 @@ export async function onRequestPost(context) {
 
   // Per-IP attempt limit so an attacker can't brute-force codes by
   // spreading guesses across IPs.
-  if (ip) {
-    const rl = await checkRateLimit(env, `otp-verify:${ip}`, PER_IP_LIMIT, PER_IP_WINDOW);
-    if (!rl.allowed) {
-      return jsonError(429, "rate_limited", "Too many verification attempts. Try again later.", {
-        retryAfter: rl.resetAt ? Math.max(0, rl.resetAt - Math.floor(Date.now() / 1000)) : PER_IP_WINDOW,
-      });
-    }
-  }
+  // Fails closed (503) when the limiter store cannot answer.
+  const limited = ip && await authRateLimit(env, `otp-verify:${ip}`, PER_IP_LIMIT, PER_IP_WINDOW,
+    "Too many verification attempts. Try again later.");
+  if (limited) return limited;
 
   const db = getDB(env);
   const now = Math.floor(Date.now() / 1000);
