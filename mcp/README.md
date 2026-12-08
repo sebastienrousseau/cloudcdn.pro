@@ -28,7 +28,8 @@
 - [Install](#install) — npm, npx, from source
 - [Quick Start](#quick-start) — wire it into Claude Desktop in 30 seconds
 - [Programmatic usage](#programmatic-usage) — embed the server in your own host
-- [Tools (50)](#tools-50) — every callable, grouped by API plane
+- [Tools (42)](#tools-42) — every callable, grouped by API plane
+- [Read-only by default](#read-only-by-default) — enabling write tools, secrets, untrusted data
 - [Resources (6)](#resources-6) — read-only context exposed to the agent
 - [Configuration](#configuration) — environment variables
 - [Host configs](#host-configs) — Claude Code, Claude Desktop, Cursor, VS Code, Windsurf
@@ -84,6 +85,11 @@ cloudcdn-mcp --completions zsh > ~/.zfunc/_cloudcdn-mcp
 
 Restart Claude Desktop. The agent now has tools and read-only resources for driving your CloudCDN tenant. The server identifies itself to the host as `cloudcdn`.
 
+The server starts **read-only**: tools that change state answer with an error
+until you add `"CLOUDCDN_MCP_ALLOW_WRITES": "1"` (plus `CLOUDCDN_STORAGE_KEY`
+and `CLOUDCDN_PURGE_KEY` if you want storage writes and cache purges) to the
+`env` block. See [Read-only by default](#read-only-by-default).
+
 ---
 
 ## Programmatic usage
@@ -103,8 +109,9 @@ const server = createServer();
 const transport = new StdioServerTransport();
 await server.connect(transport);
 
-// 3. Tool handlers read CLOUDCDN_ACCESS_KEY / CLOUDCDN_ACCOUNT_KEY /
-//    CLOUDCDN_PURGE_KEY from process.env, so set those before connect().
+// 3. Tool handlers read CLOUDCDN_ACCESS_KEY / CLOUDCDN_STORAGE_KEY /
+//    CLOUDCDN_ACCOUNT_KEY / CLOUDCDN_PURGE_KEY and
+//    CLOUDCDN_MCP_ALLOW_WRITES from process.env at call time.
 ```
 
 The thin HTTP client is also exported if you want to talk to the CloudCDN
@@ -124,22 +131,27 @@ if (ok) console.log(`Found ${data.results.length} assets`);
 
 ---
 
-## Tools (50)
+## Tools (42)
+
+Every tool carries MCP annotations (`readOnlyHint`, `destructiveHint`,
+`idempotentHint`, `openWorldHint`). Tools marked **W** change state and are
+refused unless `CLOUDCDN_MCP_ALLOW_WRITES=1`.
 
 | Tool | Plane | Auth | Description |
 |---|---|---|---|
-| `storage_list` | Storage | AccessKey | List files at a directory path |
-| `storage_upload` | Storage | AccessKey | Upload a file (committed via Git, deployed in ~60–90 s) |
-| `storage_delete` | Storage | AccessKey | Delete a file |
-| `storage_batch_upload` | Storage | AccessKey | Upload up to 50 files in one atomic commit |
-| `statistics_summary` | Core | AccountKey | Control-plane summary (zones, files, storage, last sync) |
+| `storage_list` | Storage | StorageKey | List files at a directory path |
+| `storage_upload` **W** | Storage | StorageKey | Upload a file (committed via Git, deployed in ~60–90 s); disallowed types and active SVG get HTTP 415 |
+| `storage_delete` **W** | Storage | StorageKey | Delete a file |
+| `storage_batch_upload` **W** | Storage | StorageKey | Upload up to 50 files in one atomic commit; same 415 content policy |
+| `statistics_summary` | Core | AccountKey | Request volume, bandwidth, cache ratio, top assets over `days`, optional `zone` |
+| `get_analytics` | Core | AccountKey | Deprecated alias of `statistics_summary` (`range` mapped to days) |
 | `zone_list` | Core | AccountKey | List all tenant zones |
 | `zone_get` | Core | AccountKey | Get zone details with all files |
-| `zone_create` | Core | AccountKey | Create a new zone with standard scaffolding |
-| `zone_delete` | Core | AccountKey | Delete a zone (destructive) |
-| `domain_add` | Core | AccountKey | Add a custom domain to a zone |
+| `zone_create` **W** | Core | AccountKey | Create a new zone with standard scaffolding |
+| `zone_delete` **W** | Core | AccountKey | Delete a zone (destructive) |
+| `domain_add` **W** | Core | AccountKey | Add a custom domain to a zone |
 | `rules_get` | Core | AccountKey | Read edge rules (`_headers`, `_redirects`) |
-| `rules_update` | Core | AccountKey | Update edge rules via Git |
+| `rules_update` **W** | Core | AccountKey | Update edge rules via Git |
 | `assets_list` | Assets | AccessKey | Browse / filter / paginate the asset catalog |
 | `asset_metadata_get` | Assets | AccessKey | Full metadata for a single asset (incl. AI-derived fields) |
 | `assets_search` | Assets | AccessKey | Search assets by name / path |
@@ -149,27 +161,63 @@ if (ok) console.log(`Found ${data.results.length} assets`);
 | `insights_errors` | Insights | AccessKey | Error breakdown (4xx / 5xx) |
 | `insights_asset` | Insights | AccessKey | Per-asset daily request + error roll-ups |
 | `audit_logs` | Insights | AccountKey | 90-day immutable audit log of every control-plane mutation |
-| `transform_image` | Delivery | Public | Generate a transformed image URL (resize / format / blur / sharpen) |
-| `cache_purge` | Delivery | PurgeKey | Purge cache by URL, surrogate tag, or everything |
-| `signed_url_generate` | Delivery | AccountKey | Mint a time-limited HMAC-signed URL for protected assets |
-| `stream_playlist` | Delivery | Public | Build an HLS `.m3u8` playlist URL for adaptive-bitrate video |
-| `pipeline_ingest` | Delivery | AccountKey | Scaffold a zone from a single SVG |
+| `transform_image` | Delivery | AccessKey | Check a transform and return its `/api/transform` URL (resize / format / blur / sharpen) |
+| `cache_purge` **W** | Delivery | PurgeKey | Purge cache by URL, surrogate tag, or everything (exactly one) |
+| `purge_cache` **W** | Delivery | PurgeKey | Deprecated alias of `cache_purge` |
+| `stream_playlist` | Delivery | Public | HLS master playlist URL for a stock video (`video` name) |
+| `pipeline_ingest` **W** | Delivery | AccountKey | Scaffold a zone from a single SVG |
 | `semantic_search` | AI | Public | Natural-language asset search (Vectorize + fuzzy fallback) |
-| `health_check` | AI | Public | Service health + binding status |
-| `generate_alt_text` | AI | Public | AI-generated accessibility alt text for an image |
-| `smart_crop` | AI | Public | Subject-aware crop `gravity` value for transform |
-| `moderate_image` | AI | Public | Content safety classifier across 5 categories |
+| `health_check` | AI | Public (`deep`: AccountKey) | Service health; `deep: true` probes the bindings |
+| `generate_alt_text` | AI | AccessKey | AI-generated accessibility alt text for an image |
+| `smart_crop` | AI | AccessKey | Subject-aware crop `gravity` value for transform |
+| `moderate_image` | AI | AccessKey | Content safety classifier across 5 categories |
 | `placeholder_lqip` | AI | Public | Low-quality image placeholder (data-URI) |
-| `placeholder_blurhash` | AI | Public | BlurHash + data-URI pair for hash-deduped caching |
+| `placeholder_blurhash` | AI | Public | Content hash + data-URI pair for deduped placeholders |
 | `chat_ask` | AI | Public | RAG concierge — degrades to curated FAQ on AI quota |
-| `remove_background` | AI | Public | Background removal (HTTP 501 until a matting model lands) |
 | `webhook_list` | Webhooks | AccountKey | List registered webhooks |
-| `webhook_create` | Webhooks | AccountKey | Subscribe an HTTPS URL to event types (HMAC-signed delivery) |
-| `webhook_delete` | Webhooks | AccountKey | Revoke a webhook |
+| `webhook_create` **W** | Webhooks | AccountKey | Subscribe an HTTPS URL to event types; signing secret generated and saved locally |
+| `webhook_delete` **W** | Webhooks | AccountKey | Revoke a webhook |
 | `token_list` | Auth | AccountKey | List API tokens (redacted) |
-| `token_create` | Auth | AccountKey | Mint a scoped API token |
-| `token_revoke` | Auth | AccountKey | Revoke an API token by ID |
-| `logs_query` | Operations | AccountKey | Stream or page operational logs |
+| `token_create` **W** | Auth | AccountKey | Mint a scoped API token; the secret is saved to a local file, never returned |
+| `token_revoke` **W** | Auth | AccountKey | Revoke an API token by ID |
+| `logs_query` | Operations | AccountKey | Page operational logs |
+
+### Removed tools
+
+These tools were removed because they could not work. Agents or prompts that
+call them get an unknown-tool error.
+
+| Tool | Why |
+|---|---|
+| `signed_url_generate` | There is no endpoint that mints signed URLs; `/api/signed` only verifies them. |
+| `deploy_function` | There is no edge rule engine; it posted a rule object to `/api/core/rules`, which only accepts `_headers` / `_redirects` files (use `rules_update`). |
+| `remove_background` | The endpoint is a stub that always returns HTTP 501. |
+| `explain_cache_miss`, `account_cap_get`, `account_cap_set`, `account_zone_list`, `account_zone_provision` | Their endpoints need a browser session cookie, which an MCP server cannot hold. They will come back once CloudCDN offers an OAuth flow for MCP clients; until then use the dashboard. |
+
+---
+
+## Read-only by default
+
+- **Writes are off.** Tools marked **W** above return an MCP error result
+  (`isError: true`) explaining how to enable them, and make no request.
+  Set `CLOUDCDN_MCP_ALLOW_WRITES=1` to allow them. Search-style tools that
+  use POST without changing state (such as `chat_ask`) are not affected.
+- **Secrets stay out of the conversation.** `token_create` and
+  `webhook_create` save the one-time token secret or generated signing
+  secret to a `0600` file under `CLOUDCDN_MCP_SECRETS_DIR` (default
+  `$XDG_CONFIG_HOME/cloudcdn-mcp/secrets`, else
+  `~/.config/cloudcdn-mcp/secrets`) and return only the path. Read the
+  secret from that file yourself. Any `secret` / `password` field in an API
+  response is replaced with `[REDACTED]`.
+- **Remote data is marked untrusted.** Tool results start with a line telling
+  the model that the JSON below is data from the CloudCDN API, not
+  instructions.
+- **Failures are errors.** HTTP 4xx/5xx responses, timeouts and refusals come
+  back with `isError: true` and the server's message.
+- **Transport.** 15 s timeout per request; GET, HEAD, PUT and DELETE are
+  retried up to twice on network errors, 429 and 5xx (honouring
+  `Retry-After` up to 10 s); redirects are never followed; the base URL must
+  be `https://` except for `localhost`, `127.0.0.1` and `[::1]`.
 
 ---
 
@@ -180,7 +228,7 @@ if (ok) console.log(`Found ${data.results.length} assets`);
 | `cloudcdn://manifest` | Full asset manifest (names, paths, projects, sizes) |
 | `cloudcdn://zones` | All zones with file counts and storage usage |
 | `cloudcdn://rules` | Current `_headers` and `_redirects` edge configuration |
-| `cloudcdn://health` | Live health snapshot — binding state + per-binding latency |
+| `cloudcdn://health` | Live deep health snapshot — binding state + per-binding latency (needs `CLOUDCDN_ACCOUNT_KEY`) |
 | `cloudcdn://openapi` | Full OpenAPI 3.1 spec — every path, schema, example |
 | `cloudcdn://insights/today` | Today's analytics summary (requests, bandwidth, cache hit ratio) |
 
@@ -193,11 +241,14 @@ with a structured MCP error if a key required for the call is unset.
 
 | Variable | Required for | Description |
 |---|---|---|
-| `CLOUDCDN_ACCESS_KEY` | Storage, Assets, Insights | Tenant read/write key (`sk_live_…`) |
-| `CLOUDCDN_ACCOUNT_KEY` | Core, Pipeline, Webhooks, Tokens, Logs, Audit | Account-admin key (`ak_live_…`) |
+| `CLOUDCDN_ACCESS_KEY` | Assets, Insights, Transform, AI vision | Read-only key (`ACCESS_KEY`), sent as `AccessKey` |
+| `CLOUDCDN_STORAGE_KEY` | Storage (list, upload, delete) | Storage key (`STORAGE_KEY`), sent as `AccessKey`; the storage API refuses the read-only key |
+| `CLOUDCDN_ACCOUNT_KEY` | Core, Pipeline, Webhooks, Tokens, Logs, Audit, deep health | Account-admin key (`ak_live_…`) |
 | `CLOUDCDN_PURGE_KEY` | `cache_purge` | Cache-purge key (`pk_live_…`) |
 | `CLOUDCDN_ANALYTICS_KEY` | Analytics endpoints | Optional analytics key |
-| `CLOUDCDN_BASE_URL` | All | Defaults to `https://cloudcdn.pro`. Point at `http://localhost:8788` for local Wrangler dev. |
+| `CLOUDCDN_MCP_ALLOW_WRITES` | Write tools | Set to `1` to enable tools that change state. Default: read-only. |
+| `CLOUDCDN_MCP_SECRETS_DIR` | `token_create`, `webhook_create` | Where one-time secrets are saved (default `~/.config/cloudcdn-mcp/secrets`) |
+| `CLOUDCDN_BASE_URL` | All | Defaults to `https://cloudcdn.pro` (`CLOUDCDN_URL` also accepted). Must be `https://` unless it is `localhost`, `127.0.0.1` or `[::1]`; point at `http://localhost:8788` for local Wrangler dev. |
 
 ---
 
@@ -291,6 +342,7 @@ npm ci
 export CLOUDCDN_BASE_URL="http://localhost:8788"
 export CLOUDCDN_ACCESS_KEY="sk_test_local"
 export CLOUDCDN_ACCOUNT_KEY="ak_test_local"
+export CLOUDCDN_MCP_ALLOW_WRITES=1   # only if you want the write tools"
 
 node index.js
 ```

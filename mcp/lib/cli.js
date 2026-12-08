@@ -26,7 +26,11 @@ export const CLI_OPTIONS = Object.freeze([
 export const CLI_ENV_VARS = Object.freeze([
   { name: 'CLOUDCDN_BASE_URL', summary: 'Base URL (default: https://cloudcdn.pro; CLOUDCDN_URL also accepted)' },
   { name: 'CLOUDCDN_ACCOUNT_KEY', summary: 'Control-plane AccountKey secret' },
-  { name: 'CLOUDCDN_ACCESS_KEY', summary: 'Storage-plane AccessKey secret' },
+  { name: 'CLOUDCDN_ACCESS_KEY', summary: 'Read-only AccessKey (assets, insights, transform, AI vision)' },
+  { name: 'CLOUDCDN_STORAGE_KEY', summary: 'Storage key, sent as AccessKey (storage list/upload/delete)' },
+  { name: 'CLOUDCDN_PURGE_KEY', summary: 'Cache-purge key, sent as x-api-key' },
+  { name: 'CLOUDCDN_MCP_ALLOW_WRITES', summary: 'Set to 1 to enable tools that change state (default: read-only)' },
+  { name: 'CLOUDCDN_MCP_SECRETS_DIR', summary: 'Where created token/webhook secrets are saved (0600 files)' },
 ]);
 
 const BASH_WORDS = CLI_OPTIONS.flatMap((o) => [o.short, o.long]).filter(Boolean).join(' ');
