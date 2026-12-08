@@ -73,6 +73,7 @@ nav:
       - Cloudflare Zone: cloudflare-zone.md
       - Service Status: STATUS.md
   - Releases:
+      - 0.0.32: releases/v0.0.32.md
       - 0.0.31: releases/v0.0.31.md
       - 0.0.30: releases/v0.0.30.md
       - 0.0.29: releases/v0.0.29.md

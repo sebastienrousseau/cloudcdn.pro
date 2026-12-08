@@ -13,6 +13,40 @@ into the *sprints* used during development.
 
 ## [Unreleased]
 
+## [0.0.32]
+
+### Added
+
+- **Read-only `ACCESS_KEY`**: `ACCESS_KEY` now authenticates the read
+  endpoints it was documented for (`/api/assets`, `/api/insights/*`,
+  `/api/transform`, `/api/ai/*`) and is refused by storage writes.
+  Before, it was never read, and the `AccessKey` header only matched the
+  `STORAGE_KEY` write key.
+- **Public `/dist/` catalogue**: The software catalogue no longer asks
+  for a dashboard login. Its data and installers were already public.
+
+### Fixed
+
+- **Truthful offer**: The pricing, FAQ, limits, comparison and
+  compliance pages and the Concierge's answers no longer advertise Pro
+  or Enterprise tiers, trials, SLAs, SSO/SAML, a DPA or dead inboxes.
+  They describe the open-source, self-hostable service and the data it
+  processes. The 99 stale translations of the rewritten pages are
+  removed, so those pages show English until they are re-translated.
+- **Concierge index**: `sync-knowledge.yml` indexes `cdn/en/content`
+  (the old `cdn/content` path no longer exists), and the sync deletes
+  chunks left over from a longer earlier index.
+- **Contacts**: Security reports go to GitHub private vulnerability
+  reporting and `security.txt`. `security@`, `support@` and the PGP key
+  that did not exist are removed from `MAINTAINERS.md`, `SUPPORT.md`,
+  `SECURITY.md` and the OpenAPI spec. The spec documents
+  `/api/transform` as authenticated.
+- **MCP help**: `--help`, the man page and `docs/packaging.md` name
+  `CLOUDCDN_BASE_URL`.
+- **Shared assets after deploy**: CI purges `/cdn/shared/` and
+  `/shared/` by prefix after each deploy once a `CLOUDFLARE_PURGE_TOKEN`
+  secret exists.
+
 ## [0.0.31]
 
 ### Security
