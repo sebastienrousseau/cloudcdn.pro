@@ -32,6 +32,21 @@ GITHUB_REPO = "sebastienrousseau/cloudcdn.pro"
 # public sign-ups. Local dev: override with `wrangler pages dev --var LAUNCH_PUBLIC=1`.
 LAUNCH_PUBLIC = "0"
 
+# OAuth client IDs are public (they appear in the sign-in redirect). The
+# matching secrets are bound with `wrangler pages secret put` (SECRETS.md).
+# Google: project cloudcdn-pro, web client "cloudcdn.pro sign-in",
+# redirect https://cloudcdn.pro/api/auth/oauth/google/callback.
+GOOGLE_OAUTH_CLIENT_ID = "243543295339-qr6m2j623n8ncffd9r1bokvd6ci1k5f1.apps.googleusercontent.com"
+# GitHub: OAuth app "CloudCDN" (owner sebastienrousseau),
+# callback https://cloudcdn.pro/api/auth/oauth/github/callback.
+GITHUB_OAUTH_CLIENT_ID = "Ov23ctuWm75gbFHFK4cD"
+# Apple: Services ID pro.cloudcdn.signin (primary App ID pro.cloudcdn.app),
+# return URL https://cloudcdn.pro/api/auth/oauth/apple/callback. The .p8
+# private key is the APPLE_OAUTH_PRIVATE_KEY secret.
+APPLE_OAUTH_CLIENT_ID = "pro.cloudcdn.signin"
+APPLE_OAUTH_TEAM_ID = "X46A93VJAG"
+APPLE_OAUTH_KEY_ID = "NVMBT3P7Y4"
+
 # Smart Placement co-locates the worker with the data it talks to most
 # (KV reads, AI calls). Reduces tail latency on cold PoPs by 30-50ms.
 [placement]
