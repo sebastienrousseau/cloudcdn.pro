@@ -57,6 +57,10 @@ into the *sprints* used during development.
   IDs were unset. `wrangler.toml` now carries each ID (Apple's Services
   ID, team ID and key ID too), the secrets are bound as Pages secrets,
   and a test pins each ID's format and keeps secrets out of the file.
+- **Public launch**: `LAUNCH_PUBLIC` is now `"1"`, so self-serve
+  sign-up, OAuth sign-in and passkey registration are open on
+  cloudcdn.pro. The pricing and compliance pages say so, and a test
+  pins the flag. Set it back to `"0"` to close them again.
 - **Pinned API explorer**: `/api-reference` loaded the newest Scalar
   release from jsDelivr on every visit, so a bad publish would run at
   once on the page. It now pins 1.86.0 (a week old when chosen, and
