@@ -7,6 +7,8 @@
 
 import { describe, it, expect, vi } from 'vitest';
 import { withDeprecation } from '../../functions/api/_deprecation.js';
+import * as logsApi from '../../functions/api/logs.js';
+import * as analyticsApi from '../../functions/api/analytics.js';
 
 describe('withDeprecation', () => {
   it('adds Deprecation, Sunset and a successor Link without touching the body', async () => {
@@ -23,7 +25,7 @@ describe('withDeprecation', () => {
 
 describe('GET /api/logs', () => {
   it('is deprecated: it has no writer, so it can only ever return nothing', async () => {
-    const { onRequestGet } = await import('../../functions/api/logs.js');
+    const { onRequestGet } = logsApi;
     const kv = { get: vi.fn().mockResolvedValue(null), list: vi.fn().mockResolvedValue({ keys: [], list_complete: true }) };
     const res = await onRequestGet({ request: new Request('https://cloudcdn.pro/api/logs'), env: { RATE_KV: kv } });
     expect(res.headers.get('Deprecation')).toMatch(/^@\d+$/);
@@ -33,7 +35,7 @@ describe('GET /api/logs', () => {
 
 describe('POST /api/analytics', () => {
   it('still carries its notice through the shared helper', async () => {
-    const { onRequestPost } = await import('../../functions/api/analytics.js');
+    const { onRequestPost } = analyticsApi;
     const res = await onRequestPost();
     expect(res.headers.get('Deprecation')).toBe('@1796688000');
     expect(res.headers.get('Sunset')).toBe('Mon, 08 Mar 2027 00:00:00 GMT');

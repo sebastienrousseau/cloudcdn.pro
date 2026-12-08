@@ -3,6 +3,13 @@
 
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { getManifest, clearManifestCache } from '../../functions/api/_shared.js';
+// Imported up front: a cold import of a handler's module graph can take
+// seconds under the parallel suite and would count against a test's
+// 5 s budget if done inside it.
+import * as assetsApi from '../../functions/api/assets.js';
+import * as zonesApi from '../../functions/api/core/zones.js';
+import * as zoneApi from '../../functions/api/core/zones/[[id]].js';
+import * as storageApi from '../../functions/api/storage/[[path]].js';
 
 beforeEach(() => clearManifestCache());
 
@@ -28,7 +35,7 @@ describe('manifest consumers', () => {
   });
 
   it('GET /api/assets never reorders the cached manifest', async () => {
-    const { onRequestGet } = await import('../../functions/api/assets.js');
+    const { onRequestGet } = assetsApi;
     const env = assetsEnv();
     const req = new Request('https://cloudcdn.pro/api/assets?sort=size&order=desc', { headers: { AccessKey: 'sk' } });
     const res = await onRequestGet({ request: req, env });
@@ -37,8 +44,8 @@ describe('manifest consumers', () => {
   });
 
   it('zone listing and zone detail reuse the cached manifest', async () => {
-    const zones = await import('../../functions/api/core/zones.js');
-    const zone = await import('../../functions/api/core/zones/[[id]].js');
+    const zones = zonesApi;
+    const zone = zoneApi;
     const env = { ...assetsEnv(), ACCOUNT_KEY: 'ak' };
     const headers = { AccountKey: 'ak' };
     await zones.onRequestGet({ request: new Request('https://cloudcdn.pro/api/core/zones', { headers }), env });
@@ -50,7 +57,7 @@ describe('manifest consumers', () => {
 
 describe('storage directory listing', () => {
   it('returns an empty listing, not an error page, when the manifest cannot load', async () => {
-    const { onRequestGet } = await import('../../functions/api/storage/[[path]].js');
+    const { onRequestGet } = storageApi;
     const env = { STORAGE_KEY: 'sk', ASSETS: { fetch: vi.fn(async () => new Response('<html>down</html>', { status: 503 })) } };
     const request = new Request('https://cloudcdn.pro/api/storage/clients/', { headers: { AccessKey: 'sk' } });
     const res = await onRequestGet({ request, env, params: { path: ['clients', ''] } });
