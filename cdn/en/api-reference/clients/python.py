@@ -222,7 +222,7 @@ class CloudCDNClient:
     def chat_concierge(self, *, body: Optional[dict] = None, timeout: Optional[float] = None) -> requests.Response:
         """AI Chat Concierge -- [POST /api/chat].
 
-        RAG-powered conversational AI assistant for CloudCDN. Uses Workers AI (Llama 3.1 8B) with Vectorize for context retrieval. Returns a Server-Sent Events (SSE) stream with metadata, token, done, and error events. Rate limits: 1,000 queries/month, 100 queries/day (soft). Public endpoint (no auth). Last 5 conversation history turns are used for context.
+        RAG-powered conversational AI assistant for CloudCDN. Uses Workers AI (Llama 3.1 8B) with Vectorize for context retrieval. Returns a Server-Sent Events (SSE) stream with metadata, token, done, and error events. Rate limits: 1,000 queries/month across the service, 10/min per IP; messages up to 1,000 characters, up to 5 user/assistant history turns of 2,000 characters. Public endpoint (no auth). Last 5 conversation history turns are used for context.
 
         Args:
             body: Request body (JSON-serialised).
@@ -751,7 +751,7 @@ class CloudCDNClient:
     def transform_image(self, *, query: Optional[dict] = None, timeout: Optional[float] = None) -> requests.Response:
         """Transform image -- [GET /api/transform].
 
-        On-the-fly image transformation via Cloudflare Image Resizing. Supports resize, crop, format conversion, blur, and sharpen. Public endpoint (no auth required). Rate limit: 50,000 transforms per calendar month. Responses are cached for 1 year with immutable directive.
+        On-the-fly image transformation via Cloudflare Image Resizing. Supports resize, crop, format conversion, blur, and sharpen. Requires a dashboard session or an AccountKey/AccessKey header; the Referer must be empty or cloudcdn.pro. Rate limit: 50,000 transforms per calendar month. Responses are cached for 1 year with immutable directive.
 
         Args:
             query: Query parameters.
@@ -762,7 +762,7 @@ class CloudCDNClient:
         Raises:
             CloudCDNError: For any non-2xx response.
         """
-        return self._request('GET', f'/api/transform', params=query, raw=True, timeout=timeout)
+        return self._request('GET', f'/api/transform', scheme='AccessKey', params=query, raw=True, timeout=timeout)
 
     def verify_signed_url(self, *, query: Optional[dict] = None, timeout: Optional[float] = None) -> requests.Response:
         """Verify signed URL -- [GET /api/signed].

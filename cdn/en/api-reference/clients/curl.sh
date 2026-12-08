@@ -500,6 +500,7 @@ streamVideo() {
 }
 
 # Transform image  [GET /api/transform]
+# Auth: AccessKey (set the matching env var above)
 # Args: query_string
 # Sample: transformImage  'project=akande&limit=5'
 transformImage() {
@@ -507,6 +508,7 @@ transformImage() {
   local qs="${1:-}"
   [[ -n "$qs" ]] && url+="?$qs"
   curl -sS --fail-with-body \
+    $(__cloudcdn_auth_flag 'AccessKey') \
     "$url"
 }
 

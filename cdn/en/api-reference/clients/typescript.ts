@@ -685,7 +685,7 @@ export class CloudCDNClient {
    * @throws {CloudCDNError}
    */
   async transformImage(opts: { query?: TransformImageQuery; signal?: AbortSignal; timeoutMs?: number } = {}): Promise<Response> {
-    return this._request('GET', `/api/transform`, { query: opts.query as Record<string, string | number | boolean | undefined>, raw: true, signal: opts.signal, timeoutMs: opts.timeoutMs }) as Promise<Response>;
+    return this._request('GET', `/api/transform`, { scheme: 'AccessKey', query: opts.query as Record<string, string | number | boolean | undefined>, raw: true, signal: opts.signal, timeoutMs: opts.timeoutMs }) as Promise<Response>;
   }
 
   /**
@@ -1100,8 +1100,8 @@ export async function streamVideo(opts: { baseUrl?: string; query?: StreamVideoQ
 }
 
 /** Transform image [GET /api/transform] */
-export async function transformImage(opts: { baseUrl?: string; query?: TransformImageQuery; signal?: AbortSignal; timeoutMs?: number } = {}): Promise<Response> {
-  const c = new CloudCDNClient({ baseUrl: opts.baseUrl });
+export async function transformImage(opts: { baseUrl?: string; accessKey?: string; query?: TransformImageQuery; signal?: AbortSignal; timeoutMs?: number } = {}): Promise<Response> {
+  const c = new CloudCDNClient({ baseUrl: opts.baseUrl, accessKey: opts.accessKey });
   return c.transformImage(opts);
 }
 

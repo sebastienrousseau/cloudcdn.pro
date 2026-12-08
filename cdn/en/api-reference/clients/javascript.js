@@ -748,7 +748,7 @@ export class CloudCDNClient {
    * @throws {CloudCDNError}
    */
   async transformImage(opts = {}) {
-    return this._request('GET', `/api/transform`, { query: opts.query, raw: true, signal: opts.signal, timeoutMs: opts.timeoutMs });
+    return this._request('GET', `/api/transform`, { scheme: 'AccessKey', query: opts.query, raw: true, signal: opts.signal, timeoutMs: opts.timeoutMs });
   }
 
   /**
@@ -1252,7 +1252,7 @@ export async function streamVideo(opts = {}) {
 
 /** Transform image [GET /api/transform] */
 export async function transformImage(opts = {}) {
-  const c = new CloudCDNClient({ baseUrl: opts.baseUrl });
+  const c = new CloudCDNClient({ baseUrl: opts.baseUrl, accessKey: opts.accessKey });
   return c.transformImage(opts);
 }
 

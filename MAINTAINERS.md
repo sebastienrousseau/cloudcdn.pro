@@ -9,7 +9,7 @@ CloudCDN (`cloudcdn.pro` and `@sebastienrousseau/cloudcdn-mcp`) is currently mai
 
 | Role | Name | Contact | GitHub |
 | :--- | :--- | :--- | :--- |
-| Lead Maintainer | Sebastien Rousseau | <security@cloudcdn.pro> | [@sebastienrousseau](https://github.com/sebastienrousseau) |
+| Lead Maintainer | Sebastien Rousseau | [Private vulnerability report](https://github.com/sebastienrousseau/cloudcdn.pro/security/advisories/new) | [@sebastienrousseau](https://github.com/sebastienrousseau) |
 
 Best-effort response targets:
 

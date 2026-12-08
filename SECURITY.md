@@ -111,10 +111,10 @@ API without interrupting delivery.
 
 Two layers:
 
-1. **Per-endpoint counters** in KV (`rate:{endpoint}:{ip}:{day}`) for daily caps — purge is 100/day per IP, chat is 1,000/month per IP.
+1. **Per-endpoint counters** in KV (`rate:{endpoint}:{ip}:{day}`) for daily caps — purge is 100/day per IP; chat is 1,000/month across the whole service, plus 10/min per IP.
 2. **Atomic Durable Object** rate limiter (`RATE_LIMITER`) for burst-sensitive endpoints. Opt-in via `wrangler.toml` — when present, the worker auto-detects the binding and uses it; when absent, falls back to non-atomic KV (good enough for low-fanout deployments).
 
-The Workers AI quota also has its own circuit breaker — per-day neuron budget in KV (`ai:neurons:YYYY-MM-DD`) trips `ai:cb:open` for `AI_CB_TTL_SEC` on quota-shaped errors. Search degrades to fuzzy; chat degrades to a 30-entry curated FAQ. AI failures **never surface as 5xx** to the client.
+The Workers AI quota also has its own circuit breaker — per-day neuron budget in KV (`ai:neurons:YYYY-MM-DD`) trips `ai:cb:open` for `AI_CB_TTL_SEC` on quota-shaped errors. Search degrades to fuzzy; chat degrades to a curated FAQ (`functions/api/chat-fallback.json`). AI failures **never surface as 5xx** to the client.
 
 ### Content Security Policy
 

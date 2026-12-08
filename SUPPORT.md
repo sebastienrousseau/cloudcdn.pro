@@ -30,7 +30,7 @@ Open a feature request issue at <https://github.com/sebastienrousseau/cloudcdn.p
 
 ## Security vulnerabilities
 
-**Do not** open a public issue for security findings. Report suspected vulnerabilities privately to **<security@cloudcdn.pro>** (PGP key at `https://cloudcdn.pro/.well-known/security.txt`) or via GitHub private vulnerability reporting as detailed in [`SECURITY.md`](SECURITY.md).
+**Do not** open a public issue for security findings. Report suspected vulnerabilities privately through [GitHub private vulnerability reporting](https://github.com/sebastienrousseau/cloudcdn.pro/security/advisories/new), or to the contact in <https://cloudcdn.pro/.well-known/security.txt>, as detailed in [`SECURITY.md`](SECURITY.md).
 
 ## Supported versions and upgrade policy
 
