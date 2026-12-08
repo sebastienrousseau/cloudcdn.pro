@@ -117,9 +117,6 @@
     },
     "max-lines": {
       "count": 1
-    },
-    "sonarjs/cognitive-complexity": {
-      "count": 1
     }
   },
   "functions/api/account/_quota.js": {
@@ -172,7 +169,7 @@
   },
   "functions/api/analytics.js": {
     "complexity": {
-      "count": 2
+      "count": 1
     },
     "local/halstead-difficulty": {
       "count": 1
@@ -434,15 +431,12 @@
   },
   "functions/api/passkeys/index.js": {
     "complexity": {
-      "count": 3
+      "count": 2
     },
     "local/halstead-difficulty": {
       "count": 2
     },
     "max-lines-per-function": {
-      "count": 1
-    },
-    "sonarjs/cognitive-complexity": {
       "count": 1
     }
   },
@@ -498,7 +492,7 @@
   },
   "functions/api/storage/batch.js": {
     "complexity": {
-      "count": 2
+      "count": 1
     },
     "local/halstead-difficulty": {
       "count": 1
@@ -562,14 +556,6 @@
       "count": 1
     },
     "max-lines-per-function": {
-      "count": 1
-    },
-    "sonarjs/cognitive-complexity": {
-      "count": 1
-    }
-  },
-  "functions/dist/_middleware.js": {
-    "complexity": {
       "count": 1
     },
     "sonarjs/cognitive-complexity": {
@@ -709,11 +695,6 @@
   },
   "scripts/tests/ai-smart-crop.test.js": {
     "complexity": {
-      "count": 1
-    }
-  },
-  "scripts/tests/analytics.test.js": {
-    "max-lines": {
       "count": 1
     }
   },
