@@ -1,6 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Sebastien Rousseau
 // SPDX-License-Identifier: Apache-2.0 OR MIT
 
+import { safeEqual } from './_secrets.js';
+
 /**
  * Shared utilities — performance-critical path.
  *
@@ -213,7 +215,7 @@ function strictAuth(env) {
 
 export async function authenticateAccess(request, env) {
   const accessKey = request.headers?.get?.('AccessKey');
-  if (accessKey && env.STORAGE_KEY && accessKey === env.STORAGE_KEY) return true;
+  if (safeEqual(accessKey, env.STORAGE_KEY)) return true;
 
   const secret = env.DASHBOARD_SECRET || env.DASHBOARD_PASSWORD;
   if (secret) {
@@ -241,7 +243,7 @@ export async function authenticateAccess(request, env) {
 export function authenticateAccount(request, env) {
   const key = request.headers?.get?.('AccountKey');
   if (!env?.ACCOUNT_KEY) return !strictAuth(env);
-  return key === env.ACCOUNT_KEY;
+  return safeEqual(key, env.ACCOUNT_KEY);
 }
 
 export async function authenticateAny(request, env) {

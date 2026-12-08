@@ -18,6 +18,7 @@
  */
 
 import { hmacSign, hmacVerifyCached, parseCookies } from '../_shared.js';
+import { safeEqual } from '../_secrets.js';
 
 // Stateless challenge TTL — matches the legacy KV expirationTtl.
 const CHALLENGE_TTL_SECONDS = 300;
@@ -232,7 +233,7 @@ const SESSION_COOKIE = 'cdn_session';
 async function authenticateAdmin(request, env) {
   // Check AccountKey header
   const key = request.headers.get('AccountKey');
-  if (env.ACCOUNT_KEY && key === env.ACCOUNT_KEY) return true;
+  if (safeEqual(key, env.ACCOUNT_KEY)) return true;
 
   // Check dashboard session cookie
   const secret = env.DASHBOARD_SECRET || env.DASHBOARD_PASSWORD;

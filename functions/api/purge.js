@@ -3,6 +3,7 @@
 
 import { log, appendAuditLog, legacyErrorJson } from './_shared.js';
 import { validateToken } from './tokens.js';
+import { safeEqual } from './_secrets.js';
 
 /**
  * Cache invalidation endpoint.
@@ -33,7 +34,7 @@ export async function onRequestPost(context) {
 
   // Auth: PURGE_KEY in x-api-key header, OR a scoped Bearer token with "purge:write"
   const apiKey = request.headers.get("x-api-key");
-  const apiKeyOk = env.PURGE_KEY && apiKey === env.PURGE_KEY;
+  const apiKeyOk = safeEqual(apiKey, env.PURGE_KEY);
   const tokenOk = !apiKeyOk && (await validateToken(env, request, "purge:write"));
   if (!apiKeyOk && !tokenOk) {
     return legacyErrorJson(401, "Unauthorized");

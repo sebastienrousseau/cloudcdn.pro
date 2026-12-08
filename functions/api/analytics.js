@@ -9,6 +9,7 @@
  */
 
 import { legacyErrorJson, checkRateLimit } from './_shared.js';
+import { safeEqual } from './_secrets.js';
 
 const CORS_HEADERS = {
   "Access-Control-Allow-Origin": "*",
@@ -159,7 +160,7 @@ export async function onRequestGet(context) {
   // Auth check
   if (env.ANALYTICS_KEY) {
     const key = request.headers.get("x-api-key");
-    if (key !== env.ANALYTICS_KEY) {
+    if (!safeEqual(key, env.ANALYTICS_KEY)) {
       return legacyErrorJson(401, "Unauthorized");
     }
   }
@@ -218,7 +219,7 @@ export async function onRequestPost(context) {
   // Auth check — prevent analytics data pollution
   if (env.ANALYTICS_KEY) {
     const key = request.headers.get("x-api-key");
-    if (key !== env.ANALYTICS_KEY) {
+    if (!safeEqual(key, env.ANALYTICS_KEY)) {
       return legacyErrorJson(401, "Unauthorized");
     }
   }

@@ -12,7 +12,7 @@
  * Auth: AccountKey header (env.ACCOUNT_KEY).
  */
 
-import { checkRateLimit, errorResponse, rateLimitHeaders } from '../_shared.js';
+import { checkRateLimit, errorResponse, rateLimitHeaders, authenticateAccount as authenticate } from '../_shared.js';
 
 const CORS = {
   'Access-Control-Allow-Origin': '*',
@@ -21,11 +21,6 @@ const CORS = {
   'Content-Type': 'application/json',
 };
 
-function authenticate(request, env) {
-  const key = request.headers.get('AccountKey');
-  if (!env.ACCOUNT_KEY) return env.STRICT_AUTH !== '1' && env.STRICT_AUTH !== 'true';
-  return key === env.ACCOUNT_KEY;
-}
 
 export async function onRequestGet(context) {
   const { request, env } = context;
