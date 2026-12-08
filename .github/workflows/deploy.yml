@@ -41,6 +41,7 @@ jobs:
       - name: Verify all commits are signed
         env:
           GH_TOKEN: ${{ github.token }}
+          PUSH_BEFORE: ${{ github.event.before }}
         run: |
           set -euo pipefail
           REPO="${{ github.repository }}"
@@ -48,7 +49,7 @@ jobs:
           # For push events, verify all commits in the push payload
           # For workflow_dispatch, verify HEAD only
           if [ "${{ github.event_name }}" = "push" ]; then
-            BEFORE="${{ github.event.before }}"
+            BEFORE="$PUSH_BEFORE"
             # Handle initial push (all zeros) or force push (before SHA unreachable)
             if echo "$BEFORE" | grep -qE '^0+$'; then
               COMMITS="${{ github.sha }}"
