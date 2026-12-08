@@ -1,0 +1,31 @@
+-- SPDX-FileCopyrightText: 2026 Sebastien Rousseau
+-- SPDX-License-Identifier: Apache-2.0 OR MIT
+-- account_zones.slug becomes globally unique (finding A-01/S-03).
+--
+-- 0002 only enforced UNIQUE (account_id, slug), so two accounts could
+-- hold the same slug and both pass the storage ownership check for
+-- `clients/<slug>/`. A slug is a storage prefix and an edge hostname,
+-- so it must be unique across every account. The index deliberately
+-- has NO `WHERE deleted_at IS NULL` clause: a deleted zone's slug is
+-- never reused, so a new account can never inherit assets, caches or
+-- links that still point at the old tenant. lower(slug) matches the
+-- case-insensitive lookup in functions/api/auth/onboarding/zone.js.
+--
+-- Existing data: rows created before this migration may already share
+-- a slug across accounts (or a live row may share one with a deleted
+-- row). If so, CREATE UNIQUE INDEX fails and nothing changes. Run this
+-- preflight first; it must return no rows:
+--
+--   SELECT lower(slug) AS slug, COUNT(*) AS n, GROUP_CONCAT(id) AS ids
+--   FROM account_zones GROUP BY lower(slug) HAVING n > 1;
+--
+-- Resolve any hit by renaming the newer row's slug (and edge_hostname)
+-- before applying. Reserved names (legacy clients/* tenants, locales,
+-- regions, route prefixes) are enforced in code by
+-- functions/api/_reserved.js, not here, because the legacy tenant list
+-- is generated from git.
+--
+-- Apply with:
+--   wrangler d1 execute cloudcdn-pro-accounts --remote --file migrations/0003_slug_uniqueness.sql
+
+CREATE UNIQUE INDEX IF NOT EXISTS uq_account_zones_slug ON account_zones(lower(slug));

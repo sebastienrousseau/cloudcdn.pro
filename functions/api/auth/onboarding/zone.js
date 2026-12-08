@@ -31,7 +31,9 @@
  *   400 invalid_input         — bad body / name / URL
  *   401 unauthenticated       — no active session
  *   403 no_account            — session has no associated account
- *   409 slug_conflict         — slug already taken on this account
+ *   409 slug_conflict         — no free slug could be allocated (slugs
+ *                               are globally unique, never reused, and
+ *                               never a reserved name; see _reserved.js)
  *   503 infra_missing         — ACCOUNTS_DB binding absent
  */
 
@@ -39,6 +41,7 @@ import {
   hasAccountsDB, getDB, uuid, getCurrentSession, auditEvent,
   AUTH_CORS, jsonError, authJson,
 } from "../_lib.js";
+import { isReservedSlug } from "../../_reserved.js";
 
 const NAME_MIN = 1;
 const NAME_MAX = 64;
@@ -89,20 +92,22 @@ export async function probeOrigin(url) {
   }
 }
 
-// Generate an account-unique slug. The user's free-text name is
-// sanitised into a base slug; if that collides, an 8-character
-// alphanumeric suffix is appended. Two retries on suffix collision
-// (vanishingly unlikely past one) then we surface a 409 to the user.
-async function pickSlug(env, accountId, candidate) {
+// Generate a globally unique slug. The user's free-text name is
+// sanitised into a base slug; if that collides with any zone (any
+// account, live or deleted: slugs are never reused) or is reserved
+// (legacy `clients/*` tenant, locale, region, route prefix), an
+// 8-character alphanumeric suffix is appended. Up to three suffixed
+// retries (vanishingly unlikely past one) then we surface a 409.
+async function pickSlug(env, candidate) {
   const db = getDB(env);
   for (let attempt = 0; attempt < 4; attempt++) {
     const slug = attempt === 0
       ? candidate
       : `${candidate}-${randomSuffix(8)}`;
-    if (!SLUG_RE.test(slug)) continue;
+    if (!SLUG_RE.test(slug) || isReservedSlug(slug)) continue;
     const existing = await db
-      .prepare(`SELECT id FROM account_zones WHERE account_id = ?1 AND slug = ?2 AND deleted_at IS NULL`)
-      .bind(accountId, slug).first();
+      .prepare(`SELECT id FROM account_zones WHERE lower(slug) = lower(?1)`)
+      .bind(slug).first();
     if (!existing) return slug;
   }
   return null;
@@ -187,9 +192,9 @@ export async function onRequestPost(context) {
     return jsonError(400, "invalid_input", "Name must contain at least one alphanumeric character.");
   }
 
-  const slug = await pickSlug(env, current.account.id, baseSlug);
+  const slug = await pickSlug(env, baseSlug);
   if (!slug) {
-    return jsonError(409, "slug_conflict", "Could not allocate a unique slug for this account. Pick a different name.");
+    return jsonError(409, "slug_conflict", "Could not allocate a unique slug. Pick a different name.");
   }
 
   const originStatus = await probeOrigin(originUrl);

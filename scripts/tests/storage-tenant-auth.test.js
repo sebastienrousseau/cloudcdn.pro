@@ -9,7 +9,7 @@ const auth = await import('../../functions/api/storage/_auth.js');
 
 const TOKEN = 'cdn_test_PREFIXAA_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx';
 
-function makeAccountDb(ownedSlugs = ['akande']) {
+function makeAccountDb(ownedSlugs = ['acme-zone']) {
   return {
     prepare: vi.fn((sql) => ({
       bind: vi.fn((...args) => ({
@@ -41,7 +41,7 @@ function makeContext(path, { method = 'GET', ownedSlugs, body, url } = {}) {
     { method, headers, ...(body !== undefined ? { body: JSON.stringify(body) } : {}) },
   );
   const manifest = [
-    { name: 'logo.svg', path: 'akande/v1/logo.svg', project: 'akande', size: 10 },
+    { name: 'logo.svg', path: 'acme-zone/v1/logo.svg', project: 'acme-zone', size: 10 },
     { name: 'logo.svg', path: 'other/v1/logo.svg', project: 'other', size: 10 },
     { name: 'photo.webp', path: 'stocks/images/photo.webp', project: 'stocks', size: 10 },
   ];
@@ -69,13 +69,13 @@ function makeContext(path, { method = 'GET', ownedSlugs, body, url } = {}) {
 
 describe('account-scoped storage authorization', () => {
   it('retains the account principal from a D1 API key', async () => {
-    const ctx = makeContext(['clients', 'akande', 'v1', 'logo.svg']);
+    const ctx = makeContext(['clients', 'acme-zone', 'v1', 'logo.svg']);
     const principal = await auth.authenticateStorage(ctx.request, ctx.env, 'storage:read');
     expect(principal).toMatchObject({ kind: 'account', accountId: 'account-1' });
   });
 
   it('allows an owned zone and rejects another account zone', async () => {
-    const owned = makeContext(['clients', 'akande', 'v1', 'logo.svg']);
+    const owned = makeContext(['clients', 'acme-zone', 'v1', 'logo.svg']);
     expect((await storage.onRequestGet(owned)).status).toBe(200);
 
     const foreign = makeContext(['clients', 'other', 'v1', 'logo.svg']);
@@ -101,12 +101,12 @@ describe('account-scoped storage authorization', () => {
     const res = await storage.onRequestGet(ctx);
     expect(res.status).toBe(200);
     const names = (await res.json()).map(entry => entry.ObjectName);
-    expect(names).toEqual(['akande']);
+    expect(names).toEqual(['acme-zone']);
   });
 
   it('authorizes legacy-style client paths against their first segment', async () => {
-    const ctx = makeContext(['akande', 'v1', ''], {
-      url: 'https://cloudcdn.pro/api/storage/akande/v1/',
+    const ctx = makeContext(['acme-zone', 'v1', ''], {
+      url: 'https://cloudcdn.pro/api/storage/acme-zone/v1/',
     });
     expect((await storage.onRequestGet(ctx)).status).toBe(200);
   });
@@ -117,7 +117,7 @@ describe('account-scoped storage authorization', () => {
       url: 'https://cloudcdn.pro/api/storage/batch',
       body: {
         files: [
-          { path: 'clients/akande/v1/ok.svg', content: 'PHN2Zy8+' },
+          { path: 'clients/acme-zone/v1/ok.svg', content: 'PHN2Zy8+' },
           { path: 'clients/other/v1/no.svg', content: 'PHN2Zy8+' },
         ],
       },
@@ -132,7 +132,7 @@ describe('account-scoped storage authorization', () => {
   });
 
   it('fails closed for a malformed account principal', async () => {
-    expect(await auth.accountOwnsStoragePath({}, { kind: 'account' }, 'clients/akande/logo.svg')).toBe(false);
+    expect(await auth.accountOwnsStoragePath({}, { kind: 'account' }, 'clients/acme-zone/logo.svg')).toBe(false);
     expect(await auth.accountStorageSlugs({}, null)).toBe(null);
   });
 });

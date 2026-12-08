@@ -11,6 +11,7 @@
  */
 
 import { checkRateLimit, errorResponse, fetchWithTimeout, log, cdnOrigin, appendAuditLog, rateLimitHeaders, authenticateAccount as authenticate } from '../_shared.js';
+import { RESERVED_NAMES, isLegacyTenant } from '../_reserved.js';
 
 const CORS = {
   'Access-Control-Allow-Origin': '*',
@@ -20,9 +21,6 @@ const CORS = {
 };
 
 const STANDARD_DIRS = ['banners', 'github', 'icons', 'logos', 'titles'];
-
-const RESERVED_NAMES = new Set(['stocks', 'shared', 'cdn', 'functions', 'api', 'dashboard', 'dist', 'content', 'global', 'clients', 'node_modules', '.git', '.github', 'scripts', 'mcp']);
-
 
 function ghHeaders(token) {
   return { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json', 'User-Agent': 'CloudCDN-Core' };
@@ -79,6 +77,26 @@ export async function onRequestGet(context) {
   return new Response(JSON.stringify(result, null, 2), { headers: { ...CORS, ...rateLimitHeaders(rl) } });
 }
 
+function zoneExists(name) {
+  return new Response(JSON.stringify({ HttpCode: 409, Message: `Zone '${name}' already exists. A project directory with this name is already present in the repository. Choose a different name or use GET /api/core/zones/${name} to view the existing zone details.` }), { status: 409, headers: CORS });
+}
+
+/**
+ * Validate a sanitised zone name. Returns an error Response, or null when
+ * the name is usable. Reserved routes, locales and regions are a 400; a
+ * legacy clients/* tenant already exists, so it is a 409 (A-01/S-03).
+ */
+function zoneNameError(name) {
+  if (!name || name.length < 2 || name.length > 64 || !/[a-z0-9]/.test(name)) {
+    return new Response(JSON.stringify({ HttpCode: 400, Message: 'The zone name must be between 2 and 64 characters long and contain only lowercase alphanumeric characters and hyphens. Special characters, spaces, and uppercase letters are not allowed. Example valid names: "my-project", "acme-corp", "client2026".' }), { status: 400, headers: CORS });
+  }
+  if (RESERVED_NAMES.has(name)) {
+    return new Response(JSON.stringify({ HttpCode: 400, Message: `The zone name '${name}' is reserved and cannot be used. Reserved names include system directories, internal service paths, locales and regions. Choose a different name for your zone.` }), { status: 400, headers: CORS });
+  }
+  if (isLegacyTenant(name)) return zoneExists(name);
+  return null;
+}
+
 /**
  * POST /api/core/zones — Create a new zone.
  * Body: { "Name": "newclient" }
@@ -106,13 +124,8 @@ export async function onRequestPost(context) {
   }
 
   const name = (body.Name || '').toLowerCase().replace(/[^a-z0-9-]/g, '');
-  if (!name || name.length < 2 || name.length > 64 || !/[a-z0-9]/.test(name)) {
-    return new Response(JSON.stringify({ HttpCode: 400, Message: 'The zone name must be between 2 and 64 characters long and contain only lowercase alphanumeric characters and hyphens. Special characters, spaces, and uppercase letters are not allowed. Example valid names: "my-project", "acme-corp", "client2026".' }), { status: 400, headers: CORS });
-  }
-
-  if (RESERVED_NAMES.has(name)) {
-    return new Response(JSON.stringify({ HttpCode: 400, Message: `The zone name '${name}' is reserved and cannot be used. Reserved names include system directories and internal service paths. Choose a different name for your zone.` }), { status: 400, headers: CORS });
-  }
+  const invalid = zoneNameError(name);
+  if (invalid) return invalid;
 
   const repo = env.GITHUB_REPO;
   const headers = ghHeaders(env.GITHUB_TOKEN);
@@ -121,7 +134,7 @@ export async function onRequestPost(context) {
     // Check if zone already exists
     const check = await fetchWithTimeout(`https://api.github.com/repos/${repo}/contents/clients/${name}`, { headers });
     if (check.ok) {
-      return new Response(JSON.stringify({ HttpCode: 409, Message: `Zone '${name}' already exists. A project directory with this name is already present in the repository. Choose a different name or use GET /api/core/zones/${name} to view the existing zone details.` }), { status: 409, headers: CORS });
+      return zoneExists(name);
     }
 
     // Get HEAD
