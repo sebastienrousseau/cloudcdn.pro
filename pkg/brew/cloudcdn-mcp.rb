@@ -5,8 +5,8 @@
 class CloudcdnMcp < Formula
   desc "Model Context Protocol server for CloudCDN"
   homepage "https://cloudcdn.pro"
-  url "https://registry.npmjs.org/@sebastienrousseau/cloudcdn-mcp/-/cloudcdn-mcp-0.1.3.tgz"
-  version "0.1.3"
+  url "https://registry.npmjs.org/@sebastienrousseau/cloudcdn-mcp/-/cloudcdn-mcp-0.2.0.tgz"
+  version "0.2.0"
   license any_of: ["Apache-2.0", "MIT"]
 
   depends_on "node"

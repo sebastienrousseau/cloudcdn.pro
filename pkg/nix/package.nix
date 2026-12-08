@@ -5,10 +5,10 @@
 
 buildNpmPackage rec {
   pname = "cloudcdn-mcp";
-  version = "0.1.3";
+  version = "0.2.0";
 
   src = fetchurl {
-    url = "https://registry.npmjs.org/@sebastienrousseau/cloudcdn-mcp/-/cloudcdn-mcp-0.1.3.tgz";
+    url = "https://registry.npmjs.org/@sebastienrousseau/cloudcdn-mcp/-/cloudcdn-mcp-0.2.0.tgz";
     hash = lib.fakeHash;
   };
 
