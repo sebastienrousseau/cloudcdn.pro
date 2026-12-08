@@ -773,8 +773,6 @@ export class CloudCDNClient {
   /**
    * Stream or fetch operational logs — [GET /api/logs]
    *
-   * Returns log entries buffered in KV: a JSON snapshot of the last `days` days, newest first, or with `?tail=true` a Server-Sent Events stream of new entries for up to 5 minutes.
-   *
    * @throws {CloudCDNError}
    */
   async getLogs(opts: { query?: GetLogsQuery; signal?: AbortSignal; timeoutMs?: number } = {}): Promise<unknown> {

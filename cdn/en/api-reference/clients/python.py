@@ -895,7 +895,7 @@ class CloudCDNClient:
     def get_logs(self, *, query: Optional[dict] = None, timeout: Optional[float] = None) -> Any:
         """Stream or fetch operational logs -- [GET /api/logs].
 
-        Returns log entries buffered in KV: a JSON snapshot of the last `days` days, newest first, or with `?tail=true` a Server-Sent Events stream of new entries for up to 5 minutes.
+        Deprecated since v0.0.32 and removed after 2027-03-08 (Sunset header): nothing writes these KV log entries, so results are always empty. Use `/api/logs/tail`, which reads Workers Logs. Returns log entries buffered in KV: a JSON snapshot of the last `days` days, newest first, or with `?tail=true` a Server-Sent Events stream of new entries for up to 5 minutes.
 
         Args:
             query: Query parameters.

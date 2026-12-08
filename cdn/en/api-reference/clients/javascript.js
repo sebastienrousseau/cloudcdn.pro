@@ -876,8 +876,6 @@ export class CloudCDNClient {
   /**
    * Stream or fetch operational logs — [GET /api/logs]
    *
-   * Returns log entries buffered in KV: a JSON snapshot of the last `days` days, newest first, or with `?tail=true` a Server-Sent Events stream of new entries for up to 5 minutes.
-   *
    * @param {object} [opts]
    * @param {object} [opts.query] - Query parameters.
    * @param {AbortSignal} [opts.signal]
