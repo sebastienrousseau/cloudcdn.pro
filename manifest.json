@@ -8448,6 +8448,54 @@
     "size": 15086
   },
   {
+    "name": "conny-schneider-xuTJZ7uD7PI-1200.webp",
+    "path": "oxml/v1/images/conny-schneider-xuTJZ7uD7PI-1200.webp",
+    "project": "oxml",
+    "category": "images",
+    "format": "webp",
+    "size": 79740
+  },
+  {
+    "name": "conny-schneider-xuTJZ7uD7PI-320.webp",
+    "path": "oxml/v1/images/conny-schneider-xuTJZ7uD7PI-320.webp",
+    "project": "oxml",
+    "category": "images",
+    "format": "webp",
+    "size": 9400
+  },
+  {
+    "name": "conny-schneider-xuTJZ7uD7PI-480.webp",
+    "path": "oxml/v1/images/conny-schneider-xuTJZ7uD7PI-480.webp",
+    "project": "oxml",
+    "category": "images",
+    "format": "webp",
+    "size": 18156
+  },
+  {
+    "name": "conny-schneider-xuTJZ7uD7PI-640.webp",
+    "path": "oxml/v1/images/conny-schneider-xuTJZ7uD7PI-640.webp",
+    "project": "oxml",
+    "category": "images",
+    "format": "webp",
+    "size": 28908
+  },
+  {
+    "name": "conny-schneider-xuTJZ7uD7PI-768.webp",
+    "path": "oxml/v1/images/conny-schneider-xuTJZ7uD7PI-768.webp",
+    "project": "oxml",
+    "category": "images",
+    "format": "webp",
+    "size": 38490
+  },
+  {
+    "name": "conny-schneider-xuTJZ7uD7PI-960.webp",
+    "path": "oxml/v1/images/conny-schneider-xuTJZ7uD7PI-960.webp",
+    "project": "oxml",
+    "category": "images",
+    "format": "webp",
+    "size": 54484
+  },
+  {
     "name": "demo.webp",
     "path": "oxml/v1/images/demo.webp",
     "project": "oxml",
@@ -8462,6 +8510,30 @@
     "category": "logos",
     "format": "svg",
     "size": 387
+  },
+  {
+    "name": "home.avif",
+    "path": "oxml/v1/og/home.avif",
+    "project": "oxml",
+    "category": "og",
+    "format": "avif",
+    "size": 17700
+  },
+  {
+    "name": "home.png",
+    "path": "oxml/v1/og/home.png",
+    "project": "oxml",
+    "category": "og",
+    "format": "png",
+    "size": 210211
+  },
+  {
+    "name": "home.webp",
+    "path": "oxml/v1/og/home.webp",
+    "project": "oxml",
+    "category": "og",
+    "format": "webp",
+    "size": 40072
   },
   {
     "name": "favicon.ico",
