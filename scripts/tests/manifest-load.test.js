@@ -47,3 +47,14 @@ describe('manifest consumers', () => {
     expect(env.ASSETS.fetch).toHaveBeenCalledTimes(1);
   });
 });
+
+describe('storage directory listing', () => {
+  it('returns an empty listing, not an error page, when the manifest cannot load', async () => {
+    const { onRequestGet } = await import('../../functions/api/storage/[[path]].js');
+    const env = { STORAGE_KEY: 'sk', ASSETS: { fetch: vi.fn(async () => new Response('<html>down</html>', { status: 503 })) } };
+    const request = new Request('https://cloudcdn.pro/api/storage/clients/', { headers: { AccessKey: 'sk' } });
+    const res = await onRequestGet({ request, env, params: { path: ['clients', ''] } });
+    expect(res.status).toBe(200);
+    expect(await res.json()).toEqual([]);
+  });
+});
