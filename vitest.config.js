@@ -81,6 +81,8 @@ export default defineConfig({
         'functions/api/logs/tail.js',
         'functions/api/logs/_workers_logs_bridge.js',
         'functions/api/logs/ticket.js',
+        'functions/api/csp-report.js',
+        'functions/_csp.js',
         'functions/api/assets/process.js',
         'functions/api/usage_meter_do.js',
         'scripts/migrate-legacy-tokens-to-d1.mjs',

@@ -643,6 +643,17 @@ getLogs() {
     "$url"
 }
 
+# Receive Content-Security-Policy violation reports  [POST /api/csp-report]
+# Args: json_body
+reportCspViolation() {
+  local url="$CLOUDCDN_BASE_URL/api/csp-report"
+  curl -sS --fail-with-body \
+    -X POST \
+    -H 'Content-Type: application/json' \
+    -d "${1}" \
+    "$url"
+}
+
 # Tail your account's events over a WebSocket  [GET /api/logs/tail]
 # Auth: SessionCookie (set the matching env var above)
 # Args: query_string

@@ -901,6 +901,20 @@ export class CloudCDNClient {
   }
 
   /**
+   * Receive Content-Security-Policy violation reports — [POST /api/csp-report]
+   *
+   * @param {object} [opts]
+   * @param {object} [opts.body] - Request body.
+   * @param {AbortSignal} [opts.signal]
+   * @param {number} [opts.timeoutMs]
+   * @returns {Promise<unknown>}
+   * @throws {CloudCDNError}
+   */
+  async reportCspViolation(opts = {}) {
+    return this._request('POST', `/api/csp-report`, { body: opts.body, signal: opts.signal, timeoutMs: opts.timeoutMs });
+  }
+
+  /**
    * Tail your account's events over a WebSocket — [GET /api/logs/tail]
    *
    * @param {object} [opts]
@@ -1339,6 +1353,12 @@ export async function createLogTailTicket(opts = {}) {
 export async function getLogs(opts = {}) {
   const c = new CloudCDNClient({ baseUrl: opts.baseUrl, accountKey: opts.accountKey });
   return c.getLogs(opts);
+}
+
+/** Receive Content-Security-Policy violation reports [POST /api/csp-report] */
+export async function reportCspViolation(opts = {}) {
+  const c = new CloudCDNClient({ baseUrl: opts.baseUrl });
+  return c.reportCspViolation(opts);
 }
 
 /** Tail your account's events over a WebSocket [GET /api/logs/tail] */

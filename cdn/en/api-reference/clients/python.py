@@ -921,6 +921,22 @@ class CloudCDNClient:
         """
         return self._request('GET', f'/api/logs', scheme='AccountKey', params=query, timeout=timeout)
 
+    def report_csp_violation(self, *, body: Optional[dict] = None, timeout: Optional[float] = None) -> Any:
+        """Receive Content-Security-Policy violation reports -- [POST /api/csp-report].
+
+        Where browsers send CSP violation reports (`Reporting-Endpoints: csp-endpoint="/api/csp-report"`). Accepts the Reporting API batch (`application/reports+json`) or the legacy `application/csp-report` body, up to 16 KiB and 20 reports. Each violation is counted in Analytics Engine by directive and blocked origin only: no page URL, path, query or address is kept. Public, 60 requests a minute per address.
+
+        Args:
+            body: Request body (JSON-serialised).
+            timeout: Per-call timeout in seconds (overrides the client default).
+
+        Returns: Parsed JSON or raw ``requests.Response`` for non-JSON.
+
+        Raises:
+            CloudCDNError: For any non-2xx response.
+        """
+        return self._request('POST', f'/api/csp-report', json_body=body, timeout=timeout)
+
     def tail_logs(self, *, query: Optional[dict] = None, timeout: Optional[float] = None) -> Any:
         """Tail your account's events over a WebSocket -- [GET /api/logs/tail].
 

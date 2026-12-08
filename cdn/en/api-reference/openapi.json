@@ -5651,6 +5651,95 @@
         }
       }
     },
+    "/api/csp-report": {
+      "post": {
+        "operationId": "reportCspViolation",
+        "summary": "Receive Content-Security-Policy violation reports",
+        "tags": [
+          "Operations"
+        ],
+        "description": "Where browsers send CSP violation reports (`Reporting-Endpoints: csp-endpoint=\"/api/csp-report\"`). Accepts the Reporting API batch (`application/reports+json`) or the legacy `application/csp-report` body, up to 16 KiB and 20 reports. Each violation is counted in Analytics Engine by directive and blocked origin only: no page URL, path, query or address is kept. Public, 60 requests a minute per address.",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/reports+json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "object"
+                }
+              },
+              "example": [
+                {
+                  "type": "csp-violation",
+                  "body": {
+                    "effectiveDirective": "img-src",
+                    "blockedURL": "https://example.com/x.png"
+                  }
+                }
+              ]
+            },
+            "application/csp-report": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "csp-report": {
+                  "violated-directive": "img-src",
+                  "blocked-uri": "https://example.com/x.png"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Accepted (and counted)."
+          },
+          "400": {
+            "description": "The body is not JSON."
+          },
+          "413": {
+            "description": "The body is over 16 KiB."
+          },
+          "415": {
+            "description": "Unsupported Content-Type."
+          },
+          "429": {
+            "description": "More than 60 requests a minute from this address."
+          },
+          "500": {
+            "description": "Internal Server Error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "HttpCode": 500,
+                  "Message": "Internal server error"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Not returned by this endpoint today; part of the API's standard error contract.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "HttpCode": 502,
+                  "Message": "Upstream service error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/health": {
       "get": {
         "operationId": "healthCheck",
