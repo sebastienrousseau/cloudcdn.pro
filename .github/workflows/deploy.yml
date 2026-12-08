@@ -147,3 +147,24 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: pages deploy public --project-name=cloudcdn-pro --commit-message="${{ steps.commit_msg.outputs.msg }}"
+
+      # The zone's "Cache Static Assets" rule keeps /cdn/shared/ CSS and JS
+      # at the edge for 30 days, so a deploy otherwise leaves stale theme
+      # and nav files live. Purge them by prefix. Uses its own token
+      # (Zone > Cache Purge only); skipped with a notice when unset.
+      - name: Purge shared assets
+        env:
+          PURGE_TOKEN: ${{ secrets.CLOUDFLARE_PURGE_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [ -z "${PURGE_TOKEN}" ]; then
+            echo "::notice::CLOUDFLARE_PURGE_TOKEN not set; skipping shared-asset purge"
+            exit 0
+          fi
+          api=https://api.cloudflare.com/client/v4
+          auth="Authorization: Bearer ${PURGE_TOKEN}"
+          zone=$(curl -fsS -H "$auth" "$api/zones?name=cloudcdn.pro" | jq -r '.result[0].id')
+          curl -fsS -X POST -H "$auth" -H 'Content-Type: application/json' \
+            --data '{"prefixes":["cloudcdn.pro/cdn/shared/","cloudcdn.pro/shared/"]}' \
+            "$api/zones/$zone/purge_cache" | jq -e '.success' >/dev/null
+          echo "purged /cdn/shared/ and /shared/"
