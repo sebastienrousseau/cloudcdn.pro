@@ -874,6 +874,19 @@ export class CloudCDNClient {
   }
 
   /**
+   * Get a single-use ticket for the log tail — [POST /api/logs/ticket]
+   *
+   * @param {object} [opts]
+   * @param {AbortSignal} [opts.signal]
+   * @param {number} [opts.timeoutMs]
+   * @returns {Promise<unknown>}
+   * @throws {CloudCDNError}
+   */
+  async createLogTailTicket(opts = {}) {
+    return this._request('POST', `/api/logs/ticket`, { scheme: 'SessionCookie', signal: opts.signal, timeoutMs: opts.timeoutMs });
+  }
+
+  /**
    * Stream or fetch operational logs — [GET /api/logs]
    *
    * @param {object} [opts]
@@ -885,6 +898,20 @@ export class CloudCDNClient {
    */
   async getLogs(opts = {}) {
     return this._request('GET', `/api/logs`, { scheme: 'AccountKey', query: opts.query, signal: opts.signal, timeoutMs: opts.timeoutMs });
+  }
+
+  /**
+   * Tail your account's events over a WebSocket — [GET /api/logs/tail]
+   *
+   * @param {object} [opts]
+   * @param {object} [opts.query] - Query parameters.
+   * @param {AbortSignal} [opts.signal]
+   * @param {number} [opts.timeoutMs]
+   * @returns {Promise<unknown>}
+   * @throws {CloudCDNError}
+   */
+  async tailLogs(opts = {}) {
+    return this._request('GET', `/api/logs/tail`, { scheme: 'SessionCookie', query: opts.query, signal: opts.signal, timeoutMs: opts.timeoutMs });
   }
 
   /**
@@ -1302,10 +1329,22 @@ export async function trackAnalytics(opts = {}) {
   return c.trackAnalytics(opts);
 }
 
+/** Get a single-use ticket for the log tail [POST /api/logs/ticket] */
+export async function createLogTailTicket(opts = {}) {
+  const c = new CloudCDNClient({ baseUrl: opts.baseUrl });
+  return c.createLogTailTicket(opts);
+}
+
 /** Stream or fetch operational logs [GET /api/logs] */
 export async function getLogs(opts = {}) {
   const c = new CloudCDNClient({ baseUrl: opts.baseUrl, accountKey: opts.accountKey });
   return c.getLogs(opts);
+}
+
+/** Tail your account's events over a WebSocket [GET /api/logs/tail] */
+export async function tailLogs(opts = {}) {
+  const c = new CloudCDNClient({ baseUrl: opts.baseUrl });
+  return c.tailLogs(opts);
 }
 
 /** Batch upload files [POST /api/storage/batch] */

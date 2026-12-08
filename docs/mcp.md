@@ -28,15 +28,20 @@ the full table with auth requirements. Summary by plane:
 
 | Plane | Tools | What |
 |---|---|---|
-| Storage | 4 | List / upload / delete / batch-upload (committed via Git) |
-| Core | 8 | Statistics + zone CRUD + domain + edge rules |
+| Storage | 4 | List / upload / delete / batch-upload (committed via Git; needs `CLOUDCDN_STORAGE_KEY`) |
+| Core | 9 | Statistics (plus the deprecated `get_analytics` alias) + zone CRUD + domain + edge rules |
 | Assets | 3 | Catalog browse + single-asset metadata + search |
 | Insights | 6 | Summary / top / geo / errors / per-asset / audit log |
-| Delivery | 5 | Image transform / cache purge / signed URL / HLS playlist / pipeline ingest |
-| AI | 9 | Semantic search / chat / alt-text / smart-crop / moderate / placeholders / background-remove |
-| Webhooks | 3 | List / create / delete (HMAC-signed delivery, queue + DLQ) |
-| Auth | 3 | List / create / revoke scoped API tokens |
-| Operations | 1 | Stream or page the operational log |
+| Delivery | 5 | Image transform / cache purge (plus the deprecated `purge_cache` alias) / HLS playlist / pipeline ingest |
+| AI | 7 | Semantic search / chat / alt-text / smart-crop / moderate / LQIP and BlurHash placeholders |
+| Webhooks | 3 | List / create / delete (signed, timestamped deliveries; the secret is saved to a local file) |
+| Auth | 3 | List / create / revoke scoped API tokens (the new secret is saved to a local file) |
+| Operations | 2 | Operational log query + health check |
+
+The server starts **read-only**: tools that change anything refuse
+until `CLOUDCDN_MCP_ALLOW_WRITES=1` is set. Every tool carries MCP
+annotations (`readOnlyHint`, `destructiveHint`, `idempotentHint`,
+`openWorldHint`) so clients can ask before destructive calls.
 
 ## Resources
 

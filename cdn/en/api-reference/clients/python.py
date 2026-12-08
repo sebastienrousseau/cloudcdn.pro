@@ -751,7 +751,7 @@ class CloudCDNClient:
     def transform_image(self, *, query: Optional[dict] = None, timeout: Optional[float] = None) -> requests.Response:
         """Transform image -- [GET /api/transform].
 
-        On-the-fly image transformation via Cloudflare Image Resizing. Supports resize, crop, format conversion, blur, and sharpen. Requires a dashboard session or an AccountKey/AccessKey header; the Referer must be empty or cloudcdn.pro. Rate limit: 50,000 transforms per calendar month. Responses are cached for 1 year with immutable directive.
+        On-the-fly image transformation via Cloudflare Image Resizing. Supports resize, crop, format conversion, blur, and sharpen. Requires a dashboard session or an AccountKey/AccessKey header; the Referer must be empty or cloudcdn.pro. Rate limits: 60 per minute, 1,000 per hour and 5,000 per day per IP, and 50,000 transforms per calendar month. Responses are `private`: the caller's browser may keep them for a year, but shared caches may not.
 
         Args:
             query: Query parameters.
@@ -892,6 +892,19 @@ class CloudCDNClient:
         """
         return self._request('POST', f'/api/analytics', json_body=body, timeout=timeout)
 
+    def create_log_tail_ticket(self, *, timeout: Optional[float] = None) -> Any:
+        """Get a single-use ticket for the log tail -- [POST /api/logs/ticket].
+
+        For WebSocket clients that cannot send the session cookie. Returns a ticket for `/api/logs/tail?ticket=`, usable once within 60 seconds. Refused from origins other than cloudcdn.pro. At most 10 tickets a minute per user.
+
+
+        Returns: Parsed JSON or raw ``requests.Response`` for non-JSON.
+
+        Raises:
+            CloudCDNError: For any non-2xx response.
+        """
+        return self._request('POST', f'/api/logs/ticket', scheme='SessionCookie', timeout=timeout)
+
     def get_logs(self, *, query: Optional[dict] = None, timeout: Optional[float] = None) -> Any:
         """Stream or fetch operational logs -- [GET /api/logs].
 
@@ -907,6 +920,22 @@ class CloudCDNClient:
             CloudCDNError: For any non-2xx response.
         """
         return self._request('GET', f'/api/logs', scheme='AccountKey', params=query, timeout=timeout)
+
+    def tail_logs(self, *, query: Optional[dict] = None, timeout: Optional[float] = None) -> Any:
+        """Tail your account's events over a WebSocket -- [GET /api/logs/tail].
+
+        Upgrades to a WebSocket and streams the account's audit events (default) or, with `source=workers` when the Workers Logs bridge is configured, Worker log lines tagged with the account's `accountId`. Authenticate with the session cookie (only from cloudcdn.pro: another `Origin` gets 403) or with `?ticket=` from `POST /api/logs/ticket`. `?session=` is refused. Idle tails close after 10 minutes.
+
+        Args:
+            query: Query parameters.
+            timeout: Per-call timeout in seconds (overrides the client default).
+
+        Returns: Parsed JSON or raw ``requests.Response`` for non-JSON.
+
+        Raises:
+            CloudCDNError: For any non-2xx response.
+        """
+        return self._request('GET', f'/api/logs/tail', scheme='SessionCookie', params=query, timeout=timeout)
 
     def storage_batch_upload(self, *, body: Optional[dict] = None, timeout: Optional[float] = None) -> Any:
         """Batch upload files -- [POST /api/storage/batch].
@@ -1021,7 +1050,7 @@ class CloudCDNClient:
     def register_webhook(self, *, body: Optional[dict] = None, timeout: Optional[float] = None) -> Any:
         """Register a webhook -- [POST /api/webhooks].
 
-        Subscribes the given URL to one or more event types. Deliveries are signed (HMAC-SHA256) and fan-out via a Cloudflare Queue + DLQ for at-least-once semantics. Failed deliveries are retried with exponential backoff.
+        Subscribes the given URL to one or more event types. Each delivery is a POST with `X-CloudCDN-Delivery-Id`, `X-CloudCDN-Timestamp` and `X-CloudCDN-Signature: t=<unix>,v1=<hex>`, where v1 is HMAC-SHA256 of `<unix>.<body>` with the webhook secret; verify it in constant time and refuse stale timestamps. The body-only `X-Webhook-Signature: sha256=<hex>` is deprecated and sent until 2027-03-08. Redirects are not followed. Delivery is one background attempt with a 5 s timeout; retries with backoff apply only when the optional webhook queue is bound.
 
         Args:
             body: Request body (JSON-serialised).

@@ -49,6 +49,21 @@ into the *sprints* used during development.
   AI budget is counted atomically in the UsageMeter DO.
 - **Deep health checks**: `GET /api/health?deep=1` needs the AccountKey
   and also probes D1, the UsageMeter and the auth hasher.
+- **Webhook deliveries**: Deliveries no longer follow redirects, which
+  could carry the request past the URL check to a blocked host, and
+  carry `X-CloudCDN-Delivery-Id`, `X-CloudCDN-Timestamp` and
+  `X-CloudCDN-Signature` (an HMAC of `<timestamp>.<body>`) so receivers
+  can refuse replays.
+- **Log tail**: `/api/logs/tail` no longer takes a session token in the
+  URL; clients without cookies use a single-use 60-second ticket from
+  `POST /api/logs/ticket`. The cookie is refused from other origins
+  (cross-site WebSocket hijacking), and Worker log lines reach a tenant
+  only when tagged with its exact `accountId`, not when its id appears
+  anywhere in a URL, a log line or a client-supplied header.
+- **Transform caching**: Authenticated `/api/transform` responses are
+  `private`, so no shared cache can hand them to the next client.
+- **Cookie-route CORS**: Session-cookie routes grant no cross-origin
+  access (they sent `*` with `Allow-Credentials`).
 - **Reveal cookie key**: Under `STRICT_AUTH`, the sign-up reveal cookie
   is never signed with the built-in development key.
 - **MCP server**: Read-only by default (`CLOUDCDN_MCP_ALLOW_WRITES=1`
@@ -71,6 +86,9 @@ into the *sprints* used during development.
   four `account_*`); storage tools need `CLOUDCDN_STORAGE_KEY`;
   `cache_purge` takes exactly one mode; `purge_cache` and
   `get_analytics` are deprecated aliases.
+- `/api/logs/tail?session=` is refused (400); use `?ticket=`.
+- Webhook receivers should verify `X-CloudCDN-Signature`; the
+  body-only `X-Webhook-Signature` is sent until 2027-03-08.
 - Node.js 22 or later is required (repository and MCP server).
 
 ### Added
@@ -111,7 +129,12 @@ into the *sprints* used during development.
   manifest; zone and storage listings reuse the cache; an error page is
   never cached as the manifest.
 - **MCP tools**: Storage, transform, AI, chat, stream, purge and
-  webhook tools now send the right path, auth and body.
+  webhook tools now send the right path, auth and body;
+  `docs/mcp.md` lists the 42 tools that remain.
+- **Spec accuracy**: The OpenAPI spec documents the log tail and its
+  ticket, and no longer claims queue-backed webhook retries (one direct
+  attempt unless the optional queue is bound) or year-long shared
+  caching of transforms.
 - **Shared assets after deploy**: CI purges `/cdn/shared/` and
   `/shared/` by prefix once a `CLOUDFLARE_PURGE_TOKEN` secret exists.
 
