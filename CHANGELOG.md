@@ -40,6 +40,18 @@ into the *sprints* used during development.
   opens. Violations go to the new `POST /api/csp-report`, which counts
   them by directive and blocked origin in Analytics Engine and keeps
   no URL or address.
+- **Passkeys**: Registration stored whatever public key the browser
+  sent, with only the challenge checked, so a script holding a valid
+  challenge could register a key it never proved it held. Sign-in did
+  not check the relying-party ID hash, the user-presence flag or the
+  signature counter. Both the admin dashboard and account passkeys now
+  verify the whole ceremony with `@simplewebauthn/server`: the
+  attestation on registration; on sign-in the signature, the
+  relying-party ID hash, the origin, user presence and a counter that
+  never goes backwards, which exposes a cloned authenticator. Keys are
+  now stored as COSE; keys stored as SPKI before this release are
+  converted when read, so existing passkeys keep working. The library
+  loads only on the passkey routes.
 
 ### Breaking
 
@@ -47,6 +59,13 @@ into the *sprints* used during development.
   dashboard and on account pages. Clients that send the cookie by
   hand use `__Host-cdn_session` (or `__Host-cdn_admin` for the admin
   routes under `/api/passkeys`).
+- The four passkey completion endpoints
+  (`/api/passkeys/{register,auth}/complete` and
+  `/api/auth/passkey/{register,auth}/complete`) take
+  `{ "response": <PublicKeyCredential JSON> }` instead of loose
+  `credentialId`, `publicKey`, `challenge`, `authenticatorData`,
+  `signature` and `clientDataJSON` fields; the challenge is read from
+  `clientDataJSON`. The site's own pages send the new shape.
 
 ### Added
 
@@ -73,6 +92,9 @@ into the *sprints* used during development.
 
 ### Changed
 
+- **Dependencies**: `@simplewebauthn/server` 14.1.0, approved by name,
+  pinned exactly; its 25 packages all carry verified registry
+  signatures.
 - **MCP server 0.2.0**: The package version is bumped to 0.2.0 for the
   breaking changes shipped in v0.0.32 (read-only by default, eight
   tools that could not work removed). Publish it with an `mcp/v0.2.0`
