@@ -4,6 +4,10 @@
 name = "cloudcdn-webhook-consumer"
 main = "src/index.js"
 
+# Reached only through bindings: no public workers.dev or preview URL.
+workers_dev = false
+preview_urls = false
+
 # Dormant in v0.0.1. If activated in a future release, match the Pages
 # project's date so behaviour is consistent across both services.
 compatibility_date = "2026-04-01"
