@@ -1,79 +1,82 @@
-# CloudCDN — Compliance & Privacy
+# CloudCDN data handling and security
 
-## Data Processing
+This page describes what the hosted service at cloudcdn.pro processes and why. It is a factual description of the code, not a privacy policy or a compliance statement. CloudCDN has no paid plans and offers no data processing agreement.
 
-### What Data Does CloudCDN Handle?
-CloudCDN serves static files (images, icons, fonts). It does not process, store, or transmit personal user data. The only data flow is:
-1. A browser requests a static file URL.
-2. Cloudflare's edge serves the cached file.
-3. Standard HTTP logs are generated (IP, timestamp, URL, user-agent).
+## What data CloudCDN processes
 
-### Where Is Data Stored?
-- **Source files:** GitHub repository (hosted in US by GitHub/Microsoft).
-- **Edge cache:** Cloudflare's 300+ global PoPs. Cached copies are distributed worldwide for performance.
-- **AI Concierge data:** Conversations are not stored. The chat widget uses in-memory session state only — no server-side logging of user queries.
-- **Rate limiting counters:** Stored in Cloudflare Workers KV (aggregate counts only, no personal data).
+### Asset delivery
 
-## GDPR Compliance
+A browser requests a file, and Cloudflare's edge serves it. Cloudflare handles the connection and its own logs under Cloudflare's policies.
 
-### Status
-CloudCDN is GDPR compliant. We use Cloudflare as our infrastructure provider, which maintains GDPR compliance through:
-- EU-US Data Privacy Framework certification.
-- Standard Contractual Clauses (SCCs) for international data transfers.
-- Data Processing Agreements available on request.
+For each request the site's middleware also writes one data point to Cloudflare Workers Analytics Engine: the request path, response status, response size, duration, a trace ID and the visitor's country (from Cloudflare's `cf.country`). It does not record the IP address in that data point.
 
-### Data Minimization
-- No cookies are set by CloudCDN.
-- No user tracking or analytics pixels.
-- No personal data is collected, stored, or processed.
-- HTTP access logs are handled by Cloudflare under their privacy policy.
+### Rate limiting
 
-### Data Subject Rights
-Since CloudCDN does not collect personal data, there is no personal data to access, correct, or delete. If you believe your personal data has been inadvertently included in an asset (e.g., a photo), contact support@cloudcdn.pro for removal.
+Rate limits (for example the Concierge's 10 questions per minute per IP) use counters keyed by IP address, held in a Durable Object or in Workers KV for the length of the window.
 
-### DPA (Data Processing Agreement)
-Enterprise customers can request a formal DPA. Contact sales@cloudcdn.pro.
+### Accounts and sign-in
 
-## CCPA / CPRA (California)
-CloudCDN does not sell, share, or use personal information for targeted advertising. No opt-out mechanism is required as no personal data is collected.
+The account system stores data in Cloudflare D1:
 
-## SOC 2 / ISO 27001
-CloudCDN leverages Cloudflare's infrastructure, which maintains:
-- SOC 2 Type II certification.
-- ISO 27001 certification.
-- PCI DSS Level 1 compliance.
-These certifications cover the edge delivery infrastructure used by CloudCDN.
+- **Users:** email address, and password hash, OAuth identity or passkey credential.
+- **Sessions:** a hashed session token, the IP address and the user agent at sign-in.
+- **Sign-up attempts:** email address, IP address, outcome and an anti-abuse score.
+- **Consents:** consent type, policy version and the country of the request.
+- **Audit events:** action, IP address and user agent.
 
-## Security Measures
-- **Encryption in transit:** TLS 1.3 on all connections.
-- **DDoS protection:** Cloudflare's automatic DDoS mitigation on all plans.
-- **WAF:** Cloudflare Web Application Firewall active on all endpoints.
-- **Bot mitigation:** Cloudflare Bot Management protects against scraping and abuse.
-- **Signed commits:** All asset changes require cryptographic verification.
-- **Branch protection:** Force pushes and history rewrites are blocked.
-- **Secret management:** API tokens stored as encrypted GitHub Secrets, never in code.
+Self-serve sign-up is not open on the hosted service (the sign-up endpoints return `503 launch_gated`).
 
-## Asset Integrity
-Every asset served by CloudCDN is traceable to a signed Git commit. This provides:
-- **Provenance:** Every file change is linked to a verified contributor.
-- **Audit trail:** Full Git history with signed commit verification.
-- **Tamper detection:** Any unauthorized modification breaks the signature chain.
+### Audit log
 
-## Acceptable Use
-CloudCDN is for static asset delivery only. Prohibited uses include:
-- Hosting malware or phishing content.
-- Video streaming or large file distribution (>25 MB).
-- Storing personal data, credentials, or sensitive information in assets.
-- Using the service to circumvent other services' terms.
+Control-plane actions (token, webhook, zone and purge changes) are appended to a log in Workers KV with the IP address and user agent. Entries expire after 90 days.
 
-Violations result in account suspension with 24-hour notice (except for illegal content, which is removed immediately).
+### Concierge chat
 
-## Incident Response
-- Security incidents are reported within 72 hours per GDPR requirements.
-- Contact security@cloudcdn.pro to report vulnerabilities.
-- Enterprise customers receive direct notification via their dedicated Slack channel.
+The question is sent to Cloudflare Workers AI to find matching documentation and generate an answer. Answers are cached at the edge for up to 24 hours, keyed by a hash of the question and recent turns. Conversation history is kept in the browser page and sent with each question; the widget does not store it in browser storage.
+
+## Cookies
+
+The site sets cookies only for signed-in users:
+
+- `cdn_session`: the session cookie (HttpOnly, Secure).
+- `cdn_logged_in`: a non-secret indicator so the page can show sign-in state.
+
+There is no cookie banner and no third-party tracking or advertising script.
+
+## Where data is stored
+
+- **Source files:** the GitHub repository (github.com/sebastienrousseau/cloudcdn.pro).
+- **Delivered assets:** cached at Cloudflare's edge locations worldwide.
+- **Account, session and audit data:** Cloudflare D1 and Workers KV.
+- **Request metrics:** Cloudflare Workers Analytics Engine.
+
+There are no data-residency options.
+
+## Security measures
+
+- **Encryption in transit:** HTTPS only, with HSTS. Minimum TLS version 1.2; TLS 1.3 is enabled.
+- **Cloudflare platform:** the zone is on Cloudflare's Free plan, which includes Cloudflare's DDoS protection. One custom WAF rule blocks `/.git`, `/.env` and `/.aws` paths and non-GET methods outside `/api/*` and `/dashboard/*`.
+- **Application controls:** fail-closed API keys, constant-time key comparison, per-IP rate limits, and a user-agent blocklist for known AI-training crawlers on the transform and chat endpoints.
+- **Signed commits:** every commit on `main` must carry a verified signature before deployment.
+- **Secret management:** API tokens are stored as encrypted GitHub or Cloudflare secrets, never in code.
+
+## Asset integrity
+
+Every asset served by CloudCDN is traceable to a signed Git commit:
+
+- **Provenance:** every file change is linked to a verified contributor.
+- **Audit trail:** full Git history with signed commit verification.
+- **Tamper detection:** an unsigned change fails the deployment gate.
+
+## Acceptable use
+
+CloudCDN is for static asset delivery. Do not use it for:
+
+- Malware or phishing content.
+- Video streaming or large file distribution (over 25 MB).
+- Personal data, credentials or other sensitive information inside assets.
 
 ## Contact
-- **Privacy inquiries:** privacy@cloudcdn.pro
-- **Security reports:** security@cloudcdn.pro
-- **DPA requests:** sales@cloudcdn.pro
+
+- **Security vulnerabilities:** report privately through GitHub: <https://github.com/sebastienrousseau/cloudcdn.pro/security/advisories/new>. The contact in <https://cloudcdn.pro/.well-known/security.txt> also accepts reports.
+- **Privacy questions and removal requests:** open a GitHub issue (<https://github.com/sebastienrousseau/cloudcdn.pro/issues>), or use a private security advisory if the matter is sensitive.

@@ -11,16 +11,17 @@
  * Registers 42 tools across 9 API planes + 6 read-only resources:
  *
  *   Storage   (4)  storage_list / upload / delete / batch_upload
- *   Core      (8)  statistics_summary, zone_(list|get|create|delete),
- *                  domain_add, rules_(get|update)
+ *   Core      (9)  statistics_summary, get_analytics (deprecated alias),
+ *                  zone_(list|get|create|delete), domain_add,
+ *                  rules_(get|update)
  *   Assets    (3)  assets_list, asset_metadata_get, assets_search
  *   Insights  (6)  insights_summary / top_assets / geography / errors /
  *                  asset, audit_logs
- *   Delivery  (5)  transform_image, cache_purge, signed_url_generate,
- *                  stream_playlist, pipeline_ingest
- *   AI        (9)  semantic_search, health_check, generate_alt_text,
+ *   Delivery  (5)  transform_image, cache_purge, purge_cache (deprecated
+ *                  alias), stream_playlist, pipeline_ingest
+ *   AI        (8)  semantic_search, health_check, generate_alt_text,
  *                  smart_crop, moderate_image, placeholder_lqip,
- *                  placeholder_blurhash, chat_ask, remove_background
+ *                  placeholder_blurhash, chat_ask
  *   Webhooks  (3)  webhook_(list|create|delete)
  *   Tokens    (3)  token_(list|create|revoke)
  *   Logs      (1)  logs_query
@@ -28,6 +29,9 @@
  *   Resources (6)  manifest, zones, rules, health, openapi, insights-today
  *
  * Each tool maps to a CloudCDN HTTP endpoint via the shared API client.
+ * The server is read-only unless CLOUDCDN_MCP_ALLOW_WRITES=1 (see
+ * lib/tool-kit.js). Session-cookie endpoints (account cap, onboarding
+ * zones, cache-explain) have no tools until an OAuth flow exists.
  *
  * @module @sebastienrousseau/cloudcdn-mcp/server
  */
@@ -45,7 +49,6 @@ import { registerAiTools } from './lib/tools/ai.js';
 import { registerWebhookTools } from './lib/tools/webhooks.js';
 import { registerTokenTools } from './lib/tools/tokens.js';
 import { registerLogTools } from './lib/tools/logs.js';
-import { registerAccountTools } from './lib/tools/account.js';
 import { registerResources } from './lib/resources/index.js';
 
 // Report the published package version to MCP clients, so it cannot
@@ -81,7 +84,6 @@ export function createServer() {
   registerWebhookTools(server);
   registerTokenTools(server);
   registerLogTools(server);
-  registerAccountTools(server);
   registerResources(server);
 
   return server;

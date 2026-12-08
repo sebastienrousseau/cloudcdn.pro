@@ -41,10 +41,11 @@ function makeD1({ first = async () => null, batch = async () => [] } = {}) {
   return { prepare, batch: vi.fn(batch) };
 }
 
-function makeRequest({ method = 'GET', url = 'https://cloudcdn.pro/api/auth/oauth/google/begin', body, ip = '203.0.113.1', userAgent = 'vitest' } = {}) {
+function makeRequest({ method = 'GET', url = 'https://cloudcdn.pro/api/auth/oauth/google/begin', body, ip = '203.0.113.1', userAgent = 'vitest', cookie } = {}) {
   const headers = new Headers();
   headers.set('cf-connecting-ip', ip);
   headers.set('user-agent', userAgent);
+  if (cookie) headers.set('cookie', cookie);
   if (body) headers.set('content-type', 'application/x-www-form-urlencoded');
   return {
     method, url, headers,
@@ -55,6 +56,16 @@ function makeRequest({ method = 'GET', url = 'https://cloudcdn.pro/api/auth/oaut
     },
   };
 }
+
+// Issue a state the way begin.js does (PKCE verifier where the provider
+// takes one) and return the bare state string.
+async function issue(env, provider) {
+  const { state } = await oauth.issueState(env, provider, { pkce: oauth.PROVIDERS[provider].pkce });
+  return state;
+}
+
+// The browser-binding cookie begin.js sets alongside the state.
+const stateCookie = (state) => `__Host-oauth_state=${state}`;
 
 function googleEnv(overrides = {}) {
   return {
@@ -112,8 +123,9 @@ describe('PROVIDERS + providerConfigured', () => {
 describe('state issue / consume', () => {
   it('issueState writes to KV with 10-min TTL', async () => {
     const env = { RATE_KV: makeKv() };
-    const state = await oauth.issueState(env, 'google');
+    const { state, codeChallenge } = await oauth.issueState(env, 'google');
     expect(state).toMatch(/^[A-Za-z0-9_-]+$/);
+    expect(codeChallenge).toBeNull();
     expect(env.RATE_KV.put).toHaveBeenCalledWith(
       `oauth:state:${state}`,
       expect.stringContaining('"provider":"google"'),
@@ -123,9 +135,9 @@ describe('state issue / consume', () => {
 
   it('consumeState reads + deletes the row', async () => {
     const env = { RATE_KV: makeKv() };
-    const state = await oauth.issueState(env, 'github');
+    const { state } = await oauth.issueState(env, 'github');
     const record = await oauth.consumeState(env, state);
-    expect(record).toEqual({ provider: 'github', createdAt: expect.any(Number) });
+    expect(record).toEqual({ provider: 'github', createdAt: expect.any(Number), codeVerifier: null });
     expect(env.RATE_KV.delete).toHaveBeenCalledWith(`oauth:state:${state}`);
     // Second consume → null
     expect(await oauth.consumeState(env, state)).toBeNull();
@@ -309,10 +321,11 @@ describe('OAuth callback — preflight + ACCOUNTS_DB guard', () => {
         batch: vi.fn().mockRejectedValue(new Error('db is down hard')),
       },
     });
-    const state = await oauth.issueState(env, 'google');
+    const state = await issue(env, 'google');
     const req = makeRequest({
       method: 'GET',
       url: `https://cloudcdn.pro/api/auth/oauth/google/callback?code=c&state=${state}`,
+      cookie: stateCookie(state),
     });
     const res = await callbackModule.onRequestGet({ request: req, env, params: { provider: 'google' } });
     expect(res.status).toBe(500);
@@ -353,6 +366,7 @@ describe('GET /api/auth/oauth/[provider]/callback', () => {
     return makeRequest({
       method: 'GET',
       url: `https://cloudcdn.pro/api/auth/oauth/${provider}/callback?code=${code}&state=${state}`,
+      cookie: stateCookie(state),
     });
   }
 
@@ -375,7 +389,7 @@ describe('GET /api/auth/oauth/[provider]/callback', () => {
 
   it('returns 400 when state was issued for a different provider', async () => {
     const env = googleEnv();
-    const state = await oauth.issueState(env, 'github');
+    const state = await issue(env, 'github');
     const res = await callbackModule.onRequestGet({
       request: callbackRequest({ state, provider: 'google' }), env, params: { provider: 'google' },
     });
@@ -411,7 +425,7 @@ describe('GET /api/auth/oauth/[provider]/callback', () => {
         first: async () => null, // user not found → create new
       }),
     });
-    const state = await oauth.issueState(env, 'google');
+    const state = await issue(env, 'google');
     const res = await callbackModule.onRequestGet({
       request: callbackRequest({ state }), env, params: { provider: 'google' },
     });
@@ -439,7 +453,7 @@ describe('GET /api/auth/oauth/[provider]/callback', () => {
         },
       }),
     });
-    const state = await oauth.issueState(env, 'google');
+    const state = await issue(env, 'google');
     const res = await callbackModule.onRequestGet({
       request: callbackRequest({ state }), env, params: { provider: 'google' },
     });
@@ -455,10 +469,11 @@ describe('GET /api/auth/oauth/[provider]/callback', () => {
       DASHBOARD_SECRET: 'reveal-secret',
       ACCOUNTS_DB: makeD1({ first: async () => null }),
     });
-    const state = await oauth.issueState(env, 'github');
+    const state = await issue(env, 'github');
     const req = makeRequest({
       method: 'GET',
       url: `https://cloudcdn.pro/api/auth/oauth/github/callback?code=auth-code&state=${state}`,
+      cookie: stateCookie(state),
     });
     const res = await callbackModule.onRequestGet({ request: req, env, params: { provider: 'github' } });
     expect(res.status).toBe(302);
@@ -473,7 +488,7 @@ describe('GET /api/auth/oauth/[provider]/callback', () => {
   it('returns 502 provider_error when token exchange fails', async () => {
     globalThis.fetch = vi.fn(async () => new Response('boom', { status: 500 }));
     const env = googleEnv();
-    const state = await oauth.issueState(env, 'google');
+    const state = await issue(env, 'google');
     const res = await callbackModule.onRequestGet({
       request: callbackRequest({ state }), env, params: { provider: 'google' },
     });
@@ -493,7 +508,7 @@ describe('GET /api/auth/oauth/[provider]/callback', () => {
       return new Response('?', { status: 599 });
     });
     const env = googleEnv();
-    const state = await oauth.issueState(env, 'google');
+    const state = await issue(env, 'google');
     const res = await callbackModule.onRequestGet({
       request: callbackRequest({ state }), env, params: { provider: 'google' },
     });
@@ -535,12 +550,13 @@ describe('GET /api/auth/oauth/[provider]/callback', () => {
       ACCOUNTS_DB: makeD1({ first: async () => null }),
       RATE_KV: makeKv(),
     };
-    const state = await oauth.issueState(env, 'apple');
+    const state = await issue(env, 'apple');
 
     const req = makeRequest({
       method: 'POST',
       url: 'https://cloudcdn.pro/api/auth/oauth/apple/callback',
       body: { code: 'auth-code', state },
+      cookie: stateCookie(state),
     });
     const res = await callbackModule.onRequestPost({ request: req, env, params: { provider: 'apple' } });
     expect(res.status).toBe(302);
@@ -574,7 +590,7 @@ describe('findOrCreateUserFromOAuth', () => {
       }),
     };
     const r = await oauth.findOrCreateUserFromOAuth(env, {
-      provider: 'github', providerUserId: '9001', email: 'same@ex.com', name: 'Same',
+      provider: 'github', providerUserId: '9001', email: 'same@ex.com', name: 'Same', emailVerified: true,
     });
     expect(r.created).toBe(false);
     expect(r.user.id).toBe('u1');

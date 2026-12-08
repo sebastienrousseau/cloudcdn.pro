@@ -500,6 +500,7 @@ streamVideo() {
 }
 
 # Transform image  [GET /api/transform]
+# Auth: AccessKey (set the matching env var above)
 # Args: query_string
 # Sample: transformImage  'project=akande&limit=5'
 transformImage() {
@@ -507,6 +508,7 @@ transformImage() {
   local qs="${1:-}"
   [[ -n "$qs" ]] && url+="?$qs"
   curl -sS --fail-with-body \
+    $(__cloudcdn_auth_flag 'AccessKey') \
     "$url"
 }
 
@@ -618,6 +620,16 @@ trackAnalytics() {
 # Operations
 # ---------------------------------------------------------------------------
 
+# Get a single-use ticket for the log tail  [POST /api/logs/ticket]
+# Auth: SessionCookie (set the matching env var above)
+createLogTailTicket() {
+  local url="$CLOUDCDN_BASE_URL/api/logs/ticket"
+  curl -sS --fail-with-body \
+    -X POST \
+    $(__cloudcdn_auth_flag 'SessionCookie') \
+    "$url"
+}
+
 # Stream or fetch operational logs  [GET /api/logs]
 # Auth: AccountKey (set the matching env var above)
 # Args: query_string
@@ -628,6 +640,19 @@ getLogs() {
   [[ -n "$qs" ]] && url+="?$qs"
   curl -sS --fail-with-body \
     $(__cloudcdn_auth_flag 'AccountKey') \
+    "$url"
+}
+
+# Tail your account's events over a WebSocket  [GET /api/logs/tail]
+# Auth: SessionCookie (set the matching env var above)
+# Args: query_string
+# Sample: tailLogs  'project=akande&limit=5'
+tailLogs() {
+  local url="$CLOUDCDN_BASE_URL/api/logs/tail"
+  local qs="${1:-}"
+  [[ -n "$qs" ]] && url+="?$qs"
+  curl -sS --fail-with-body \
+    $(__cloudcdn_auth_flag 'SessionCookie') \
     "$url"
 }
 

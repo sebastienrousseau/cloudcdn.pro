@@ -30,7 +30,9 @@ url.searchParams.set('q', '80');
 console.log('Transform URL:', url.toString());
 
 // 2. Verify it resolves at the edge.
+//    /api/transform refuses anonymous callers: send the read-only AccessKey.
 const { ok, status } = await get('/api/transform', {
+  auth: 'access',
   params: { url: asset, w: 400, format: 'webp', q: 80 },
 });
 

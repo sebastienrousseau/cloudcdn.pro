@@ -2,6 +2,9 @@
 // SPDX-License-Identifier: Apache-2.0 OR MIT
 
 import { describe, it, expect, vi, afterEach } from 'vitest';
+import { parseResult } from '../helpers.js';
+
+process.env.CLOUDCDN_MCP_ALLOW_WRITES = '1';
 
 const originalFetch = globalThis.fetch;
 
@@ -26,7 +29,7 @@ describe('core tools', () => {
     const { registerCoreTools } = await import('../../lib/tools/core.js');
     const tools = {};
     const server = {
-      tool: (name, _desc, _schema, handler) => { tools[name] = handler; },
+      tool: (name, ...args) => { tools[name] = args.at(-1); },
     };
     registerCoreTools(server);
     return tools;
@@ -36,7 +39,7 @@ describe('core tools', () => {
     mockFetch({ TotalZones: 67, TotalFiles: 1824 });
     const tools = await getTools();
     const result = await tools.statistics_summary({});
-    const parsed = JSON.parse(result.content[0].text);
+    const parsed = parseResult(result);
     expect(parsed.TotalZones).toBe(67);
     const [url, opts] = globalThis.fetch.mock.calls[0];
     expect(url).toContain('/api/core/statistics');
@@ -47,7 +50,7 @@ describe('core tools', () => {
     mockFetch([{ Id: 'akande', FileCount: 10 }]);
     const tools = await getTools();
     const result = await tools.zone_list({});
-    const parsed = JSON.parse(result.content[0].text);
+    const parsed = parseResult(result);
     expect(parsed[0].Id).toBe('akande');
     expect(globalThis.fetch.mock.calls[0][1].headers.AccountKey).toBe('ak_test');
   });
@@ -91,7 +94,7 @@ describe('core tools', () => {
     mockFetch({ Headers: '/*\n  X-Frame-Options: DENY', Redirects: null });
     const tools = await getTools();
     const result = await tools.rules_get({});
-    const parsed = JSON.parse(result.content[0].text);
+    const parsed = parseResult(result);
     expect(parsed.Headers).toContain('X-Frame-Options');
   });
 
@@ -103,5 +106,53 @@ describe('core tools', () => {
     const body = JSON.parse(opts.body);
     expect(body.File).toBe('_headers');
     expect(body.Content).toContain('X-Frame-Options');
+  });
+
+  it('statistics_summary forwards optional days and zone', async () => {
+    mockFetch({ Period: { Days: 30 } });
+    const tools = await getTools();
+    await tools.statistics_summary({ days: 30, zone: 'docs' });
+    const url = new URL(globalThis.fetch.mock.calls[0][0]);
+    expect(url.searchParams.get('days')).toBe('30');
+    expect(url.searchParams.get('zone')).toBe('docs');
+  });
+
+  it('get_analytics is a deprecated alias that sends the AccountKey and maps range to days', async () => {
+    mockFetch({ requests: 10 });
+    const tools = await getTools();
+    await tools.get_analytics({ zone: 'docs', range: '7d' });
+    const [raw, opts] = globalThis.fetch.mock.calls[0];
+    const url = new URL(raw);
+    expect(url.pathname).toBe('/api/core/statistics');
+    expect(opts.headers.AccountKey).toBe('ak_test');
+    expect(url.searchParams.get('days')).toBe('7');
+    expect(url.searchParams.get('zone')).toBe('docs');
+    expect(url.searchParams.has('range')).toBe(false);
+
+    for (const [range, days] of [['1h', '1'], ['24h', '1'], ['30d', '30']]) {
+      mockFetch({});
+      await tools.get_analytics({ range });
+      expect(new URL(globalThis.fetch.mock.calls[0][0]).searchParams.get('days')).toBe(days);
+    }
+    mockFetch({});
+    await tools.get_analytics({});
+    expect(new URL(globalThis.fetch.mock.calls[0][0]).searchParams.get('days')).toBe('1');
+  });
+
+  it('encodes zone ids and refuses dot segments', async () => {
+    mockFetch({});
+    const tools = await getTools();
+    await tools.zone_get({ zone_id: 'a b' });
+    expect(globalThis.fetch.mock.calls[0][0]).toBe('https://test.cdn/api/core/zones/a%20b');
+
+    mockFetch({});
+    for (const call of [
+      () => tools.zone_get({ zone_id: '..' }),
+      () => tools.zone_delete({ zone_id: '../../tokens' }),
+      () => tools.domain_add({ zone_id: '.', hostname: 'cdn.example.com' }),
+    ]) {
+      expect((await call()).isError).toBe(true);
+    }
+    expect(globalThis.fetch).not.toHaveBeenCalled();
   });
 });

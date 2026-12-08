@@ -64,7 +64,7 @@ describe('classifyPath', () => {
     ['/shared/site-nav.css', 'shared'],
     ['/dashboard/', 'dashboard'],
     ['/dist/install.sh', 'dist'],
-    ['/global/usa/asset.webp', 'global'],
+    ['/global/usa/asset.webp', 'client_asset'],
     ['/sign-up', 'auth_pages'],
     ['/onboarding', 'auth_pages'],
     ['/akande/v1/logos/logo.svg', 'client_asset'],

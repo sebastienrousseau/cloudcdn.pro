@@ -61,6 +61,31 @@ export async function embedTexts(texts, CF_API, headers) {
   return json.result.data;
 }
 
+// --- Delete chunks left over from a longer earlier sync ---
+// Ids are positional (chunk-N), so when the content shrinks the old
+// tail would keep answering. Deleting ids that do not exist is a no-op.
+export const MAX_CHUNK_ID = 2000;
+
+export async function deleteStaleVectors(fromIndex, CF_API, API_TOKEN) {
+  for (let start = fromIndex; start < MAX_CHUNK_ID; start += 100) {
+    const end = Math.min(start + 100, MAX_CHUNK_ID);
+    const ids = Array.from({ length: end - start }, (_, k) => `chunk-${start + k}`);
+    const res = await fetch(`${CF_API}/vectorize/v2/indexes/${INDEX_NAME}/delete_by_ids`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${API_TOKEN}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ids }),
+    });
+    const json = await res.json();
+    if (!json.success) throw new Error(`Delete failed: ${JSON.stringify(json.errors)}`);
+  }
+}
+
+async function finishSync(count, CF_API, API_TOKEN) {
+  await deleteStaleVectors(count, CF_API, API_TOKEN);
+  console.log(`Deleted stale ids chunk-${count}..chunk-${MAX_CHUNK_ID - 1}`);
+  console.log('\nKnowledge sync complete!');
+}
+
 // --- Upsert to Vectorize ---
 export async function upsertVectors(vectors, CF_API, API_TOKEN) {
   // Vectorize expects NDJSON format for upsert
@@ -153,7 +178,7 @@ export async function main() {
     console.log(`  Upserted batch ${Math.floor(i / 100) + 1}/${Math.ceil(vectors.length / 100)}`);
   }
 
-  console.log('\nKnowledge sync complete!');
+  await finishSync(vectors.length, CF_API, API_TOKEN);
 }
 
 /* v8 ignore start */

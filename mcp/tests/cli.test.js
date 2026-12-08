@@ -50,6 +50,14 @@ describe('cli helpers', () => {
     expect(io.out).toContain('CLOUDCDN_ACCOUNT_KEY');
   });
 
+  it('documents the storage, purge, write-mode and secrets variables', () => {
+    const io = makeIo();
+    runCli(['--manpage'], io);
+    for (const name of ['CLOUDCDN_STORAGE_KEY', 'CLOUDCDN_PURGE_KEY', 'CLOUDCDN_MCP_ALLOW_WRITES', 'CLOUDCDN_MCP_SECRETS_DIR']) {
+      expect(io.out).toContain(name);
+    }
+  });
+
   it.each(['bash', 'zsh', 'fish'])('renders %s completions via two-arg and = syntax', (shell) => {
     const twoArg = makeIo();
     expect(runCli(['--completions', shell], twoArg)).toEqual({ handled: true, exitCode: 0 });

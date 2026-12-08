@@ -2,6 +2,9 @@
 // SPDX-License-Identifier: Apache-2.0 OR MIT
 
 import { describe, it, expect, vi, afterEach } from 'vitest';
+import { parseResult } from '../helpers.js';
+
+process.env.CLOUDCDN_MCP_ALLOW_WRITES = '1';
 
 const originalFetch = globalThis.fetch;
 
@@ -24,10 +27,11 @@ describe('delivery tools', () => {
     process.env.CLOUDCDN_BASE_URL = 'https://test.cdn';
     process.env.CLOUDCDN_ACCOUNT_KEY = 'ak_test';
     process.env.CLOUDCDN_PURGE_KEY = 'pk_test';
+    process.env.CLOUDCDN_ACCESS_KEY = 'read_key';
     const { registerDeliveryTools } = await import('../../lib/tools/delivery.js');
     const tools = {};
     const server = {
-      tool: (name, _desc, _schema, handler) => { tools[name] = handler; },
+      tool: (name, ...args) => { tools[name] = args.at(-1); },
     };
     registerDeliveryTools(server);
     return tools;
@@ -37,7 +41,7 @@ describe('delivery tools', () => {
     mockFetch(null, 200, 'image/webp');
     const tools = await getTools();
     const result = await tools.transform_image({ url: '/akande/v1/logos/logo.svg', w: 128, format: 'webp' });
-    const parsed = JSON.parse(result.content[0].text);
+    const parsed = parseResult(result);
     expect(parsed.transform_url).toContain('/api/transform');
     expect(parsed.transform_url).toContain('w=128');
     expect(parsed.transform_url).toContain('format=webp');
@@ -56,80 +60,108 @@ describe('delivery tools', () => {
       w: undefined,
       h: undefined,
     });
-    const parsed = JSON.parse(result.content[0].text);
+    const parsed = parseResult(result);
     expect(parsed.transform_url).toContain('url=');
     expect(parsed.transform_url).not.toContain('w=');
     expect(parsed.content_type).toBeNull();
   });
 
-  it('cache_purge with nothing set sends an empty body', async () => {
-    mockFetch({ success: true });
+  it('transform_image authenticates with the read-only AccessKey', async () => {
+    mockFetch(null, 200, 'image/webp');
     const tools = await getTools();
-    await tools.cache_purge({});
-    const body = JSON.parse(globalThis.fetch.mock.calls[0][1].body);
-    expect(body).toEqual({});
+    await tools.transform_image({ url: '/a.svg', w: 64 });
+    expect(globalThis.fetch.mock.calls[0][1].headers.AccessKey).toBe('read_key');
   });
 
-  it('cache_purge sends urls to POST /api/purge', async () => {
+  it('transform_image reports a failed transform as an error', async () => {
+    mockFetch({ error: 'unauthenticated' }, 401);
+    const tools = await getTools();
+    const result = await tools.transform_image({ url: '/a.svg' });
+    expect(result.isError).toBe(true);
+  });
+
+  it('cache_purge refuses a call with no purge mode, without a request', async () => {
+    mockFetch({ success: true });
+    const tools = await getTools();
+    const result = await tools.cache_purge({});
+    expect(result.isError).toBe(true);
+    expect(result.content[0].text).toMatch(/exactly one/);
+    expect(globalThis.fetch).not.toHaveBeenCalled();
+  });
+
+  it('cache_purge refuses more than one purge mode', async () => {
+    mockFetch({ success: true });
+    const tools = await getTools();
+    const result = await tools.cache_purge({ urls: ['https://cloudcdn.pro/a.svg'], tags: ['x'] });
+    expect(result.isError).toBe(true);
+    expect(globalThis.fetch).not.toHaveBeenCalled();
+  });
+
+  it('cache_purge sends urls to POST /api/purge with the purge key', async () => {
     mockFetch({ success: true });
     const tools = await getTools();
     await tools.cache_purge({ urls: ['https://cloudcdn.pro/akande/v1/logos/logo.svg'] });
     const [url, opts] = globalThis.fetch.mock.calls[0];
-    expect(url).toContain('/api/purge');
+    expect(url).toBe('https://test.cdn/api/purge');
     expect(opts.headers['x-api-key']).toBe('pk_test');
-    expect(JSON.parse(opts.body).urls).toHaveLength(1);
+    expect(JSON.parse(opts.body)).toEqual({ urls: ['https://cloudcdn.pro/akande/v1/logos/logo.svg'] });
   });
 
   it('cache_purge sends purge_everything', async () => {
     mockFetch({ success: true });
     const tools = await getTools();
     await tools.cache_purge({ purge_everything: true });
-    const body = JSON.parse(globalThis.fetch.mock.calls[0][1].body);
-    expect(body.purge_everything).toBe(true);
+    expect(JSON.parse(globalThis.fetch.mock.calls[0][1].body)).toEqual({ purge_everything: true });
   });
 
   it('cache_purge sends tags array', async () => {
     mockFetch({ success: true });
     const tools = await getTools();
     await tools.cache_purge({ tags: ['hero', 'home'] });
-    const body = JSON.parse(globalThis.fetch.mock.calls[0][1].body);
-    expect(body.tags).toEqual(['hero', 'home']);
-    expect(body.urls).toBeUndefined();
+    expect(JSON.parse(globalThis.fetch.mock.calls[0][1].body)).toEqual({ tags: ['hero', 'home'] });
   });
 
-  it('signed_url_generate POSTs path + expires (default TTL)', async () => {
-    const fixedNow = 1_700_000_000_000;
-    vi.spyOn(Date, 'now').mockReturnValue(fixedNow);
-    mockFetch({ url: 'https://test.cdn/x?sig=abc', expiresAt: fixedNow / 1000 + 3600 });
+  it('purge_cache is a deprecated alias using the purge key and the real body shape', async () => {
+    mockFetch({ success: true });
     const tools = await getTools();
-    await tools.signed_url_generate({ path: '/clients/acme/private/report.pdf' });
+    await tools.purge_cache({ everything: true });
     const [url, opts] = globalThis.fetch.mock.calls[0];
-    expect(url).toContain('/api/signed');
-    expect(opts.headers.AccountKey).toBe('ak_test');
-    const body = JSON.parse(opts.body);
-    expect(body.path).toBe('/clients/acme/private/report.pdf');
-    expect(body.expires).toBe(fixedNow / 1000 + 3600);
-    vi.restoreAllMocks();
+    expect(url).toBe('https://test.cdn/api/purge');
+    expect(opts.headers['x-api-key']).toBe('pk_test');
+    expect(JSON.parse(opts.body)).toEqual({ purge_everything: true });
+
+    mockFetch({ success: true });
+    await tools.purge_cache({ tags: ['logos'] });
+    expect(JSON.parse(globalThis.fetch.mock.calls[0][1].body)).toEqual({ tags: ['logos'] });
+
+    mockFetch({ success: true });
+    const mixed = await tools.purge_cache({ urls: ['https://cloudcdn.pro/a.svg'], everything: true });
+    expect(mixed.isError).toBe(true);
+    expect(globalThis.fetch).not.toHaveBeenCalled();
   });
 
-  it('signed_url_generate honours custom expires_in', async () => {
-    const fixedNow = 1_700_000_000_000;
-    vi.spyOn(Date, 'now').mockReturnValue(fixedNow);
-    mockFetch({ url: 'x', expiresAt: 1 });
+  it('stream_playlist GETs /api/stream?video= and returns the playlist URL', async () => {
+    mockFetch(null, 200, 'application/vnd.apple.mpegurl');
     const tools = await getTools();
-    await tools.signed_url_generate({ path: '/p', expires_in: 600 });
-    const body = JSON.parse(globalThis.fetch.mock.calls[0][1].body);
-    expect(body.expires).toBe(fixedNow / 1000 + 600);
-    vi.restoreAllMocks();
-  });
-
-  it('stream_playlist GETs /api/stream with id param', async () => {
-    mockFetch({ playlist_url: 'https://test.cdn/stream.m3u8' });
-    const tools = await getTools();
-    await tools.stream_playlist({ asset_id: '/stocks/promo/launch.mp4' });
+    const result = await tools.stream_playlist({ video: 'nature' });
     const u = new URL(globalThis.fetch.mock.calls[0][0]);
     expect(u.pathname).toBe('/api/stream');
-    expect(u.searchParams.get('id')).toBe('/stocks/promo/launch.mp4');
+    expect(u.searchParams.get('video')).toBe('nature');
+    const parsed = parseResult(result);
+    expect(parsed.playlist_url).toBe('https://test.cdn/api/stream?video=nature');
+    expect(parsed.content_type).toBe('application/vnd.apple.mpegurl');
+  });
+
+  it('stream_playlist reports an unknown video as an error', async () => {
+    mockFetch({ error: 'Invalid video' }, 400);
+    const tools = await getTools();
+    const result = await tools.stream_playlist({ video: 'nope' });
+    expect(result.isError).toBe(true);
+  });
+
+  it('no longer registers signed_url_generate (no minting endpoint exists)', async () => {
+    const tools = await getTools();
+    expect(tools.signed_url_generate).toBeUndefined();
   });
 
   it('pipeline_ingest sends POST /api/pipeline with mode and svg', async () => {

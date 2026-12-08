@@ -748,7 +748,7 @@ export class CloudCDNClient {
    * @throws {CloudCDNError}
    */
   async transformImage(opts = {}) {
-    return this._request('GET', `/api/transform`, { query: opts.query, raw: true, signal: opts.signal, timeoutMs: opts.timeoutMs });
+    return this._request('GET', `/api/transform`, { scheme: 'AccessKey', query: opts.query, raw: true, signal: opts.signal, timeoutMs: opts.timeoutMs });
   }
 
   /**
@@ -874,9 +874,20 @@ export class CloudCDNClient {
   }
 
   /**
-   * Stream or fetch operational logs — [GET /api/logs]
+   * Get a single-use ticket for the log tail — [POST /api/logs/ticket]
    *
-   * Returns log entries buffered in KV: a JSON snapshot of the last `days` days, newest first, or with `?tail=true` a Server-Sent Events stream of new entries for up to 5 minutes.
+   * @param {object} [opts]
+   * @param {AbortSignal} [opts.signal]
+   * @param {number} [opts.timeoutMs]
+   * @returns {Promise<unknown>}
+   * @throws {CloudCDNError}
+   */
+  async createLogTailTicket(opts = {}) {
+    return this._request('POST', `/api/logs/ticket`, { scheme: 'SessionCookie', signal: opts.signal, timeoutMs: opts.timeoutMs });
+  }
+
+  /**
+   * Stream or fetch operational logs — [GET /api/logs]
    *
    * @param {object} [opts]
    * @param {object} [opts.query] - Query parameters.
@@ -887,6 +898,20 @@ export class CloudCDNClient {
    */
   async getLogs(opts = {}) {
     return this._request('GET', `/api/logs`, { scheme: 'AccountKey', query: opts.query, signal: opts.signal, timeoutMs: opts.timeoutMs });
+  }
+
+  /**
+   * Tail your account's events over a WebSocket — [GET /api/logs/tail]
+   *
+   * @param {object} [opts]
+   * @param {object} [opts.query] - Query parameters.
+   * @param {AbortSignal} [opts.signal]
+   * @param {number} [opts.timeoutMs]
+   * @returns {Promise<unknown>}
+   * @throws {CloudCDNError}
+   */
+  async tailLogs(opts = {}) {
+    return this._request('GET', `/api/logs/tail`, { scheme: 'SessionCookie', query: opts.query, signal: opts.signal, timeoutMs: opts.timeoutMs });
   }
 
   /**
@@ -1252,7 +1277,7 @@ export async function streamVideo(opts = {}) {
 
 /** Transform image [GET /api/transform] */
 export async function transformImage(opts = {}) {
-  const c = new CloudCDNClient({ baseUrl: opts.baseUrl });
+  const c = new CloudCDNClient({ baseUrl: opts.baseUrl, accessKey: opts.accessKey });
   return c.transformImage(opts);
 }
 
@@ -1304,10 +1329,22 @@ export async function trackAnalytics(opts = {}) {
   return c.trackAnalytics(opts);
 }
 
+/** Get a single-use ticket for the log tail [POST /api/logs/ticket] */
+export async function createLogTailTicket(opts = {}) {
+  const c = new CloudCDNClient({ baseUrl: opts.baseUrl });
+  return c.createLogTailTicket(opts);
+}
+
 /** Stream or fetch operational logs [GET /api/logs] */
 export async function getLogs(opts = {}) {
   const c = new CloudCDNClient({ baseUrl: opts.baseUrl, accountKey: opts.accountKey });
   return c.getLogs(opts);
+}
+
+/** Tail your account's events over a WebSocket [GET /api/logs/tail] */
+export async function tailLogs(opts = {}) {
+  const c = new CloudCDNClient({ baseUrl: opts.baseUrl });
+  return c.tailLogs(opts);
 }
 
 /** Batch upload files [POST /api/storage/batch] */

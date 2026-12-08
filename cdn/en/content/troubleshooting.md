@@ -1,4 +1,4 @@
-# CloudCDN — Troubleshooting
+# CloudCDN: Troubleshooting
 
 ## Asset Not Loading (404)
 
@@ -6,7 +6,7 @@
 `https://cloudcdn.pro/project/image.webp` returns 404.
 
 ### Common Causes
-1. **File not pushed yet.** Check `git status` — is the file committed and pushed?
+1. **File not pushed yet.** Check `git status`: is the file committed and pushed?
 2. **Deploy still in progress.** GitHub Actions deploy takes 30-90 seconds. Check the Actions tab.
 3. **Wrong path.** URLs are case-sensitive. `Logo.webp` is not `logo.webp`.
 4. **WebP/AVIF not generated yet.** Auto-conversion runs on push. If you pushed a PNG, the `.webp` and `.avif` variants appear after the compress-images Action completes.
@@ -70,7 +70,7 @@ You pushed an updated image but the old version still serves.
 Assets are cached with `immutable` headers for 1 year. Updating a file at the same URL won't invalidate caches.
 
 ### Fix
-**Change the filename or path.** This is by design — immutable caching is the fastest delivery strategy.
+**Change the filename or path.** This is by design: immutable caching is the fastest delivery strategy.
 ```bash
 # Instead of updating logo.png, use versioned names:
 logo-v2.png
@@ -78,7 +78,7 @@ logo-v2.png
 logo-2026-03.png
 ```
 
-Pro/Enterprise customers can purge specific URLs via the Cloudflare dashboard.
+Holders of a purge key or a `purge:write` token can also purge specific URLs with `POST /api/purge` (100 purges per day).
 
 ## Deploy Fails (GitHub Actions)
 
@@ -121,18 +121,18 @@ git commit -S -m "update manifest"
 git push
 ```
 
-## Bandwidth Limit Reached (Free Tier)
+## Transform API Returns 401, 403 or 429
 
 ### Symptom
-Assets return errors or stop loading mid-month.
+`/api/transform` returns an error instead of an image.
 
 ### Cause
-Free tier has 10 GB/month bandwidth. You'll receive an email at 80% usage.
+- `401 unauthenticated`: the endpoint requires a signed-in `cdn_session` cookie or an `AccountKey` or `AccessKey` header.
+- `403 hotlink_blocked`: the request carried a Referer from another site.
+- `429`: a per-IP limit (60 per minute, 1,000 per hour, 5,000 per day) or the service-wide 50,000 per month limit was reached.
 
 ### Fix
-- Optimize images further (use AVIF URLs instead of PNG for ~70% reduction).
-- Upgrade to Pro ($29/mo) for 100 GB/month.
-- Wait for the next month — limits reset on the 1st.
+Use the pre-generated responsive WebP files on public pages. There is no bandwidth quota and no paid plan to upgrade to.
 
 ## Concierge Chat Not Responding
 
@@ -140,12 +140,12 @@ Free tier has 10 GB/month bandwidth. You'll receive an email at 80% usage.
 The AI chat widget on the homepage doesn't respond or shows errors.
 
 ### Common Causes
-1. **Monthly query limit reached (1,000/month).** The Concierge disables itself when the limit is hit.
+1. **Monthly query limit reached (1,000/month for the whole service), or the per-IP limit (10 per minute).** The API returns `429`.
 2. **Cloudflare Workers AI temporarily unavailable.** Rare, but edge AI inference can experience brief outages.
 3. **Knowledge base not synced.** If content files were recently updated, the Vectorize index may need re-syncing.
 
 ### Fix
 For knowledge sync issues:
 ```bash
-CLOUDFLARE_API_TOKEN=<token> CLOUDFLARE_ACCOUNT_ID=<id> node scripts/sync-knowledge.mjs cdn/content
+CLOUDFLARE_API_TOKEN=<token> CLOUDFLARE_ACCOUNT_ID=<id> node scripts/sync-knowledge.mjs cdn/en/content
 ```

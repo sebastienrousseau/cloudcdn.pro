@@ -6,7 +6,10 @@
  *
  * Email + password login. Verifies via the auth-hasher Worker. Same
  * brute-force protection as the dashboard password gate
- * (5 attempts per IP per 15 min via the existing checkRateLimit helper).
+ * (5 attempts per IP per 15 min via the existing checkRateLimit helper),
+ * plus a per-account lockout (5 failures per email per 15 min) that is
+ * checked BEFORE the password, so a locked account refuses even the
+ * correct password until the window passes.
  *
  * Request body:
  *   { email: string, password: string }
@@ -19,47 +22,71 @@
  *   400 invalid_input
  *   401 invalid_credentials
  *   429 rate_limited
- *   503 infra_missing
+ *   503 infra_missing | rate_limit_unavailable (limiter store down)
  */
 
-import { checkRateLimit } from "../../_shared.js";
+import { checkRateLimit, peekRateLimit } from "../../_shared.js";
 import {
   hasAccountsDB, getDB, verifyPassword, mintSession,
   sessionCookieHeader, loggedInIndicatorCookie, auditEvent,
+  authRateLimit, limiterUnavailable,
   LOGIN_RATE_LIMIT, LOGIN_RATE_WINDOW, AUTH_CORS, jsonError,
 } from "../_lib.js";
+
+// Per-email failure lockout — defends against distributed credential
+// stuffing where a botnet spreads attempts across many IPs (each staying
+// under the per-IP cap). Independent of source IP.
+const ACCOUNT_FAIL_LIMIT = 5;
+const ACCOUNT_FAIL_WINDOW = 15 * 60;
+
+// Static hash for the unknown-user timing equaliser. We never accept it
+// as valid; it only burns comparable CPU so timing doesn't leak existence.
+const DUMMY_HASH = "$argon2id$v=19$m=65536,t=3,p=1$AAAAAAAAAAAAAAAAAAAAAA$AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA";
 
 export async function onRequestOptions() {
   return new Response(null, { status: 204, headers: { ...AUTH_CORS, "Access-Control-Max-Age": "86400" } });
 }
 
-export async function onRequestPost(context) {
-  const { request, env } = context;
-  const ip = request.headers.get("cf-connecting-ip") || request.headers.get("x-forwarded-for") || null;
+function clientIp(request) {
+  return request.headers.get("cf-connecting-ip") || request.headers.get("x-forwarded-for") || null;
+}
 
-  if (!hasAccountsDB(env) || !env.AUTH_HASHER) {
-    return jsonError(503, "infra_missing", "Auth bindings not configured.");
-  }
+async function ipLimited(env, ip) {
+  if (!ip) return null;
+  return authRateLimit(env, `login:${ip}`, LOGIN_RATE_LIMIT, LOGIN_RATE_WINDOW,
+    "Too many login attempts. Try again in 15 minutes.");
+}
 
-  if (ip) {
-    const rl = await checkRateLimit(env, `login:${ip}`, LOGIN_RATE_LIMIT, LOGIN_RATE_WINDOW);
-    if (!rl.allowed) {
-      return jsonError(429, "rate_limited", "Too many login attempts. Try again in 15 minutes.", {
-        retryAfter: rl.resetAt ? Math.max(0, rl.resetAt - Math.floor(Date.now() / 1000)) : LOGIN_RATE_WINDOW,
-      });
-    }
-  }
+// Lockout BEFORE the password check: while the account is locked, even
+// the correct password is refused (and no hash is verified). Fails
+// closed: a lockout we cannot read is treated as unavailable.
+async function accountLocked(env, email) {
+  const lock = await peekRateLimit(env, `login-fail:${email}`, ACCOUNT_FAIL_LIMIT, ACCOUNT_FAIL_WINDOW, { failClosed: true });
+  if (lock.allowed) return null;
+  return lock.unavailable ? limiterUnavailable() : lockedResponse();
+}
 
+// Same 429 shape as the per-IP limit, and the same body whether the
+// password would have been right or wrong: a locked account leaks
+// nothing about the guess.
+function lockedResponse() {
+  return jsonError(429, "rate_limited", "Too many failed login attempts for this account. Try again in 15 minutes.", {
+    retryAfter: ACCOUNT_FAIL_WINDOW,
+  });
+}
+
+async function readCredentials(request) {
   let body;
   try { body = await request.json(); }
-  catch { return jsonError(400, "invalid_input", "Request body must be JSON."); }
-
+  catch { return { error: jsonError(400, "invalid_input", "Request body must be JSON.") }; }
   const email = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
   const password = typeof body.password === "string" ? body.password : "";
-  if (!email || !password) return jsonError(400, "invalid_input", "Email and password required.");
+  if (!email || !password) return { error: jsonError(400, "invalid_input", "Email and password required.") };
+  return { email, password };
+}
 
-  const db = getDB(env);
-  const row = await db
+async function findUser(db, email) {
+  return db
     .prepare(
       `SELECT u.id AS user_id, u.email, u.name, u.email_verified_at,
               pc.hashed_password
@@ -68,46 +95,23 @@ export async function onRequestPost(context) {
        WHERE lower(u.email) = lower(?1) AND u.deleted_at IS NULL`
     )
     .bind(email).first();
+}
 
-  // Constant-time-ish behaviour: run hashing even when the user is
-  // absent so the response timing doesn't leak existence.
-  if (!row) {
-    // Dummy verify to burn comparable CPU. The hash is one we produce
-    // ahead of time so we don't pay 100ms encoding a random salt for
-    // a deliberately-failed compare — a single static hash is fine
-    // because we never actually accept it as valid.
-    try { await verifyPassword(env, password, "$argon2id$v=19$m=65536,t=3,p=1$AAAAAAAAAAAAAAAAAAAAAA$AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"); } catch { /* timing equaliser only; result is irrelevant */ }
-    return jsonError(401, "invalid_credentials", "Email or password incorrect.");
-  }
+// Wrong password: count the failure against the email. Successful logins
+// never increment, so a user who fat-fingers a few times then succeeds
+// is not locked out.
+async function failedLogin(env, request, row, email) {
+  const emailRl = await checkRateLimit(env, `login-fail:${email}`, ACCOUNT_FAIL_LIMIT, ACCOUNT_FAIL_WINDOW);
+  await auditEvent(env, {
+    userId: row.user_id, action: "user.login.fail", request,
+    meta: { failedAttemptsInWindow: emailRl.limit ? (emailRl.limit - (emailRl.remaining ?? 0)) : null },
+  });
+  if (!emailRl.allowed) return lockedResponse();
+  return jsonError(401, "invalid_credentials", "Email or password incorrect.");
+}
 
-  const valid = await verifyPassword(env, password, row.hashed_password);
-  if (!valid) {
-    // Per-email failure counter — defends against distributed credential
-    // stuffing where a botnet spreads attempts across many IPs (each
-    // staying under the per-IP cap above). Independent of source IP:
-    // 5 failures against a single email in any 15-min window locks
-    // that account, regardless of where the attempts originated.
-    //
-    // Successful logins do NOT increment (this is only called on the
-    // failure branch), so a legitimate user fat-fingering their password
-    // a few times then succeeding doesn't get locked out.
-    const emailRl = await checkRateLimit(env, `login-fail:${email}`, 5, 900);
-    await auditEvent(env, {
-      userId: row.user_id, action: "user.login.fail", request,
-      meta: { failedAttemptsInWindow: emailRl.limit ? (emailRl.limit - (emailRl.remaining ?? 0)) : null },
-    });
-    if (!emailRl.allowed) {
-      // Lock the account. Same 429 shape as the per-IP limit so the
-      // response surface stays consistent. Return BEFORE leaking that
-      // the password was wrong (vs the account being locked) — both
-      // failure modes look identical to the attacker.
-      return jsonError(429, "rate_limited", "Too many failed login attempts for this account. Try again in 15 minutes.", {
-        retryAfter: 900,
-      });
-    }
-    return jsonError(401, "invalid_credentials", "Email or password incorrect.");
-  }
-
+async function successResponse(env, request, row, ip) {
+  const db = getDB(env);
   // Pick the account the user owns (Phase 0 = exactly one per user).
   const accountRow = await db
     .prepare(`SELECT id, name, plan, monthly_cap_usd FROM accounts WHERE owner_user_id = ?1 AND deleted_at IS NULL ORDER BY created_at ASC LIMIT 1`)
@@ -136,4 +140,34 @@ export async function onRequestPost(context) {
   res.headers.append("Set-Cookie", sessionCookieHeader(token, expiresAt));
   res.headers.append("Set-Cookie", loggedInIndicatorCookie(expiresAt));
   return res;
+}
+
+export async function onRequestPost(context) {
+  const { request, env } = context;
+  const ip = clientIp(request);
+
+  if (!hasAccountsDB(env) || !env.AUTH_HASHER) {
+    return jsonError(503, "infra_missing", "Auth bindings not configured.");
+  }
+
+  const limited = await ipLimited(env, ip);
+  if (limited) return limited;
+
+  const creds = await readCredentials(request);
+  if (creds.error) return creds.error;
+  const { email, password } = creds;
+
+  const locked = await accountLocked(env, email);
+  if (locked) return locked;
+
+  const row = await findUser(getDB(env), email);
+  if (!row) {
+    try { await verifyPassword(env, password, DUMMY_HASH); } catch { /* timing equaliser only; result is irrelevant */ }
+    return jsonError(401, "invalid_credentials", "Email or password incorrect.");
+  }
+
+  if (!(await verifyPassword(env, password, row.hashed_password))) {
+    return failedLogin(env, request, row, email);
+  }
+  return successResponse(env, request, row, ip);
 }

@@ -110,12 +110,9 @@
   },
   "functions/api/_shared.js": {
     "complexity": {
-      "count": 5
+      "count": 4
     },
     "local/halstead-difficulty": {
-      "count": 1
-    },
-    "max-lines": {
       "count": 1
     }
   },
@@ -129,7 +126,7 @@
   },
   "functions/api/account/api-keys.js": {
     "complexity": {
-      "count": 2
+      "count": 1
     }
   },
   "functions/api/account/cap.js": {
@@ -175,11 +172,6 @@
       "count": 1
     }
   },
-  "functions/api/assets.js": {
-    "complexity": {
-      "count": 1
-    }
-  },
   "functions/api/assets/process.js": {
     "complexity": {
       "count": 2
@@ -201,24 +193,8 @@
       "count": 3
     }
   },
-  "functions/api/auth/email/otp/send.js": {
-    "complexity": {
-      "count": 1
-    }
-  },
   "functions/api/auth/email/otp/verify.js": {
     "complexity": {
-      "count": 1
-    }
-  },
-  "functions/api/auth/oauth/[provider]/callback.js": {
-    "complexity": {
-      "count": 1
-    },
-    "max-lines-per-function": {
-      "count": 1
-    },
-    "sonarjs/cognitive-complexity": {
       "count": 1
     }
   },
@@ -239,20 +215,6 @@
     }
   },
   "functions/api/auth/passkey/register/complete.js": {
-    "complexity": {
-      "count": 1
-    },
-    "local/halstead-difficulty": {
-      "count": 1
-    },
-    "max-lines-per-function": {
-      "count": 1
-    },
-    "sonarjs/cognitive-complexity": {
-      "count": 1
-    }
-  },
-  "functions/api/auth/password/login.js": {
     "complexity": {
       "count": 1
     },
@@ -404,7 +366,7 @@
   },
   "functions/api/logs/_workers_logs_bridge.js": {
     "complexity": {
-      "count": 3
+      "count": 2
     }
   },
   "functions/api/logs/tail.js": {
@@ -454,20 +416,6 @@
       "count": 2
     }
   },
-  "functions/api/purge.js": {
-    "complexity": {
-      "count": 1
-    },
-    "local/halstead-difficulty": {
-      "count": 1
-    },
-    "max-lines-per-function": {
-      "count": 1
-    },
-    "sonarjs/cognitive-complexity": {
-      "count": 1
-    }
-  },
   "functions/api/signed.js": {
     "complexity": {
       "count": 1
@@ -484,7 +432,7 @@
       "count": 2
     },
     "max-lines-per-function": {
-      "count": 3
+      "count": 2
     },
     "sonarjs/cognitive-complexity": {
       "count": 2
@@ -563,26 +511,6 @@
     }
   },
   "mcp/lib/resources/index.js": {
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "mcp/lib/tools/account.js": {
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "mcp/lib/tools/ai.js": {
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "mcp/lib/tools/core.js": {
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "mcp/lib/tools/delivery.js": {
     "max-lines-per-function": {
       "count": 1
     }

@@ -1,4 +1,4 @@
-# CloudCDN — API Reference
+# CloudCDN: API Reference
 
 ## Base URL
 ```
@@ -15,9 +15,13 @@ Example:
 https://cloudcdn.pro/akande/images/banners/banner-akande.webp
 ```
 
-## Image Transformation API (Pro+ Tier)
+## Image transformation API
 
-Append query parameters to any asset URL to transform on-the-fly.
+`GET /api/transform?url={path}&{options}` resizes and converts an asset on the fly through Cloudflare image resizing. `url` is a path on this site (for example `/project/images/logo.png`); absolute URLs are rejected.
+
+**Authentication:** required. Send a signed-in `cdn_session` cookie, or an `AccountKey` or `AccessKey` header. Anonymous requests get `401 unauthenticated`. Requests with a Referer from another site get `403 hotlink_blocked`.
+
+**Limits:** 50,000 transforms per month for the whole service, and 60 per minute, 1,000 per hour and 5,000 per day per IP. Public pages should use the pre-generated responsive WebP files instead.
 
 ### Resize
 | Parameter | Type | Description | Example |
@@ -27,11 +31,11 @@ Append query parameters to any asset URL to transform on-the-fly.
 | `fit` | string | Resize behavior | `?fit=cover` |
 
 **Fit modes:**
-- `cover` — Resize to fill dimensions, crop excess (default)
-- `contain` — Resize to fit within dimensions, preserve aspect ratio
-- `fill` — Stretch to exact dimensions (ignores aspect ratio)
-- `inside` — Resize to fit, never enlarge
-- `outside` — Resize to cover, never shrink
+- `cover`: Resize to fill dimensions, crop excess (default)
+- `contain`: Resize to fit within dimensions, preserve aspect ratio
+- `fill`: Stretch to exact dimensions (ignores aspect ratio)
+- `inside`: Resize to fit, never enlarge
+- `outside`: Resize to cover, never shrink
 
 ### Format Conversion
 | Parameter | Type | Description | Example |
@@ -40,11 +44,11 @@ Append query parameters to any asset URL to transform on-the-fly.
 | `q` | integer | Quality (1-100) | `?q=80` |
 
 **Format values:**
-- `auto` — Serve AVIF, WebP, or original based on browser `Accept` header
-- `webp` — Force WebP output
-- `avif` — Force AVIF output
-- `png` — Force PNG output
-- `jpeg` — Force JPEG output
+- `auto`: Let Cloudflare choose the format from the browser `Accept` header
+- `webp`: Force WebP output
+- `avif`: Force AVIF output
+- `png`: Force PNG output
+- `jpeg`: Force JPEG output
 
 ### Effects
 | Parameter | Type | Description | Example |
@@ -53,18 +57,18 @@ Append query parameters to any asset URL to transform on-the-fly.
 | `sharpen` | integer | Sharpen (1-10) | `?sharpen=3` |
 | `gravity` | string | Crop anchor point | `?gravity=face` |
 
-**Gravity values:** `center`, `north`, `south`, `east`, `west`, `northeast`, `northwest`, `southeast`, `southwest`, `face` (AI-detected).
+**Gravity values:** `center`, `north`, `south`, `east`, `west`, `northeast`, `northwest`, `southeast`, `southwest`, `face`, `auto`.
 
 ### Chaining Parameters
 Combine multiple parameters with `&`:
 ```
-https://cloudcdn.pro/project/image.png?w=400&h=300&fit=cover&format=auto&q=75&sharpen=2
+https://cloudcdn.pro/api/transform?url=/project/image.png&w=400&h=300&fit=cover&format=auto&q=75&sharpen=2
 ```
 
 ### LQIP (Low Quality Image Placeholder)
 Generate a tiny blurred placeholder for progressive loading:
 ```
-https://cloudcdn.pro/project/image.png?w=40&blur=50&q=20
+https://cloudcdn.pro/api/transform?url=/project/image.png&w=40&blur=50&q=20
 ```
 This produces a ~500 byte placeholder that can be inlined as a base64 data URI.
 
@@ -97,7 +101,7 @@ Returns a JSON array of all assets in the CDN.
 | `format` | string | File extension (png, webp, avif, svg, ico) |
 | `size` | integer | File size in bytes |
 
-**Caching:** `max-age=300` (5 minutes), CORS enabled.
+**Caching:** `max-age=60` with `stale-while-revalidate=300`, CORS enabled.
 
 ## HTTP Headers
 
@@ -114,29 +118,32 @@ Content-Type: image/webp
 | `200` | Success |
 | `304` | Not Modified (conditional request) |
 | `404` | Asset not found |
-| `429` | Rate limit exceeded (Concierge API only) |
+| `401` | Authentication required (for example `/api/transform`) |
+| `429` | Rate limit exceeded |
 
-## Cache Purging (Pro+)
+## Cache purging
 
-### Via Cloudflare Dashboard
-Workers & Pages → cloudcdn-pro → Caching → Purge by URL.
+`POST /api/purge` purges URLs under `https://cloudcdn.pro/`, cache tags, or everything. Authenticate with a purge key in the `x-api-key` header, or a bearer token with the `purge:write` scope.
 
-### Via API
 ```bash
-curl -X POST "https://api.cloudflare.com/client/v4/zones/{zone_id}/purge_cache" \
-  -H "Authorization: Bearer {api_token}" \
+curl -X POST "https://cloudcdn.pro/api/purge" \
+  -H "x-api-key: {purge_key}" \
   -H "Content-Type: application/json" \
-  -d '{"files":["https://cloudcdn.pro/project/image.webp"]}'
+  -d '{"urls":["https://cloudcdn.pro/project/image.webp"]}'
 ```
 
+Up to 30 URLs or tags per request, and 100 purges per day.
+
 ## Rate Limits
+These are technical limits of the hosted service. There are no paid plans or tiers.
+
 | Endpoint | Limit |
 |----------|-------|
-| Asset delivery | Unlimited (Cloudflare edge) |
-| Manifest.json | Unlimited (5-min cache) |
-| Concierge chat | 1,000 queries/month |
-| Image transforms (Pro) | 50,000/month |
-| Image transforms (Enterprise) | Unlimited |
+| Asset delivery | No per-user limit (Cloudflare edge) |
+| Manifest.json | No per-user limit (60-second cache) |
+| Concierge chat | 1,000 queries/month for the whole service, 10/minute per IP |
+| Image transforms | 50,000/month for the whole service; 60/minute, 1,000/hour, 5,000/day per IP |
+| Cache purge | 100/day |
 
 ## SDKs & Integration
 
@@ -147,11 +154,6 @@ curl -X POST "https://api.cloudflare.com/client/v4/zones/{zone_id}/purge_cache" 
   <source srcset="https://cloudcdn.pro/p/img/logo.webp" type="image/webp">
   <img src="https://cloudcdn.pro/p/img/logo.png" alt="Logo" width="200" height="200" loading="lazy">
 </picture>
-```
-
-### HTML (Pro tier with auto-format)
-```html
-<img src="https://cloudcdn.pro/p/img/logo.png?w=200&format=auto" alt="Logo" width="200" height="200">
 ```
 
 ### React

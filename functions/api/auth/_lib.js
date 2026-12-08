@@ -14,7 +14,7 @@
  * vitest.
  */
 
-import { CORS_JSON, jsonResponse, appendAuditLog as legacyAuditLog, hmacSign, hmacVerify } from "../_shared.js";
+import { jsonResponse, appendAuditLog as legacyAuditLog, hmacSign, hmacVerify, checkRateLimit, strictAuth } from "../_shared.js";
 
 // ── Constants ─────────────────────────────────────────────────────
 
@@ -202,6 +202,18 @@ export function parseCookies(header) {
   return out;
 }
 
+// last_seen_at is display-only: bump it at most every 5 minutes instead
+// of one D1 write per authenticated request (fire-and-forget).
+const LAST_SEEN_RESOLUTION_S = 300;
+
+function bumpLastSeen(db, row, now) {
+  if (row.last_seen_at && now - row.last_seen_at < LAST_SEEN_RESOLUTION_S) return;
+  /* v8 ignore next 2 — fire-and-forget catch on a best-effort D1
+     UPDATE; lazy-promise rejection isn't deterministically observable. */
+  db.prepare(`UPDATE sessions SET last_seen_at = ?1 WHERE token_hash = ?2`)
+    .bind(now, row.token_hash).run().catch(() => {});
+}
+
 // Returns { session, user, account } or null if no valid session.
 export async function getCurrentSession(env, request) {
   if (!hasAccountsDB(env)) return null;
@@ -212,7 +224,7 @@ export async function getCurrentSession(env, request) {
   const db = getDB(env);
   const row = await db
     .prepare(
-      `SELECT s.token_hash, s.user_id, s.account_id, s.expires_at, s.revoked_at,
+      `SELECT s.token_hash, s.user_id, s.account_id, s.expires_at, s.revoked_at, s.last_seen_at,
               u.email, u.name, u.email_verified_at,
               a.id AS account_id_full, a.name AS account_name, a.plan, a.monthly_cap_usd
        FROM sessions s
@@ -226,13 +238,7 @@ export async function getCurrentSession(env, request) {
   const now = Math.floor(Date.now() / 1000);
   if (row.revoked_at) return null;
   if (row.expires_at < now) return null;
-  // Bump last_seen (fire-and-forget — don't block the request).
-  /* v8 ignore next 4 — fire-and-forget catch on a best-effort D1
-     UPDATE; lazy-promise rejection isn't deterministically observable
-     from vitest. The ternary on row.account_id_full is also covered
-     by tests but v8 doesn't trace lazy promise paths cleanly. */
-  db.prepare(`UPDATE sessions SET last_seen_at = ?1 WHERE token_hash = ?2`)
-    .bind(now, tokenHash).run().catch(() => {});
+  bumpLastSeen(db, row, now);
   return {
     session: {
       tokenHash: row.token_hash,
@@ -267,11 +273,13 @@ export async function revokeSession(env, tokenHash) {
 // once, then clears the cookie. Replaces the earlier sessionStorage
 // pattern that CodeQL flagged as "clear-text storage of sensitive info".
 
+// Configured key, or the public dev-only key outside STRICT_AUTH. In a
+// strict deployment with no key configured this returns null: signing
+// throws and verifying refuses, rather than trusting a key anyone can read.
 function revealSecret(env) {
-  return env.SIGNUP_REVEAL_SECRET
-    || env.DASHBOARD_SECRET
-    || env.DASHBOARD_PASSWORD
-    || "cdn-dev-only-secret"; // local dev fallback; STRICT_AUTH=1 makes this irrelevant in prod
+  const configured = env.SIGNUP_REVEAL_SECRET || env.DASHBOARD_SECRET || env.DASHBOARD_PASSWORD;
+  if (configured) return configured;
+  return strictAuth(env) ? null : "cdn-dev-only-secret";
 }
 
 // Encode the payload (apiKey + accountId + userId + expiry) and HMAC-sign
@@ -281,7 +289,9 @@ export async function signRevealPayload(env, { userId, accountId, apiKeyId, apiK
   const payload = { userId, accountId, apiKeyId, apiKeyPrefix, apiKeyFullKey, apiKeyScopes, expires };
   const payloadJson = JSON.stringify(payload);
   const payloadB64 = btoa(payloadJson).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
-  const sig = await hmacSign(revealSecret(env), payloadB64);
+  const key = revealSecret(env);
+  if (!key) throw new Error("SIGNUP_REVEAL_SECRET is not set (required with STRICT_AUTH)");
+  const sig = await hmacSign(key, payloadB64);
   return `${payloadB64}.${sig}`;
 }
 
@@ -295,8 +305,8 @@ export async function verifyRevealPayload(env, cookieValue) {
   const payloadB64 = cookieValue.slice(0, dot);
   const sig = cookieValue.slice(dot + 1);
   if (!payloadB64 || !sig) return null;
-  const ok = await hmacVerify(revealSecret(env), payloadB64, sig);
-  if (!ok) return null;
+  const key = revealSecret(env);
+  if (!key || !(await hmacVerify(key, payloadB64, sig))) return null;
   try {
     const padded = payloadB64 + "=".repeat((4 - payloadB64.length % 4) % 4);
     const payloadJson = atob(padded.replace(/-/g, "+").replace(/_/g, "/"));
@@ -441,9 +451,11 @@ export async function recordSignupAttempt(env, { email, ip, outcome, score, meta
 
 // ── Response helpers ─────────────────────────────────────────────
 
+// Cookie-authenticated routes are same-origin only (the dashboard and
+// sign-up pages live on cloudcdn.pro), so they grant no cross-origin
+// access. The old `*` + Allow-Credentials pair is one browsers refuse.
 export const AUTH_CORS = {
-  ...CORS_JSON,
-  "Access-Control-Allow-Credentials": "true",
+  "Content-Type": "application/json",
 };
 
 export function authJson(body, status = 200, extraHeaders = {}) {
@@ -455,6 +467,32 @@ export function authJson(body, status = 200, extraHeaders = {}) {
 
 export function jsonError(status, code, message, extra) {
   return authJson({ error: { code, message, ...(extra || {}) } }, status);
+}
+
+// ── Fail-closed rate limiting for auth endpoints ─────────────────
+//
+// Brute-force limits on login, OTP, sign-up and passkey begin must not
+// silently switch off when their store is down, so they run with
+// { failClosed: true }: no answer from the DO or KV means 503, not a
+// free pass. With no limiter binding at all (local dev) the request
+// still proceeds unless STRICT_AUTH is set.
+
+export function limiterUnavailable() {
+  return jsonError(503, "rate_limit_unavailable",
+    "Abuse protection is temporarily unavailable. Try again shortly.", { retryAfter: 30 });
+}
+
+export function retryAfterFor(rl, windowSeconds) {
+  return rl.resetAt ? Math.max(0, rl.resetAt - Math.floor(Date.now() / 1000)) : windowSeconds;
+}
+
+// Returns null when the request may proceed, else the Response to send:
+// 503 when the limiter cannot answer, 429 when `key` is over `limit`.
+export async function authRateLimit(env, key, limit, windowSeconds, message) {
+  const rl = await checkRateLimit(env, key, limit, windowSeconds, { failClosed: true });
+  if (rl.allowed) return null;
+  if (rl.unavailable) return limiterUnavailable();
+  return jsonError(429, "rate_limited", message, { retryAfter: retryAfterFor(rl, windowSeconds) });
 }
 
 // Default re-export so the legacy json helper isn't shadowed where used.

@@ -170,7 +170,9 @@ describe('GET /api/transform', () => {
       const ctx = makeContext('?url=/cloudcdn/v1/test.png&w=100&h=200&fit=cover&format=webp&q=80&blur=5&sharpen=2&gravity=center');
       const res = await onRequestGet(ctx);
       expect(res.status).toBe(200);
-      expect(res.headers.get('Cache-Control')).toBe('public, max-age=31536000, immutable');
+      // Every transform is authenticated, so no shared cache may keep it
+      // for the next (possibly anonymous) client.
+      expect(res.headers.get('Cache-Control')).toBe('private, max-age=31536000, immutable');
       expect(res.headers.get('Vary')).toContain('Accept');
       expect(res.headers.get('Vary')).toContain('Save-Data');
       expect(res.headers.get('Vary')).toContain('Sec-CH-Effective-Connection-Type');
@@ -820,16 +822,16 @@ describe('GET /api/transform', () => {
     // RATE_KV mock that returns `count` for keys matching the given
     // tier prefix and null for everything else — exercises one tier at
     // a time without tripping the others.
-    function tierMock(prefix, count) {
+    function tierMock(tier, count) {
       return {
-        get: vi.fn(async (key) => key.startsWith(prefix) ? String(count) : null),
+        get: vi.fn(async (key) => key.endsWith(`:${tier}`) ? String(count) : null),
         put: vi.fn(),
       };
     }
 
     it('returns 429 rate_limit_exceeded_minute when over the 60/min cap', async () => {
       const ctx = makeContext('?url=/x.png', {
-        RATE_KV: tierMock('rl:transform:m:', 61),
+        RATE_KV: tierMock('minute', 61),
         USAGE_METER: meterAccepting(),
       });
       const res = await onRequestGet(ctx);
@@ -841,7 +843,7 @@ describe('GET /api/transform', () => {
 
     it('returns 429 rate_limit_exceeded_hour when minute OK but hour over 1k', async () => {
       const ctx = makeContext('?url=/x.png', {
-        RATE_KV: tierMock('rl:transform:h:', 1001),
+        RATE_KV: tierMock('hour', 1001),
         USAGE_METER: meterAccepting(),
       });
       const res = await onRequestGet(ctx);
@@ -851,7 +853,7 @@ describe('GET /api/transform', () => {
 
     it('returns 429 rate_limit_exceeded_day when minute+hour OK but day over 5k', async () => {
       const ctx = makeContext('?url=/x.png', {
-        RATE_KV: tierMock('rl:transform:d:', 5001),
+        RATE_KV: tierMock('day', 5001),
         USAGE_METER: meterAccepting(),
       });
       const res = await onRequestGet(ctx);

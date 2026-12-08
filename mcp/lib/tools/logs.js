@@ -9,6 +9,7 @@
 
 import { z } from 'zod';
 import * as api from '../api-client.js';
+import { READ, op } from '../tool-kit.js';
 
 /**
  * Register the log tools (`logs_query`) on the given MCP server.
@@ -25,13 +26,13 @@ export function registerLogTools(server) {
       level: z.enum(['info', 'warn', 'error']).optional().describe('Filter by log level'),
       limit: z.number().int().min(1).max(500).default(100).optional(),
     },
-    async ({ days, level, limit }) => {
+    ...op(READ, async ({ days, level, limit }) => {
       const params = {};
       if (days) params.days = days;
       if (level) params.level = level;
       if (limit) params.limit = limit;
       const res = await api.get('/api/logs', { auth: 'account', params });
-      return { content: [{ type: 'text', text: JSON.stringify(res.data, null, 2) }] };
-    }
+      return res;
+    })
   );
 }

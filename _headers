@@ -40,6 +40,12 @@
   Access-Control-Allow-Origin: *
   X-Robots-Tag: noindex
 
+/clients/*
+  Content-Security-Policy: default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; sandbox
+
+/stocks/*
+  Content-Security-Policy: default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; sandbox
+
 /manifest.json
   Cache-Control: public, max-age=60, stale-while-revalidate=300
   Access-Control-Allow-Origin: *

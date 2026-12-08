@@ -63,6 +63,24 @@ describe('isD1Token', () => {
 // ── validateD1ApiKey ────────────────────────────────────────────
 
 describe('validateD1ApiKey', () => {
+  // last_used_at is display-only; writing it on every request costs one
+  // D1 write per API call, so it is bumped at most every 5 minutes.
+  it.each([
+    ['never used', null, true],
+    ['used 10 minutes ago', 600, true],
+    ['used 10 seconds ago', 10, false],
+  ])('bumps last_used_at only when stale (%s)', async (_label, age, expectWrite) => {
+    const now = Math.floor(Date.now() / 1000);
+    const db = makeD1Chain({ firstSeq: [{
+      id: 'k1', account_id: 'a1', scopes: '["read"]', expires_at: null, revoked_at: null,
+      last_used_at: age === null ? null : now - age,
+    }] });
+    const r = await apiKeys.validateD1ApiKey({ ACCOUNTS_DB: db }, 'cdn_test_PREFIXAA_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx', 'read');
+    expect(r.valid).toBe(true);
+    const updates = db.prepare.mock.calls.filter(([sql]) => /UPDATE api_keys SET last_used_at/.test(sql));
+    expect(updates.length).toBe(expectWrite ? 1 : 0);
+  });
+
   it('returns invalid when ACCOUNTS_DB is missing', async () => {
     const r = await apiKeys.validateD1ApiKey({}, 'cdn_test_AAAAAAAA_yyy', 'read');
     expect(r.valid).toBe(false);
@@ -134,13 +152,25 @@ describe('validateD1ApiKey', () => {
     expect(r.accountId).toBe('a1');
   });
 
-  it('"write" scope is a generic fallback that satisfies any required scope', async () => {
+  it('"write" scope is not a wildcard: it does not grant purge:write', async () => {
     const r = await apiKeys.validateD1ApiKey(
       { ACCOUNTS_DB: makeD1Chain({ firstSeq: [{
         id: 'k1', account_id: 'a1', scopes: '["write"]', expires_at: null, revoked_at: null,
       }] }) },
       'cdn_test_PREFIXAA_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx',
       'purge:write',
+    );
+    expect(r.valid).toBe(false);
+    expect(r.reason).toBe('scope_missing');
+  });
+
+  it('"write" scope expands to storage:write', async () => {
+    const r = await apiKeys.validateD1ApiKey(
+      { ACCOUNTS_DB: makeD1Chain({ firstSeq: [{
+        id: 'k1', account_id: 'a1', scopes: '["write"]', expires_at: null, revoked_at: null,
+      }] }) },
+      'cdn_test_PREFIXAA_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx',
+      'storage:write',
     );
     expect(r.valid).toBe(true);
   });

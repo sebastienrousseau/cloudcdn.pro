@@ -14,6 +14,8 @@
 import { authenticateAccount, errorResponse, fetchWithTimeout, log, cdnOrigin } from './_shared.js';
 import { authenticateWithScope } from './tokens.js';
 import { accountOwnsStoragePath } from './storage/_auth.js';
+import { svgActiveContent } from './storage/_content-policy.js';
+
 
 const CORS_HEADERS = {
   'Access-Control-Allow-Origin': '*',
@@ -408,6 +410,12 @@ export async function onRequestPost(context) {
   }
 
   const sanitized = sanitizeSvg(svgContent);
+  // The sanitizer rewrites; the storage policy refuses. Run both so the
+  // pipeline can never commit an SVG that a direct upload would refuse.
+  const active = svgActiveContent(new TextEncoder().encode(sanitized));
+  if (active) {
+    return errorResponse(415, 'UnsupportedMediaType', `The SVG still contains ${active} after sanitizing. Remove it and retry.`);
+  }
   const sanitizedB64 = btoa(sanitized);
 
   // Build path prefix

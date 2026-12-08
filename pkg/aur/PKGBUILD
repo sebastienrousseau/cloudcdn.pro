@@ -10,7 +10,7 @@ pkgdesc="Model Context Protocol server for CloudCDN"
 arch=('any')
 url="https://cloudcdn.pro"
 license=('Apache-2.0' 'MIT')
-depends=('nodejs>=18')
+depends=('nodejs>=22')
 makedepends=('npm')
 source=("https://registry.npmjs.org/@sebastienrousseau/cloudcdn-mcp/-/cloudcdn-mcp-0.1.3.tgz")
 noextract=("cloudcdn-mcp-${pkgver}.tgz")

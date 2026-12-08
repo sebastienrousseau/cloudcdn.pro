@@ -45,6 +45,15 @@ describe('build-public', () => {
     }
   });
 
+  it('ships the manifest minified without touching the repository copy', () => {
+    const pretty = JSON.stringify(JSON.parse(readFileSync(join(root, 'manifest.json'), 'utf8')), null, 2);
+    writeFileSync(join(root, 'manifest.json'), pretty);
+    const staged = buildPublic({ root, out: join(tmp, 'public-min') }).out;
+    const shipped = readFileSync(join(staged, 'manifest.json'), 'utf8');
+    expect(shipped).toBe(JSON.stringify(JSON.parse(pretty)));
+    expect(readFileSync(join(root, 'manifest.json'), 'utf8')).toBe(pretty);
+  });
+
   it('reports a manifest entry with no file', () => {
     rmSync(join(out, 'clients/acme/logo.svg'));
     const again = buildPublic({ root, out: join(tmp, 'public2') });

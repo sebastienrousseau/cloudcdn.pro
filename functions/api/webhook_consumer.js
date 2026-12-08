@@ -31,28 +31,16 @@
  *     for exponential backoff (1s, 5s, 25s, 125s). Once the application
  *     threshold is reached, the queue continues its configured retry and
  *     dead-letter policy without another application delay.
- *   - HMAC signing is identical to the inline path so receivers see the
- *     same `X-Webhook-Signature` header shape.
+ *   - Headers come from _webhook_sign.js, the same as the inline path, so
+ *     receivers see one signature scheme. Redirects are never followed.
  */
 
+import { webhookHeaders } from './_webhook_sign.js';
 import { decryptWebhookSecret, getWebhookById } from './webhooks.js';
 
 const MAX_ATTEMPTS = 4;
 const BACKOFFS_SEC = [1, 5, 25, 125];
 const DELIVER_TIMEOUT_MS = 5_000;
-
-async function signBody(secret, body) {
-  const enc = new TextEncoder();
-  const key = await crypto.subtle.importKey(
-    'raw', enc.encode(secret),
-    { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']
-  );
-  const sig = await crypto.subtle.sign('HMAC', key, enc.encode(body));
-  const bytes = new Uint8Array(sig);
-  let hex = '';
-  for (let i = 0; i < bytes.length; i++) hex += bytes[i].toString(16).padStart(2, '0');
-  return hex;
-}
 
 async function resolveDelivery(envelope, env) {
   // Support messages queued before v0.0.1 while draining the old format.
@@ -66,19 +54,13 @@ async function resolveDelivery(envelope, env) {
 
 async function deliver(envelope, env) {
   const { url, body, secret } = await resolveDelivery(envelope, env);
-  const headers = {
-    'Content-Type': 'application/json',
-    'User-Agent': 'CloudCDN-Webhook/1.0',
-  };
-  if (secret) {
-    const hex = await signBody(secret, body);
-    headers['X-Webhook-Signature'] = `sha256=${hex}`;
-  }
+  const headers = await webhookHeaders(secret, body);
   const controller = new AbortController();
   /* v8 ignore next -- abort timer fires only when a receiver stalls > 5s */
   const timeoutId = setTimeout(() => controller.abort(), DELIVER_TIMEOUT_MS);
   try {
-    const res = await fetch(url, { method: 'POST', headers, body, signal: controller.signal });
+    // A 3xx is a failed delivery (retried), never followed.
+    const res = await fetch(url, { method: 'POST', headers, body, redirect: 'manual', signal: controller.signal });
     if (!res.ok) {
       throw new Error(`Webhook returned HTTP ${res.status}`);
     }

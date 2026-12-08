@@ -170,6 +170,11 @@ export interface GetLogsQuery {
   limit?: number;
 }
 
+export interface TailLogsQuery {
+  ticket?: string;
+  source?: "audit" | "workers";
+}
+
 export interface DeleteWebhookQuery {
   id: string;
 }
@@ -685,7 +690,7 @@ export class CloudCDNClient {
    * @throws {CloudCDNError}
    */
   async transformImage(opts: { query?: TransformImageQuery; signal?: AbortSignal; timeoutMs?: number } = {}): Promise<Response> {
-    return this._request('GET', `/api/transform`, { query: opts.query as Record<string, string | number | boolean | undefined>, raw: true, signal: opts.signal, timeoutMs: opts.timeoutMs }) as Promise<Response>;
+    return this._request('GET', `/api/transform`, { scheme: 'AccessKey', query: opts.query as Record<string, string | number | boolean | undefined>, raw: true, signal: opts.signal, timeoutMs: opts.timeoutMs }) as Promise<Response>;
   }
 
   /**
@@ -771,14 +776,30 @@ export class CloudCDNClient {
   }
 
   /**
-   * Stream or fetch operational logs — [GET /api/logs]
+   * Get a single-use ticket for the log tail — [POST /api/logs/ticket]
    *
-   * Returns log entries buffered in KV: a JSON snapshot of the last `days` days, newest first, or with `?tail=true` a Server-Sent Events stream of new entries for up to 5 minutes.
+   * @throws {CloudCDNError}
+   */
+  async createLogTailTicket(opts: { signal?: AbortSignal; timeoutMs?: number } = {}): Promise<unknown> {
+    return this._request('POST', `/api/logs/ticket`, { scheme: 'SessionCookie', signal: opts.signal, timeoutMs: opts.timeoutMs }) as Promise<unknown>;
+  }
+
+  /**
+   * Stream or fetch operational logs — [GET /api/logs]
    *
    * @throws {CloudCDNError}
    */
   async getLogs(opts: { query?: GetLogsQuery; signal?: AbortSignal; timeoutMs?: number } = {}): Promise<unknown> {
     return this._request('GET', `/api/logs`, { scheme: 'AccountKey', query: opts.query as Record<string, string | number | boolean | undefined>, signal: opts.signal, timeoutMs: opts.timeoutMs }) as Promise<unknown>;
+  }
+
+  /**
+   * Tail your account's events over a WebSocket — [GET /api/logs/tail]
+   *
+   * @throws {CloudCDNError}
+   */
+  async tailLogs(opts: { query?: TailLogsQuery; signal?: AbortSignal; timeoutMs?: number } = {}): Promise<unknown> {
+    return this._request('GET', `/api/logs/tail`, { scheme: 'SessionCookie', query: opts.query as Record<string, string | number | boolean | undefined>, signal: opts.signal, timeoutMs: opts.timeoutMs }) as Promise<unknown>;
   }
 
   /**
@@ -1100,8 +1121,8 @@ export async function streamVideo(opts: { baseUrl?: string; query?: StreamVideoQ
 }
 
 /** Transform image [GET /api/transform] */
-export async function transformImage(opts: { baseUrl?: string; query?: TransformImageQuery; signal?: AbortSignal; timeoutMs?: number } = {}): Promise<Response> {
-  const c = new CloudCDNClient({ baseUrl: opts.baseUrl });
+export async function transformImage(opts: { baseUrl?: string; accessKey?: string; query?: TransformImageQuery; signal?: AbortSignal; timeoutMs?: number } = {}): Promise<Response> {
+  const c = new CloudCDNClient({ baseUrl: opts.baseUrl, accessKey: opts.accessKey });
   return c.transformImage(opts);
 }
 
@@ -1153,10 +1174,22 @@ export async function trackAnalytics(opts: { baseUrl?: string; body?: Record<str
   return c.trackAnalytics(opts);
 }
 
+/** Get a single-use ticket for the log tail [POST /api/logs/ticket] */
+export async function createLogTailTicket(opts: { baseUrl?: string; signal?: AbortSignal; timeoutMs?: number } = {}): Promise<unknown> {
+  const c = new CloudCDNClient({ baseUrl: opts.baseUrl });
+  return c.createLogTailTicket(opts);
+}
+
 /** Stream or fetch operational logs [GET /api/logs] */
 export async function getLogs(opts: { baseUrl?: string; accountKey?: string; query?: GetLogsQuery; signal?: AbortSignal; timeoutMs?: number } = {}): Promise<unknown> {
   const c = new CloudCDNClient({ baseUrl: opts.baseUrl, accountKey: opts.accountKey });
   return c.getLogs(opts);
+}
+
+/** Tail your account's events over a WebSocket [GET /api/logs/tail] */
+export async function tailLogs(opts: { baseUrl?: string; query?: TailLogsQuery; signal?: AbortSignal; timeoutMs?: number } = {}): Promise<unknown> {
+  const c = new CloudCDNClient({ baseUrl: opts.baseUrl });
+  return c.tailLogs(opts);
 }
 
 /** Batch upload files [POST /api/storage/batch] */

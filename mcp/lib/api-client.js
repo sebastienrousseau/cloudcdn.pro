@@ -9,7 +9,10 @@
  *
  *   CLOUDCDN_BASE_URL       — API base URL (default: https://cloudcdn.pro;
  *                             CLOUDCDN_URL is accepted as an alias)
- *   CLOUDCDN_ACCESS_KEY     — AccessKey header (storage, assets, insights)
+ *   CLOUDCDN_ACCESS_KEY     — AccessKey header, read-only key (assets,
+ *                             insights, transform, AI vision)
+ *   CLOUDCDN_STORAGE_KEY    — AccessKey header, storage key (storage list,
+ *                             upload, delete; ACCESS_KEY is refused there)
  *   CLOUDCDN_ACCOUNT_KEY    — AccountKey header (core, pipeline, audit, …)
  *   CLOUDCDN_PURGE_KEY      — x-api-key header (cache purge)
  *   CLOUDCDN_ANALYTICS_KEY  — x-api-key header (analytics endpoints)
@@ -26,7 +29,14 @@
  *
  * Each helper returns `{ ok: boolean, status: number, data: unknown }`.
  * For non-JSON responses, `data` is `{ contentType, contentLength, url }`
- * (no body parsing — useful for binary endpoints like /api/transform).
+ * and the body is cancelled unread (binary endpoints like /api/transform),
+ * unless `opts.responseType` is `'text'`.
+ *
+ * Transport policy: every attempt carries a 15 s timeout; redirects are
+ * never followed (a 3xx comes back as `ok: false`); idempotent verbs
+ * (GET, HEAD, PUT, DELETE) are retried up to twice on network errors,
+ * 429 and 5xx with jittered backoff, honouring `Retry-After` up to 10 s;
+ * the base URL must be https unless it points at the loopback host.
  *
  * @module @sebastienrousseau/cloudcdn-mcp/api-client
  */
@@ -44,32 +54,73 @@ export function resolveBaseUrl(env) {
 
 const BASE_URL = resolveBaseUrl(process.env);
 
+const TIMEOUT_MS = 15_000;
+const MAX_RETRIES = 2;
+const BACKOFF_BASE_MS = 250;
+const RETRY_AFTER_CAP_MS = 10_000;
+const IDEMPOTENT = new Set(['GET', 'HEAD', 'PUT', 'DELETE']);
+const LOOPBACK_HOSTS = new Set(['localhost', '127.0.0.1', '[::1]']);
+
+/**
+ * Validate a base URL: https anywhere, plain http only for the loopback
+ * host (local `wrangler pages dev`). Keys travel in headers, so a
+ * cleartext remote base URL would leak them.
+ *
+ * @param {string} raw - Candidate base URL.
+ * @returns {string} The same URL when it is acceptable.
+ * @throws {Error} When the URL is unparseable or not allowed.
+ */
+export function checkBaseUrl(raw) {
+  let url;
+  try {
+    url = new URL(raw);
+  } catch {
+    throw new Error(`CLOUDCDN_BASE_URL is not a valid URL: ${raw}`);
+  }
+  const loopbackHttp = url.protocol === 'http:' && LOOPBACK_HOSTS.has(url.hostname);
+  if (url.protocol !== 'https:' && !loopbackHttp) {
+    throw new Error(`CLOUDCDN_BASE_URL must use https (plain http is only allowed for localhost): ${raw}`);
+  }
+  return raw;
+}
+
+/**
+ * Percent-encode a relative path segment by segment, keeping the `/`
+ * separators. Dot segments are refused: `new URL()` would resolve them
+ * and send an authenticated request to a different endpoint.
+ *
+ * @param {string} path - Relative path such as `clients/acme/v1/logo.svg`.
+ * @returns {string} Encoded path without a leading slash.
+ * @throws {Error} When the path holds a `.` or `..` segment.
+ */
+export function encodePath(path) {
+  return String(path).replace(/^\/+/, '').split('/').map((segment) => {
+    if (segment === '.' || segment === '..') {
+      throw new Error(`Path may not contain a dot segment: ${path}`);
+    }
+    return encodeURIComponent(segment);
+  }).join('/');
+}
+
 /**
  * Resolves the auth headers for a request, based on which auth name the
  * caller picked. Each entry is a thunk so the env vars are read at call
  * time (not at module load) — keeps tests reliable.
  *
- * @type {Record<'access'|'account'|'purge'|'analytics'|'none', () => Record<string, string>>}
+ * @type {Record<'access'|'storage'|'account'|'purge'|'analytics'|'none', () => Record<string, string>>}
  */
 const AUTH_HEADERS = {
-  access: () => {
-    const key = process.env.CLOUDCDN_ACCESS_KEY;
-    return key ? { AccessKey: key } : {};
-  },
-  account: () => {
-    const key = process.env.CLOUDCDN_ACCOUNT_KEY;
-    return key ? { AccountKey: key } : {};
-  },
-  purge: () => {
-    const key = process.env.CLOUDCDN_PURGE_KEY;
-    return key ? { 'x-api-key': key } : {};
-  },
-  analytics: () => {
-    const key = process.env.CLOUDCDN_ANALYTICS_KEY;
-    return key ? { 'x-api-key': key } : {};
-  },
+  access: () => header('AccessKey', process.env.CLOUDCDN_ACCESS_KEY),
+  storage: () => header('AccessKey', process.env.CLOUDCDN_STORAGE_KEY),
+  account: () => header('AccountKey', process.env.CLOUDCDN_ACCOUNT_KEY),
+  purge: () => header('x-api-key', process.env.CLOUDCDN_PURGE_KEY),
+  analytics: () => header('x-api-key', process.env.CLOUDCDN_ANALYTICS_KEY),
   none: () => ({}),
 };
+
+function header(name, value) {
+  return value ? { [name]: value } : {};
+}
 
 /**
  * Builds an absolute URL with serialized query params.
@@ -82,13 +133,109 @@ const AUTH_HEADERS = {
  * @returns {string} Fully qualified URL.
  */
 function buildUrl(path, params = {}) {
-  const url = new URL(path, BASE_URL);
+  const url = new URL(path, checkBaseUrl(BASE_URL));
   for (const [k, v] of Object.entries(params)) {
     if (v !== undefined && v !== null) {
       url.searchParams.set(k, String(v));
     }
   }
   return url.toString();
+}
+
+function buildInit(method, { auth = 'none', body, headers: extra } = {}) {
+  const headers = { ...(AUTH_HEADERS[auth]?.() || {}), ...extra };
+  const init = { method, headers, redirect: 'manual' };
+  if (body !== undefined) {
+    if (body instanceof ArrayBuffer || body instanceof Uint8Array) {
+      init.body = body;
+    } else {
+      headers['Content-Type'] = 'application/json';
+      init.body = JSON.stringify(body);
+    }
+  }
+  return init;
+}
+
+const sleep = (ms) => new Promise((resolve) => { setTimeout(resolve, ms); });
+
+function backoffMs(attempt) {
+  return BACKOFF_BASE_MS * 2 ** attempt + Math.floor(Math.random() * BACKOFF_BASE_MS);
+}
+
+/**
+ * Milliseconds a `Retry-After` header asks for (delta-seconds or an
+ * HTTP date), or null when absent or unparseable.
+ */
+function retryAfterMs(res) {
+  const value = res.headers.get('retry-after');
+  if (!value) return null;
+  if (/^\d+$/.test(value.trim())) return Number(value) * 1000;
+  const date = Date.parse(value);
+  return Number.isNaN(date) ? null : Math.max(0, date - Date.now());
+}
+
+function isRetryableStatus(status) {
+  return status === 429 || status >= 500;
+}
+
+/**
+ * Wait before retrying `res`; resolves false when the server asked for a
+ * longer pause than the cap, in which case the caller should stop.
+ */
+async function waitForRetry(res, attempt) {
+  const asked = retryAfterMs(res);
+  if (asked !== null && asked > RETRY_AFTER_CAP_MS) return false;
+  await sleep(asked ?? backoffMs(attempt));
+  return true;
+}
+
+async function discard(res) {
+  try { await res.body?.cancel(); } catch { /* already consumed */ }
+}
+
+/**
+ * Fetch with timeout and, for idempotent verbs, bounded retries.
+ *
+ * @param {string} url
+ * @param {RequestInit} init
+ * @returns {Promise<Response>}
+ */
+async function fetchWithRetry(url, init) {
+  const retries = IDEMPOTENT.has(init.method) ? MAX_RETRIES : 0;
+  for (let attempt = 0; ; attempt++) {
+    let res;
+    try {
+      res = await fetch(url, { ...init, signal: AbortSignal.timeout(TIMEOUT_MS) });
+    } catch (err) {
+      if (attempt >= retries) throw err;
+      await sleep(backoffMs(attempt));
+      continue;
+    }
+    if (attempt >= retries || !isRetryableStatus(res.status)) return res;
+    if (!(await waitForRetry(res, attempt))) return res;
+    await discard(res);
+  }
+}
+
+async function readResponse(res, url, responseType) {
+  if (res.status >= 300 && res.status < 400) {
+    await discard(res);
+    return { ok: false, status: res.status, data: { error: 'redirect_refused', location: res.headers.get('location') } };
+  }
+  const contentType = res.headers.get('content-type') || '';
+  if (contentType.includes('application/json')) {
+    return { ok: res.ok, status: res.status, data: await res.json() };
+  }
+  if (responseType === 'text') {
+    return { ok: res.ok, status: res.status, data: await res.text() };
+  }
+  // Non-JSON — return metadata only (binary responses are not buffered).
+  await discard(res);
+  return {
+    ok: res.ok,
+    status: res.status,
+    data: { contentType, contentLength: res.headers.get('content-length'), url },
+  };
 }
 
 /**
@@ -98,50 +245,17 @@ function buildUrl(path, params = {}) {
  * @param {string} method - HTTP verb.
  * @param {string} path - Relative API path.
  * @param {object} [opts]
- * @param {'access'|'account'|'purge'|'analytics'|'none'} [opts.auth='none'] - Auth profile.
+ * @param {'access'|'storage'|'account'|'purge'|'analytics'|'none'} [opts.auth='none'] - Auth profile.
  * @param {Record<string, unknown>} [opts.params] - Query string parameters.
  * @param {unknown} [opts.body] - Request body (JSON-serialized unless ArrayBuffer/Uint8Array).
  * @param {Record<string, string>} [opts.headers] - Extra request headers.
+ * @param {'text'} [opts.responseType] - Read a non-JSON body as text.
  * @returns {Promise<{ ok: boolean, status: number, data: unknown }>}
  */
-async function request(method, path, { auth = 'none', params, body, headers: extra } = {}) {
-  const url = buildUrl(path, params);
-  const authHeaders = AUTH_HEADERS[auth]?.() || {};
-
-  const headers = {
-    ...authHeaders,
-    ...extra,
-  };
-
-  const opts = { method, headers };
-
-  if (body !== undefined) {
-    if (body instanceof ArrayBuffer || body instanceof Uint8Array) {
-      opts.body = body;
-    } else {
-      headers['Content-Type'] = 'application/json';
-      opts.body = JSON.stringify(body);
-    }
-  }
-
-  const res = await fetch(url, opts);
-  const contentType = res.headers.get('content-type') || '';
-
-  if (contentType.includes('application/json')) {
-    const data = await res.json();
-    return { ok: res.ok, status: res.status, data };
-  }
-
-  // Non-JSON — return metadata only (binary responses are not buffered).
-  return {
-    ok: res.ok,
-    status: res.status,
-    data: {
-      contentType,
-      contentLength: res.headers.get('content-length'),
-      url,
-    },
-  };
+async function request(method, path, opts = {}) {
+  const url = buildUrl(path, opts.params);
+  const res = await fetchWithRetry(url, buildInit(method, opts));
+  return readResponse(res, url, opts.responseType);
 }
 
 /**

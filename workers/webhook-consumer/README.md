@@ -64,7 +64,7 @@ steps create or connect billed Cloudflare resources:
 | Consumer backoff | 1s / 5s / 25s / 125s | `webhook_consumer.js` |
 | Final failure | DLQ → `cloudcdn-webhooks-dlq` | `wrangler.toml` |
 | Delivery timeout | 5 s per receiver | `webhook_consumer.js` |
-| HMAC header | `X-Webhook-Signature: sha256=<hex>` | `webhook_consumer.js` |
+| Signature | `X-CloudCDN-Signature: t=<unix>,v1=<hex HMAC of "<unix>.<body>">`, plus `X-CloudCDN-Delivery-Id`; legacy `X-Webhook-Signature: sha256=<hex>` until 2027-03-08 | `_webhook_sign.js` |
 
 ## Deactivation
 

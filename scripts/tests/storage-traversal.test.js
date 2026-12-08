@@ -107,8 +107,8 @@ describe('large uploads', () => {
       return new Response('{}', { status: opts && opts.method === 'PUT' ? 201 : 404 });
     });
     const bytes = new Uint8Array(1024 * 1024).map((_, i) => i % 251);
-    const c = ctx('PUT', ['clients', 'akande', 'v1', 'big.bin']);
-    c.request = new Request('https://cloudcdn.pro/api/storage/clients/akande/v1/big.bin', {
+    const c = ctx('PUT', ['clients', 'akande', 'v1', 'big.png']);
+    c.request = new Request('https://cloudcdn.pro/api/storage/clients/akande/v1/big.png', {
       method: 'PUT', headers: { AccessKey: 'storage-secret' }, body: bytes,
     });
     const res = await onRequestPut(c);

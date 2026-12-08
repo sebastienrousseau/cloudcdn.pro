@@ -14,7 +14,7 @@ describe('semver-check', () => {
   it('verifies current MCP surface, JSDoc exports, and OpenAPI compatibility', () => {
     const result = runSemverCheck();
     expect(result.errors).toEqual([]);
-    expect(result.tools).toBe(50);
+    expect(result.tools).toBe(42);
     expect(result.resources).toBe(6);
   });
 

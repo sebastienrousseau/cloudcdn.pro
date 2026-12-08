@@ -641,3 +641,15 @@ describe('POST /api/pipeline', () => {
     });
   });
 });
+
+describe('pipeline active-content check', () => {
+  it.each([
+    ['an external image reference', '<svg xmlns="http://www.w3.org/2000/svg"><image href="https://evil.example/x.svg"/></svg>'],
+    ['an entity declaration', '<!DOCTYPE svg [<!ENTITY x "y">]><svg xmlns="http://www.w3.org/2000/svg"/>'],
+  ])('refuses %s the sanitizer leaves in place, before any GitHub call', async (_label, svg) => {
+    globalThis.fetch = vi.fn();
+    const res = await onRequestPost(makeCtx({ body: { mode: 'client', name: 'acme-zone', svg: btoa(svg) } }));
+    expect(res.status).toBe(415);
+    expect(globalThis.fetch).not.toHaveBeenCalled();
+  });
+});

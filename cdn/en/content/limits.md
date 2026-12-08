@@ -1,6 +1,9 @@
-# CloudCDN — Limits & Quotas
+# CloudCDN limits
 
-## File Limits
+These are technical limits set in the code of the hosted service at cloudcdn.pro. They are not plan quotas: CloudCDN has no paid plans. A self-hosted copy can change them.
+
+## File limits
+
 | Limit | Value |
 |-------|-------|
 | Maximum file size (CDN delivery) | 25 MB |
@@ -8,18 +11,14 @@
 | Supported image formats | PNG, JPEG, WebP, AVIF, SVG, ICO |
 | Supported video formats | MP4 (≤25 MB) |
 | Maximum filename length | 255 characters |
-| URL case sensitivity | Yes — paths are case-sensitive |
+| URL case sensitivity | Yes, paths are case-sensitive |
 
-## Bandwidth Limits
-| Tier | Monthly Bandwidth | Overage |
-|------|------------------|---------|
-| Free | 10 GB | Service pauses until next month |
-| Pro | 100 GB | $0.05/GB |
-| Enterprise | Unlimited | N/A |
+## Bandwidth
 
-Bandwidth is measured as bytes delivered from edge to end users. Origin pulls, CI/CD transfers, and Concierge API calls do not count.
+There is no bandwidth quota and no overage charge. Delivery runs on Cloudflare's network under the maintainer's Cloudflare account.
 
-## Deployment Limits
+## Deployment limits
+
 | Limit | Value |
 |-------|-------|
 | Maximum files per deployment | 20,000 |
@@ -27,52 +26,55 @@ Bandwidth is measured as bytes delivered from edge to end users. Origin pulls, C
 | Concurrent deployments | 1 (queued if overlapping) |
 | Deploy frequency | No limit (triggered on every push to main) |
 
-## Image Transformation Limits (Pro+)
-| Limit | Pro | Enterprise |
-|-------|-----|-----------|
-| Transformations/month | 50,000 | Unlimited |
-| Max output dimensions | 8192 x 8192 px | 8192 x 8192 px |
-| Max quality parameter | 100 | 100 |
-| Max blur radius | 250 | 250 |
-| Supported output formats | auto, webp, avif, png, jpeg | auto, webp, avif, png, jpeg |
+## Image transformation API (`/api/transform`)
 
-## API & Rate Limits
+The endpoint requires authentication (a `cdn_session` cookie, or an `AccountKey` or `AccessKey` header). Anonymous requests get `401`.
+
+| Limit | Value |
+|-------|-------|
+| Monthly transforms (whole service, shared) | 50,000 |
+| Per IP | 60 per minute, 1,000 per hour, 5,000 per day |
+| Max output dimensions | 8192 x 8192 px |
+| Quality parameter | 1-100 |
+| Blur radius | 1-250 |
+| Output formats | auto, webp, avif, png, jpeg |
+
+## API and rate limits
+
 | Endpoint | Limit |
 |----------|-------|
-| Asset delivery | Unlimited (Cloudflare edge) |
-| manifest.json | Unlimited (5-min edge cache) |
-| Concierge chat API | 1,000 queries/month (all tiers) |
-| Cache purge API (Pro+) | 1,000 purges/day |
-
-## Custom Domains
-| Tier | Custom Domains |
-|------|---------------|
-| Free | 0 |
-| Pro | Up to 5 |
-| Enterprise | Unlimited (including wildcard) |
+| Asset delivery | No per-user limit (Cloudflare edge) |
+| manifest.json | No per-user limit (60-second edge cache) |
+| Concierge chat API | 1,000 queries per month for the whole service, 10 per minute per IP |
+| Cache purge API | 100 purges per day, 30 URLs or tags per request |
 
 ## Storage
-There is no storage quota — you can push unlimited files to the repository. The practical limit is GitHub's repository size recommendations (ideally under 5 GB, with GitHub LFS for larger repos).
 
-## Auto-Conversion
+There is no storage quota. The practical limit is GitHub's repository size guidance (ideally under 5 GB, with GitHub LFS for larger files).
+
+## Auto-conversion
+
 | Limit | Value |
 |-------|-------|
 | Formats generated per upload | 2 (WebP + AVIF) |
-| Max concurrent conversions (CI) | Based on GitHub Actions runner (2 CPU cores) |
+| Max concurrent conversions (CI) | Based on the GitHub Actions runner |
 | Conversion timeout | 6 hours (GitHub Actions limit) |
 
 ## Concierge AI
+
 | Limit | Value |
 |-------|-------|
-| Monthly queries | 1,000 |
+| Monthly queries | 1,000 (whole service) |
+| Per IP | 10 per minute |
 | Session queries (client-side) | 100 |
-| Conversation history | Current session only (not persisted) |
-| Knowledge base size | 5 content documents, ~30 chunks |
+| Message length | 1,000 characters |
 | Response max tokens | 512 |
 
-## What Happens at Limits
-- **Bandwidth exceeded (Free):** Assets stop serving until next month. Email warning at 80%.
-- **Bandwidth exceeded (Pro):** Overage billed at $0.05/GB. No service interruption.
-- **Concierge limit reached:** Chat widget disables for the month.
-- **Transform limit reached (Pro):** Transforms return original format until next month.
-- **File too large:** Files >25 MB excluded from CDN but remain in Git.
+## What happens at limits
+
+- **Concierge monthly limit reached:** the API returns `429 limit_reached` until the next month.
+- **Concierge per-IP limit reached:** the API returns `429 rate_limited`; try again in a minute.
+- **Transform monthly limit reached:** the API returns `429 limit_reached`.
+- **Transform per-IP limit reached:** the API returns `429` with a `Retry-After` header.
+- **Purge daily limit reached:** the API returns `429` until the next day.
+- **File too large:** files over 25 MB are excluded from the CDN but remain in Git.

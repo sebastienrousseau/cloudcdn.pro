@@ -28,6 +28,7 @@ import {
   hasAccountsDB, getDB, sha256Hex, getCurrentSession,
   createApiKey, auditEvent, AUTH_CORS, jsonError, authJson,
 } from "../auth/_lib.js";
+import { hasScope } from "../_scopes.js";
 
 const VALID_SCOPES = new Set([
   "storage:read", "storage:write",
@@ -38,7 +39,10 @@ const VALID_SCOPES = new Set([
   "pipeline:write",
   "webhooks:read", "webhooks:write",
   "ai:read",
-  "read", "write", // generic ("Default" key from signup)
+  // Coarse scopes ("Default" key from signup). Expanded exactly by
+  // functions/api/_scopes.js: read -> assets/insights/storage:read,
+  // write -> storage:write. Neither is a wildcard.
+  "read", "write",
 ]);
 
 const MAX_KEYS_PER_ACCOUNT = 50;
@@ -198,7 +202,7 @@ export async function validateD1ApiKey(env, fullKey, requiredScope) {
 
   const row = await getDB(env)
     .prepare(
-      `SELECT id, account_id, scopes, expires_at, revoked_at
+      `SELECT id, account_id, scopes, expires_at, revoked_at, last_used_at
        FROM api_keys
        WHERE prefix = ?1 AND hashed_secret = ?2`
     )
@@ -208,17 +212,26 @@ export async function validateD1ApiKey(env, fullKey, requiredScope) {
   if (row.expires_at && row.expires_at < Math.floor(Date.now() / 1000)) return { valid: false };
 
   const scopes = safeJsonArray(row.scopes);
-  if (requiredScope && !scopes.includes(requiredScope) && !scopes.includes("write")) {
+  if (requiredScope && !hasScope(scopes, requiredScope)) {
     return { valid: false, reason: "scope_missing" };
   }
 
-  // Fire-and-forget last-used bump.
-  /* v8 ignore next 3 — best-effort UPDATE; the catch is defensive and
-     the failure mode is "we don't update a timestamp". */
-  getDB(env).prepare(`UPDATE api_keys SET last_used_at = ?1 WHERE id = ?2`)
-    .bind(Math.floor(Date.now() / 1000), row.id).run().catch(() => {});
+  bumpLastUsed(env, row);
 
   return { valid: true, accountId: row.account_id, scopes };
+}
+
+// last_used_at is display-only, so bump it at most every 5 minutes
+// rather than costing one D1 write per API call.
+const LAST_USED_RESOLUTION_S = 300;
+
+function bumpLastUsed(env, row) {
+  const now = Math.floor(Date.now() / 1000);
+  if (row.last_used_at && now - row.last_used_at < LAST_USED_RESOLUTION_S) return;
+  /* v8 ignore next 2 — best-effort UPDATE; the catch is defensive and
+     the failure mode is "we don't update a timestamp". */
+  getDB(env).prepare(`UPDATE api_keys SET last_used_at = ?1 WHERE id = ?2`)
+    .bind(now, row.id).run().catch(() => {});
 }
 
 function safeJsonArray(raw) {

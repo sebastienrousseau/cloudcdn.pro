@@ -7,8 +7,9 @@
  * GET /api/assets/metadata?path=akande/v1/logos/logo.svg
  */
 
-import { getManifest, authenticateAccess, formatBytes, extractParams, cdnOrigin, headFromGet } from '../_shared.js';
-import { authorizeWithScope } from '../tokens.js';
+import { getManifest, authenticateRead, formatBytes, extractParams, cdnOrigin, headFromGet } from '../_shared.js';
+import { authenticateWithScope } from '../tokens.js';
+import { ownedSlugs, assetVisible } from '../_tenancy.js';
 
 const CORS = {
   'Access-Control-Allow-Origin': '*',
@@ -46,7 +47,8 @@ function getAvailableFormats(asset, manifest) {
 export async function onRequestGet(context) {
   const { request, env } = context;
 
-  if (!(await authorizeWithScope(request, env, 'assets:read', () => authenticateAccess(request, env)))) {
+  const principal = await authenticateWithScope(request, env, 'assets:read', () => authenticateRead(request, env));
+  if (!principal) {
     return new Response(JSON.stringify({ HttpCode: 401, Message: 'Authentication required. Provide a valid API key in the request header. Use "AccessKey" for storage and asset operations, "AccountKey" for zone management, or a scoped Bearer token with "assets:read".' }), { status: 401, headers: CORS });
   }
 
@@ -64,7 +66,10 @@ export async function onRequestGet(context) {
     return new Response(JSON.stringify({ HttpCode: 400, Message: 'Query parameter "path" is required. Provide the full asset path as a query string, e.g., /api/assets/metadata?path=akande/v1/logos/logo.svg. The path should match an entry in the asset manifest exactly.' }), { status: 400, headers: CORS });
   }
 
-  const asset = manifest.find(a => a.path === path);
+  // Another tenant's asset is reported as absent, not forbidden, so an
+  // account key cannot probe which paths exist outside its zones.
+  const slugs = await ownedSlugs(env, principal);
+  const asset = manifest.find(a => a.path === path && assetVisible(a, slugs));
   if (!asset) {
     return new Response(JSON.stringify({ HttpCode: 404, Message: `Asset not found: ${path}. Verify the path matches an entry in the asset manifest exactly, including project name, version directory, and file extension. Use GET /api/assets to list all available assets.` }), { status: 404, headers: CORS });
   }

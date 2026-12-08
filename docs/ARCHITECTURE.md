@@ -306,7 +306,7 @@ TOML
 cd workers/webhook-consumer && npx wrangler deploy
 ```
 
-The consumer applies exponential backoff (1s → 5s → 25s → 125s) up to 4 attempts per message, then routes to the DLQ. HMAC signing matches the inline delivery path, so receivers see the same `X-Webhook-Signature` header shape regardless of which path delivered.
+The consumer applies exponential backoff (1s → 5s → 25s → 125s) up to 4 attempts per message, then routes to the DLQ. Both paths build headers in `_webhook_sign.js` and never follow redirects. Each delivery carries `X-CloudCDN-Delivery-Id`, `X-CloudCDN-Timestamp` and `X-CloudCDN-Signature: t=<unix>,v1=<hex>`, an HMAC-SHA256 of `<unix>.<body>`; receivers should check it in constant time and refuse stale timestamps. The body-only `X-Webhook-Signature` is replayable and is sent only until 2027-03-08.
 
 To inspect the DLQ:
 

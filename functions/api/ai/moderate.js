@@ -35,7 +35,7 @@
 
 import {
   aiBudgetState, aiBudgetCharge, aiBudgetTrip, isAiQuotaError,
-  checkRateLimit, errorResponse, log, rateLimitHeaders,
+  checkRateLimit, rateLimitRefusal, errorResponse, log, rateLimitHeaders,
   hashString, buildCacheKey, cacheGet, cacheSet,
   authenticateAny,
 } from '../_shared.js';
@@ -123,9 +123,9 @@ async function handle(context, url) {
   }
 
   const ip = request.headers.get('cf-connecting-ip') || 'unknown';
-  const rl = await checkRateLimit(env, `rl:moderate:${ip}`, RATE_LIMIT_PER_MIN, 60);
+  const rl = await checkRateLimit(env, `rl:moderate:${ip}`, RATE_LIMIT_PER_MIN, 60, { failClosed: true });
   if (!rl.allowed) {
-    return errorResponse(429, 'TooManyRequests', `Rate limit exceeded. Maximum ${RATE_LIMIT_PER_MIN} moderation calls per minute per IP.`, { retryAfter: '60', limit: rl.limit });
+    return rateLimitRefusal(rl, () => errorResponse(429, 'TooManyRequests', `Rate limit exceeded. Maximum ${RATE_LIMIT_PER_MIN} moderation calls per minute per IP.`, { retryAfter: '60', limit: rl.limit }));
   }
 
   if (!url || typeof url !== 'string' || url.length === 0) {

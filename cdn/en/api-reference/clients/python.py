@@ -222,7 +222,7 @@ class CloudCDNClient:
     def chat_concierge(self, *, body: Optional[dict] = None, timeout: Optional[float] = None) -> requests.Response:
         """AI Chat Concierge -- [POST /api/chat].
 
-        RAG-powered conversational AI assistant for CloudCDN. Uses Workers AI (Llama 3.1 8B) with Vectorize for context retrieval. Returns a Server-Sent Events (SSE) stream with metadata, token, done, and error events. Rate limits: 1,000 queries/month, 100 queries/day (soft). Public endpoint (no auth). Last 5 conversation history turns are used for context.
+        RAG-powered conversational AI assistant for CloudCDN. Uses Workers AI (Llama 3.1 8B) with Vectorize for context retrieval. Returns a Server-Sent Events (SSE) stream with metadata, token, done, and error events. Rate limits: 1,000 queries/month across the service, 10/min per IP; messages up to 1,000 characters, up to 5 user/assistant history turns of 2,000 characters. Public endpoint (no auth). Last 5 conversation history turns are used for context.
 
         Args:
             body: Request body (JSON-serialised).
@@ -238,7 +238,7 @@ class CloudCDNClient:
     def health_check(self, *, query: Optional[dict] = None, timeout: Optional[float] = None) -> Any:
         """Service health and binding status -- [GET /api/health].
 
-        Health probe for monitors and operators. By default returns a cheap binding-presence summary (no I/O). Pass `?deep=1` to actually exercise each binding: ASSETS via a manifest.json fetch, RATE_KV via a probe key read, plus shape checks for AI, VECTOR_INDEX, RATE_LIMITER, METRICS, WEBHOOK_QUEUE, and AUDIT_LOG_KV.
+        Health probe for monitors and operators. By default returns a cheap binding-presence summary (no I/O). Pass `?deep=1` to actually exercise each binding: ASSETS via a manifest.json fetch, RATE_KV via a probe key read, D1 via `SELECT 1`, UsageMeter and AUTH_HASHER via round trips, plus shape checks for AI, VECTOR_INDEX, RATE_LIMITER, METRICS, WEBHOOK_QUEUE, and AUDIT_LOG_KV.
         
         HTTP status reflects health: 200 when ok, 503 when degraded. Required bindings (ASSETS, RATE_KV) degrade the service when missing or broken; optional bindings only degrade when configured-but-broken (so a deploy that hasn't enabled the AI surface stays 200 ok).
 
@@ -719,7 +719,7 @@ class CloudCDNClient:
     def purge_cache(self, *, body: Optional[dict] = None, timeout: Optional[float] = None) -> Any:
         """Purge CDN cache -- [POST /api/purge].
 
-        Invalidates cached content via the Cloudflare API. Supports three modes (exactly one per request): specific URLs (max 30), cache tags (max 30), or purge everything. Rate limit: 100 purge requests per day. Auth: x-api-key header (PURGE_KEY).
+        Invalidates cached content via the Cloudflare API. Supports three modes (exactly one per request): specific URLs (max 30), cache tags (max 30), or purge everything. Rate limit: 100 purge requests per day. Auth: x-api-key header (PURGE_KEY), or a Bearer API key with the explicit "purge:write" scope. An account API key may only purge URLs on its own zone slugs or the "project-<slug>" tag of a slug it owns, never purge_everything, and is limited to 20 purge requests per day per account.
 
         Args:
             body: Request body (JSON-serialised).
@@ -751,7 +751,7 @@ class CloudCDNClient:
     def transform_image(self, *, query: Optional[dict] = None, timeout: Optional[float] = None) -> requests.Response:
         """Transform image -- [GET /api/transform].
 
-        On-the-fly image transformation via Cloudflare Image Resizing. Supports resize, crop, format conversion, blur, and sharpen. Public endpoint (no auth required). Rate limit: 50,000 transforms per calendar month. Responses are cached for 1 year with immutable directive.
+        On-the-fly image transformation via Cloudflare Image Resizing. Supports resize, crop, format conversion, blur, and sharpen. Requires a dashboard session or an AccountKey/AccessKey header; the Referer must be empty or cloudcdn.pro. Rate limits: 60 per minute, 1,000 per hour and 5,000 per day per IP, and 50,000 transforms per calendar month. Responses are `private`: the caller's browser may keep them for a year, but shared caches may not.
 
         Args:
             query: Query parameters.
@@ -762,7 +762,7 @@ class CloudCDNClient:
         Raises:
             CloudCDNError: For any non-2xx response.
         """
-        return self._request('GET', f'/api/transform', params=query, raw=True, timeout=timeout)
+        return self._request('GET', f'/api/transform', scheme='AccessKey', params=query, raw=True, timeout=timeout)
 
     def verify_signed_url(self, *, query: Optional[dict] = None, timeout: Optional[float] = None) -> requests.Response:
         """Verify signed URL -- [GET /api/signed].
@@ -892,10 +892,23 @@ class CloudCDNClient:
         """
         return self._request('POST', f'/api/analytics', json_body=body, timeout=timeout)
 
+    def create_log_tail_ticket(self, *, timeout: Optional[float] = None) -> Any:
+        """Get a single-use ticket for the log tail -- [POST /api/logs/ticket].
+
+        For WebSocket clients that cannot send the session cookie. Returns a ticket for `/api/logs/tail?ticket=`, usable once within 60 seconds. Refused from origins other than cloudcdn.pro. At most 10 tickets a minute per user.
+
+
+        Returns: Parsed JSON or raw ``requests.Response`` for non-JSON.
+
+        Raises:
+            CloudCDNError: For any non-2xx response.
+        """
+        return self._request('POST', f'/api/logs/ticket', scheme='SessionCookie', timeout=timeout)
+
     def get_logs(self, *, query: Optional[dict] = None, timeout: Optional[float] = None) -> Any:
         """Stream or fetch operational logs -- [GET /api/logs].
 
-        Returns log entries buffered in KV: a JSON snapshot of the last `days` days, newest first, or with `?tail=true` a Server-Sent Events stream of new entries for up to 5 minutes.
+        Deprecated since v0.0.32 and removed after 2027-03-08 (Sunset header): nothing writes these KV log entries, so results are always empty. Use `/api/logs/tail`, which reads Workers Logs. Returns log entries buffered in KV: a JSON snapshot of the last `days` days, newest first, or with `?tail=true` a Server-Sent Events stream of new entries for up to 5 minutes.
 
         Args:
             query: Query parameters.
@@ -907,6 +920,22 @@ class CloudCDNClient:
             CloudCDNError: For any non-2xx response.
         """
         return self._request('GET', f'/api/logs', scheme='AccountKey', params=query, timeout=timeout)
+
+    def tail_logs(self, *, query: Optional[dict] = None, timeout: Optional[float] = None) -> Any:
+        """Tail your account's events over a WebSocket -- [GET /api/logs/tail].
+
+        Upgrades to a WebSocket and streams the account's audit events (default) or, with `source=workers` when the Workers Logs bridge is configured, Worker log lines tagged with the account's `accountId`. Authenticate with the session cookie (only from cloudcdn.pro: another `Origin` gets 403) or with `?ticket=` from `POST /api/logs/ticket`. `?session=` is refused. Idle tails close after 10 minutes.
+
+        Args:
+            query: Query parameters.
+            timeout: Per-call timeout in seconds (overrides the client default).
+
+        Returns: Parsed JSON or raw ``requests.Response`` for non-JSON.
+
+        Raises:
+            CloudCDNError: For any non-2xx response.
+        """
+        return self._request('GET', f'/api/logs/tail', scheme='SessionCookie', params=query, timeout=timeout)
 
     def storage_batch_upload(self, *, body: Optional[dict] = None, timeout: Optional[float] = None) -> Any:
         """Batch upload files -- [POST /api/storage/batch].
@@ -1021,7 +1050,7 @@ class CloudCDNClient:
     def register_webhook(self, *, body: Optional[dict] = None, timeout: Optional[float] = None) -> Any:
         """Register a webhook -- [POST /api/webhooks].
 
-        Subscribes the given URL to one or more event types. Deliveries are signed (HMAC-SHA256) and fan-out via a Cloudflare Queue + DLQ for at-least-once semantics. Failed deliveries are retried with exponential backoff.
+        Subscribes the given URL to one or more event types. Each delivery is a POST with `X-CloudCDN-Delivery-Id`, `X-CloudCDN-Timestamp` and `X-CloudCDN-Signature: t=<unix>,v1=<hex>`, where v1 is HMAC-SHA256 of `<unix>.<body>` with the webhook secret; verify it in constant time and refuse stale timestamps. The body-only `X-Webhook-Signature: sha256=<hex>` is deprecated and sent until 2027-03-08. Redirects are not followed. Delivery is one background attempt with a 5 s timeout; retries with backoff apply only when the optional webhook queue is bound.
 
         Args:
             body: Request body (JSON-serialised).

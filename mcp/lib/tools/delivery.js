@@ -2,31 +2,61 @@
 // SPDX-License-Identifier: Apache-2.0 OR MIT
 
 /**
- * Edge-delivery MCP tools — transforms, cache purge, signed URLs, HLS
- * playlists, and the asset pipeline.
+ * Edge-delivery MCP tools — transforms, cache purge, HLS playlists, and
+ * the asset pipeline.
  *
- * Auth is per-tool: `transform_image` and `stream_playlist` are public,
- * `cache_purge` uses PurgeKey, `signed_url_generate` and `pipeline_ingest`
- * use AccountKey.
+ * Auth is per-tool: `transform_image` sends the read-only AccessKey (the
+ * endpoint refuses anonymous callers), `stream_playlist` is public,
+ * `cache_purge` uses the purge key (`x-api-key`), `pipeline_ingest` uses
+ * the AccountKey. `purge_cache` is a deprecated alias of `cache_purge`.
  *
  * @module @sebastienrousseau/cloudcdn-mcp/lib/tools/delivery
  */
 
 import { z } from 'zod';
 import * as api from '../api-client.js';
+import { CREATE, PURGE, READ, errorResult, op } from '../tool-kit.js';
+
+/**
+ * POST /api/purge with exactly one mode; shared by cache_purge and its
+ * deprecated alias purge_cache.
+ */
+function purge({ urls, tags, purge_everything }) {
+  const modes = { urls, tags, purge_everything: purge_everything === true ? true : undefined };
+  const chosen = Object.entries(modes).filter(([, v]) => v !== undefined);
+  if (chosen.length !== 1) {
+    return errorResult('Error: pass exactly one of urls, tags or purge_everything (everything for purge_cache). Nothing was purged.');
+  }
+  return api.post('/api/purge', Object.fromEntries(chosen), { auth: 'purge' });
+}
+
+/** Build an absolute CDN URL for display (the API call itself goes through the client). */
+function cdnUrl(path, params) {
+  const url = new URL(path, api.BASE_URL);
+  for (const [k, v] of Object.entries(params)) {
+    if (v !== undefined) url.searchParams.set(k, String(v));
+  }
+  return url.toString();
+}
 
 /**
  * Register the delivery tools (`transform_image`, `cache_purge`,
- * `signed_url_generate`, `stream_playlist`, `pipeline_ingest`) on the
- * given MCP server.
+ * `purge_cache`, `stream_playlist`, `pipeline_ingest`) on the given MCP
+ * server.
  *
  * @param {{ tool: Function }} server - The MCP server instance.
  * @returns {void}
  */
 export function registerDeliveryTools(server) {
+  registerTransformTool(server);
+  registerPurgeTools(server);
+  registerMediaTools(server);
+}
+
+function registerTransformTool(server) {
   server.tool(
     'transform_image',
-    'Generate a transformed image URL with resize, format conversion, blur, and sharpen. Returns the CDN URL (does not download the image). Rate limited to 50,000/month.',
+    'Check an image transform and return its /api/transform URL (resize, format conversion, blur, sharpen). The image is not downloaded. The URL needs an AccessKey/AccountKey header or a signed-in session to fetch. Rate limited.',
     {
       url: z.string().describe('Relative asset path (e.g., "/akande/v1/logos/akande.svg")'),
       w: z.number().int().min(1).max(8192).optional().describe('Width in pixels'),
@@ -42,78 +72,67 @@ export function registerDeliveryTools(server) {
         'face', 'auto',
       ]).optional(),
     },
-    async (params) => {
-      // Build the transform URL for the agent to use/reference
-      const queryParams = {};
-      for (const [k, v] of Object.entries(params)) {
-        if (v !== undefined) queryParams[k] = v;
-      }
-      const transformUrl = new URL('/api/transform', api.BASE_URL);
-      for (const [k, v] of Object.entries(queryParams)) {
-        transformUrl.searchParams.set(k, String(v));
-      }
-
-      // Also verify it works by making the request
-      const res = await api.get('/api/transform', { params: queryParams });
-      const result = {
-        transform_url: transformUrl.toString(),
-        status: res.status,
+    ...op(READ, async (params) => {
+      const res = await api.get('/api/transform', { auth: 'access', params });
+      return {
         ok: res.ok,
-        content_type: res.data?.contentType || null,
+        status: res.status,
+        data: {
+          transform_url: cdnUrl('/api/transform', params),
+          status: res.status,
+          ok: res.ok,
+          content_type: res.data?.contentType || null,
+        },
       };
-      return { content: [{ type: 'text', text: JSON.stringify(result, null, 2) }] };
-    }
+    })
   );
+}
 
+function registerPurgeTools(server) {
   server.tool(
     'cache_purge',
-    'Purge the Cloudflare CDN cache by specific URLs, surrogate tags, or purge everything. Rate limited to 100/day. Exactly one of urls, tags, or purge_everything must be provided.',
+    'Purge the Cloudflare CDN cache by specific URLs, surrogate tags, or everything. Rate limited to 100/day. Pass exactly one of urls, tags, or purge_everything. Needs CLOUDCDN_PURGE_KEY.',
     {
       urls: z.array(z.string()).max(30).optional().describe('Array of full URLs to purge (must start with https://cloudcdn.pro/)'),
       tags: z.array(z.string()).max(30).optional().describe('Array of cache tags to purge (alphanumeric with hyphens)'),
       purge_everything: z.boolean().optional().describe('Set true to purge ALL cached content'),
     },
-    async ({ urls, tags, purge_everything }) => {
-      const body = {};
-      if (purge_everything) body.purge_everything = true;
-      else if (urls) body.urls = urls;
-      else if (tags) body.tags = tags;
-
-      const res = await api.post('/api/purge', body, { auth: 'purge' });
-      return { content: [{ type: 'text', text: JSON.stringify(res.data, null, 2) }] };
-    }
+    ...op(PURGE, async (args) => purge(args))
   );
 
   server.tool(
-    'signed_url_generate',
-    'Mint a time-limited HMAC-signed URL for a protected asset. Returns `{ url, expiresAt }` where `url` is ready to share; the signature is verified at the edge with constant-time HMAC-SHA256. Use for paywalled downloads, expiring sharable links, or any asset you want gated without baking auth into every request.',
+    'purge_cache',
+    'Deprecated alias of cache_purge (same code path); use cache_purge. Pass exactly one of urls, tags, or everything: true. Needs CLOUDCDN_PURGE_KEY.',
     {
-      path:        z.string().min(1).max(1024).describe('Relative asset path (e.g. "/clients/acme/private/report.pdf")'),
-      expires_in:  z.number().int().min(60).max(60 * 60 * 24 * 30).default(3600).optional()
-                     .describe('TTL in seconds. Default 3600 (1 hour); max 30 days.'),
+      urls: z.array(z.string().url()).max(30).optional().describe('Specific URLs to purge (max 30)'),
+      tags: z.array(z.string().min(1).max(128)).max(30).optional().describe('Cache-Tag values to purge (max 30)'),
+      everything: z.boolean().optional().describe('Purge the entire zone'),
     },
-    async ({ path, expires_in = 3600 }) => {
-      const expires = Math.floor(Date.now() / 1000) + expires_in;
-      const res = await api.post('/api/signed', { path, expires }, { auth: 'account' });
-      return { content: [{ type: 'text', text: JSON.stringify(res.data, null, 2) }] };
-    }
+    ...op(PURGE, async ({ urls, tags, everything }) => purge({ urls, tags, purge_everything: everything }))
   );
+}
 
+function registerMediaTools(server) {
   server.tool(
     'stream_playlist',
-    'Build the HLS playlist URL for an adaptive-bitrate video. Returns `{ playlist_url }` ready for an HLS-compatible player. The edge serves an `.m3u8` index plus byte-range segments; bandwidth-adaptive selection happens client-side.',
+    'Check and return the HLS master playlist URL for a stock video (`/api/stream?video=<name>`), ready for an HLS-compatible player. Unknown names come back as an error listing the available videos.',
     {
-      asset_id: z.string().min(1).describe('Video asset ID or relative path (e.g. "/stocks/promo/launch.mp4")'),
+      video: z.string().min(1).max(64).describe('Stock video name (e.g. "nature", "mount_fuji", "black")'),
     },
-    async ({ asset_id }) => {
-      const res = await api.get('/api/stream', { params: { id: asset_id } });
-      return { content: [{ type: 'text', text: JSON.stringify(res.data, null, 2) }] };
-    }
+    ...op(READ, async ({ video }) => {
+      const res = await api.get('/api/stream', { params: { video } });
+      if (!res.ok) return res;
+      return {
+        ok: true,
+        status: res.status,
+        data: { playlist_url: cdnUrl('/api/stream', { video }), content_type: res.data.contentType },
+      };
+    })
   );
 
   server.tool(
     'pipeline_ingest',
-    'Scaffold a full zone from a single SVG upload. Creates logos, icons, favicon, and directory structure in a single atomic commit.',
+    'Scaffold a full zone from a single SVG upload. Creates logos, icons, favicon, and directory structure in a single atomic commit. An SVG with active content (scripts, event handlers) is refused with HTTP 415.',
     {
       mode: z.enum(['client', 'stock']).describe('"client" creates a full zone scaffold, "stock" uploads to shared library'),
       name: z.string().optional().describe('Zone name (required for client mode)'),
@@ -122,9 +141,6 @@ export function registerDeliveryTools(server) {
       generateIcons: z.boolean().default(true).optional(),
       generateBanners: z.boolean().default(true).optional(),
     },
-    async (params) => {
-      const res = await api.post('/api/pipeline', params, { auth: 'account' });
-      return { content: [{ type: 'text', text: JSON.stringify(res.data, null, 2) }] };
-    }
+    ...op(CREATE, async (params) => api.post('/api/pipeline', params, { auth: 'account' }))
   );
 }

@@ -96,10 +96,10 @@ function defaultExternalMocks() {
 describe('POST /api/auth/signup', () => {
   beforeEach(() => defaultExternalMocks());
 
-  it('OPTIONS preflight returns 204 with CORS headers', async () => {
+  it('OPTIONS preflight returns 204 and grants no cross-origin access', async () => {
     const res = await signupModule.onRequestOptions();
     expect(res.status).toBe(204);
-    expect(res.headers.get('Access-Control-Allow-Origin')).toBeTruthy();
+    expect(res.headers.get('Access-Control-Allow-Origin')).toBeNull();
   });
 
   function validBody(overrides = {}) {
@@ -347,10 +347,10 @@ describe('POST /api/auth/signup', () => {
 // session.js
 // ─────────────────────────────────────────────────────────────────
 describe('GET/DELETE /api/auth/session', () => {
-  it('OPTIONS preflight returns 204 with CORS headers', async () => {
+  it('OPTIONS preflight returns 204 and grants no cross-origin access', async () => {
     const res = await sessionModule.onRequestOptions();
     expect(res.status).toBe(204);
-    expect(res.headers.get('Access-Control-Allow-Origin')).toBeTruthy();
+    expect(res.headers.get('Access-Control-Allow-Origin')).toBeNull();
   });
 
   it('DELETE revokes the active session and emits an audit event', async () => {
@@ -503,10 +503,10 @@ describe('POST /api/auth/password/login', () => {
     expect(res.status).toBe(401);
   });
 
-  it('OPTIONS preflight returns 204 with CORS headers', async () => {
+  it('OPTIONS preflight returns 204 and grants no cross-origin access', async () => {
     const res = await loginModule.onRequestOptions();
     expect(res.status).toBe(204);
-    expect(res.headers.get('Access-Control-Allow-Origin')).toBeTruthy();
+    expect(res.headers.get('Access-Control-Allow-Origin')).toBeNull();
   });
 
   it('returns 429 when the rate-limit trips', async () => {

@@ -12,9 +12,15 @@ function makeState() {
     blockConcurrencyWhile: async (fn) => fn(),
     storage: {
       get: vi.fn(async (k) => store.get(k)),
-      put: vi.fn(async (k, v) => { store.set(k, v); }),
-      delete: vi.fn(async (k) => { store.delete(k); }),
+      // Real DO storage also takes put({ key: value, ... }).
+      put: vi.fn(async (k, v) => {
+        if (typeof k === 'object') for (const [kk, vv] of Object.entries(k)) store.set(kk, vv);
+        else store.set(k, v);
+      }),
+      delete: vi.fn(async (k) => { for (const key of [k].flat()) store.delete(key); }),
+      list: vi.fn(async () => new Map(store)),
       setAlarm: vi.fn(async (ts) => { alarmAt = ts; }),
+      getAlarm: vi.fn(async () => alarmAt),
     },
     _store: store,
     _getAlarm: () => alarmAt,
@@ -136,10 +142,74 @@ describe('RateLimiterDO', () => {
   });
 
   describe('alarm', () => {
-    it('clears the stored window when fired', async () => {
+    it('clears an expired window when fired', async () => {
+      state._store.set('window', { start: Date.now() - 61_000, count: 3, windowMs: 60_000 });
+      await limiter.alarm();
+      expect(state._store.has('window')).toBe(false);
+    });
+
+    it('clears a legacy window stored without windowMs', async () => {
       state._store.set('window', { start: Date.now() - 1000, count: 3 });
       await limiter.alarm();
-      expect(state.storage.delete).toHaveBeenCalledWith('window');
+      expect(state._store.has('window')).toBe(false);
+    });
+
+    it('keeps live tier windows and re-arms for the next expiry', async () => {
+      const now = Date.now();
+      state._store.set('w:minute', { start: now - 61_000, count: 9, windowMs: 60_000 });
+      state._store.set('w:hour', { start: now - 1000, count: 9, windowMs: 3_600_000 });
+      await limiter.alarm();
+      expect(state._store.has('w:minute')).toBe(false);
+      expect(state._store.has('w:hour')).toBe(true);
+      expect(state._getAlarm()).toBe(now - 1000 + 3_600_000 + 1000);
+    });
+  });
+
+  describe('alarm writes', () => {
+    it('arms the alarm when a window opens, not on every request', async () => {
+      const body = { limit: 5, windowSeconds: 60 };
+      for (let i = 0; i < 3; i++) await limiter.fetch(makeRequest({ body }));
+      expect(state.storage.setAlarm).toHaveBeenCalledTimes(1);
+    });
+  });
+
+  describe('/increment-many', () => {
+    const tiers = [
+      { name: 'minute', limit: 2, windowSeconds: 60 },
+      { name: 'hour', limit: 3, windowSeconds: 3600 },
+    ];
+    const many = (body) => limiter.fetch(makeRequest({ path: '/increment-many', body }));
+
+    it('counts every tier in one call and reports the tightest', async () => {
+      const json = await (await many({ tiers })).json();
+      expect(json).toMatchObject({ allowed: true, remaining: 1 });
+      expect(state._store.get('w:minute').count).toBe(1);
+      expect(state._store.get('w:hour').count).toBe(1);
+    });
+
+    it('denies with the first exhausted tier and charges none', async () => {
+      await many({ tiers });
+      await many({ tiers });
+      const denied = await (await many({ tiers })).json();
+      expect(denied).toMatchObject({ allowed: false, tier: 'minute', limit: 2, remaining: 0 });
+      expect(state._store.get('w:hour').count).toBe(2);
+    });
+
+    it('arms one alarm for the earliest expiry', async () => {
+      await many({ tiers });
+      await many({ tiers });
+      expect(state.storage.setAlarm).toHaveBeenCalledTimes(1);
+      expect(state._getAlarm()).toBeLessThan(Date.now() + 62_000);
+    });
+
+    it.each([
+      [{}],
+      [{ tiers: [] }],
+      [{ tiers: [{ name: 'x', limit: 0, windowSeconds: 60 }] }],
+      [{ tiers: [{ name: '', limit: 1, windowSeconds: 60 }] }],
+      [{ tiers: Array.from({ length: 9 }, (_, i) => ({ name: `t${i}`, limit: 1, windowSeconds: 1 })) }],
+    ])('rejects malformed tiers %j', async (body) => {
+      expect((await many(body)).status).toBe(400);
     });
   });
 });

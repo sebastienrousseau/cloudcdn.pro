@@ -9,11 +9,20 @@
  *
  * Auth: AccountKey (control-plane operation)
  *
- * Log events are stored in KV with TTL. Each request logged by middleware
- * writes a structured entry that this endpoint reads and streams.
+ * Deprecated: nothing writes these KV entries (appendLog has no
+ * caller), so it can only return empty results. Every response carries
+ * Deprecation and Sunset headers pointing to /api/logs/tail, which
+ * reads Workers Logs, and it is removed after the sunset date.
  */
 
 import { authenticateAccount } from './_shared.js';
+import { withDeprecation } from './_deprecation.js';
+
+export const LOGS_NOTICE = Object.freeze({
+  deprecatedAt: '2026-12-08T00:00:00Z',
+  sunset: '2027-03-08T00:00:00Z',
+  successor: '/api/logs/tail',
+});
 
 const CORS = {
   'Access-Control-Allow-Origin': '*',
@@ -23,9 +32,13 @@ const CORS = {
 const LOG_KEY_PREFIX = 'logs:';
 
 /**
- * GET /api/logs — stream or query log entries.
+ * GET /api/logs — stream or query log entries (deprecated).
  */
 export async function onRequestGet(context) {
+  return withDeprecation(await readLogs(context), LOGS_NOTICE);
+}
+
+async function readLogs(context) {
   const { request, env } = context;
 
   if (!authenticateAccount(request, env)) {

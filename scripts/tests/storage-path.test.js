@@ -462,7 +462,7 @@ describe('Storage API — /api/storage/{path}', () => {
       const digest = await crypto.subtle.digest('SHA-256', enc);
       const expected = [...new Uint8Array(digest)].map(b => b.toString(16).padStart(2, '0')).join('').toUpperCase();
       const ctx = makeCtx({
-        method: 'PUT', path: ['clients', 'a', 'x.bin'], accessKey: 'storage-secret',
+        method: 'PUT', path: ['clients', 'a', 'x.png'], accessKey: 'storage-secret',
         body: enc, headers: { Checksum: expected },
         githubToken: 'g', githubRepo: 'u/r',
       });

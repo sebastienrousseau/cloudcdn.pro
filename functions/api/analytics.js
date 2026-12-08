@@ -13,6 +13,7 @@
 
 import { legacyErrorJson, checkRateLimit, authenticateAccount } from './_shared.js';
 import { safeEqual } from './_secrets.js';
+import { withDeprecation } from './_deprecation.js';
 
 const CORS_HEADERS = {
   "Access-Control-Allow-Origin": "*",
@@ -121,17 +122,14 @@ export async function onRequestGet(context) {
  * for the 90-day notice docs/POLICIES.md requires, announced with RFC
  * 9745 Deprecation and RFC 8594 Sunset headers.
  */
-export const ANALYTICS_POST_DEPRECATED_AT = '2026-12-08T00:00:00Z';
-export const ANALYTICS_POST_SUNSET = 'Mon, 08 Mar 2027 00:00:00 GMT';
+export const ANALYTICS_POST_NOTICE = Object.freeze({
+  deprecatedAt: '2026-12-08T00:00:00Z',
+  sunset: '2027-03-08T00:00:00Z',
+});
 
 export async function onRequestPost() {
-  return new Response(JSON.stringify({ ok: true, deprecated: true }), {
-    headers: {
-      ...CORS_HEADERS,
-      Deprecation: `@${Date.parse(ANALYTICS_POST_DEPRECATED_AT) / 1000}`,
-      Sunset: ANALYTICS_POST_SUNSET,
-    },
-  });
+  const res = new Response(JSON.stringify({ ok: true, deprecated: true }), { headers: CORS_HEADERS });
+  return withDeprecation(res, ANALYTICS_POST_NOTICE);
 }
 
 export async function onRequestOptions() {

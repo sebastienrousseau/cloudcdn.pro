@@ -280,31 +280,14 @@ describe('Middleware: onRequest', () => {
     });
   });
 
-  // --- Geo-routing ---
-  describe('geo-routing for /global/ paths', () => {
-    it('rewrites /global/ to /europe/ for EU continent', async () => {
-      const assetResponse = new Response('eu-asset', { status: 200 });
-      const ctx = makeContext('/global/banner.webp', {
-        cf: { continent: 'EU' },
-        assetsFetchResponse: assetResponse,
-      });
+  // --- /global/ is no longer a geo route ---
+  describe('/global/ paths', () => {
+    it('get no region rewrite or X-CDN-Region (no region directories exist)', async () => {
+      const ctx = makeContext('/global/banner.webp', { cf: { continent: 'EU' } });
       const res = await onRequest(ctx);
-      expect(res.headers.get('X-CDN-Region')).toBe('europe');
-      const fetchedRequest = ctx.env.ASSETS.fetch.mock.calls[0][0];
-      expect(fetchedRequest.url).toContain('/europe/banner.webp');
-    });
-
-    it('falls back to original /global/ path on 404', async () => {
-      const notFoundResponse = new Response('not found', { status: 404 });
-      const fallbackResponse = new Response('global-asset', { status: 200 });
-      const ctx = makeContext('/global/banner.webp', {
-        cf: { continent: 'EU' },
-        assetsFetchResponse: notFoundResponse,
-        nextResponse: fallbackResponse,
-      });
-      const res = await onRequest(ctx);
-      expect(ctx.next).toHaveBeenCalled();
-      expect(res.headers.get('X-CDN-Region')).toBe('europe');
+      expect(res.headers.get('X-CDN-Region')).toBeNull();
+      const urls = ctx.env.ASSETS.fetch.mock.calls.map(([r]) => (typeof r === 'string' ? r : r.url));
+      expect(urls.some((u) => u.includes('/europe/'))).toBe(false);
     });
   });
 
@@ -426,52 +409,6 @@ describe('Middleware: onRequest', () => {
       const loc = res.headers.get('Location');
       expect(loc).toContain('/stocks/images/photo.webp');
       expect(loc).toContain('w=200');
-    });
-  });
-
-  // --- Geo-routing all continents ---
-  describe('geo-routing all continents', () => {
-    const continentMap = {
-      EU: 'europe',
-      AS: 'asia',
-      NA: 'north-america',
-      SA: 'south-america',
-      AF: 'africa',
-      OC: 'oceania',
-      AN: 'antarctica',
-    };
-
-    for (const [continent, region] of Object.entries(continentMap)) {
-      it(`rewrites /global/ to /${region}/ for continent ${continent}`, async () => {
-        const assetResponse = new Response('asset', { status: 200 });
-        const ctx = makeContext('/global/test.webp', {
-          cf: { continent },
-          assetsFetchResponse: assetResponse,
-        });
-        const res = await onRequest(ctx);
-        expect(res.headers.get('X-CDN-Region')).toBe(region);
-      });
-    }
-
-    it('defaults to north-america when cf object has no continent', async () => {
-      const assetResponse = new Response('asset', { status: 200 });
-      const ctx = makeContext('/global/test.webp', {
-        cf: {},
-        assetsFetchResponse: assetResponse,
-      });
-      const res = await onRequest(ctx);
-      expect(res.headers.get('X-CDN-Region')).toBe('north-america');
-    });
-
-    it('defaults to north-america when no cf object at all', async () => {
-      const assetResponse = new Response('asset', { status: 200 });
-      const ctx = makeContext('/global/test.webp', {
-        assetsFetchResponse: assetResponse,
-      });
-      // Ensure request.cf is undefined
-      ctx.request.cf = undefined;
-      const res = await onRequest(ctx);
-      expect(res.headers.get('X-CDN-Region')).toBe('north-america');
     });
   });
 
@@ -746,6 +683,27 @@ describe('Middleware: onRequest', () => {
       expect(resA.headers.get('X-Trace-Id')).not.toBe(resB.headers.get('X-Trace-Id'));
     });
 
+    // A shared cache stores headers with the body, so a trace id on a
+    // cacheable response would be handed to every later client.
+    it.each([
+      'public, max-age=31536000, immutable',
+      'max-age=300',
+      'public, s-maxage=60',
+    ])('omits trace headers when the response is shareably cacheable (%s)', async (cc) => {
+      const inner = new Response('asset', { status: 200, headers: { 'Cache-Control': cc } });
+      const res = await onRequest(makeContext('/', { assetsFetchResponse: inner }));
+      expect(res.headers.get('X-Trace-Id')).toBeNull();
+      expect(res.headers.get('traceparent')).toBeNull();
+      expect(res.headers.get('Strict-Transport-Security')).not.toBeNull();
+    });
+
+    it.each(['no-store', 'private, max-age=60', 'public, max-age=0, must-revalidate', 'max-age=60, s-maxage=0'])(
+      'keeps trace headers on an uncacheable response (%s)', async (cc) => {
+        const inner = new Response('x', { status: 200, headers: { 'Cache-Control': cc } });
+        const res = await onRequest(makeContext('/', { assetsFetchResponse: inner }));
+        expect(res.headers.get('X-Trace-Id')).toMatch(/^[0-9a-f]{32}$/);
+      });
+
     it('does not emit trace headers on redirect responses', async () => {
       const ctx = makeContext('/dashboard');
       const res = await onRequest(ctx);
@@ -957,37 +915,6 @@ describe('Middleware: onRequest', () => {
       expect(res.headers.get('Location')).toContain('?from=email');
     });
 
-    it('handleGeoRoute uses request.cf.continent when present', async () => {
-      // Exercises `request.cf?.continent || "NA"` false branch on line 367
-      // (.continent IS set, so the || fallback doesn't run).
-      const ctx = makeContext('/global/foo.png', { cf: { continent: 'EU' } });
-      const res = await onRequest(ctx);
-      expect(res).toBeInstanceOf(Response);
-      // The fetched URL should target /europe/...
-      const calls = ctx.env.ASSETS.fetch.mock.calls;
-      const url = typeof calls[0][0] === 'string' ? calls[0][0] : calls[0][0].url;
-      expect(url).toContain('/europe/');
-    });
-
-    it('handleGeoRoute preserves the query string when rewriting', async () => {
-      // Exercises the `qmark === -1 ? "" : rawUrl.slice(qmark)` false
-      // branch on line 370.
-      const ctx = makeContext('/global/foo.png?v=2', { cf: { continent: 'EU' } });
-      await onRequest(ctx);
-      const calls = ctx.env.ASSETS.fetch.mock.calls;
-      const url = typeof calls[0][0] === 'string' ? calls[0][0] : calls[0][0].url;
-      expect(url).toContain('?v=2');
-    });
-
-    it('handleGeoRoute falls back to north-america for unknown continent codes', async () => {
-      // Exercises the `CONTINENT_MAP[continent] || "north-america"` false
-      // branch — an unrecognised cf.continent value triggers the fallback.
-      const ctx = makeContext('/global/foo.png', { cf: { continent: 'XX' } });
-      await onRequest(ctx);
-      const calls = ctx.env.ASSETS.fetch.mock.calls;
-      const url = typeof calls[0][0] === 'string' ? calls[0][0] : calls[0][0].url;
-      expect(url).toContain('/north-america/');
-    });
   });
 });
 

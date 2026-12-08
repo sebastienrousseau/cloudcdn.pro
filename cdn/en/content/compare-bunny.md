@@ -1,55 +1,38 @@
 # CloudCDN vs Bunny CDN
 
-## At a Glance
+## At a glance
 
 | Feature | CloudCDN | Bunny CDN |
 |---------|----------|-----------|
-| **Entry Price** | $29/mo (Pro) | $9.50/mo flat |
-| **Free Tier** | 10 GB/mo bandwidth | 14-day trial only |
-| **Billing Model** | Bandwidth tiers | Per-GB (volume pricing from $0.01/GB) |
-| **Workflow** | Git-native (git push) | Dashboard/FTP/API |
-| **Auto-Optimization** | WebP + AVIF + JXL at push | Bunny Optimizer (separate add-on) |
+| **Model** | Open-source software (Apache-2.0 OR MIT), self-hosted on your Cloudflare account | Commercial hosted CDN |
+| **Cost** | No paid plans; self-hosting costs whatever Cloudflare bills you | Paid service, usage-based billing |
+| **Workflow** | Git-native (git push) | Dashboard, FTP or API |
+| **Auto-optimization** | WebP + AVIF (and JPEG XL where supported) generated at push | Bunny Optimizer |
 | **Storage API** | Bunny.net-compatible JSON schema | Native |
-| **AI Features** | Semantic search + RAG concierge + MCP server | None |
-| **Signed Commits** | Required (supply chain integrity) | Not applicable |
-| **Edge Locations** | 300+ (Cloudflare) | 114 PoPs |
-| **TTFB** | <50ms median (NA/EU) | ~40-80ms typical |
-| **Edge Compute** | Cloudflare Workers (full JS runtime) | Bunny Script (limited) |
-| **Perma-Cache** | Immutable 1-year headers | Perma-Cache feature |
-| **JPEG XL** | Supported | Not available in Optimizer |
-| **Asset Provenance** | Cryptographic (signed Git commits) | None |
-| **MCP Server** | Built-in | Not available |
+| **AI features** | Semantic search, RAG concierge, MCP server | None built in |
+| **Signed commits** | Required (supply chain integrity) | Not applicable |
+| **Edge network** | Cloudflare | Bunny's own network |
+| **Edge compute** | Cloudflare Workers (full JS runtime) | Bunny's edge scripting |
+| **Asset provenance** | Cryptographic (signed Git commits) | None |
 
-## Why CloudCDN Uses Bunny-Compatible APIs
+## Why CloudCDN uses Bunny-compatible APIs
 
-CloudCDN's Storage API returns Bunny.net-compatible JSON schema (Guid, StorageZoneName, Path, ObjectName, etc.). This means migration tools and scripts built for Bunny work with CloudCDN out of the box.
+CloudCDN's Storage API returns a Bunny.net-compatible JSON schema (Guid, StorageZoneName, Path, ObjectName and so on). Migration tools and scripts built for Bunny can work with CloudCDN with little change.
 
-## When to Choose CloudCDN
+## When to choose CloudCDN
 
-- You want **Git-native workflow** (no FTP, no dashboard uploads)
-- You need **AI-powered search** and **agent integration** (MCP)
-- You need **cryptographic provenance** for every asset
-- You want **JPEG XL** auto-generation alongside WebP and AVIF
-- You want a **permanent free tier** (Bunny's trial expires)
+- You want a **Git-native workflow** (no FTP, no dashboard uploads).
+- You want to **run the software yourself** on your own Cloudflare account.
+- You need **AI-powered search** and **agent integration** (MCP).
+- You need **cryptographic provenance** for every asset.
 
-## When to Choose Bunny CDN
+## When to choose Bunny CDN
 
-- You need the **lowest possible per-GB pricing** ($0.01/GB in some regions)
-- You need **FTP/SFTP access** to your storage
-- You need **Bunny Stream** for video hosting
-- You have very high bandwidth (100+ TB/month) and need volume discounts
-- You need **DDoS protection** as an add-on with custom rules
+- You want a **managed, commercially supported** CDN.
+- You need **FTP/SFTP access** to your storage.
+- You need **Bunny Stream** for video hosting.
+- You serve very high bandwidth and want a provider's volume pricing.
 
-## Cost Comparison
+## Cost
 
-For a site serving 50 GB/month:
-
-- **CloudCDN Pro**: $29/mo
-- **Bunny CDN**: ~$2.50/mo (EU/US at $0.05/GB) + $0.50/mo storage
-
-For 500 GB/month:
-
-- **CloudCDN Pro**: $29 + (400 GB x $0.05) = $49/mo
-- **Bunny CDN**: ~$25/mo (EU/US) + storage
-
-Bunny wins on raw bandwidth cost. CloudCDN wins on workflow, AI features, provenance, and free tier.
+CloudCDN has no paid plans. If you self-host, Cloudflare bills you directly for anything beyond its free allowances. The hosted service at cloudcdn.pro has no paid plans and no service-level agreement. Check Bunny's own pricing page for its current prices.

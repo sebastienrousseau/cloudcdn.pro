@@ -1,6 +1,6 @@
 {
-  "version": "2026-05-13",
-  "source": "cdn/en/content/{faq,pricing,limits}.md",
+  "version": "2026-12-08",
+  "source": "cdn/en/content/{faq,pricing,limits,api-reference,compliance,about}.md",
   "matchThreshold": 0.35,
   "entries": [
     {
@@ -11,9 +11,9 @@
         "tell me about cloudcdn",
         "cloudcdn overview"
       ],
-      "answer": "CloudCDN is a **Git-native image CDN**. You `git push` images to a GitHub repo and they're automatically optimized (WebP + AVIF) and served globally from Cloudflare's 300+ edge locations with sub-100ms latency. No dashboard uploads, no SDKs — your workflow is `git push`.",
+      "answer": "CloudCDN is a **Git-native image CDN**. You `git push` images to a GitHub repo and they're automatically optimized (WebP + AVIF) and served globally from Cloudflare's edge network. It is open source (Apache-2.0 OR MIT) and you can self-host it on your own Cloudflare account.",
       "sources": ["faq.md"],
-      "followUps": ["How do I upload assets?", "What formats are supported?", "Is there a free tier?"]
+      "followUps": ["How do I upload assets?", "What formats are supported?", "Does CloudCDN cost anything?"]
     },
     {
       "id": "how-different",
@@ -23,9 +23,9 @@
         "cloudcdn vs cloudinary",
         "cloudcdn vs imgix"
       ],
-      "answer": "CloudCDN uses a **Git-native workflow** — no dashboards, no SDKs, no credit systems. Cloudinary starts at $89/mo on credits; Imgix at $25/mo on bundles. CloudCDN's Pro tier is $29/mo with straightforward bandwidth billing.",
-      "sources": ["faq.md", "pricing.md"],
-      "followUps": ["What's included in Pro?", "Is there a free tier?", "Show me the pricing table"]
+      "answer": "CloudCDN uses a **Git-native workflow**: no dashboards, no SDKs. It is **open-source software** you can run on your own Cloudflare account, while Cloudinary and Imgix are commercial hosted services. CloudCDN has no paid plans.",
+      "sources": ["faq.md", "compare-cloudinary.md", "compare-imgix.md"],
+      "followUps": ["Does CloudCDN cost anything?", "Can I self-host it?", "What formats are supported?"]
     },
     {
       "id": "pricing-overview",
@@ -34,11 +34,27 @@
         "what is the pricing",
         "pricing plans",
         "tell me about the plans",
-        "what do you charge"
+        "what do you charge",
+        "what does pro include",
+        "pro tier features",
+        "what is the pro plan",
+        "pro plan features",
+        "pro tier",
+        "what is enterprise",
+        "enterprise plan features",
+        "enterprise tier",
+        "what does enterprise include",
+        "can i upgrade",
+        "can i downgrade",
+        "how do i change plans",
+        "switch plans",
+        "does cloudcdn cost anything",
+        "is cloudcdn free",
+        "are there paid plans"
       ],
-      "answer": "Three tiers: **Free** ($0, 10 GB/mo), **Pro** ($29/mo, 100 GB/mo + transform API + custom domains), and **Enterprise** (custom, unlimited + SSO/SAML + 99.99% SLA). Pro overage is $0.05/GB; Free pauses delivery if you exceed.",
+      "answer": "CloudCDN has **no paid plans**: no tiers, no subscription, no billing. The code is open source under **Apache-2.0 OR MIT** and you can self-host it on your own Cloudflare account. The hosted service at cloudcdn.pro has no paid plans and no service-level agreement.",
       "sources": ["pricing.md"],
-      "followUps": ["What's in the free tier?", "What does Pro include?", "Can I try Pro?"]
+      "followUps": ["Can I self-host it?", "What limits apply?", "How do I get help?"]
     },
     {
       "id": "free-tier",
@@ -49,34 +65,9 @@
         "is cloudcdn free for open source",
         "free plan features"
       ],
-      "answer": "Yes — the **Free tier is permanently free** with 10 GB/month bandwidth. No credit card, no trial expiration. Ideal for OSS project logos, banners, icons, and docs assets. If you exceed 10 GB, delivery pauses until next month; files stay in Git.",
+      "answer": "CloudCDN has **no paid plans** and no free-tier quota to outgrow. It is open source (Apache-2.0 OR MIT), and the hosted service at cloudcdn.pro does not bill anyone. The limits that exist are technical rate limits.",
       "sources": ["pricing.md", "faq.md"],
-      "followUps": ["What's the Pro tier?", "How does bandwidth billing work?", "Can I upgrade later?"]
-    },
-    {
-      "id": "pro-tier",
-      "questions": [
-        "what does pro include",
-        "pro tier features",
-        "what is the pro plan",
-        "pro plan features",
-        "pro tier"
-      ],
-      "answer": "**Pro is $29/mo** ($278/yr — save 20%). Includes 100 GB bandwidth, the Image Transformation API (resize/crop/format on the fly), up to 5 custom domains with auto SSL, basic analytics, and 99.9% SLA with priority email support (24h response). Overage at $0.05/GB.",
-      "sources": ["pricing.md"],
-      "followUps": ["Is there a free trial?", "What does the transform API do?", "How do custom domains work?"]
-    },
-    {
-      "id": "enterprise-tier",
-      "questions": [
-        "what is enterprise",
-        "enterprise plan features",
-        "enterprise tier",
-        "what does enterprise include"
-      ],
-      "answer": "**Enterprise** is custom-priced and adds unlimited bandwidth, unlimited custom domains, batch transform processing, SSO/SAML, audit logs (12-month retention), IP allowlisting, real-time per-asset analytics, GDPR DPA, data-residency options (EU/US), and 99.99% uptime SLA with financial credits. Email sales@cloudcdn.pro.",
-      "sources": ["pricing.md"],
-      "followUps": ["How do I contact sales?", "What about compliance?", "What's the SLA?"]
+      "followUps": ["What limits apply?", "Can I self-host it?", "How do I upload assets?"]
     },
     {
       "id": "free-trial",
@@ -86,9 +77,9 @@
         "free trial",
         "trial period"
       ],
-      "answer": "Yes — **14-day full-access Pro trial**, no credit card required. If you don't subscribe, it automatically reverts to the Free tier. No data loss, no payment friction.",
+      "answer": "There is **no trial**, because there are no paid plans. CloudCDN is open source (Apache-2.0 OR MIT) and you can self-host it on your own Cloudflare account.",
       "sources": ["pricing.md", "faq.md"],
-      "followUps": ["What does Pro include?", "How do I upgrade?", "How does billing work?"]
+      "followUps": ["Can I self-host it?", "What limits apply?", "How do I upload assets?"]
     },
     {
       "id": "supported-formats",
@@ -123,9 +114,9 @@
         "bandwidth limits",
         "bandwidth pricing"
       ],
-      "answer": "Bandwidth = bytes delivered from edge to end users. **Free**: 10 GB/mo (delivery pauses on overage). **Pro**: 100 GB/mo, $0.05/GB overage. **Enterprise**: unlimited. Origin pulls, CI/CD transfers, and Concierge API calls don't count.",
-      "sources": ["pricing.md", "limits.md"],
-      "followUps": ["What if I exceed the free tier?", "Can I upgrade mid-month?", "How do I see usage?"]
+      "answer": "There is **no bandwidth quota and no overage charge**. CloudCDN has no paid plans. If you self-host, Cloudflare bills your own account for anything beyond its free allowances.",
+      "sources": ["limits.md", "pricing.md"],
+      "followUps": ["What limits apply?", "Can I self-host it?", "How fast is delivery?"]
     },
     {
       "id": "transform-api",
@@ -134,10 +125,11 @@
         "what is the transform api",
         "image transformation",
         "resize images",
-        "how do i resize"
+        "how do i resize",
+        "why do i get a 401 from transform"
       ],
-      "answer": "Append URL params to any asset (Pro+): `?w=800&h=600&fit=cover&format=auto&q=80`. Supported: `w/h` (1–8192px), `fit` (cover/contain/fill/inside/outside), `format` (auto/webp/avif/png/jpeg), `q` (1–100), `blur` (1–250), `sharpen` (1–10), `gravity` (center/face/north/south/east/west/...). Limit: 50,000 transforms/month on Pro.",
-      "sources": ["faq.md", "limits.md"],
+      "answer": "Call `/api/transform?url=/path/to/image.png&w=800&fit=cover&format=auto&q=80`. It **requires authentication** (signed-in `cdn_session` cookie, or an `AccountKey`/`AccessKey` header). Parameters: `w`/`h` (1-8192), `fit`, `format` (auto/webp/avif/png/jpeg), `q` (1-100), `blur` (1-250), `sharpen` (1-10), `gravity`.",
+      "sources": ["api-reference.md", "limits.md"],
       "followUps": ["How does format=auto work?", "What's the transform limit?", "Show me a face-crop example"]
     },
     {
@@ -148,8 +140,8 @@
         "what is format auto",
         "auto format"
       ],
-      "answer": "`?format=auto` reads the browser's `Accept` header and serves **AVIF** first (if supported), then **WebP**, then the original. Every visitor gets the smallest file their browser can decode. Pro+ only.",
-      "sources": ["faq.md"],
+      "answer": "On the authenticated `/api/transform` endpoint, `format=auto` lets Cloudflare pick the output format from the browser's `Accept` header. Plain asset URLs do not negotiate: request the `.avif` or `.webp` file, or use a `<picture>` element.",
+      "sources": ["faq.md", "api-reference.md"],
       "followUps": ["What about JPEG XL?", "What's the AVIF quality?", "Can I force a format?"]
     },
     {
@@ -160,9 +152,9 @@
         "how many transforms per month",
         "transformations per month"
       ],
-      "answer": "**Pro: 50,000 transforms/month.** **Enterprise: unlimited.** Each unique URL with params counts as one transform; identical URLs are served from cache and don't recount. Max output dimensions are 8192 × 8192.",
+      "answer": "`/api/transform` allows **50,000 transforms per month for the whole service**, plus per-IP limits of 60 per minute, 1,000 per hour and 5,000 per day. Max output is 8192 x 8192. These are technical limits, not plan quotas.",
       "sources": ["limits.md"],
-      "followUps": ["What params are supported?", "Are cached transforms free?", "How do I upgrade?"]
+      "followUps": ["What params are supported?", "Why do I get a 401?", "Can I self-host it?"]
     },
     {
       "id": "cache-purge",
@@ -173,8 +165,8 @@
         "invalidate cache",
         "how to purge"
       ],
-      "answer": "**Free:** purges happen automatically on deploy. **Pro/Enterprise:** purge specific URLs, surrogate tags, or everything via the Cloudflare dashboard or API. Purge API is rate-limited to 100 calls/day.",
-      "sources": ["faq.md", "limits.md"],
+      "answer": "Change the filename to publish a new version. `POST /api/purge` purges URLs, tags or everything; it needs a purge key (`x-api-key`) or a token with the `purge:write` scope, takes up to 30 URLs or tags per request, and is limited to 100 purges per day.",
+      "sources": ["api-reference.md", "limits.md"],
       "followUps": ["How does caching work?", "What's the cache hit ratio?", "How do I bust cache?"]
     },
     {
@@ -185,7 +177,7 @@
         "cache control",
         "browser caching"
       ],
-      "answer": "Assets are served with `Cache-Control: public, max-age=31536000, immutable` — browsers and edges cache for one year. To update an asset, change the filename (e.g. `logo-v2.webp`); that's the standard cache-busting approach. The `manifest.json` itself is cached for 5 minutes.",
+      "answer": "Assets are served with `Cache-Control: public, max-age=31536000, immutable`, so browsers and edges cache for one year. To update an asset, change the filename (for example `logo-v2.webp`). `manifest.json` is cached for 60 seconds.",
       "sources": ["faq.md"],
       "followUps": ["How do I purge cache?", "What's the cache hit ratio?", "How fast is delivery?"]
     },
@@ -200,7 +192,7 @@
       ],
       "answer": "Median TTFB **under 50ms** in NA/EU, **under 100ms globally**. Assets are served with immutable cache headers (1-year max-age), so repeat visits hit the browser cache. Production assets typically see **>95% edge cache hit ratio**.",
       "sources": ["faq.md", "performance.md"],
-      "followUps": ["How does caching work?", "Where are the edge locations?", "What is the SLA?"]
+      "followUps": ["How does caching work?", "Where are the edge locations?", "What limits apply?"]
     },
     {
       "id": "how-to-upload",
@@ -211,9 +203,9 @@
         "how to add files",
         "upload workflow"
       ],
-      "answer": "Clone the repo, drop files into your project folder, commit and push:\n```bash\ngit clone git@github.com:sebastienrousseau/cloudcdn.pro.git\ncp my-logo.png cloudcdn.pro/my-project/images/logos/\ngit add my-project/ && git commit -S -m \"add logo\"\ngit push origin main\n```\nWithin **1–2 minutes** your asset is live at `https://cloudcdn.pro/my-project/images/logos/my-logo.webp`.",
+      "answer": "Clone the repo, drop files into your project folder, commit and push:\n```bash\ngit clone git@github.com:sebastienrousseau/cloudcdn.pro.git\ncp my-logo.png cloudcdn.pro/my-project/images/logos/\ngit add my-project/ && git commit -S -m \"add logo\"\ngit push origin main\n```\nPushing to `main` needs write access; other contributors open a pull request.",
       "sources": ["faq.md"],
-      "followUps": ["Are signed commits required?", "How do I use a custom domain?", "What's the deploy limit?"]
+      "followUps": ["Are signed commits required?", "What formats are supported?", "What's the deploy limit?"]
     },
     {
       "id": "signed-commits",
@@ -236,9 +228,9 @@
         "custom domain setup",
         "use my own domain"
       ],
-      "answer": "**Pro:** up to 5 custom domains with automatic SSL. **Enterprise:** unlimited with wildcard SSL. Add a CNAME pointing to `cloudcdn.pro` and email support@cloudcdn.pro — provisioning takes minutes.",
-      "sources": ["faq.md", "pricing.md"],
-      "followUps": ["What's in the Pro tier?", "Is SSL automatic?", "How do I contact support?"]
+      "answer": "The hosted service has **no self-serve custom-domain feature**: zone onboarding records a `<slug>.cdn.cloudcdn.pro` hostname that is marked not live. If you self-host, attach your own domain to your own Cloudflare Pages project.",
+      "sources": ["faq.md"],
+      "followUps": ["Can I self-host it?", "Does CloudCDN cost anything?", "How do I get help?"]
     },
     {
       "id": "security",
@@ -249,9 +241,9 @@
         "data protection",
         "ddos protection"
       ],
-      "answer": "Assets are served over **HTTPS with TLS 1.3**. The origin repo lives on GitHub with branch protection. Cloudflare provides DDoS protection, WAF, and bot mitigation on all plans. Signed commits on `main` are mandatory.",
-      "sources": ["faq.md"],
-      "followUps": ["Are signed commits required?", "Is CloudCDN GDPR compliant?", "Where is data stored?"]
+      "answer": "Assets are served over **HTTPS** (minimum TLS 1.2, TLS 1.3 enabled). The origin repo is on GitHub with branch protection, and signed commits on `main` are mandatory. The zone is on Cloudflare's Free plan, which includes Cloudflare's DDoS protection.",
+      "sources": ["faq.md", "compliance.md"],
+      "followUps": ["Are signed commits required?", "What personal data is processed?", "How do I report a vulnerability?"]
     },
     {
       "id": "gdpr",
@@ -259,11 +251,16 @@
         "is cloudcdn gdpr compliant",
         "gdpr compliance",
         "is it gdpr safe",
-        "data residency"
+        "data residency",
+        "what personal data do you process",
+        "do you use cookies",
+        "privacy",
+        "what personal data is processed",
+        "how do i ask a privacy question"
       ],
-      "answer": "**Yes.** CloudCDN runs on Cloudflare, which processes data per GDPR. We offer a **Data Processing Agreement (DPA)** for Enterprise customers. We don't store personal user data — only static files. Data-residency options (EU/US) on Enterprise.",
-      "sources": ["faq.md", "compliance.md"],
-      "followUps": ["Where is data stored?", "What's in the Enterprise tier?", "How do I get a DPA?"]
+      "answer": "CloudCDN makes **no compliance claim and offers no DPA**. What it processes: per-request path, status and country in Analytics Engine; short-lived IP-keyed rate-limit counters; for accounts, email plus session IP and user agent in D1; an audit log with IP and user agent kept 90 days. Signed-in users get a `cdn_session` cookie.",
+      "sources": ["compliance.md", "faq.md"],
+      "followUps": ["Where is data stored?", "How do I ask a privacy question?", "Is my data secure?"]
     },
     {
       "id": "data-storage",
@@ -273,9 +270,9 @@
         "data location",
         "where do you store assets"
       ],
-      "answer": "Asset files live in the **GitHub repository (US)** and are cached at **Cloudflare's 300+ global edge locations**. Cached copies expire after 1 year or on new deployment. Enterprise customers can pin residency (EU or US only).",
-      "sources": ["faq.md"],
-      "followUps": ["Is CloudCDN GDPR compliant?", "How many edge locations?", "How fast is delivery?"]
+      "answer": "Asset files live in the **GitHub repository** and are cached at **Cloudflare's edge locations** worldwide. Account and audit data is in Cloudflare D1 and Workers KV. There are no data-residency options.",
+      "sources": ["faq.md", "compliance.md"],
+      "followUps": ["What personal data is processed?", "How fast is delivery?", "Can I self-host it?"]
     },
     {
       "id": "deploy-limits",
@@ -285,7 +282,7 @@
         "deploy frequency",
         "deployment quotas"
       ],
-      "answer": "**Max 20,000 files** per deployment. **No hard size cap** — uploads are incremental. **One concurrent deploy** (overlapping pushes queue). Deploy frequency is unlimited; every push to `main` triggers a deploy.",
+      "answer": "**Max 20,000 files** per deployment. **No hard size cap**: uploads are incremental. **One concurrent deploy** (overlapping pushes queue). Deploy frequency is unlimited; every push to `main` triggers a deploy.",
       "sources": ["limits.md"],
       "followUps": ["What's the max file size?", "How fast is the deploy?", "What if a deploy fails?"]
     },
@@ -298,7 +295,7 @@
         "wsl support",
         "supported platforms"
       ],
-      "answer": "Yes — **macOS, Linux, and Windows (WSL2)** are all supported. You only need Git 2.34+ and an SSH key for signed commits. No Node.js, no package managers, no build tools required.",
+      "answer": "Yes: **macOS, Linux, and Windows (WSL2)** are all supported. You only need Git 2.34+ and an SSH key for signed commits. No Node.js, no package managers, no build tools required.",
       "sources": ["faq.md"],
       "followUps": ["How do I set up SSH signing?", "Do I need to install anything?", "How do I upload assets?"]
     },
@@ -311,7 +308,7 @@
         "claude integration",
         "ai agent integration"
       ],
-      "answer": "Yes — the **`@sebastienrousseau/cloudcdn-mcp`** package exposes 20 tools (storage, assets, transforms, analytics, search, purge, webhooks, tokens, logs) via the Model Context Protocol. Compatible with Claude Code, Claude Desktop, Cursor, Windsurf, and any MCP-aware client. Install with `npm i -g @sebastienrousseau/cloudcdn-mcp` and point the binary at your `CLOUDCDN_ACCESS_KEY`.",
+      "answer": "Yes. The **`@sebastienrousseau/cloudcdn-mcp`** package exposes CloudCDN's storage, assets, transforms, analytics, search, purge, webhooks, tokens and logs through the Model Context Protocol, for Claude Code, Claude Desktop, Cursor, Windsurf and other MCP clients. Install with `npm i -g @sebastienrousseau/cloudcdn-mcp` and set `CLOUDCDN_ACCESS_KEY`.",
       "sources": ["api-reference.md"],
       "followUps": ["How do I get an access key?", "What tools are exposed?", "How do I authenticate?"]
     },
@@ -323,21 +320,9 @@
         "custom quality settings",
         "image quality"
       ],
-      "answer": "**Pro+:** the transform API takes `?q=N` (1–100). Higher = larger files, better fidelity. Defaults are WebP q80 and AVIF q65 (chosen for best size/quality balance). **Free tier** uses the defaults only.",
-      "sources": ["faq.md"],
+      "answer": "The authenticated `/api/transform` endpoint takes `q=1` to `q=100`. Pre-generated files use WebP q80 and AVIF q65.",
+      "sources": ["faq.md", "api-reference.md"],
       "followUps": ["How does the transform API work?", "What's the default quality?", "Format auto?"]
-    },
-    {
-      "id": "upgrade-downgrade",
-      "questions": [
-        "can i upgrade",
-        "can i downgrade",
-        "how do i change plans",
-        "switch plans"
-      ],
-      "answer": "**Upgrades** take effect immediately and are **prorated**. **Downgrades** take effect at the next billing cycle. Cancel anytime — no contracts.",
-      "sources": ["faq.md"],
-      "followUps": ["Is there a free trial?", "How does billing work?", "What if I exceed bandwidth?"]
     },
     {
       "id": "support",
@@ -345,11 +330,15 @@
         "how do i get support",
         "contact support",
         "support options",
-        "help"
+        "help",
+        "how do i get help",
+        "how do i report a vulnerability",
+        "report a bug",
+        "security contact"
       ],
-      "answer": "**Free:** community / GitHub Issues. **Pro:** priority email at support@cloudcdn.pro, 24h response SLA. **Enterprise:** dedicated account manager, private Slack, 1h response SLA. For sales: sales@cloudcdn.pro.",
-      "sources": ["pricing.md"],
-      "followUps": ["What's in Pro?", "How do I report a bug?", "What's the SLA?"]
+      "answer": "Open a GitHub issue: https://github.com/sebastienrousseau/cloudcdn.pro/issues . There is no paid or priority support. Report security vulnerabilities privately at https://github.com/sebastienrousseau/cloudcdn.pro/security/advisories/new .",
+      "sources": ["about.md", "compliance.md"],
+      "followUps": ["Does CloudCDN cost anything?", "How do I report a vulnerability?", "Can I self-host it?"]
     },
     {
       "id": "sla",
@@ -359,9 +348,35 @@
         "sla terms",
         "service credits"
       ],
-      "answer": "**Free:** best-effort (~99.9%). **Pro:** 99.9% uptime guarantee, 10% service credit per 0.1% below threshold. **Enterprise:** 99.99% uptime, financial credits — 25% for <99.99%, 50% for <99.9%, 100% for <99.0%.",
+      "answer": "There is **no SLA**, uptime guarantee or service credit. CloudCDN has no paid plans; the hosted service at cloudcdn.pro is run on a best-effort basis.",
       "sources": ["pricing.md"],
-      "followUps": ["What's in Enterprise?", "How is uptime measured?", "What's the support SLA?"]
+      "followUps": ["Does CloudCDN cost anything?", "Can I self-host it?", "How do I get help?"]
+    },
+    {
+      "id": "self-host",
+      "questions": [
+        "can i self host it",
+        "self hosting",
+        "how do i self host cloudcdn",
+        "run my own copy",
+        "deploy my own instance"
+      ],
+      "answer": "Yes. CloudCDN is open source (Apache-2.0 OR MIT). Deploy the repository to your own Cloudflare account as a Pages project; `wrangler.toml` lists the bindings it uses (KV, D1, Durable Objects, Workers AI, Vectorize, Analytics Engine). Cloudflare bills your account directly for anything beyond its free allowances.",
+      "sources": ["pricing.md", "about.md"],
+      "followUps": ["Does CloudCDN cost anything?", "What limits apply?", "How do I get help?"]
+    },
+    {
+      "id": "limits",
+      "questions": [
+        "what limits apply",
+        "what are the limits",
+        "rate limits",
+        "api limits",
+        "quotas"
+      ],
+      "answer": "Technical limits, not plan quotas: Concierge 1,000 queries/month for the whole service and 10/minute per IP; `/api/transform` 50,000/month for the whole service and 60/minute, 1,000/hour, 5,000/day per IP; purge 100/day; files up to 25 MB. There is no bandwidth quota.",
+      "sources": ["limits.md"],
+      "followUps": ["How does the transform API work?", "Does CloudCDN cost anything?", "Can I self-host it?"]
     },
     {
       "id": "no-match-default",
@@ -370,9 +385,9 @@
         "default reply",
         "_default_no_match"
       ],
-      "answer": "I'm running in **degraded mode** right now (our AI assistant is briefly unavailable) and I don't have a curated answer for that specific question. Please email **support@cloudcdn.pro** — we typically respond within 24 hours on Pro and 1 hour on Enterprise. You can also browse the docs at https://cloudcdn.pro/en/content/faq.",
+      "answer": "I'm running in **degraded mode** right now (our AI assistant is briefly unavailable) and I don't have a curated answer for that question. Please open a GitHub issue at https://github.com/sebastienrousseau/cloudcdn.pro/issues . You can also read the FAQ at https://cloudcdn.pro/content/faq.md.",
       "sources": ["faq.md"],
-      "followUps": ["What is CloudCDN?", "What's the pricing?", "How do I upload assets?"]
+      "followUps": ["What is CloudCDN?", "Does CloudCDN cost anything?", "How do I upload assets?"]
     }
   ]
 }

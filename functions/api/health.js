@@ -23,7 +23,7 @@
  * the wrangler.toml stanza yet) don't affect status — they're optional.
  */
 
-import { API_VERSION } from './_shared.js';
+import { API_VERSION, authenticateAccount, legacyErrorJson } from './_shared.js';
 
 const PROBE_TIMEOUT_MS = 5_000;
 const KV_PROBE_KEY = 'health:probe';
@@ -120,6 +120,64 @@ function probeAuditLogKv(env) {
   return { name: 'auditLogKv', configured, healthy: configured, method: 'shape', optional: true };
 }
 
+// Optional I/O probe for a binding: absent means not configured (no
+// effect on status); present means it must answer within the budget.
+async function probeOptional(name, binding, run) {
+  if (!binding) return { name, configured: false, healthy: false, method: 'probe', optional: true };
+  const result = await timed(() => withTimeout(run(binding), PROBE_TIMEOUT_MS));
+  return { name, configured: true, method: 'probe', optional: true, ...result };
+}
+
+async function expectOk(promise, label) {
+  const res = await promise;
+  if (!res.ok) throw new Error(`${label} returned ${res.status}`);
+}
+
+function probeD1(env) {
+  return probeOptional('d1', env.ACCOUNTS_DB, (db) => db.prepare('SELECT 1 AS ok').first());
+}
+
+function probeUsageMeter(env) {
+  return probeOptional('usageMeter', env.USAGE_METER, (ns) =>
+    expectOk(ns.get(ns.idFromName('health-probe')).fetch('https://usage-meter.internal/get'), 'usage meter'));
+}
+
+function probeAuthHasher(env) {
+  return probeOptional('authHasher', env.AUTH_HASHER, (svc) =>
+    expectOk(svc.fetch('https://auth-hasher.internal/health'), 'auth hasher'));
+}
+
+function deepChecks(env, requestUrl) {
+  return Promise.all([
+    probeAssets(env, requestUrl),
+    probeKv(env),
+    probeD1(env),
+    probeUsageMeter(env),
+    probeAuthHasher(env),
+    probeAi(env),
+    probeVectorize(env),
+    probeRateLimiter(env),
+    probeMetrics(env),
+    probeWebhookQueue(env),
+    probeAuditLogKv(env),
+  ]);
+}
+
+function shallowChecks(env) {
+  // Cheap mode: shape-only checks, no I/O. Mirrors the historical
+  // response so existing monitors keep working unchanged.
+  return [
+    { name: 'assets', configured: !!env.ASSETS, healthy: !!env.ASSETS, method: 'shape' },
+    { name: 'kv', configured: !!env.RATE_KV, healthy: !!env.RATE_KV, method: 'shape' },
+    probeAi(env),
+    probeVectorize(env),
+    probeRateLimiter(env),
+    probeMetrics(env),
+    probeWebhookQueue(env),
+    probeAuditLogKv(env),
+  ];
+}
+
 function statusFor(checks) {
   // Required checks (assets, kv) degrade the service when missing OR
   // broken — without them no CDN traffic is served. Optional checks
@@ -141,33 +199,12 @@ export async function onRequestGet(context) {
   const url = new URL(request.url);
   const deep = url.searchParams.get('deep') === '1';
 
-  let checks;
-  if (deep) {
-    checks = await Promise.all([
-      probeAssets(env, request.url),
-      probeKv(env),
-      Promise.resolve(probeAi(env)),
-      Promise.resolve(probeVectorize(env)),
-      Promise.resolve(probeRateLimiter(env)),
-      Promise.resolve(probeMetrics(env)),
-      Promise.resolve(probeWebhookQueue(env)),
-      Promise.resolve(probeAuditLogKv(env)),
-    ]);
-  } else {
-    // Cheap mode: shape-only checks, no I/O. Mirrors the historical
-    // response so existing monitors keep working unchanged.
-    checks = [
-      { name: 'assets', configured: !!env.ASSETS, healthy: !!env.ASSETS, method: 'shape' },
-      { name: 'kv', configured: !!env.RATE_KV, healthy: !!env.RATE_KV, method: 'shape' },
-      Promise.resolve(probeAi(env)),
-      Promise.resolve(probeVectorize(env)),
-      Promise.resolve(probeRateLimiter(env)),
-      Promise.resolve(probeMetrics(env)),
-      Promise.resolve(probeWebhookQueue(env)),
-      Promise.resolve(probeAuditLogKv(env)),
-    ];
-    checks = await Promise.all(checks);
+  // Deep probes do real I/O against every binding: AccountKey only, so
+  // they cannot be used to amplify load or map the deployment.
+  if (deep && !authenticateAccount(request, env)) {
+    return legacyErrorJson(401, 'Deep health checks require the AccountKey header.');
   }
+  const checks = deep ? await deepChecks(env, request.url) : shallowChecks(env);
 
   const body = {
     status: statusFor(checks),
@@ -182,6 +219,9 @@ export async function onRequestGet(context) {
       metrics: !!env.METRICS,
       webhookQueue: !!env.WEBHOOK_QUEUE,
       auditLogKv: !!(env.AUDIT_LOG_KV || env.RATE_KV),
+      d1: !!env.ACCOUNTS_DB,
+      usageMeter: !!env.USAGE_METER,
+      authHasher: !!env.AUTH_HASHER,
     },
     checks,
   };

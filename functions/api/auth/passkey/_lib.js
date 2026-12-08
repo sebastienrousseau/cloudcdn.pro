@@ -15,7 +15,7 @@
  * bufferToBase64url, base64urlToBuffer).
  */
 
-import { getDB, uuid } from "../_lib.js";
+import { getDB, uuid, authRateLimit } from "../_lib.js";
 import {
   issueChallenge as _issueChallenge,
   verifyChallenge as _verifyChallenge,
@@ -33,6 +33,20 @@ export const PASSKEY_PUB_KEY_ALGS = [
   { type: "public-key", alg: -7 },   // ES256 (most common)
   { type: "public-key", alg: -257 }, // RS256 (Windows Hello)
 ];
+
+// Per-IP cap on ceremony starts (register/begin + auth/begin). Each begin
+// may look up an email's credentials and mints a challenge, so it is
+// throttled like the other auth entry points and fails closed (503) when
+// the limiter store cannot answer.
+export const PASSKEY_BEGIN_LIMIT = 30;
+export const PASSKEY_BEGIN_WINDOW = 15 * 60;
+
+export async function passkeyBeginLimited(env, request) {
+  const ip = request.headers.get("cf-connecting-ip");
+  if (!ip) return null;
+  return authRateLimit(env, `passkey-begin:${ip}`, PASSKEY_BEGIN_LIMIT, PASSKEY_BEGIN_WINDOW,
+    "Too many passkey attempts. Try again later.");
+}
 
 export function rpId(request) {
   return new URL(request.url).hostname;

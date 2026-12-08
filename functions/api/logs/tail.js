@@ -26,9 +26,13 @@
  * primitive). Phase 2B v2 wires Workers Logs straight into the
  * stream when the Logs API ships its WebSocket bridge.
  *
- * Auth: D1 session cookie (cdn_session). Falls back to a session
- * issued via `?session=<token>` query parameter when the WebSocket
- * client can't send cookies (some terminals don't).
+ * Auth, either:
+ *   - the D1 session cookie (cdn_session), refused when the request
+ *     carries an Origin other than this site (cross-site WebSocket
+ *     hijacking: browsers attach the cookie to any site's upgrade), or
+ *   - `?ticket=<t>` from POST /api/logs/ticket: single-use, 60 s, for
+ *     clients that cannot send cookies. `?session=<token>` is refused:
+ *     a session token in a URL ends up in proxy and server logs.
  */
 
 import {
@@ -75,17 +79,9 @@ export async function onRequestGet(context) {
   }
   if (!hasAccountsDB(env)) return jsonError(503, "infra_missing", "Auth bindings not configured.");
 
-  // Pull session from cookie OR `?session=` query param (terminal
-  // clients).
   const url = new URL(request.url);
-  const queryToken = url.searchParams.get("session");
-  let current;
-  if (queryToken) {
-    current = await sessionFromToken(env, queryToken);
-  } else {
-    current = await getCurrentSession(env, request);
-  }
-  if (!current) return jsonError(401, "unauthenticated", "Sign in first.");
+  const { current, error } = await resolveTailCaller(env, request);
+  if (error) return error;
   if (!current.account) return jsonError(403, "no_account", "No account associated with this session.");
 
   // Accept the upgrade and spin up the bridge in a waitUntil so the
@@ -111,10 +107,60 @@ export async function onRequestGet(context) {
   /* v8 ignore stop */
 }
 
-// Look up a session by raw token (used for the `?session=` fallback).
-async function sessionFromToken(env, token) {
-  if (!token) return null;
-  const tokenHash = await sha256Hex(token);
+const TICKET_TTL_S = 60;
+const TICKET_PREFIX = "logs-ticket:";
+const SITE_ORIGIN = "https://cloudcdn.pro";
+
+/** Browsers always send Origin on a WebSocket; only this site may use the cookie. */
+export function originAllowed(request) {
+  const origin = request.headers.get("Origin");
+  if (!origin) return true;
+  return origin === SITE_ORIGIN || origin === new URL(request.url).origin;
+}
+
+function base64url(bytes) {
+  return btoa(String.fromCharCode(...bytes)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+
+/**
+ * Mint a single-use tail ticket for a session. Only a hash of the
+ * ticket is stored, pointing at the session, so revoking the session
+ * also voids its unused tickets.
+ */
+export async function issueTailTicket(env, tokenHash) {
+  const ticket = base64url(crypto.getRandomValues(new Uint8Array(32)));
+  await env.RATE_KV.put(TICKET_PREFIX + await sha256Hex(ticket), JSON.stringify({ tokenHash }), { expirationTtl: TICKET_TTL_S });
+  return { ticket, expiresIn: TICKET_TTL_S };
+}
+
+async function redeemTicket(env, ticket) {
+  if (!env.RATE_KV) return null;
+  const key = TICKET_PREFIX + await sha256Hex(ticket);
+  const raw = await env.RATE_KV.get(key);
+  if (!raw) return null;
+  await env.RATE_KV.delete(key);
+  return sessionFromHash(env, JSON.parse(raw).tokenHash);
+}
+
+/**
+ * Who is opening the tail: { current } or { error: Response }.
+ */
+export async function resolveTailCaller(env, request) {
+  const params = new URL(request.url).searchParams;
+  if (params.has("session")) {
+    return { error: jsonError(400, "session_param_removed", "?session= is no longer accepted. POST /api/logs/ticket with your session cookie and connect with ?ticket=<ticket>.") };
+  }
+  const ticket = params.get("ticket");
+  if (!ticket && !originAllowed(request)) {
+    return { error: jsonError(403, "origin_not_allowed", "Log tails open only from cloudcdn.pro.") };
+  }
+  const current = ticket ? await redeemTicket(env, ticket) : await getCurrentSession(env, request);
+  return current ? { current } : { error: jsonError(401, "unauthenticated", "Sign in first.") };
+}
+
+// Look up a session by its token hash (ticket redemption).
+async function sessionFromHash(env, tokenHash) {
+  if (!tokenHash) return null;
   const db = getDB(env);
   const row = await db
     .prepare(

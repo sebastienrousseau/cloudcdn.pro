@@ -38,6 +38,16 @@ async function readFullStream(response) {
   return result;
 }
 
+// Joins the text of every SSE `token` event, so assertions can match
+// strings longer than the 32-character replay chunk.
+function streamedText(body) {
+  return body
+    .split('\n')
+    .filter((line) => line.startsWith('data: {"text":'))
+    .map((line) => JSON.parse(line.slice(6)).text)
+    .join('');
+}
+
 function makeAIStream(chunks) {
   const encoder = new TextEncoder();
   let idx = 0;
@@ -184,7 +194,9 @@ describe('POST /api/chat', () => {
     await readFullStream(res);
   });
 
-  it('handles RATE_KV.get error gracefully', async () => {
+  // S-14: the per-IP limiter fails closed. A KV error no longer lets the
+  // request through to Workers AI; it answers 503 RateLimitUnavailable.
+  it('fails closed (503) when RATE_KV.get errors', async () => {
     const stream = makeAIStream(['data: {"response":"ok"}\n\ndata: [DONE]\n\n']);
     const ctx = makeContext({
       body: { message: 'hello' },
@@ -202,11 +214,12 @@ describe('POST /api/chat', () => {
       },
     });
     const res = await onRequestPost(ctx);
-    expect(res.status).toBe(200);
-    await readFullStream(res);
+    expect(res.status).toBe(503);
+    expect((await res.json()).error.code).toBe('RateLimitUnavailable');
+    expect(ctx.env.AI.run).not.toHaveBeenCalled();
   });
 
-  it('handles RATE_KV.put error gracefully', async () => {
+  it('fails closed (503) when RATE_KV.put errors', async () => {
     const stream = makeAIStream(['data: {"response":"ok"}\n\ndata: [DONE]\n\n']);
     const ctx = makeContext({
       body: { message: 'hello' },
@@ -224,8 +237,9 @@ describe('POST /api/chat', () => {
       },
     });
     const res = await onRequestPost(ctx);
-    expect(res.status).toBe(200);
-    await readFullStream(res);
+    expect(res.status).toBe(503);
+    expect((await res.json()).error.code).toBe('RateLimitUnavailable');
+    expect(ctx.env.AI.run).not.toHaveBeenCalled();
   });
 
   // --- AI error → graceful curated fallback (Layer 3) ---
@@ -280,8 +294,8 @@ describe('POST /api/chat', () => {
     expect(res.status).toBe(200);
     const body = await readFullStream(res);
     expect(body).toContain('"source":"curated"');
-    // Pricing question should match the pricing-overview entry which mentions tiers.
-    expect(body.toLowerCase()).toContain('tier');
+    // Pricing question should match the pricing-overview entry, which says there are no paid plans.
+    expect(body.toLowerCase()).toContain('no paid plans');
   });
 
   it('serves curated SSE when AI daily budget is exhausted', async () => {
@@ -350,7 +364,7 @@ describe('POST /api/chat', () => {
     const res = await onRequestPost(ctx);
     const body = await readFullStream(res);
     expect(body).toContain('"confidence":"low"');
-    expect(body.toLowerCase()).toContain('support@cloudcdn.pro');
+    expect(streamedText(body)).toContain('github.com/sebastienrousseau/cloudcdn.pro/issues');
   });
 
   it('curated fallback returns no-match-default for nonsense queries', async () => {
@@ -364,7 +378,7 @@ describe('POST /api/chat', () => {
     const res = await onRequestPost(ctx);
     const body = await readFullStream(res);
     expect(body).toContain('"confidence":"low"');
-    expect(body.toLowerCase()).toContain('support@cloudcdn.pro');
+    expect(streamedText(body)).toContain('github.com/sebastienrousseau/cloudcdn.pro/issues');
   });
 
   // --- Streaming with full consumption ---

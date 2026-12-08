@@ -12,6 +12,8 @@
  */
 
 import { createTrace, recordMetric } from "./api/_shared.js";
+import { LOCALES } from "./api/_routing.js";
+import { applyTenantHeaders } from "./api/storage/_content-policy.js";
 
 // ── Canonical host ──
 // The Pages project's default address serves the same deployment as the
@@ -26,28 +28,12 @@ const PAGES_DEV_HOST = "cloudcdn-pro.pages.dev";
 // Pre-compiled extension check — faster than regex for hot path
 const ASSET_EXT = new Set(["webp", "avif", "jxl", "png", "svg", "ico", "mp4"]);
 
-const CONTINENT_MAP = {
-  EU: "europe",
-  AS: "asia",
-  NA: "north-america",
-  SA: "south-america",
-  AF: "africa",
-  OC: "oceania",
-  AN: "antarctica",
-};
-
 // Prefixes that have their own Functions middleware — must use context.next()
 const FUNCTIONS_PREFIXES = ["/dashboard/", "/dist/"];
 // Prefixes served from /cdn/ root (language-agnostic)
 const SHARED_PREFIXES = ["/shared/"];
 // Prefixes served from /cdn/en/ (English by default, with locale fallback)
 const LOCALIZED_PREFIXES = ["/content/", "/api-reference/", "/sign-up/", "/onboarding/"];
-// Supported language codes — /{lang}/ serves /cdn/{lang}/index.html
-const LOCALES = new Set([
-  "en", "ar", "bn", "cs", "de", "es", "fr", "ha", "he", "hi", "id",
-  "it", "ja", "ko", "nl", "pl", "pt", "ro", "ru", "sv", "th",
-  "tl", "tr", "uk", "vi", "yo", "zh", "zh-tw",
-]);
 
 /**
  * Extract file extension from path without regex.
@@ -220,6 +206,23 @@ function withApiReferenceCsp(response) {
   });
 }
 
+/**
+ * True when a shared cache may store the response: no `private` or
+ * `no-store`, and a positive `s-maxage` (or, without one, `max-age`).
+ * @param {string|null} cacheControl
+ */
+export function isSharedCacheable(cacheControl) {
+  const directives = new Map(
+    String(cacheControl || "").toLowerCase().split(",").map((d) => {
+      const [k, v] = d.trim().split("=");
+      return [k, v];
+    }),
+  );
+  if (directives.has("private") || directives.has("no-store")) return false;
+  const ttl = directives.get("s-maxage") ?? directives.get("max-age");
+  return Number(ttl) > 0;
+}
+
 function applyResponseEnvelope(response, trace) {
   // Don't touch redirects or responses with no body — they don't need it
   // and mutating headers on Response.redirect() is awkward.
@@ -232,10 +235,11 @@ function applyResponseEnvelope(response, trace) {
   // Trace ID surfaces in two headers so it's easy to extract from either
   // server logs (X-Trace-Id) or anything that already understands W3C
   // distributed tracing (traceparent). Both fields are safe to expose —
-  // they're random UUIDs with no PII.
+  // they're random UUIDs with no PII. Never on a shareably cacheable
+  // response: the cache would hand one request's trace to every client.
   /* v8 ignore next -- createTrace() always returns truthy; the falsy
      branch is a defensive guard for unit tests that bypass the wrapper. */
-  if (trace) {
+  if (trace && !isSharedCacheable(headers.get("Cache-Control"))) {
     if (!headers.has("X-Trace-Id")) headers.set("X-Trace-Id", trace.traceId);
     if (!headers.has("traceparent")) headers.set("traceparent", trace.traceparent);
   }
@@ -508,34 +512,38 @@ async function routeRequest(context) {
 
   // ── 4. Stocks pillar — serve directly ──
   if (path.length > 8 && path.charCodeAt(1) === 115 && path.startsWith("/stocks/")) {
-    return serveAsset(context, env, request, path);
+    return serveAsset(context, path);
   }
   // Legacy /stock/ → /stocks/ redirect
   if (path.length > 7 && path.charCodeAt(1) === 115 && path.startsWith("/stock/")) {
-    return Response.redirect(
-      rawUrl.slice(0, pathStart) + "/stocks" + path.slice(6) + (qmark === -1 ? "" : rawUrl.slice(qmark)),
-      301
-    );
+    return legacyStockRedirect(rawUrl, pathStart);
   }
 
-  // ── 5. Geo-routing ──
-  if (path.length > 8 && path.charCodeAt(1) === 103 && path.startsWith("/global/")) {
-    return handleGeoRoute(context, env, request, rawUrl, pathStart, path, qmark);
-  }
+  // ── 5. Clients pillar — rewrite to /clients/ ──
+  return serveClientAsset(context, path);
+}
 
-  // ── 6. Clients pillar — rewrite to /clients/ ──
-  const clientUrl = rawUrl.slice(0, pathStart) + "/clients" + path + (qmark === -1 ? "" : rawUrl.slice(qmark));
-  const response = await env.ASSETS.fetch(new Request(clientUrl, request));
+/**
+ * Clients pillar. A tenant file is served with the sandbox CSP (S-04);
+ * a miss falls through to the static deploy, which only gets the
+ * sandbox when the request names /clients/ directly.
+ */
+async function serveClientAsset(context, path) {
+  const rawUrl = context.request.url;
+  const pathStart = rawUrl.indexOf("/", rawUrl.indexOf("//") + 2);
+  const clientUrl = rawUrl.slice(0, pathStart) + "/clients" + rawUrl.slice(pathStart);
+  const response = await context.env.ASSETS.fetch(new Request(clientUrl, context.request));
+  if (response.status !== 404) return tenantResponse(path, response);
+  const fallthrough = await context.next();
+  return path.startsWith("/clients/") ? tenantResponse("", fallthrough) : fallthrough;
+}
 
-  if (response.status === 404) {
-    return context.next();
-  }
-
-  if (isAssetPath(path)) {
-    const tagged = tagAsset(path, response);
-    return tagged;
-  }
-  return response;
+/**
+ * Legacy /stock/... → /stocks/... (301), keeping the query string.
+ * "/stock".length === 6, so the tail after it starts with "/".
+ */
+function legacyStockRedirect(rawUrl, pathStart) {
+  return Response.redirect(rawUrl.slice(0, pathStart) + "/stocks" + rawUrl.slice(pathStart + 6), 301);
 }
 
 /**
@@ -556,27 +564,18 @@ function tagAsset(path, response) {
   return newResponse;
 }
 
-async function serveAsset(context, env, request, path) {
-  const response = await context.next();
-  if (isAssetPath(path)) {
-    return tagAsset(path, response);
-  }
-  return response;
+async function serveAsset(context, path) {
+  return tenantResponse(path, await context.next());
 }
 
-async function handleGeoRoute(context, env, request, rawUrl, pathStart, path, qmark) {
-  const continent = request.cf?.continent || "NA";
-  const region = CONTINENT_MAP[continent] || "north-america";
-  const rest = path.slice(8); // "/global/".length === 8
-
-  const rewrittenUrl = rawUrl.slice(0, pathStart) + "/" + region + "/" + rest + (qmark === -1 ? "" : rawUrl.slice(qmark));
-  let response = await env.ASSETS.fetch(new Request(rewrittenUrl, request));
-
-  if (response.status === 404) {
-    response = await context.next();
-  }
-
-  const newResponse = new Response(response.body, response);
-  newResponse.headers.set("X-CDN-Region", region);
-  return newResponse;
+/**
+ * Tenant content (clients and stocks pillars): stamp the sandbox CSP and
+ * nosniff so a stored HTML page or scripted SVG cannot run on this
+ * origin, and keep the Cache-Tag on asset paths. Leaves CORP to the
+ * global envelope and the zone transform rule.
+ */
+function tenantResponse(path, response) {
+  const tenant = isAssetPath(path) ? tagAsset(path, response) : new Response(response.body, response);
+  applyTenantHeaders(tenant.headers);
+  return tenant;
 }

@@ -20,7 +20,8 @@ describe('OpenAPI Spec — Completeness', () => {
     expect(spec.info.title).toBeTruthy();
     expect(spec.info.version).toBeTruthy();
     expect(spec.info.description).toBeTruthy();
-    expect(spec.info.contact?.email).toBeTruthy();
+    // A reachable contact: an email only if that inbox receives mail.
+    expect(spec.info.contact?.email || spec.info.contact?.url).toBeTruthy();
     expect(spec.info.license?.name).toBe('MIT');
     expect(spec.info['x-logo']?.url).toBeTruthy();
   });

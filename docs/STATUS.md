@@ -12,7 +12,7 @@ live health snapshot, which is the **single source of truth** that operators
 | Endpoint | What it returns | Auth |
 |---|---|---|
 | [`GET /api/health`](https://cloudcdn.pro/api/health) | Cheap binding-presence summary — does the runtime see ASSETS, KV, AI, Vectorize, Durable Object, WAE, Queue bindings? Returns in <50 ms. | Public |
-| [`GET /api/health?deep=1`](https://cloudcdn.pro/api/health?deep=1) | Actively exercises every binding (ASSETS manifest fetch, KV probe, AI/Vectorize/Durable-Object/WAE/Queue shape checks) and returns per-binding latency + healthy/unhealthy state. Slower (~200–500 ms). | Public |
+| `GET /api/health?deep=1` | Actively exercises every binding (ASSETS manifest fetch, KV read, D1 `SELECT 1`, UsageMeter and auth-hasher round trips, plus AI/Vectorize/Durable-Object/WAE/Queue shape checks) and returns per-binding latency and health. Slower (~200-500 ms). | `AccountKey` header |
 
 Both endpoints return `200 ok` when required bindings are reachable, and `503
 degraded` otherwise. The `X-API-Version` response header on every API call
@@ -23,7 +23,7 @@ identifies the active API version (currently `2026-04-01`).
 curl -s https://cloudcdn.pro/api/health | jq .
 
 # Deep check — what you'd page on.
-curl -s https://cloudcdn.pro/api/health?deep=1 | jq '{
+curl -s -H "AccountKey: $CLOUDCDN_ACCOUNT_KEY" 'https://cloudcdn.pro/api/health?deep=1' | jq '{
   status,
   bindings: .bindings,
   per_binding_latency_ms: .latency
@@ -33,7 +33,7 @@ curl -s https://cloudcdn.pro/api/health?deep=1 | jq '{
 A convenience script is wired in `package.json`:
 
 ```bash
-npm run health    # curl … /api/health?deep=1 | jq .
+npm run health    # deep check; needs CLOUDCDN_ACCOUNT_KEY in your environment
 ```
 
 ## Service levels

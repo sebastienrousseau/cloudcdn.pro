@@ -16,12 +16,11 @@
  * Response 400:  invalid_input | invalid_code (5 attempts max per row,
  *                then the row is invalidated)
  * Response 429:  rate_limited
- * Response 503:  bindings missing
+ * Response 503:  bindings missing | rate_limit_unavailable
  */
 
-import { checkRateLimit } from "../../../_shared.js";
 import {
-  hasAccountsDB, getDB, sha256Hex, auditEvent,
+  hasAccountsDB, getDB, sha256Hex, auditEvent, authRateLimit,
   AUTH_CORS, jsonError, authJson,
 } from "../../_lib.js";
 
@@ -53,14 +52,10 @@ export async function onRequestPost(context) {
 
   // Per-IP attempt limit so an attacker can't brute-force codes by
   // spreading guesses across IPs.
-  if (ip) {
-    const rl = await checkRateLimit(env, `otp-verify:${ip}`, PER_IP_LIMIT, PER_IP_WINDOW);
-    if (!rl.allowed) {
-      return jsonError(429, "rate_limited", "Too many verification attempts. Try again later.", {
-        retryAfter: rl.resetAt ? Math.max(0, rl.resetAt - Math.floor(Date.now() / 1000)) : PER_IP_WINDOW,
-      });
-    }
-  }
+  // Fails closed (503) when the limiter store cannot answer.
+  const limited = ip && await authRateLimit(env, `otp-verify:${ip}`, PER_IP_LIMIT, PER_IP_WINDOW,
+    "Too many verification attempts. Try again later.");
+  if (limited) return limited;
 
   const db = getDB(env);
   const now = Math.floor(Date.now() / 1000);
@@ -83,12 +78,24 @@ export async function onRequestPost(context) {
     return jsonError(400, "invalid_code", "Code is invalid or expired. Request a new one.");
   }
 
+  // Claim one attempt atomically BEFORE comparing the code. The SELECT
+  // above is a snapshot: parallel requests can all read attempts < 5, so
+  // the cap is enforced by this single conditional UPDATE, which SQLite
+  // serialises. No row back = budget spent (or row consumed / expired
+  // meanwhile): refuse without looking at the code.
+  const claimed = await db
+    .prepare(
+      `UPDATE email_verifications SET attempts = attempts + 1
+       WHERE id = ?1 AND attempts < ?2 AND consumed_at IS NULL AND expires_at >= ?3
+       RETURNING attempts`
+    )
+    .bind(row.id, MAX_ATTEMPTS_PER_ROW, now).first();
+  if (!claimed) {
+    return jsonError(400, "invalid_code", "Code is invalid or expired. Request a new one.");
+  }
+
   const expectedHash = await sha256Hex(`${email}:${code}`);
   if (expectedHash !== row.code_hash) {
-    /* v8 ignore next 2 — defensive catch on a counter bump; the test
-       exercises the wrong-code branch but not the catch path. */
-    await db.prepare(`UPDATE email_verifications SET attempts = attempts + 1 WHERE id = ?1`)
-      .bind(row.id).run().catch(() => {});
     return jsonError(400, "invalid_code", "Code is invalid or expired.");
   }
 

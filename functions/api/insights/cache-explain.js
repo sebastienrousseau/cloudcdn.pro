@@ -13,7 +13,7 @@
  *      cache-tag, cache-control + the trace headers our middleware
  *      injects (X-Trace-Id, traceparent).
  *   2. Path classification — which routing branch the middleware
- *      took (api/, cdn/, stocks/, /clients/ pillar, /global/, etc.).
+ *      took (api/, cdn/, stocks/, /clients/ pillar, etc.).
  *   3. Cache-tag analysis — extract the project / type / format tags
  *      so the user knows what `--tag` purge would invalidate it.
  *
@@ -46,8 +46,7 @@ const PILLAR_PATTERNS = [
   { pattern: /^\/stocks\//, pillar: "stocks", note: "Stock images pillar" },
   { pattern: /^\/shared\//, pillar: "shared", note: "Language-agnostic shared assets" },
   { pattern: /^\/dashboard\//, pillar: "dashboard", note: "Functions-middleware-gated" },
-  { pattern: /^\/dist\//, pillar: "dist", note: "Functions-middleware-gated" },
-  { pattern: /^\/global\//, pillar: "global", note: "Geo-routed" },
+  { pattern: /^\/dist\//, pillar: "dist", note: "Public software marketplace (served from /cdn/en/dist/)" },
   { pattern: /^\/sign-up|^\/onboarding/, pillar: "auth_pages", note: "Cloudflare-Access-walled" },
   { pattern: /\.(webp|avif|jxl|png|svg|jpg|ico|mp4)$/i, pillar: "client_asset", note: "Tenant asset under /clients/<project>/" },
 ];

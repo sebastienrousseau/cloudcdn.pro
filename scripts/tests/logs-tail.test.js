@@ -13,6 +13,7 @@
 import { describe, it, expect, vi, afterEach } from 'vitest';
 
 const tail = await import('../../functions/api/logs/tail.js');
+const ticketApi = await import('../../functions/api/logs/ticket.js');
 
 afterEach(() => { vi.restoreAllMocks(); });
 
@@ -72,37 +73,99 @@ describe('GET /api/logs/tail — upgrade gating', () => {
     expect((await tail.onRequestGet({ request: makeReq({ upgrade: true }), env })).status).toBe(403);
   });
 
-  it('accepts ?session=<token> as cookie fallback for terminal clients', async () => {
-    const env = { ACCOUNTS_DB: makeD1({ first: null }) };
-    // With null session lookup the request is rejected; the cleanly-
-    // testable bit here is that the token path is reached (and
-    // returns 401 because the mock returns null).
-    const req = makeReq({ upgrade: true, cookie: null, url: 'https://cloudcdn.pro/api/logs/tail?session=abc' });
-    expect((await tail.onRequestGet({ request: req, env })).status).toBe(401);
-  });
-
-  it('rejects a ?session=<token> when the session row is revoked', async () => {
-    const env = { ACCOUNTS_DB: makeD1({ first: { ...SESSION, revoked_at: 12345 } }) };
-    const req = makeReq({ upgrade: true, cookie: null, url: 'https://cloudcdn.pro/api/logs/tail?session=abc' });
-    expect((await tail.onRequestGet({ request: req, env })).status).toBe(401);
-  });
-
-  it('rejects a ?session=<token> when the session row has expired', async () => {
-    const env = { ACCOUNTS_DB: makeD1({ first: { ...SESSION, expires_at: Math.floor(Date.now() / 1000) - 10 } }) };
-    const req = makeReq({ upgrade: true, cookie: null, url: 'https://cloudcdn.pro/api/logs/tail?session=abc' });
-    expect((await tail.onRequestGet({ request: req, env })).status).toBe(401);
-  });
-
-  it('reaches the upgrade path when ?session=<token> resolves a valid session', async () => {
-    // SESSION mock is unrevoked + unexpired → sessionFromToken returns
-    // the populated current object, exercising the success branch.
-    // The handler then calls `new WebSocketPair()`, which is not
-    // implemented in vitest's runtime, so the request throws —
-    // confirming we passed the auth checks rather than short-circuiting
-    // at 401/403.
+  it('refuses ?session=<token>: a session token must never travel in a URL', async () => {
     const env = { ACCOUNTS_DB: makeD1() };
     const req = makeReq({ upgrade: true, cookie: null, url: 'https://cloudcdn.pro/api/logs/tail?session=abc' });
-    await expect(tail.onRequestGet({ request: req, env })).rejects.toThrow();
+    const res = await tail.onRequestGet({ request: req, env });
+    expect(res.status).toBe(400);
+    expect((await res.json()).error.code).toBe('session_param_removed');
+  });
+});
+
+function ticketKv(store = new Map()) {
+  return {
+    store,
+    get: vi.fn(async (k) => store.get(k) ?? null),
+    put: vi.fn(async (k, v) => { store.set(k, v); }),
+    delete: vi.fn(async (k) => { store.delete(k); }),
+  };
+}
+
+describe('resolveTailCaller', () => {
+  const upgradeReq = (url, headers = {}) => {
+    const req = makeReq({ upgrade: true, cookie: headers.cookie ?? null, url });
+    if (headers.origin) req.headers.set('Origin', headers.origin);
+    return req;
+  };
+
+  it('accepts the cookie from this site or from a non-browser client', async () => {
+    const env = { ACCOUNTS_DB: makeD1() };
+    for (const origin of ['https://cloudcdn.pro', undefined]) {
+      const r = await tail.resolveTailCaller(env, upgradeReq('https://cloudcdn.pro/api/logs/tail', { cookie: 'cdn_session=tok', origin }));
+      expect(r.current?.account?.id).toBe('a1');
+    }
+  });
+
+  it('refuses the cookie from another origin (cross-site WebSocket hijacking)', async () => {
+    const env = { ACCOUNTS_DB: makeD1() };
+    const r = await tail.resolveTailCaller(env, upgradeReq('https://cloudcdn.pro/api/logs/tail', { cookie: 'cdn_session=tok', origin: 'https://evil.example' }));
+    expect(r.error.status).toBe(403);
+  });
+
+  it('accepts a ticket once', async () => {
+    const RATE_KV = ticketKv();
+    const env = { ACCOUNTS_DB: makeD1(), RATE_KV };
+    const { ticket } = await tail.issueTailTicket(env, 'h');
+    const url = `https://cloudcdn.pro/api/logs/tail?ticket=${ticket}`;
+    expect((await tail.resolveTailCaller(env, upgradeReq(url))).current?.account?.id).toBe('a1');
+    expect((await tail.resolveTailCaller(env, upgradeReq(url))).error.status).toBe(401);
+  });
+
+  it('stores only a hash of the ticket, for 60 seconds', async () => {
+    const RATE_KV = ticketKv();
+    const { ticket } = await tail.issueTailTicket({ RATE_KV }, 'h');
+    const [[key, value, opts]] = RATE_KV.put.mock.calls;
+    expect(key).not.toContain(ticket);
+    expect(JSON.parse(value)).toEqual({ tokenHash: 'h' });
+    expect(opts).toEqual({ expirationTtl: 60 });
+  });
+
+  it('refuses a ticket whose session was revoked since', async () => {
+    const RATE_KV = ticketKv();
+    const env = { ACCOUNTS_DB: makeD1({ first: { ...SESSION, revoked_at: 1 } }), RATE_KV };
+    const { ticket } = await tail.issueTailTicket(env, 'h');
+    expect((await tail.resolveTailCaller(env, upgradeReq(`https://cloudcdn.pro/api/logs/tail?ticket=${ticket}`))).error.status).toBe(401);
+  });
+});
+
+describe('POST /api/logs/ticket', () => {
+  const post = (headers) => new Request('https://cloudcdn.pro/api/logs/ticket', { method: 'POST', headers });
+
+  it('issues a single-use ticket for a signed-in session', async () => {
+    const env = { ACCOUNTS_DB: makeD1(), RATE_KV: ticketKv() };
+    const res = await ticketApi.onRequestPost({ request: post({ Cookie: 'cdn_session=tok', Origin: 'https://cloudcdn.pro' }), env });
+    expect(res.status).toBe(200);
+    expect(res.headers.get('Cache-Control')).toBe('no-store');
+    const body = await res.json();
+    expect(body.ticket).toMatch(/^[A-Za-z0-9_-]{43}$/);
+    expect(body.expiresIn).toBe(60);
+  });
+
+  it('limits minting to 10 a minute per user (each ticket costs KV writes)', async () => {
+    const env = { ACCOUNTS_DB: makeD1(), RATE_KV: ticketKv() };
+    const codes = [];
+    for (let i = 0; i < 11; i++) {
+      codes.push((await ticketApi.onRequestPost({ request: post({ Cookie: 'cdn_session=tok' }), env })).status);
+    }
+    expect(codes.slice(0, 10).every((c) => c === 200)).toBe(true);
+    expect(codes[10]).toBe(429);
+  });
+
+  it('refuses another origin, a missing session and a missing KV', async () => {
+    const ok = { ACCOUNTS_DB: makeD1(), RATE_KV: ticketKv() };
+    expect((await ticketApi.onRequestPost({ request: post({ Cookie: 'cdn_session=tok', Origin: 'https://evil.example' }), env: ok })).status).toBe(403);
+    expect((await ticketApi.onRequestPost({ request: post({ Cookie: 'cdn_session=tok' }), env: { ...ok, ACCOUNTS_DB: makeD1({ first: null }) } })).status).toBe(401);
+    expect((await ticketApi.onRequestPost({ request: post({ Cookie: 'cdn_session=tok' }), env: { ACCOUNTS_DB: makeD1() } })).status).toBe(503);
   });
 });
 

@@ -4,6 +4,7 @@
 import { authenticateAccess } from '../_shared.js';
 import { authenticateWithScope } from '../tokens.js';
 import { getDB } from '../auth/_lib.js';
+import { isReservedSlug } from '../_reserved.js';
 
 /**
  * Authenticate storage callers while retaining the account identity carried
@@ -26,7 +27,9 @@ export async function accountOwnsStoragePath(env, principal, path) {
   if (principal?.kind !== 'account' || !principal.accountId) return false;
 
   const slug = storageZoneSlug(path);
-  if (!slug) return false;
+  // A legacy `clients/*` tenant or reserved route/locale/region is never
+  // account-owned, even if an account_zones row claims it (A-01/S-03).
+  if (!slug || isReservedSlug(slug)) return false;
   const row = await getDB(env)
     .prepare(
       `SELECT id FROM account_zones
@@ -44,5 +47,7 @@ export async function accountStorageSlugs(env, principal) {
        WHERE account_id = ?1 AND deleted_at IS NULL`
     )
     .bind(principal.accountId).all();
-  return new Set((result?.results || []).map(row => row.slug));
+  return new Set((result?.results || [])
+    .map(row => row.slug)
+    .filter(slug => !isReservedSlug(slug)));
 }

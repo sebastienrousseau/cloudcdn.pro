@@ -2,6 +2,9 @@
 // SPDX-License-Identifier: Apache-2.0 OR MIT
 
 import { describe, it, expect, vi, afterEach } from 'vitest';
+import { parseResult } from '../helpers.js';
+
+process.env.CLOUDCDN_MCP_ALLOW_WRITES = '1';
 
 const originalFetch = globalThis.fetch;
 
@@ -19,127 +22,107 @@ afterEach(() => {
   vi.resetModules();
 });
 
+async function getTools() {
+  process.env.CLOUDCDN_BASE_URL = 'https://test.cdn';
+  process.env.CLOUDCDN_ACCESS_KEY = 'read_only_key';
+  process.env.CLOUDCDN_STORAGE_KEY = 'storage_key';
+  const { registerStorageTools } = await import('../../lib/tools/storage.js');
+  const tools = {};
+  registerStorageTools({ tool: (name, ...args) => { tools[name] = args.at(-1); } });
+  return tools;
+}
+
 describe('storage tools', () => {
-  describe('storage_list', () => {
-    it('calls GET /api/storage/{path} with AccessKey', async () => {
-      process.env.CLOUDCDN_BASE_URL = 'https://test.cdn';
-      process.env.CLOUDCDN_ACCESS_KEY = 'sk_test';
-      mockFetch([{ ObjectName: 'logo.svg', IsDirectory: false }]);
-
-      const { registerStorageTools } = await import('../../lib/tools/storage.js');
-      const tools = {};
-      const server = {
-        tool: (name, _desc, _schema, handler) => { tools[name] = handler; },
-      };
-      registerStorageTools(server);
-
-      const result = await tools.storage_list({ path: 'clients/akande/v1/logos/' });
-      expect(result.content[0].type).toBe('text');
-      const parsed = JSON.parse(result.content[0].text);
-      expect(parsed[0].ObjectName).toBe('logo.svg');
-
-      const [url, opts] = globalThis.fetch.mock.calls[0];
-      expect(url).toContain('/api/storage/clients/akande/v1/logos/');
-      expect(opts.headers.AccessKey).toBe('sk_test');
-    });
+  it('storage_list sends the storage key, not the read-only ACCESS_KEY', async () => {
+    mockFetch([{ ObjectName: 'logo.svg', IsDirectory: false }]);
+    const tools = await getTools();
+    const result = await tools.storage_list({ path: 'clients/akande/v1/logos/' });
+    expect(parseResult(result)[0].ObjectName).toBe('logo.svg');
+    const [url, opts] = globalThis.fetch.mock.calls[0];
+    expect(url).toBe('https://test.cdn/api/storage/clients/akande/v1/logos/');
+    expect(opts.headers.AccessKey).toBe('storage_key');
   });
 
-  describe('storage_upload', () => {
-    it('calls PUT with decoded base64 body', async () => {
-      process.env.CLOUDCDN_BASE_URL = 'https://test.cdn';
-      process.env.CLOUDCDN_ACCESS_KEY = 'sk_test';
-      mockFetch({ HttpCode: 201, Message: 'Uploaded' });
-
-      const { registerStorageTools } = await import('../../lib/tools/storage.js');
-      const tools = {};
-      const server = {
-        tool: (name, _desc, _schema, handler) => { tools[name] = handler; },
-      };
-      registerStorageTools(server);
-
-      const result = await tools.storage_upload({
-        path: 'clients/test/v1/logos/logo.svg',
-        content_base64: btoa('<svg></svg>'),
-      });
-      const parsed = JSON.parse(result.content[0].text);
-      expect(parsed.HttpCode).toBe(201);
-
-      const [url, opts] = globalThis.fetch.mock.calls[0];
-      expect(url).toContain('/api/storage/clients/test/v1/logos/logo.svg');
-      expect(opts.method).toBe('PUT');
-    });
+  it('storage_list refuses a path that would escape /api/storage', async () => {
+    mockFetch({});
+    const tools = await getTools();
+    const result = await tools.storage_list({ path: '../tokens' });
+    expect(result.isError).toBe(true);
+    expect(globalThis.fetch).not.toHaveBeenCalled();
   });
 
-  describe('storage_upload (with checksum)', () => {
-    it('forwards the Checksum header when provided', async () => {
-      process.env.CLOUDCDN_BASE_URL = 'https://test.cdn';
-      process.env.CLOUDCDN_ACCESS_KEY = 'sk_test';
-      mockFetch({ HttpCode: 201 });
-
-      const { registerStorageTools } = await import('../../lib/tools/storage.js');
-      const tools = {};
-      const server = {
-        tool: (name, _desc, _schema, handler) => { tools[name] = handler; },
-      };
-      registerStorageTools(server);
-
-      await tools.storage_upload({
-        path: 'clients/test/v1/logos/logo.svg',
-        content_base64: btoa('<svg></svg>'),
-        checksum: 'deadbeef',
-      });
-      const [, opts] = globalThis.fetch.mock.calls[0];
-      expect(opts.headers.Checksum).toBe('deadbeef');
+  it('storage_upload PUTs the decoded bytes with the storage key', async () => {
+    mockFetch({ HttpCode: 201, Message: 'Uploaded' });
+    const tools = await getTools();
+    const result = await tools.storage_upload({
+      path: 'clients/akande/v1/logos/new logo.svg',
+      content_base64: btoa('<svg/>'),
     });
+    expect(parseResult(result).HttpCode).toBe(201);
+    const [url, opts] = globalThis.fetch.mock.calls[0];
+    expect(url).toBe('https://test.cdn/api/storage/clients/akande/v1/logos/new%20logo.svg');
+    expect(opts.method).toBe('PUT');
+    expect(opts.headers.AccessKey).toBe('storage_key');
+    expect(new TextDecoder().decode(opts.body)).toBe('<svg/>');
   });
 
-  describe('storage_delete', () => {
-    it('calls DELETE with correct path', async () => {
-      process.env.CLOUDCDN_BASE_URL = 'https://test.cdn';
-      process.env.CLOUDCDN_ACCESS_KEY = 'sk_test';
-      mockFetch({ HttpCode: 200, Message: 'Deleted' });
-
-      const { registerStorageTools } = await import('../../lib/tools/storage.js');
-      const tools = {};
-      const server = {
-        tool: (name, _desc, _schema, handler) => { tools[name] = handler; },
-      };
-      registerStorageTools(server);
-
-      await tools.storage_delete({ path: 'clients/test/v1/logos/old.svg' });
-      const [url, opts] = globalThis.fetch.mock.calls[0];
-      expect(url).toContain('/api/storage/clients/test/v1/logos/old.svg');
-      expect(opts.method).toBe('DELETE');
-    });
+  it('storage_upload forwards the Checksum header when provided', async () => {
+    mockFetch({ HttpCode: 201 });
+    const tools = await getTools();
+    await tools.storage_upload({ path: 'a/b.svg', content_base64: btoa('x'), checksum: 'abc' });
+    expect(globalThis.fetch.mock.calls[0][1].headers.Checksum).toBe('abc');
   });
 
-  describe('storage_batch_upload', () => {
-    it('sends POST /api/storage/batch with files array', async () => {
-      process.env.CLOUDCDN_BASE_URL = 'https://test.cdn';
-      process.env.CLOUDCDN_ACCESS_KEY = 'sk_test';
-      mockFetch({ HttpCode: 201, Commit: 'abc123' });
+  it('storage_upload reports invalid base64 as an error without a request', async () => {
+    mockFetch({});
+    const tools = await getTools();
+    const result = await tools.storage_upload({ path: 'a/b.svg', content_base64: '%%%' });
+    expect(result.isError).toBe(true);
+    expect(globalThis.fetch).not.toHaveBeenCalled();
+  });
 
-      const { registerStorageTools } = await import('../../lib/tools/storage.js');
-      const tools = {};
-      const server = {
-        tool: (name, _desc, _schema, handler) => { tools[name] = handler; },
-      };
-      registerStorageTools(server);
+  it('storage_delete DELETEs with the storage key', async () => {
+    mockFetch({ HttpCode: 200 });
+    const tools = await getTools();
+    await tools.storage_delete({ path: 'clients/akande/v1/logos/old.svg' });
+    const [url, opts] = globalThis.fetch.mock.calls[0];
+    expect(url).toBe('https://test.cdn/api/storage/clients/akande/v1/logos/old.svg');
+    expect(opts.method).toBe('DELETE');
+    expect(opts.headers.AccessKey).toBe('storage_key');
+  });
 
-      const files = [
-        { path: 'clients/test/v1/logos/a.svg', content: btoa('<svg>a</svg>'), encoding: 'base64' },
-        { path: 'clients/test/v1/logos/b.svg', content: btoa('<svg>b</svg>'), encoding: 'base64' },
-      ];
+  it('storage_batch_upload POSTs /api/storage/batch with the storage key', async () => {
+    mockFetch({ HttpCode: 201 });
+    const tools = await getTools();
+    const files = [{ path: 'a/b.svg', content: btoa('x'), encoding: 'base64' }];
+    await tools.storage_batch_upload({ files });
+    const [url, opts] = globalThis.fetch.mock.calls[0];
+    expect(url).toBe('https://test.cdn/api/storage/batch');
+    expect(opts.method).toBe('POST');
+    expect(opts.headers.AccessKey).toBe('storage_key');
+    expect(JSON.parse(opts.body)).toEqual({ files });
+  });
 
-      const result = await tools.storage_batch_upload({ files });
-      const parsed = JSON.parse(result.content[0].text);
-      expect(parsed.Commit).toBe('abc123');
+  it('reports a 415 content-policy refusal as an isError result with the server Message', async () => {
+    const message = 'File type .html is not allowed by the storage content policy.';
+    mockFetch({ HttpCode: 415, Message: message }, 415);
+    const tools = await getTools();
+    const result = await tools.storage_upload({ path: 'a/index.html', content_base64: btoa('<p>') });
+    expect(result.isError).toBe(true);
+    expect(result.content[0].text).toMatch(/HTTP 415/);
+    expect(result.content[0].text).toContain(message);
 
-      const [url, opts] = globalThis.fetch.mock.calls[0];
-      expect(url).toContain('/api/storage/batch');
-      expect(opts.method).toBe('POST');
-      const body = JSON.parse(opts.body);
-      expect(body.files).toHaveLength(2);
-    });
+    mockFetch({ HttpCode: 415, Message: message }, 415);
+    const batch = await tools.storage_batch_upload({ files: [{ path: 'a/x.js', content: btoa('x'), encoding: 'base64' }] });
+    expect(batch.isError).toBe(true);
+    expect(batch.content[0].text).toContain(message);
+  });
+
+  it('reports a 401 as an isError result', async () => {
+    mockFetch({ HttpCode: 401 }, 401);
+    const tools = await getTools();
+    const result = await tools.storage_list({ path: '' });
+    expect(result.isError).toBe(true);
+    expect(result.content[0].text).toMatch(/HTTP 401/);
   });
 });

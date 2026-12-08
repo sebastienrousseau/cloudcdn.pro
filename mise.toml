@@ -1,0 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Sebastien Rousseau
+# SPDX-License-Identifier: Apache-2.0 OR MIT
+
+# Toolchain for local work; CI uses the same Node line.
+[tools]
+node = "24"

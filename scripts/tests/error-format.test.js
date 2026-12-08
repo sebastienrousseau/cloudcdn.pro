@@ -269,12 +269,12 @@ describe('Error Format — Additional error scenarios', () => {
   it('storage 501 returns valid JSON', async () => {
     const ctx = {
       request: {
-        url: 'https://cloudcdn.pro/api/storage/clients/test/file.svg',
+        url: 'https://cloudcdn.pro/api/storage/clients/test/file.png',
         method: 'PUT',
         headers: new Headers({ AccessKey: 'stor-key-456' }),
         arrayBuffer: vi.fn().mockResolvedValue(new ArrayBuffer(10)),
       },
-      params: { path: ['clients', 'test', 'file.svg'] },
+      params: { path: ['clients', 'test', 'file.png'] },
       env: env({ GITHUB_TOKEN: undefined, GITHUB_REPO: undefined }),
     };
     const res = await storageModule.onRequestPut(ctx);

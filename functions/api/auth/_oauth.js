@@ -8,14 +8,18 @@
  * via PROVIDERS below — adding a fourth is one entry + an env-var pair.
  *
  * Flow:
- *   1. /api/auth/oauth/<p>/begin       generates a random `state`, stores
- *                                       it in RATE_KV with a 10-min TTL,
- *                                       redirects the browser to the
- *                                       provider's authorisation URL.
+ *   1. /api/auth/oauth/<p>/begin       generates a random `state` (and a
+ *                                       PKCE verifier where supported),
+ *                                       stores it in RATE_KV with a 10-min
+ *                                       TTL, sets the __Host-oauth_state
+ *                                       cookie, redirects the browser to
+ *                                       the provider's authorisation URL.
  *   2. provider                         redirects back to
  *      /api/auth/oauth/<p>/callback?code=…&state=…
- *   3. callback                         validates state (consumes the KV
- *                                       entry), exchanges code for
+ *   3. callback                         checks the state cookie matches,
+ *                                       validates state (consumes the KV
+ *                                       entry), exchanges code (+ PKCE
+ *                                       verifier) for
  *                                       access token, fetches userinfo,
  *                                       find-or-creates User + Account
  *                                       + OAuthIdentity in D1, mints a
@@ -33,37 +37,17 @@ import {
   sessionCookieHeader, loggedInIndicatorCookie,
   signRevealPayload, revealCookieHeader, auditEvent,
 } from "./_lib.js";
+import { bufferToBase64url } from "./_oauth_state.js";
 
-// ── State store ──────────────────────────────────────────────────
+// ── State store, browser binding, PKCE ──────────────────────────
 //
-// State is stored in RATE_KV under `oauth:state:<random>` with a 10-min
-// TTL. Read-then-delete on callback so a state is single-use (CSRF
-// defence). The KV write rate is sustainable: ~1 write per signup
-// attempt is well under the documented Free-tier 1000 writes/day cap.
+// Lives in ./_oauth_state.js; re-exported so callers keep one import.
 
-const STATE_TTL_SECONDS = 10 * 60;
-
-export async function issueState(env, provider) {
-  if (!env.RATE_KV) throw new Error("RATE_KV binding required for OAuth state");
-  const state = bufferToBase64url(crypto.getRandomValues(new Uint8Array(24)));
-  // adr: ADR-09 — OAuth CSRF state, 1 write per attempt, KV is the right
-  // tier here (we need it readable by the callback PoP, not just hot
-  // analytics; AE doesn't support lookups; DO is heavier than warranted).
-  await env.RATE_KV.put(`oauth:state:${state}`, JSON.stringify({ provider, createdAt: Date.now() }), {
-    expirationTtl: STATE_TTL_SECONDS,
-  });
-  return state;
-}
-
-export async function consumeState(env, state) {
-  if (!env.RATE_KV || !state) return null;
-  const raw = await env.RATE_KV.get(`oauth:state:${state}`);
-  if (!raw) return null;
-  // Delete first so a parallel replay loses the race.
-  // adr: ADR-09 — consume-on-read, see issueState above.
-  await env.RATE_KV.delete(`oauth:state:${state}`);
-  try { return JSON.parse(raw); } catch { return null; }
-}
+export {
+  issueState, consumeState, pkceChallenge, bufferToBase64url,
+  stateCookieHeader, clearedStateCookieHeader, stateMatchesCookie,
+  STATE_COOKIE,
+} from "./_oauth_state.js";
 
 // ── Provider configs ─────────────────────────────────────────────
 
@@ -75,10 +59,12 @@ export const PROVIDERS = {
     scope: "openid email profile",
     clientIdEnv: "GOOGLE_OAUTH_CLIENT_ID",
     clientSecretEnv: "GOOGLE_OAUTH_CLIENT_SECRET",
+    pkce: true,
     extract: (profile) => ({
       providerUserId: String(profile.sub),
       email: profile.email,
-      emailVerified: profile.email_verified !== false,
+      // OIDC userinfo: boolean claim. Missing means unverified.
+      emailVerified: profile.email_verified === true,
       name: profile.name || profile.given_name || null,
     }),
   },
@@ -89,9 +75,11 @@ export const PROVIDERS = {
     scope: "read:user user:email",
     clientIdEnv: "GITHUB_OAUTH_CLIENT_ID",
     clientSecretEnv: "GITHUB_OAUTH_CLIENT_SECRET",
+    pkce: true,
     extract: (profile) => ({
       providerUserId: String(profile.id),
-      // primary verified email is fetched separately in fetchUserinfo
+      // /user carries no verified flag; fetchUserinfo reads it from
+      // /user/emails. Only an email seen there as verified counts.
       email: profile._primary_verified_email || profile.email || null,
       emailVerified: !!profile._primary_verified_email,
       name: profile.name || profile.login || null,
@@ -103,6 +91,9 @@ export const PROVIDERS = {
     userinfoUrl: null, // Apple returns id_token; no separate userinfo
     scope: "name email",
     responseMode: "form_post",
+    // Sign in with Apple does not document PKCE; leave it off rather
+    // than risk an invalid_request on the token endpoint.
+    pkce: false,
     clientIdEnv: "APPLE_OAUTH_CLIENT_ID",
     // Apple's "client secret" is actually a short-lived ES256 JWT we
     // sign on demand using the team/key/private-key triple. See
@@ -116,7 +107,8 @@ export const PROVIDERS = {
       // For Apple, profile is the parsed id_token payload.
       providerUserId: String(profile.sub),
       email: profile.email || null,
-      emailVerified: profile.email_verified !== false,
+      // Apple documents email_verified as "a string or Boolean".
+      emailVerified: profile.email_verified === true || profile.email_verified === "true",
       name: null, // Apple sends name only on FIRST consent, in form_post payload
     }),
   },
@@ -134,7 +126,7 @@ export function providerConfigured(env, provider) {
 
 // ── Authorisation URL construction ───────────────────────────────
 
-export function buildAuthorizationUrl(env, provider, { state, redirectUri }) {
+export function buildAuthorizationUrl(env, provider, { state, redirectUri, codeChallenge = null }) {
   const cfg = PROVIDERS[provider];
   if (!cfg) throw new Error(`unknown provider: ${provider}`);
   const params = new URLSearchParams({
@@ -145,6 +137,10 @@ export function buildAuthorizationUrl(env, provider, { state, redirectUri }) {
     state,
   });
   if (cfg.responseMode) params.set("response_mode", cfg.responseMode);
+  if (codeChallenge) {
+    params.set("code_challenge", codeChallenge);
+    params.set("code_challenge_method", "S256");
+  }
   // GitHub doesn't require but allows access_type / prompt; Google
   // benefits from prompt=select_account on multi-account devices.
   if (provider === "google") params.set("prompt", "select_account");
@@ -153,7 +149,7 @@ export function buildAuthorizationUrl(env, provider, { state, redirectUri }) {
 
 // ── Code exchange ────────────────────────────────────────────────
 
-export async function exchangeCode(env, provider, { code, redirectUri }) {
+export async function exchangeCode(env, provider, { code, redirectUri, codeVerifier = null }) {
   const cfg = PROVIDERS[provider];
   const body = new URLSearchParams({
     code,
@@ -161,6 +157,7 @@ export async function exchangeCode(env, provider, { code, redirectUri }) {
     grant_type: "authorization_code",
     client_id: env[cfg.clientIdEnv],
   });
+  if (codeVerifier) body.set("code_verifier", codeVerifier);
 
   if (provider === "apple") {
     body.set("client_secret", await mintAppleClientSecret(env));
@@ -213,26 +210,30 @@ export async function fetchUserinfo(env, provider, tokenResponse) {
   }
   const profile = await res.json();
 
-  // GitHub's primary email is often null on /user; fetch /user/emails
-  // and pick the primary+verified one.
-  if (provider === "github" && !profile.email) {
-    try {
-      const emails = await fetch("https://api.github.com/user/emails", {
-        headers: {
-          Authorization: `Bearer ${tokenResponse.access_token}`,
-          Accept: "application/json",
-          "User-Agent": "cloudcdn.pro/0.1",
-        },
-      });
-      if (emails.ok) {
-        const list = await emails.json();
-        const primary = list.find((e) => e.primary && e.verified) || list.find((e) => e.verified);
-        if (primary) profile._primary_verified_email = primary.email;
-      }
-    } catch { /* leave email null; user will be prompted to add one */ }
+  // GitHub's /user carries no verified flag (and its email is often
+  // null), so always ask /user/emails and keep only a verified address.
+  if (provider === "github") {
+    const verified = await fetchGithubVerifiedEmail(tokenResponse.access_token);
+    if (verified) profile._primary_verified_email = verified;
   }
 
   return profile;
+}
+
+async function fetchGithubVerifiedEmail(accessToken) {
+  try {
+    const res = await fetch("https://api.github.com/user/emails", {
+      headers: {
+        Authorization: `Bearer ${accessToken}`,
+        Accept: "application/json",
+        "User-Agent": "cloudcdn.pro/0.1",
+      },
+    });
+    if (!res.ok) return null;
+    const list = await res.json();
+    const primary = list.find((e) => e.primary && e.verified === true) || list.find((e) => e.verified === true);
+    return primary ? primary.email : null;
+  } catch { return null; /* leave email unverified; no link is made */ }
 }
 
 // ── Apple client-secret JWT ──────────────────────────────────────
@@ -289,73 +290,93 @@ function pemToBuffer(pem) {
 
 // ── User + Account provisioning from OAuth ───────────────────────
 
-// Returns { user, account, created } where created indicates whether
-// this OAuth login produced a fresh user (and thus a new account +
-// default API key). For existing users (matched by provider/provider_
-// user_id OR email), no new account is created and `created` is false.
-export async function findOrCreateUserFromOAuth(env, { provider, providerUserId, email, name }) {
-  const db = getDB(env);
-  if (!email) {
-    throw new Error(`${provider}: no email returned — cannot create account`);
+// Thrown when an OAuth sign-in matches an existing user by email but
+// the link would be unsafe; callback.js maps it to 409.
+export class OAuthLinkError extends Error {
+  constructor(provider) {
+    super(`${provider}: an account with this email exists and cannot be linked automatically`);
+    this.code = "account_link_required";
   }
+}
 
-  // 1. Match by (provider, provider_user_id) — most stable identifier.
+const OWNER_ACCOUNT_SQL = `SELECT id, name, plan, monthly_cap_usd FROM accounts WHERE owner_user_id = ?1 AND deleted_at IS NULL ORDER BY created_at ASC LIMIT 1`;
+const USER_COLUMNS = `id, email, name, email_verified_at`;
+
+async function ownerAccount(db, userId) {
+  return db.prepare(OWNER_ACCOUNT_SQL).bind(userId).first();
+}
+
+// Match by (provider, provider_user_id): the most stable identifier.
+async function findByIdentity(db, { provider, providerUserId }) {
   const byOauth = await db
     .prepare(`SELECT user_id FROM oauth_identities WHERE provider = ?1 AND provider_user_id = ?2`)
     .bind(provider, providerUserId).first();
-  if (byOauth) {
-    const user = await db
-      .prepare(`SELECT id, email, name, email_verified_at FROM users WHERE id = ?1 AND deleted_at IS NULL`)
-      .bind(byOauth.user_id).first();
-    if (user) {
-      const account = await db
-        .prepare(`SELECT id, name, plan, monthly_cap_usd FROM accounts WHERE owner_user_id = ?1 AND deleted_at IS NULL ORDER BY created_at ASC LIMIT 1`)
-        .bind(user.id).first();
-      return { user, account, created: false };
-    }
-  }
+  if (!byOauth) return null;
+  const user = await db
+    .prepare(`SELECT ${USER_COLUMNS} FROM users WHERE id = ?1 AND deleted_at IS NULL`)
+    .bind(byOauth.user_id).first();
+  if (!user) return null;
+  return { user, account: await ownerAccount(db, user.id), created: false };
+}
 
-  // 2. Match by email — link this OAuth identity to the existing user.
-  const byEmail = await db
-    .prepare(`SELECT id, email, name, email_verified_at FROM users WHERE lower(email) = lower(?1) AND deleted_at IS NULL`)
+// Linking by email hands the existing account to whoever controls the
+// OAuth identity, so both sides must have proved control of the inbox:
+// the provider says verified (strictly true) AND the local user verified
+// it. Otherwise an attacker who registered the victim's address first
+// (pre-hijack), or a provider account holding an unverified address,
+// would end up sharing one account with the victim.
+function canLinkByEmail(user, emailVerified) {
+  return emailVerified === true && user.email_verified_at != null;
+}
+
+async function linkByEmail(db, { provider, providerUserId, email, emailVerified }) {
+  const user = await db
+    .prepare(`SELECT ${USER_COLUMNS} FROM users WHERE lower(email) = lower(?1) AND deleted_at IS NULL`)
     .bind(email).first();
-  if (byEmail) {
-    await db
-      .prepare(`INSERT OR IGNORE INTO oauth_identities (id, user_id, provider, provider_user_id, email) VALUES (?1, ?2, ?3, ?4, ?5)`)
-      .bind(uuid(), byEmail.id, provider, providerUserId, email).run();
-    const account = await db
-      .prepare(`SELECT id, name, plan, monthly_cap_usd FROM accounts WHERE owner_user_id = ?1 AND deleted_at IS NULL ORDER BY created_at ASC LIMIT 1`)
-      .bind(byEmail.id).first();
-    return { user: byEmail, account, created: false };
-  }
+  if (!user) return null;
+  if (!canLinkByEmail(user, emailVerified)) throw new OAuthLinkError(provider);
+  await db
+    .prepare(`INSERT OR IGNORE INTO oauth_identities (id, user_id, provider, provider_user_id, email) VALUES (?1, ?2, ?3, ?4, ?5)`)
+    .bind(uuid(), user.id, provider, providerUserId, email).run();
+  return { user, account: await ownerAccount(db, user.id), created: false };
+}
 
-  // 3. New user. Create user + account + membership + oauth_identity +
-  //    default API key in a D1 batch. Mark email as verified — OAuth
-  //    providers verify the email before issuing the token. (Skip Apple
-  //    private-relay edge case for now; treat all OAuth emails as
-  //    verified.)
+// New user: user + account + membership + oauth_identity in one D1
+// batch. The email counts as verified only when the provider says so;
+// otherwise it stays NULL until the OTP flow proves it.
+async function createUserFromOAuth(db, { provider, providerUserId, email, name, emailVerified }) {
   const userId = uuid();
   const accountId = uuid();
-  const membershipId = uuid();
-  const oauthId = uuid();
-  const localPart = email.split("@")[0];
-  const accountName = `${localPart}'s Account`;
-  const now = Math.floor(Date.now() / 1000);
+  const accountName = `${email.split("@")[0]}'s Account`;
+  const verifiedAt = emailVerified === true ? Math.floor(Date.now() / 1000) : null;
 
   await db.batch([
     db.prepare(`INSERT INTO users (id, email, name, email_verified_at) VALUES (?1, ?2, ?3, ?4)`)
-      .bind(userId, email, name || null, now),
+      .bind(userId, email, name || null, verifiedAt),
     db.prepare(`INSERT INTO accounts (id, owner_user_id, name) VALUES (?1, ?2, ?3)`)
       .bind(accountId, userId, accountName),
     db.prepare(`INSERT INTO memberships (id, user_id, account_id, role) VALUES (?1, ?2, ?3, 'owner')`)
-      .bind(membershipId, userId, accountId),
+      .bind(uuid(), userId, accountId),
     db.prepare(`INSERT INTO oauth_identities (id, user_id, provider, provider_user_id, email) VALUES (?1, ?2, ?3, ?4, ?5)`)
-      .bind(oauthId, userId, provider, providerUserId, email),
+      .bind(uuid(), userId, provider, providerUserId, email),
   ]);
 
-  const user = { id: userId, email, name, email_verified_at: now };
+  const user = { id: userId, email, name, email_verified_at: verifiedAt };
   const account = { id: accountId, name: accountName, plan: "free", monthly_cap_usd: 0 };
   return { user, account, created: true };
+}
+
+// Returns { user, account, created }. `created` is true only for a
+// fresh user (new account + default API key follow). Throws
+// OAuthLinkError when an email match cannot be linked safely.
+export async function findOrCreateUserFromOAuth(env, identity) {
+  const db = getDB(env);
+  if (!identity.email) {
+    throw new Error(`${identity.provider}: no email returned — cannot create account`);
+  }
+  return (await findByIdentity(db, identity))
+    || (await linkByEmail(db, identity))
+    || createUserFromOAuth(db, identity);
 }
 
 // ── Complete-callback helper: build the redirect response ────────
@@ -410,13 +431,6 @@ export async function completeCallback(env, { request, provider, user, account, 
 }
 
 // ── Utilities ────────────────────────────────────────────────────
-
-export function bufferToBase64url(buffer) {
-  const bytes = buffer instanceof Uint8Array ? buffer : new Uint8Array(buffer);
-  let bin = "";
-  for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
-  return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
-}
 
 function base64urlJson(obj) {
   return bufferToBase64url(new TextEncoder().encode(JSON.stringify(obj)));

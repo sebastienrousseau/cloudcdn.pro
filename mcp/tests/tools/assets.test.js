@@ -2,6 +2,9 @@
 // SPDX-License-Identifier: Apache-2.0 OR MIT
 
 import { describe, it, expect, vi, afterEach } from 'vitest';
+import { parseResult } from '../helpers.js';
+
+process.env.CLOUDCDN_MCP_ALLOW_WRITES = '1';
 
 const originalFetch = globalThis.fetch;
 
@@ -24,7 +27,7 @@ async function getTools() {
   const { registerAssetsTools } = await import('../../lib/tools/assets.js');
   const tools = {};
   const server = {
-    tool: (name, _desc, _schema, handler) => { tools[name] = handler; },
+    tool: (name, ...args) => { tools[name] = args.at(-1); },
   };
   registerAssetsTools(server);
   return tools;
@@ -46,7 +49,7 @@ describe('assets tools', () => {
         order: 'desc',
       });
 
-      const parsed = JSON.parse(result.content[0].text);
+      const parsed = parseResult(result);
       expect(parsed.results[0].name).toBe('logo.svg');
 
       const [url, opts] = globalThis.fetch.mock.calls[0];
@@ -77,7 +80,7 @@ describe('assets tools', () => {
       const tools = await getTools();
 
       const result = await tools.asset_metadata_get({ path: '/akande/v1/logos/akande.svg' });
-      const parsed = JSON.parse(result.content[0].text);
+      const parsed = parseResult(result);
       expect(parsed.format).toBe('svg');
 
       const url = new URL(globalThis.fetch.mock.calls[0][0]);

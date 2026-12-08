@@ -102,18 +102,17 @@ export async function onRequestPost(context) {
   const membershipId = uuid();
   const tosConsentId = uuid();
   const accountName = `${email.split("@")[0]}'s Account`;
-  const now = Math.floor(Date.now() / 1000);
   const ipCountry = request.cf?.country || null;
   const db = getDB(env);
 
   try {
     await db.batch([
-      // OAuth/passkey signups treat the email as verified — the user
-      // proved control of the device, not the inbox, but passkey signup
-      // typically implies the user is who they say they are; the email
-      // is the recovery channel and can be re-verified later if needed.
+      // A passkey proves control of the device, not the inbox: the
+      // email stays unverified (NULL) until the OTP flow proves it.
+      // Marking it verified here would let anyone pre-register a
+      // victim's address and later have OAuth link into it.
       db.prepare(`INSERT INTO users (id, email, name, email_verified_at) VALUES (?1, ?2, ?3, ?4)`)
-        .bind(userId, email, null, now),
+        .bind(userId, email, null, null),
       db.prepare(`INSERT INTO accounts (id, owner_user_id, name) VALUES (?1, ?2, ?3)`)
         .bind(accountId, userId, accountName),
       db.prepare(`INSERT INTO memberships (id, user_id, account_id, role) VALUES (?1, ?2, ?3, 'owner')`)
