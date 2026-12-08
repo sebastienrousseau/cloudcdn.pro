@@ -15,7 +15,7 @@
 
 <p align="center">
   <a href="https://www.npmjs.com/package/@sebastienrousseau/cloudcdn-mcp"><img src="https://img.shields.io/npm/v/@sebastienrousseau/cloudcdn-mcp?style=for-the-badge&logo=npm" alt="npm" /></a>
-  <a href="https://nodejs.org/"><img src="https://img.shields.io/badge/node-%E2%89%A518-339933?style=for-the-badge&logo=node.js" alt="Node >= 18" /></a>
+  <a href="https://nodejs.org/"><img src="https://img.shields.io/badge/node-%E2%89%A522-339933?style=for-the-badge&logo=node.js" alt="Node >= 22" /></a>
   <a href="https://modelcontextprotocol.io"><img src="https://img.shields.io/badge/MCP-1.12%2B-6366f1?style=for-the-badge" alt="MCP SDK" /></a>
   <a href="#testing"><img src="https://img.shields.io/badge/coverage-100%25-15803d?style=for-the-badge" alt="Coverage" /></a>
   <a href="#license"><img src="https://img.shields.io/badge/license-Apache--2.0%20OR%20MIT-blue?style=for-the-badge" alt="License" /></a>
@@ -60,7 +60,7 @@ cloudcdn-mcp --manpage > cloudcdn-mcp.1
 cloudcdn-mcp --completions zsh > ~/.zfunc/_cloudcdn-mcp
 ```
 
-**Minimum runtime:** Node.js >= 18 (ESM-only). Container builds are also supported via the repository root [`Dockerfile`](https://github.com/sebastienrousseau/cloudcdn.pro/blob/main/Dockerfile).
+**Minimum runtime:** Node.js >= 22 (ESM-only). Container builds are also supported via the repository root [`Dockerfile`](https://github.com/sebastienrousseau/cloudcdn.pro/blob/main/Dockerfile).
 
 ---
 

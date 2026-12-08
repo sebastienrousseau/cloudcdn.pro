@@ -63,7 +63,7 @@
     "sharp": "0.35.6"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   },
   "overrides": {
     "@parcel/watcher": "2.6.0",

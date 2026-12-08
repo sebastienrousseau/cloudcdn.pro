@@ -61,7 +61,7 @@ function renderAur(ver, homepage, tarball) {
     "arch=('any')",
     `url="${homepage}"`,
     "license=('Apache-2.0' 'MIT')",
-    "depends=('nodejs>=18')",
+    "depends=('nodejs>=22')",
     "makedepends=('npm')",
     `source=("${tarball}")`,
     `noextract=("cloudcdn-mcp-\${pkgver}.tgz")`,

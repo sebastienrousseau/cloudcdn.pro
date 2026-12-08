@@ -11,7 +11,7 @@ Single entry point for contributors and maintainers working on `cloudcdn.pro` an
 
 | Tool | Floor | Purpose |
 | :--- | :--- | :--- |
-| **Node.js** | `>= 20.0.0` | Root test suite, build generators, Wrangler, and MCP server (`mcp/` supports `>= 18`, tested on `20+`) |
+| **Node.js** | `>= 22.0.0` | Root test suite, build generators, Wrangler, and MCP server (all tested on Node 22 and 24; `mise.toml` pins 24) |
 | **npm** | `>= 10` | Deterministic `package-lock.json` installs (`npm ci`) and advisory audits |
 | **Git + SSH signing** | Git `>= 2.34` | Cryptographic commit and tag signing (`commit.gpgsign=true`, `gpg.format=ssh`) |
 | **Playwright** *(optional)* | Chromium | Local visual regression (`npm run test:visual`) and `axe-core` WCAG 2.2 AA audits |

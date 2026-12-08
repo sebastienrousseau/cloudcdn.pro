@@ -88,8 +88,35 @@ jobs:
           echo ""
           echo "All commits verified. Proceeding to deploy."
 
+  # Deploy only a commit whose Tests workflow passed. test.yml runs on
+  # the same push to main, so wait for that run instead of re-running it.
+  wait-for-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      actions: read
+    steps:
+      - name: Wait for Tests on this commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          for _ in $(seq 1 85); do
+            state=$(gh run list -R "$REPO" --workflow test.yml --commit "$SHA" \
+              --json status,conclusion -q '.[0] | "\(.status) \(.conclusion)"')
+            case "$state" in
+              "completed success") echo "Tests passed for $SHA"; exit 0 ;;
+              completed*) echo "::error::Tests for $SHA ended: $state"; exit 1 ;;
+            esac
+            sleep 30
+          done
+          echo "::error::Tests for $SHA did not finish in time"
+          exit 1
+
   deploy:
-    needs: verify-signatures
+    needs: [verify-signatures, wait-for-tests]
     runs-on: ubuntu-latest
     permissions:
       contents: read

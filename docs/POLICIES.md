@@ -11,8 +11,8 @@ This document records the toolchain floor, versioning rules, deprecation windows
 
 | Surface | Minimum version | Enforced by | Policy for raising |
 | :--- | :--- | :--- | :--- |
-| **Repository (`cloudcdn.pro`)** | Node.js `>= 20.0.0` | `package.json` (`engines.node`) + `.github/workflows/test.yml` | Raised only when an active Node.js LTS line reaches upstream end-of-life, recorded in `CHANGELOG.md` |
-| **MCP server (`@sebastienrousseau/cloudcdn-mcp`)** | Node.js `>= 18.0.0` | `mcp/package.json` (`engines.node`) + `.github/workflows/test.yml` | Raised only in a major version bump of `@sebastienrousseau/cloudcdn-mcp` |
+| **Repository (`cloudcdn.pro`)** | Node.js `>= 22.0.0` | `package.json` (`engines.node`) + `.github/workflows/test.yml` | Raised only when an active Node.js LTS line reaches upstream end-of-life, recorded in `CHANGELOG.md` |
+| **MCP server (`@sebastienrousseau/cloudcdn-mcp`)** | Node.js `>= 22.0.0` | `mcp/package.json` (`engines.node`) + `.github/workflows/test.yml` | Raised only in a major version bump of `@sebastienrousseau/cloudcdn-mcp` |
 | **Cloudflare Workers runtime** | `compatibility_date = "2026-06-01"` | `wrangler.toml` | Advanced deliberately after running the full Vitest + local Wrangler integration suite |
 
 ---
