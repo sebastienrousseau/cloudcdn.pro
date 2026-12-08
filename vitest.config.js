@@ -36,6 +36,8 @@ export default defineConfig({
         'functions/api/insights/summary.js',
         'functions/api/insights/top-assets.js',
         'functions/api/purge.js',
+        'functions/api/_scopes.js',
+        'functions/api/_tenancy.js',
         'functions/api/lqip.js',
         'functions/api/blurhash.js',
         'functions/api/ai/alt-text.js',

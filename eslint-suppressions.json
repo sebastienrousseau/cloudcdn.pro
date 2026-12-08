@@ -129,7 +129,7 @@
   },
   "functions/api/account/api-keys.js": {
     "complexity": {
-      "count": 2
+      "count": 1
     }
   },
   "functions/api/account/cap.js": {
@@ -172,11 +172,6 @@
       "count": 1
     },
     "local/halstead-difficulty": {
-      "count": 1
-    }
-  },
-  "functions/api/assets.js": {
-    "complexity": {
       "count": 1
     }
   },
@@ -452,20 +447,6 @@
     },
     "sonarjs/cognitive-complexity": {
       "count": 2
-    }
-  },
-  "functions/api/purge.js": {
-    "complexity": {
-      "count": 1
-    },
-    "local/halstead-difficulty": {
-      "count": 1
-    },
-    "max-lines-per-function": {
-      "count": 1
-    },
-    "sonarjs/cognitive-complexity": {
-      "count": 1
     }
   },
   "functions/api/signed.js": {

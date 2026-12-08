@@ -719,7 +719,7 @@ class CloudCDNClient:
     def purge_cache(self, *, body: Optional[dict] = None, timeout: Optional[float] = None) -> Any:
         """Purge CDN cache -- [POST /api/purge].
 
-        Invalidates cached content via the Cloudflare API. Supports three modes (exactly one per request): specific URLs (max 30), cache tags (max 30), or purge everything. Rate limit: 100 purge requests per day. Auth: x-api-key header (PURGE_KEY).
+        Invalidates cached content via the Cloudflare API. Supports three modes (exactly one per request): specific URLs (max 30), cache tags (max 30), or purge everything. Rate limit: 100 purge requests per day. Auth: x-api-key header (PURGE_KEY), or a Bearer API key with the explicit "purge:write" scope. An account API key may only purge URLs on its own zone slugs or the "project-<slug>" tag of a slug it owns, never purge_everything, and is limited to 20 purge requests per day per account.
 
         Args:
             body: Request body (JSON-serialised).
