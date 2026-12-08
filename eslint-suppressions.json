@@ -393,12 +393,6 @@
   },
   "functions/api/passkeys/index.js": {
     "complexity": {
-      "count": 2
-    },
-    "local/halstead-difficulty": {
-      "count": 2
-    },
-    "max-lines-per-function": {
       "count": 1
     }
   },
@@ -667,11 +661,6 @@
     },
     "sonarjs/cognitive-complexity": {
       "count": 2
-    }
-  },
-  "scripts/tests/passkeys.test.js": {
-    "max-lines": {
-      "count": 1
     }
   },
   "scripts/tests/pipeline.test.js": {
