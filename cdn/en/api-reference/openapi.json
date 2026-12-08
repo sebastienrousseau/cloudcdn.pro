@@ -7753,7 +7753,7 @@
       "get": {
         "operationId": "healthCheck",
         "summary": "Service health and binding status",
-        "description": "Health probe for monitors and operators. By default returns a cheap binding-presence summary (no I/O). Pass `?deep=1` to actually exercise each binding: ASSETS via a manifest.json fetch, RATE_KV via a probe key read, plus shape checks for AI, VECTOR_INDEX, RATE_LIMITER, METRICS, WEBHOOK_QUEUE, and AUDIT_LOG_KV.\n\nHTTP status reflects health: 200 when ok, 503 when degraded. Required bindings (ASSETS, RATE_KV) degrade the service when missing or broken; optional bindings only degrade when configured-but-broken (so a deploy that hasn't enabled the AI surface stays 200 ok).\n\nPublic endpoint (no auth). Cache: no-store.",
+        "description": "Health probe for monitors and operators. By default returns a cheap binding-presence summary (no I/O). Pass `?deep=1` to actually exercise each binding: ASSETS via a manifest.json fetch, RATE_KV via a probe key read, D1 via `SELECT 1`, UsageMeter and AUTH_HASHER via round trips, plus shape checks for AI, VECTOR_INDEX, RATE_LIMITER, METRICS, WEBHOOK_QUEUE, and AUDIT_LOG_KV.\n\nHTTP status reflects health: 200 when ok, 503 when degraded. Required bindings (ASSETS, RATE_KV) degrade the service when missing or broken; optional bindings only degrade when configured-but-broken (so a deploy that hasn't enabled the AI surface stays 200 ok).\n\nPublic endpoint (no auth) without `deep`; `?deep=1` requires the AccountKey header and returns 401 without it. Cache: no-store.",
         "tags": [
           "AI"
         ],
@@ -7833,6 +7833,21 @@
                 "example": {
                   "HttpCode": 400,
                   "Message": "Invalid request parameters"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "`?deep=1` without a valid AccountKey",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JsonErrorResponse"
+                },
+                "example": {
+                  "error": "Deep health checks require the AccountKey header.",
+                  "HttpCode": 401,
+                  "Message": "Deep health checks require the AccountKey header."
                 }
               }
             }

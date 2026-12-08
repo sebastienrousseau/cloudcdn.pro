@@ -104,7 +104,7 @@ required variable is missing for the command being run.
 The deep health endpoint reports every binding's status:
 
 ```sh
-curl -s https://cloudcdn.pro/api/health?deep=1 | jq .
+curl -s -H "AccountKey: $CLOUDCDN_ACCOUNT_KEY" 'https://cloudcdn.pro/api/health?deep=1' | jq .
 ```
 
 Returns `{ bindings: { ... }, checks: [...] }` with `configured`,

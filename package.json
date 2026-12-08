@@ -23,7 +23,7 @@
     "dist:responsive": "node scripts/dist/generate-responsive-stocks.mjs",
     "dist:responsive:check": "node scripts/dist/generate-responsive-stocks.mjs --check",
     "dist:sync-github": "node scripts/dist/sync-github-releases.mjs",
-    "health": "curl -s https://cloudcdn.pro/api/health?deep=1 | jq .",
+    "health": "curl -s -H \"AccountKey: $CLOUDCDN_ACCOUNT_KEY\" 'https://cloudcdn.pro/api/health?deep=1' | jq .",
     "secrets:list": "npx wrangler pages secret list --project-name=cloudcdn-pro",
     "secrets:set": "npx wrangler pages secret put --project-name=cloudcdn-pro",
     "ci:status": "gh run list --limit 3 --json databaseId,name,status,conclusion,headSha",
