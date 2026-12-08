@@ -99,6 +99,25 @@ into the *sprints* used during development.
   `x-omitted-responses` instead of being documented falsely. The
   generated clients gain the new operations except the three OAuth
   redirect steps, which are marked `x-client-libs: false`.
+- **Insights from Analytics Engine** (D-13): `/api/insights/*`,
+  `/api/core/statistics` and `GET /api/analytics` read KV counters that
+  nothing had written since per-request counting moved to Analytics
+  Engine, so they could only report zeros. They now query Analytics
+  Engine through its SQL API, weighted by the sampling interval.
+  - **Account dimension**: each request's data point is indexed by its
+    tenant (the project slug of a served asset, read from its
+    `Cache-Tag`, else `api` or `site`) instead of the raw path, which
+    anyone could vary without bound. An account API key with
+    `insights:read` now reads `/api/insights/*` for its own zones only;
+    naming another account's zone is a 404.
+  - **Errors**: `zone` must be a slug (400); an unconfigured SQL API
+    answers 503 and a failed query 502, as problems. Request rows carry
+    `blob6 = 'request'`, so CSP reports and spend rows no longer count
+    as requests.
+  - **Needs** `CLOUDFLARE_ACCOUNT_ID` and an `ANALYTICS_API_TOKEN` with
+    only Account Analytics: Read (`SECRETS.md`). Counting starts at this
+    release: older rows have no tenant. The edge does not see
+    Cloudflare's cache result, so cache rates read `N/A`.
 - **Spec coverage gate**: the spec-sync test now reads routes the way
   Pages serves them (`[param]` and `[[catch-all]]` files, re-exported
   handlers) and requires a 100% match in both directions: every
@@ -142,6 +161,9 @@ into the *sprints* used during development.
   `application/jsonl-...` as JSON. The JavaScript client's
   module-level wrappers are one line each, which keeps the file under
   the 500-line ceiling as operations are added.
+- **Spend cap**: the month-to-date usage read uses the same SQL client
+  and weights by the sampling interval, so sampling no longer
+  under-counts spend; it was untested and is now covered.
 - **Dependencies**: `@simplewebauthn/server` 14.1.0, approved by name,
   pinned exactly; its 25 packages all carry verified registry
   signatures.
