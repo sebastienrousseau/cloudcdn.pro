@@ -217,13 +217,20 @@ async function fetchWithRetry(url, init) {
   }
 }
 
+// application/json and structured +json types such as the API's
+// application/problem+json errors (RFC 9457), parameters allowed.
+const JSON_TYPE = /^application\/(?:[\w.-]+\+)?json\s*(?:;|$)/i;
+function isJsonType(contentType) {
+  return JSON_TYPE.test(contentType);
+}
+
 async function readResponse(res, url, responseType) {
   if (res.status >= 300 && res.status < 400) {
     await discard(res);
     return { ok: false, status: res.status, data: { error: 'redirect_refused', location: res.headers.get('location') } };
   }
   const contentType = res.headers.get('content-type') || '';
-  if (contentType.includes('application/json')) {
+  if (isJsonType(contentType)) {
     return { ok: res.ok, status: res.status, data: await res.json() };
   }
   if (responseType === 'text') {

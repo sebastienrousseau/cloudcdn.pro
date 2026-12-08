@@ -94,6 +94,24 @@ describe('api-client', () => {
     expect(parsed.searchParams.has('format')).toBe(false);
   });
 
+  it('parses an RFC 9457 problem body (application/problem+json)', async () => {
+    const problem = { type: 'about:blank', title: 'Not Found', status: 404, detail: 'No such asset.' };
+    globalThis.fetch = vi.fn().mockResolvedValue(new Response(JSON.stringify(problem), {
+      status: 404, headers: { 'content-type': 'application/problem+json' },
+    }));
+    const { get } = await import('../lib/api-client.js');
+    expect(await get('/api/assets/x', { auth: 'access' })).toEqual({ ok: false, status: 404, data: problem });
+  });
+
+  it('does not treat a type that merely contains "json" as JSON', async () => {
+    globalThis.fetch = vi.fn().mockResolvedValue(new Response('x', {
+      headers: { 'content-type': 'application/jsonl-not-really' },
+    }));
+    const { get } = await import('../lib/api-client.js');
+    const res = await get('/api/x', { auth: 'access' });
+    expect(res.data.contentType).toBe('application/jsonl-not-really');
+  });
+
   it('handles non-JSON responses', async () => {
     globalThis.fetch = vi.fn().mockResolvedValue(
       new Response('binary data', {

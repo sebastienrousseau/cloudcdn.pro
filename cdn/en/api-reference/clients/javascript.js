@@ -156,7 +156,8 @@ export class CloudCDNClient {
     if (opts.raw) return res;
     if (!res.ok) {
       const body = await res.json().catch(() => ({ error: res.statusText }));
-      const message = body?.Message || body?.error || `${method} ${path} → HTTP ${res.status}`;
+      // RFC 9457 Problem Details: `detail` first, then the legacy members.
+      const message = body?.detail || body?.Message || body?.error?.message || body?.error || `${method} ${path} → HTTP ${res.status}`;
       throw new CloudCDNError(message, { status: res.status, body, url: url.toString() });
     }
     const ct = res.headers.get('content-type') || '';

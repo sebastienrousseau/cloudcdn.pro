@@ -23,7 +23,7 @@ const ROUTE_NAMES = [
   'content', 'global', 'clients', 'node_modules', '.git', '.github',
   'scripts', 'mcp', 'stock', 'sign-up', 'onboarding', 'api-reference',
   'well-known', '.well-known', 'workers', 'migrations', 'docs', 'admin',
-  'www', 'static', 'assets', 'favicon.ico',
+  'www', 'static', 'assets', 'favicon.ico', 'problems',
 ];
 
 function readOnlySet(values) {

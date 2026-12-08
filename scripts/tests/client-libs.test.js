@@ -188,6 +188,20 @@ describe('Client library generator', () => {
     expect(calls[0].headers.AccessKey).toBe('sk_live_secret');
   });
 
+  it.each([
+    [{ type: 'about:blank', status: 400, detail: 'Bad width.', error: { code: 'InvalidParameter', message: 'Bad width.' } }, 'Bad width.'],
+    [{ error: { code: 'invalid_input', message: 'Email required.' } }, 'Email required.'],
+  ])('JavaScript client reads the message from a problem body (%#)', async (body, message) => {
+    const specPath = path.join(process.cwd(), 'cdn', 'en', 'api-reference', 'openapi.json');
+    await main(specPath, tmpDir);
+    const { CloudCDNClient } = await import(path.join(tmpDir, 'javascript.js'));
+    const client = new CloudCDNClient({
+      accessKey: 'sk_test',
+      fetch: async () => new Response(JSON.stringify(body), { status: 400, headers: { 'content-type': 'application/problem+json' } }),
+    });
+    await expect(client.listAssets({})).rejects.toThrow(message);
+  });
+
   it('JavaScript client throws CloudCDNError with status + body on non-2xx', async () => {
     const specPath = path.join(process.cwd(), 'cdn', 'en', 'api-reference', 'openapi.json');
     await main(specPath, tmpDir);

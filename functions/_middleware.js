@@ -12,6 +12,7 @@
  */
 
 import { createTrace, recordMetric } from "./api/_shared.js";
+import { finishApiResponse } from "./_api_envelope.js";
 import { BASELINE_CSP, API_REFERENCE_CSP, REPORTING_ENDPOINTS, routeCsp } from "./_csp.js";
 import { LOCALES } from "./api/_routing.js";
 import { applyTenantHeaders } from "./api/storage/_content-policy.js";
@@ -252,6 +253,10 @@ function shortCacheNotFound(response, rawUrl) {
   });
 }
 
+function isApiPath(rawUrl) {
+  return new URL(rawUrl).pathname.startsWith("/api/");
+}
+
 export async function onRequest(context) {
   // Runs before anything else, including the /api/* fast exit, so the
   // duplicate host never serves content or reaches a handler.
@@ -265,15 +270,17 @@ export async function onRequest(context) {
   const trace = createTrace(context.request);
   context.data = context.data || {};
   context.data.trace = trace;
+  // Handlers see this request's own span; an inbound traceparent was
+  // already taken as the parent by createTrace.
   try {
     const inboundHeaders = new Headers(context.request.headers);
-    if (!inboundHeaders.has("traceparent")) {
-      inboundHeaders.set("traceparent", trace.traceparent);
-      context.request = new Request(context.request, { headers: inboundHeaders });
-    }
+    inboundHeaders.set("traceparent", trace.traceparent);
+    context.request = new Request(context.request, { headers: inboundHeaders });
   } catch { /* immutable request — fall back to context.data only */ }
 
-  const response = withRouteCsp(shortCacheNotFound(await routeRequest(context), context.request.url), context.request.url);
+  const { url, method } = context.request;
+  let response = withRouteCsp(shortCacheNotFound(await routeRequest(context), url), url);
+  if (isApiPath(url)) response = await finishApiResponse(response, trace, method);
   emitRequestMetric(context, response, trace);
   return applyResponseEnvelope(response, trace);
 }

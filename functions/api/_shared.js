@@ -536,50 +536,7 @@ export function recordMetric(env, { endpoint, status, source, durationMs, traceI
 
 // ── Request Tracing ──
 
-/**
- * Lightweight request tracing compatible with W3C Trace Context.
- * Generates trace/span IDs and measures duration for structured logging.
- */
-export function createTrace(request) {
-  const traceId = crypto.randomUUID().replace(/-/g, '');
-  const spanId = crypto.randomUUID().replace(/-/g, '').slice(0, 16);
-  const startTime = Date.now();
-
-  return {
-    traceId,
-    spanId,
-    startTime,
-    /** Create a child span for sub-operations (AI, Vectorize, GitHub API) */
-    child(name) {
-      const childSpanId = crypto.randomUUID().replace(/-/g, '').slice(0, 16);
-      const childStart = Date.now();
-      return {
-        name,
-        spanId: childSpanId,
-        parentSpanId: spanId,
-        traceId,
-        end() {
-          return { name, spanId: childSpanId, parentSpanId: spanId, traceId, durationMs: Date.now() - childStart };
-        },
-      };
-    },
-    /** Finalize the root span with duration */
-    end(status = 200) {
-      return {
-        traceId,
-        spanId,
-        durationMs: Date.now() - startTime,
-        status,
-        url: request?.url,
-        method: request?.method,
-      };
-    },
-    /** W3C traceparent header value */
-    get traceparent() {
-      return `00-${traceId}-${spanId}-01`;
-    },
-  };
-}
+export { parseTraceparent, createTrace } from './_trace.js';
 
 // ── Formatting ──
 

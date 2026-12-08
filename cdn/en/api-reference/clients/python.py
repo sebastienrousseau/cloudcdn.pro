@@ -142,7 +142,10 @@ class CloudCDNClient:
                 body = resp.json()
             except Exception:  # noqa: BLE001 — body may be non-JSON
                 body = {'error': resp.reason}
-            msg = body.get('Message') or body.get('error') or f'{method} {path} -> HTTP {resp.status_code}'
+            # RFC 9457 Problem Details: `detail` first, then the legacy members.
+            err = body.get('error')
+            err_msg = err.get('message') if isinstance(err, dict) else err
+            msg = body.get('detail') or body.get('Message') or err_msg or f'{method} {path} -> HTTP {resp.status_code}'
             raise CloudCDNError(msg, status=resp.status_code, body=body, url=url)
         if raw:
             return resp

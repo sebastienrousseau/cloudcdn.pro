@@ -73,6 +73,14 @@ describe('dashboard passkey login handler (_login.js)', () => {
       'Challenge secret not configured.'
     );
 
+    const problem401 = new Response(JSON.stringify({
+      type: 'about:blank', title: 'Unauthorized', status: 401,
+      detail: 'Assertion verification failed. (counter went backwards)', error: 'Assertion verification failed.',
+    }), { status: 401, headers: { 'content-type': 'application/problem+json' } });
+    expect(await api.readPasskeyError(problem401, 'Passkey authentication failed')).toBe(
+      'Assertion verification failed. (counter went backwards)'
+    );
+
     const badJson500 = {
       status: 500,
       headers: new Headers({ 'content-type': 'application/json' }),

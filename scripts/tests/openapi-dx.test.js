@@ -54,14 +54,22 @@ describe('Scalar DX — Zero Dead Ends', () => {
     }
   });
 
-  describe('every error response has an example', () => {
+  // RFC 9457: errors are application/problem+json (the middleware sends
+  // every /api/* error that way), each with an example carrying the
+  // problem members.
+  describe('every error response is a documented problem', () => {
     for (const { label, op } of endpoints) {
       for (const [code, resp] of Object.entries(op.responses)) {
-        if (parseInt(code) >= 400 && resp.content?.['application/json']) {
-          it(`${label} → ${code} has example`, () => {
-            expect(resp.content['application/json'].example).toBeDefined();
-          });
-        }
+        if (parseInt(code) < 400 || !resp.content) continue;
+        it(`${label} → ${code} is application/problem+json with a problem example`, () => {
+          expect(resp.content['application/json']).toBeUndefined();
+          const media = resp.content['application/problem+json'];
+          expect(media).toBeDefined();
+          expect(media.schema.allOf[0].$ref).toBe('#/components/schemas/Problem');
+          expect(media.example).toMatchObject({ title: expect.any(String), status: parseInt(code), detail: expect.any(String) });
+          expect(media.example.type).toMatch(/^(about:blank|https:\/\/cloudcdn\.pro\/problems\/[a-z0-9-]+)$/);
+          expect(media.example.instance).toMatch(/^urn:cloudcdn:trace:[0-9a-f]{32}$/);
+        });
       }
     }
   });

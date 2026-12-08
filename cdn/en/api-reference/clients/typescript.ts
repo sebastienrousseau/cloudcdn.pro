@@ -286,7 +286,10 @@ export class CloudCDNClient {
     if (opts.raw) return res;
     if (!res.ok) {
       const body = await res.json().catch(() => ({ error: res.statusText })) as Record<string, unknown>;
-      const message = (body.Message as string | undefined)
+      // RFC 9457 Problem Details: `detail` first, then the legacy members.
+      const message = (body.detail as string | undefined)
+        ?? (body.Message as string | undefined)
+        ?? ((body.error as { message?: string } | undefined)?.message)
         ?? (body.error as string | undefined)
         ?? `${method} ${path} → HTTP ${res.status}`;
       throw new CloudCDNError(message, { status: res.status, body, url: url.toString() });
