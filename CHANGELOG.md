@@ -13,6 +13,24 @@ into the *sprints* used during development.
 
 ## [Unreleased]
 
+## [0.0.34]
+
+### Added
+
+- **Demo GIFs for the jspassgen family**: each member's README demo,
+  copied from its `.github/demo.gif` on `feat/v0.0.26`, so the READMEs
+  load it from here instead of `raw.githubusercontent.com`:
+  `jspassgen/v1/images/demo.gif` (existing tenant), and the new tenants
+  `jspassgen-cli`, `jspassgen-mcp`, `jspassgen-lsp` and
+  `jspassgen-sdk-cpp`, each at `<tenant>/v1/images/demo.gif`. `_headers`
+  gives GIFs no immutable long-cache rule, so a GIF re-rendered at a
+  later release replaces the old one at the same URL. They are served
+  as static files and are not listed in `manifest.json`, which holds no
+  GIFs.
+- **Reserved slugs**: `jspassgen-cli`, `jspassgen-lsp`, `jspassgen-mcp`
+  and `jspassgen-sdk-cpp` join `functions/api/_legacy-tenants.json`, so
+  no self-service account can claim them.
+
 ## [0.0.33]
 
 ### Security
