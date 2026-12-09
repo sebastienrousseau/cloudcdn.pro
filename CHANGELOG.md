@@ -15,6 +15,19 @@ into the *sprints* used during development.
 
 ## [0.0.34]
 
+### Security
+
+- **Privacy Policy and Terms of Service**: Sign-up asked people to
+  accept a Privacy Policy and Terms of Service at `/content/privacy`
+  and `/content/terms`, and recorded that consent at version
+  2026-06-21, but neither page existed. Both are now published at
+  those paths, and `POLICY_VERSION` moves to 2026-12-08, the version
+  the pages carry. The Privacy Policy lists the data the code stores,
+  why, the providers that receive it (Cloudflare, Resend, the OAuth
+  providers, Have I Been Pwned), retention and your rights; account
+  deletion is by request until the dashboard offers it. A test keeps
+  the sign-up links, the pages and the consent version in step.
+
 ### Added
 
 - **Demo GIFs for the jspassgen family**: each member's README demo,
@@ -46,6 +59,12 @@ into the *sprints* used during development.
   claim them.
 - **Asset manifest**: `manifest.json` and `cloudcdn-paths.d.ts` list the
   standards logo and the jspassgen.com screenshot with its variants.
+
+### Changed
+
+- **Footer links**: the homepage footer, in every language, links the
+  Privacy Policy and Terms of Service. The data handling page points
+  to both.
 
 ## [0.0.33]
 
