@@ -13,6 +13,8 @@ into the *sprints* used during development.
 
 ## [Unreleased]
 
+## [0.0.36]
+
 ### Security
 
 - **Repository files no longer served**: `/wrangler.toml`, `/AGENTS.md`,
