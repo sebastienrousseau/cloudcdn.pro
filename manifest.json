@@ -8400,6 +8400,14 @@
     "size": 63835
   },
   {
+    "name": "demo.webp",
+    "path": "metadata-gen/v1/images/demo.webp",
+    "project": "metadata-gen",
+    "category": "images",
+    "format": "webp",
+    "size": 153576
+  },
+  {
     "name": "metadata-gen.svg",
     "path": "metadata-gen/v1/logos/metadata-gen.svg",
     "project": "metadata-gen",

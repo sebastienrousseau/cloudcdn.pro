@@ -13,6 +13,10 @@ into the *sprints* used during development.
 
 ## [Unreleased]
 
+### Added
+
+- **metadata-gen README demo** at `clients/metadata-gen/v1/images/demo.webp`, so the metadata-gen README loads every image from the CDN. It is an animated WebP converted losslessly from the repository's `.github/demo.gif` (same 15.48 s duration, looping), because GIF is not a served asset type.
+
 ## [0.0.36]
 
 ### Security

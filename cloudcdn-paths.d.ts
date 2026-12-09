@@ -1058,6 +1058,7 @@ export type CdnPath =
   | "metadata-gen/v1/icons/180x180.png"
   | "metadata-gen/v1/icons/192x192.png"
   | "metadata-gen/v1/icons/512x512.png"
+  | "metadata-gen/v1/images/demo.webp"
   | "metadata-gen/v1/logos/metadata-gen.svg"
   | "metadata-gen/v1/titles/title-metadata-gen.svg"
   | "mini-functions/favicon.ico"
