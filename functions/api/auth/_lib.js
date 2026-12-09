@@ -15,6 +15,7 @@
  */
 
 import { jsonResponse, appendAuditLog as legacyAuditLog, hmacSign, hmacVerify, checkRateLimit, strictAuth } from "../_shared.js";
+import { maybePurgeExpired } from "./_retention.js";
 
 // ── Constants ─────────────────────────────────────────────────────
 
@@ -26,7 +27,7 @@ export const LOGIN_RATE_LIMIT = 5;                      // per IP per 15 min
 export const LOGIN_RATE_WINDOW = 15 * 60;
 export const SIGNUP_RATE_LIMIT = 5;                     // per IP per hour
 export const SIGNUP_RATE_WINDOW = 60 * 60;
-export const POLICY_VERSION = "2026-12-08";             // bump on ToS/Privacy revision
+export const POLICY_VERSION = "2026-12-09";             // bump on ToS/Privacy revision
 
 // Signup → onboarding API key handoff via short-lived HttpOnly cookie.
 // The cookie is HMAC-signed so a tampered value can't trick the reveal
@@ -170,6 +171,7 @@ export async function mintSession(env, { userId, accountId, ip, userAgent }) {
     )
     .bind(tokenHash, userId, accountId || null, now, expiresAt, ip || null, userAgent || null)
     .run();
+  await maybePurgeExpired(db, now);
   return { token, expiresAt };
 }
 
@@ -448,6 +450,7 @@ export async function recordSignupAttempt(env, { email, ip, outcome, score, meta
       )
       .bind(uuid(), email || null, ip || null, outcome, score ?? null, meta ? JSON.stringify(meta) : null)
       .run();
+    await maybePurgeExpired(getDB(env));
   } catch { /* swallow */ }
 }
 
