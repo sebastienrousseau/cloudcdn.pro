@@ -13,6 +13,51 @@ into the *sprints* used during development.
 
 ## [Unreleased]
 
+## [0.0.36]
+
+### Security
+
+- **Repository files no longer served**: `/wrangler.toml`, `/AGENTS.md`,
+  `/SECRETS.md`, `/package.json` and `/migrations/0001_init.sql` still
+  answered 200 with their v0.0.30 content, although v0.0.31 stopped
+  deploying them. A path that missed under `/clients/` fell through to
+  Pages, whose asset layer answered from a past deployment, and a zone
+  purge does not reach that layer. The middleware now answers 404 itself
+  for any path outside the deployed tree (`functions/_deployed.js`), and a
+  test keeps that tree in step with `scripts/build-public.mjs`.
+
+### Added
+
+- **dotfiles demo**: `dotfiles/v2/images/demo-0.2.567.gif`, copied from
+  `.github/demo.gif` on `feat/v0.2.567` of `sebastienrousseau/dotfiles`,
+  whose README loads it from here in its 0.2.567 release. Like the other
+  demos it is named for that release, served as a static file and not
+  listed in `manifest.json`.
+- **Edge probes**: the edge header check now expects `/wrangler.toml` to
+  answer 404 (asked without a cache-busting query), the Pages default host
+  to redirect with 301 to `https://cloudcdn.pro/`, and tenant SVGs to carry
+  `sandbox` in their Content-Security-Policy.
+
+- **pain001.com images**: the page-top band photos (148, each in AVIF and
+  WebP at 640 to 1600 px), the six homepage photos, the Open Graph card
+  and two README screenshots now live under `clients/pain001/v1/images/`
+  (1,523 files), credited in its `CREDITS.md`, so pain001.com can serve
+  every image from cloudcdn.pro.
+
+### Fixed
+
+- **Passkey sign-in to the dashboard**: a synced passkey (iCloud
+  Keychain, Google Password Manager) failed with "Response counter value
+  0 was lower than expected 23". Before v0.0.33 the dashboard stored a
+  login count in `signCount`; such passkeys always report 0, which
+  WebAuthn defines as "no counter". A reported 0 is no longer compared
+  with the stored value and is stored back, which clears the old count;
+  any other counter must still go up, so a cloned counting authenticator
+  is still refused.
+- **Implementation plan**: v0.0.35 work marked done; F1's cause recorded;
+  S-15 (Pages default host not redirecting) corrected to a wrong premise,
+  because the curl that measured it followed redirects.
+
 ## [0.0.35]
 
 ### Security

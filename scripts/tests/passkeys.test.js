@@ -43,8 +43,9 @@ async function challengeFor(flow, kv) {
 }
 
 // Store a credential for a fresh authenticator and sign a real login.
-async function validAuthentication(kv, { stored = {}, loginOpts = {} } = {}) {
+async function validAuthentication(kv, { stored = {}, loginOpts = {}, counter = 0 } = {}) {
   const a = await softAuthenticator();
+  a.setCounter(counter);
   await kv.put('passkeys:credentials', JSON.stringify([{
     credentialId: a.id, publicKey: a.coseB64, signCount: 0, ...stored,
   }]));
@@ -191,10 +192,21 @@ describe('Passkeys API', () => {
 
     it('refuses a counter lower than the stored one (a cloned authenticator)', async () => {
       const kv = makeKV();
-      const { body } = await validAuthentication(kv, { stored: { signCount: 5 } });
+      const { body } = await validAuthentication(kv, { stored: { signCount: 5 }, counter: 3 });
       const res = await onRequestPost(makeCtx('/auth/complete', 'POST', { kv, body }));
       expect(res.status).toBe(401);
       expect((await res.json()).error).toContain('verification failed');
+    });
+
+    // Before v0.0.33 signCount held a login count; a synced passkey always
+    // reports 0, so production refused it with "counter value 0 was lower
+    // than expected 23".
+    it('signs in a passkey without a counter over a pre-v0.0.33 login count, and clears it', async () => {
+      const kv = makeKV();
+      const { body } = await validAuthentication(kv, { stored: { signCount: 23 } });
+      const res = await onRequestPost(makeCtx('/auth/complete', 'POST', { kv, body }));
+      expect(res.status).toBe(200);
+      expect(JSON.parse(await kv.get('passkeys:credentials'))[0].signCount).toBe(0);
     });
 
     it('refuses an assertion without user presence', async () => {

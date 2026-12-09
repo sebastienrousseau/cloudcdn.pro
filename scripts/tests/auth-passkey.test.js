@@ -568,12 +568,13 @@ describe('POST /api/auth/passkey/auth/complete', () => {
   });
 
   it.each([
-    ['a counter lower than the stored one', { sign_count: 5 }, {}],
+    ['a counter lower than the stored one', { sign_count: 5 }, { counter: 3 }],
     ['no user presence', {}, { flags: 0 }],
     ['another origin', {}, { origin: 'https://evil.example' }],
     ['a stored key that is neither COSE nor SPKI', { public_key: new Uint8Array([1]).buffer }, {}],
   ])('fails closed on %s', async (_l, row, opts) => {
     const a = await softAuthenticator();
+    a.setCounter(opts.counter ?? 0);
     const env = freshEnv({ ACCOUNTS_DB: d1Rows(passkeyRow(a, row)) });
     const res = await authCompleteModule.onRequestPost({ request: makeRequest({ body: { response: await login(env, a, opts) } }), env });
     expect(res.status).toBe(401);

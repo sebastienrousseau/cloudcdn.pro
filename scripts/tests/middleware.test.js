@@ -454,13 +454,14 @@ describe('Middleware: onRequest', () => {
 
   // --- Tenant path that returns 404 falls through ---
   describe('tenant path fallthrough', () => {
-    it('falls through to next when /clients/ rewrite returns 404', async () => {
+    it('answers 404 without next() when /clients/ misses outside the deployed tree', async () => {
       const notFound = new Response('not found', { status: 404 });
       const ctx = makeContext('/unknown-tenant/some/asset.webp', {
         assetsFetchResponse: notFound,
       });
-      await onRequest(ctx);
-      expect(ctx.next).toHaveBeenCalled();
+      const res = await onRequest(ctx);
+      expect(res.status).toBe(404);
+      expect(ctx.next).not.toHaveBeenCalled();
     });
 
     it('does not add Cache-Tag when tenant asset returns 404', async () => {
@@ -588,9 +589,9 @@ describe('Middleware: onRequest', () => {
       expect(res.headers.get('Cache-Tag')).toBeNull();
     });
 
-    it('falls through to next() when /clients/ returns 404', async () => {
+    it('falls through to next() when a /clients/ path misses', async () => {
       const notFoundResponse = new Response('not found', { status: 404 });
-      const ctx = makeContext('/unknown/path.png', {
+      const ctx = makeContext('/clients/unknown/path.png', {
         assetsFetchResponse: notFoundResponse,
       });
       await onRequest(ctx);

@@ -71,3 +71,38 @@ describe('runChecks', () => {
     expect(results.some((r) => r.path === 'POST /api/passkeys/auth/begin')).toBe(true);
   });
 });
+
+describe('deployment-tree probes (WP-103, WP-202)', () => {
+  const repoFile = CHECKS.find((c) => c.path === '/wrangler.toml');
+  const pagesHost = CHECKS.find((c) => c.url === 'https://cloudcdn-pro.pages.dev/');
+  const tenantSvg = CHECKS.find((c) => c.path === '/clients/common/images/buttons/x-black.svg');
+
+  it('expects a repository file to be absent', () => {
+    expect(evaluate(repoFile, 404, new Headers())).toEqual([]);
+    expect(evaluate(repoFile, 200, new Headers({ 'content-type': 'application/toml' })))
+      .toEqual(['status 200, expected 404']);
+  });
+
+  it('expects the Pages default host to redirect to the canonical origin', () => {
+    expect(evaluate(pagesHost, 301, new Headers({ location: 'https://cloudcdn.pro/' }))).toEqual([]);
+    expect(evaluate(pagesHost, 200, new Headers({ 'content-type': 'text/html' })))
+      .toContain('status 200, expected 301');
+  });
+
+  it('expects the sandbox in a tenant SVG policy', () => {
+    const headers = (csp) => new Headers({ ...good, 'content-type': 'image/svg+xml', 'content-security-policy': csp });
+    expect(evaluate(tenantSvg, 200, headers("default-src 'none'; sandbox"))).toEqual([]);
+    expect(evaluate(tenantSvg, 200, headers("default-src 'none'")))
+      .toEqual(['content-security-policy: "default-src \'none\'", expected to contain "sandbox"']);
+  });
+
+  it('asks for the repository file and the Pages host without a cache-busting query', async () => {
+    const urls = [];
+    await runChecks('https://cdn.test', async (url) => {
+      urls.push(url);
+      return { status: 200, headers: new Headers(good) };
+    });
+    expect(urls).toContain('https://cdn.test/wrangler.toml');
+    expect(urls).toContain('https://cloudcdn-pro.pages.dev/');
+  });
+});

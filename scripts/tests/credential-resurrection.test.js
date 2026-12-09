@@ -56,10 +56,13 @@ describe('passkey use', () => {
     expect(saved).toHaveLength(2);
   });
 
-  it('never lowers a stored counter (authenticators that always report 0)', async () => {
+  // The verifier refuses a counter that went backwards, so what reaches
+  // here is either higher or 0 (an authenticator without a counter); 0
+  // also clears the login count kept before v0.0.33.
+  it('stores 0 from an authenticator without a counter', async () => {
     const kv = memoryKv({ [KEY]: JSON.stringify(creds()) });
     await recordPasskeyUse(kv, 'c1', 0);
-    expect(JSON.parse(kv.store.get(KEY)).find((c) => c.credentialId === 'c1').signCount).toBe(3);
+    expect(JSON.parse(kv.store.get(KEY)).find((c) => c.credentialId === 'c1').signCount).toBe(0);
   });
 
   it('does not re-add a credential deleted after login started', async () => {
