@@ -1,6 +1,6 @@
 # CloudCDN data handling and security
 
-This page describes what the hosted service at cloudcdn.pro processes and why. It is a factual description of the code, not a privacy policy or a compliance statement. CloudCDN has no paid plans and offers no data processing agreement.
+This page describes what the hosted service at cloudcdn.pro processes and why. It is a factual description of the code, not a compliance statement. The [Privacy Policy](https://cloudcdn.pro/content/privacy) and [Terms of Service](https://cloudcdn.pro/content/terms) are separate pages. CloudCDN has no paid plans and offers no data processing agreement.
 
 ## What data CloudCDN processes
 

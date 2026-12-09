@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy · CloudCDN</title>
+  <meta name="description" content="What personal data the hosted CloudCDN service at cloudcdn.pro collects, why, who receives it, how long it is kept and your rights.">
+  <meta name="theme-color" content="#08090d">
+  <link rel="canonical" href="https://cloudcdn.pro/content/privacy">
+  <link rel="icon" href="/favicon.ico">
+  <script src="/shared/theme-boot.js"></script>
+  <link rel="stylesheet" href="/shared/theme.css">
+  <link rel="stylesheet" href="/shared/legal.css">
+  <script defer src="/shared/theme-toggle.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="legal-header">
+    <a class="legal-brand" href="/">Cloud<span class="accent">CDN</span></a>
+    <nav aria-label="Legal"><a href="/content/terms">Terms of Service</a></nav>
+  </header>
+
+  <main id="main" class="legal">
+    <h1>Privacy Policy</h1>
+    <p class="legal-meta">Version 2026-12-08. Applies to the hosted service at cloudcdn.pro.</p>
+
+    <p>This policy explains what personal data the hosted CloudCDN service collects, why, who receives it, how long it is kept and what rights you have. It covers cloudcdn.pro only. If you run your own copy of the open-source code, you are responsible for your own instance.</p>
+
+    <h2 id="who">Who is responsible</h2>
+    <p>cloudcdn.pro is run by Sebastien Rousseau, an individual, who is the data controller for the personal data described here ("we", "us"). There are no paid plans and no other company is involved in running the service.</p>
+    <p>To contact us about your data, open a private report at <a href="https://github.com/sebastienrousseau/cloudcdn.pro/security/advisories/new">GitHub security advisories</a>, which only the maintainer can read. For questions that are not private, you can use <a href="https://github.com/sebastienrousseau/cloudcdn.pro/issues">GitHub issues</a>.</p>
+
+    <h2 id="data">What we collect and why</h2>
+    <table>
+      <caption>Personal data, purpose and legal basis</caption>
+      <thead><tr><th scope="col">Data</th><th scope="col">Purpose</th><th scope="col">Legal basis</th></tr></thead>
+      <tbody>
+        <tr><td>Email address, and either a password hash, a passkey public key or your identifier at Google, GitHub or Apple</td><td>Creating your account and signing you in</td><td>Contract: providing the account you asked for</td></tr>
+        <tr><td>Session record: a hash of the session token, your IP address and browser user agent at sign-in</td><td>Keeping you signed in until you sign out or the session expires</td><td>Contract; legitimate interests in account security</td></tr>
+        <tr><td>Sign-up attempts: email address, IP address, outcome and an anti-abuse score</td><td>Detecting and blocking automated or abusive sign-ups</td><td>Legitimate interests in protecting the service</td></tr>
+        <tr><td>Consent records: which terms you accepted, their version and the country of the request</td><td>Proving what you agreed to and when</td><td>Legal obligation and legitimate interests</td></tr>
+        <tr><td>Audit events: the action, IP address and user agent, for account and control-plane changes such as API keys, webhooks, zones and purges</td><td>Security investigation and showing you what changed</td><td>Legitimate interests in security</td></tr>
+        <tr><td>Rate-limit counters keyed by IP address</td><td>Limiting request rates to protect shared resources</td><td>Legitimate interests in keeping the service available</td></tr>
+        <tr><td>Request metrics: path, status, size, duration, a trace ID and your country. Not your IP address.</td><td>Operating and improving the service, and the insights shown in the dashboard</td><td>Legitimate interests in running the service</td></tr>
+        <tr><td>Questions you type into the Concierge chat, with the recent turns of the conversation</td><td>Answering the question</td><td>Legitimate interests in offering help on request</td></tr>
+        <tr><td>Optional marketing consent at sign-up</td><td>Recording your choice. We do not currently send marketing email.</td><td>Consent, which you can withdraw at any time</td></tr>
+      </tbody>
+    </table>
+    <p>We do not sell personal data, show advertising or use third-party tracking scripts. We do not use your data for automated decisions that have legal or similarly significant effects on you.</p>
+
+    <h2 id="recipients">Who receives your data</h2>
+    <p>We use these service providers, each only for the purpose shown:</p>
+    <ul>
+      <li><strong>Cloudflare, Inc.</strong> hosts the site and stores account, session, audit and metrics data (Pages, Workers, D1, KV, Durable Objects, Analytics Engine). It also runs the Turnstile check on the sign-up form and the Workers AI models that answer Concierge questions.</li>
+      <li><strong>Resend</strong> sends account email, such as email verification codes, from its Ireland (eu-west-1) region. It receives your email address and the message.</li>
+      <li><strong>Google, GitHub or Apple</strong>, only if you choose to sign in with one of them. They tell us your email address and account identifier, under their own privacy policies.</li>
+      <li><strong>Have I Been Pwned</strong> checks new passwords against known breaches. Only the first five characters of the password's SHA-1 hash are sent, never the password or your email address.</li>
+      <li><strong>GitHub</strong> hosts the source code and the issues and advisories you may use to contact us.</li>
+    </ul>
+    <p>We may also disclose data where the law requires it.</p>
+
+    <h2 id="transfers">International transfers</h2>
+    <p>Cloudflare serves the site from data centres worldwide and is based in the United States. Where personal data leaves the UK or the European Economic Area, the transfer relies on the providers' safeguards, such as the UK International Data Transfer Addendum and the EU Standard Contractual Clauses in their data processing terms.</p>
+
+    <h2 id="retention">How long we keep it</h2>
+    <ul>
+      <li><strong>Account data and consent records:</strong> until your account is deleted.</li>
+      <li><strong>Sessions:</strong> a session stops working after 7 days or when you sign out.</li>
+      <li><strong>Control-plane audit log:</strong> 90 days.</li>
+      <li><strong>Rate-limit counters:</strong> the length of the limit window, usually a minute.</li>
+      <li><strong>Request metrics:</strong> kept by Cloudflare Analytics Engine for up to three months.</li>
+      <li><strong>Concierge answers:</strong> cached for up to 24 hours, keyed by a hash of the question. The conversation itself stays in your browser tab.</li>
+      <li><strong>Sign-up attempts and account audit events:</strong> until your account is deleted, or until you ask us to delete them.</li>
+    </ul>
+
+    <h2 id="cookies">Cookies</h2>
+    <p>We set cookies only when you sign in, and only ones the service needs:</p>
+    <ul>
+      <li><code>__Host-cdn_session</code>: your account session (HttpOnly, Secure).</li>
+      <li><code>__Host-cdn_admin</code>: the operator dashboard session (HttpOnly, Secure).</li>
+      <li><code>cdn_logged_in</code>: a non-secret flag so pages can show that you are signed in.</li>
+    </ul>
+    <p>The sign-up page loads Cloudflare Turnstile, which processes your IP address and browser signals to tell people from bots, under Cloudflare's privacy policy. There are no analytics or advertising cookies.</p>
+
+    <h2 id="rights">Your rights</h2>
+    <p>Under the UK GDPR and the EU GDPR you can ask us to:</p>
+    <ul>
+      <li>give you a copy of your personal data;</li>
+      <li>correct data that is wrong;</li>
+      <li>delete your account and data;</li>
+      <li>restrict or object to processing based on legitimate interests;</li>
+      <li>give you your data in a portable format;</li>
+      <li>stop processing based on consent, at any time.</li>
+    </ul>
+    <p>Account deletion is not yet available as a button in the dashboard. Ask us through the private contact above and we will delete your account and the data linked to it. We answer requests within one month.</p>
+    <p>You can also complain to a data protection authority: in the UK, the <a href="https://ico.org.uk/make-a-complaint/">Information Commissioner's Office</a>; in the EU, the authority where you live or work.</p>
+
+    <h2 id="children">Children</h2>
+    <p>The service is for developers and is not directed at children under 16. We do not knowingly create accounts for them.</p>
+
+    <h2 id="security">Security</h2>
+    <p>Traffic is encrypted with HTTPS only (TLS 1.2 or later, with HSTS). Passwords are stored only as hashes, session and API key secrets only as hashes, and session cookies are HttpOnly and Secure. The <a href="/content/compliance.md">data handling page</a> describes these measures in more detail.</p>
+
+    <h2 id="changes">Changes to this policy</h2>
+    <p>When this policy changes, the version date at the top changes and new accounts accept the new version. For a material change we will ask existing account holders to review it. Earlier versions stay in the <a href="https://github.com/sebastienrousseau/cloudcdn.pro/commits/main/cdn/en/content/privacy.html">repository history</a>.</p>
+  </main>
+
+  <footer class="legal-footer">
+    © 2026 <a href="https://sebastienrousseau.com/" rel="author">Sebastien Rousseau</a> · <a href="/content/privacy">Privacy</a> · <a href="/content/terms">Terms</a>
+  </footer>
+</body>
+</html>
