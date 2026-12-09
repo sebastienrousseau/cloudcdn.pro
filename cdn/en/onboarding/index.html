@@ -29,7 +29,7 @@
     .auth-header-right .theme-toggle { background: transparent; border: 1px solid var(--border-subtle); border-radius: 0.5rem; color: var(--text-muted); width: 2.25rem; height: 2.25rem; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: border-color 0.15s, color 0.15s; }
     .auth-header-right .theme-toggle:hover { border-color: var(--accent); color: var(--text); }
     .auth-header-right .theme-toggle svg { width: 16px; height: 16px; }
-    .auth-header-right .user-pill { font-size: 0.8125rem; color: var(--text-muted); padding: 0.5rem 0.875rem; border: 1px solid var(--border-subtle); border-radius: 0.5rem; max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .auth-header-right .user-pill { font-size: 0.8125rem; color: var(--text-muted); text-decoration: none; padding: 0.5rem 0.875rem; border: 1px solid var(--border-subtle); border-radius: 0.5rem; max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
     main { flex: 1; display: flex; align-items: flex-start; justify-content: center; padding: 2rem 1rem 4rem; }
 
@@ -180,7 +180,7 @@
           <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
         </svg>
       </button>
-      <span class="user-pill" id="user-pill" hidden></span>
+      <a class="user-pill" id="user-pill" href="/content/account" title="Account: sign out or delete your account" hidden></a>
     </div>
   </header>
 

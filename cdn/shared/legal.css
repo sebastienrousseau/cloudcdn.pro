@@ -36,3 +36,11 @@ body { margin: 0; font-family: var(--font); background: var(--bg); color: var(--
   .legal tr { border-bottom: 1px solid var(--border-subtle); padding: 0.5rem 0; }
   .legal td { border: 0; padding: 0.25rem 0; }
 }
+
+.account-form { display: grid; gap: 0.6rem; max-width: 26rem; margin-top: 1rem; }
+.account-form input { font: inherit; font-size: 1rem; padding: 0.65rem 0.75rem; border-radius: var(--radius); border: 1px solid var(--border); background: var(--surface); color: var(--text); }
+.account-button { font: inherit; font-weight: 600; min-height: 44px; padding: 0.6rem 1.1rem; border-radius: var(--radius); border: 1px solid var(--border); background: var(--surface); color: var(--heading); cursor: pointer; justify-self: start; }
+.account-button:focus-visible, .account-form input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.account-danger { background: #b42318; border-color: #b42318; color: #fff; }
+.account-button:disabled { opacity: 0.5; cursor: not-allowed; }
+.account-message { margin-top: 1rem; padding: 0.75rem 1rem; border-radius: var(--radius); border: 1px solid #b42318; }

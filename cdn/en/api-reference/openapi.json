@@ -18194,6 +18194,231 @@
         }
       }
     },
+    "/api/account": {
+      "delete": {
+        "operationId": "deleteAccount",
+        "summary": "Delete your account",
+        "description": "Deletes the signed-in user and the accounts they own, with every linked row: projects, API keys, sign-in methods, passkeys, sessions, consent records, audit events, sign-up attempts and email codes. All of it goes in one transaction, so a failure removes nothing. The body must repeat the account's email address. Refused with 409 while an owned account has other members. Clears the session cookies.",
+        "tags": [
+          "Account"
+        ],
+        "security": [
+          {
+            "SessionCookie": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "confirm": {
+                    "type": "string",
+                    "format": "email",
+                    "description": "The account's email address, in any case."
+                  }
+                },
+                "required": [
+                  "confirm"
+                ]
+              },
+              "example": {
+                "confirm": "ada@example.com"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Deleted.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "deleted": true
+                }
+              }
+            },
+            "headers": {
+              "Set-Cookie": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Expired `__Host-cdn_session` and `cdn_logged_in` cookies."
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request: the body is not JSON, or `confirm` is not the account's email address.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AccountErrorResponse"
+                    }
+                  ]
+                },
+                "examples": {
+                  "invalid_input": {
+                    "summary": "Request body must be JSON.",
+                    "value": {
+                      "type": "https://cloudcdn.pro/problems/invalid-input",
+                      "title": "Bad Request",
+                      "status": 400,
+                      "detail": "Request body must be JSON.",
+                      "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                      "error": {
+                        "code": "invalid_input",
+                        "message": "Request body must be JSON."
+                      }
+                    }
+                  },
+                  "confirmation_mismatch": {
+                    "summary": "Type your account's email address to confirm.",
+                    "value": {
+                      "type": "https://cloudcdn.pro/problems/confirmation-mismatch",
+                      "title": "Bad Request",
+                      "status": 400,
+                      "detail": "Type your account's email address to confirm.",
+                      "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                      "error": {
+                        "code": "confirmation_mismatch",
+                        "message": "Type your account's email address to confirm."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No valid `__Host-cdn_session` cookie.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AccountErrorResponse"
+                    }
+                  ]
+                },
+                "example": {
+                  "type": "https://cloudcdn.pro/problems/unauthenticated",
+                  "title": "Unauthorized",
+                  "status": 401,
+                  "detail": "Sign in first.",
+                  "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                  "error": {
+                    "code": "unauthenticated",
+                    "message": "Sign in first."
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict: an account this user owns has other members.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AccountErrorResponse"
+                    }
+                  ]
+                },
+                "example": {
+                  "type": "https://cloudcdn.pro/problems/account-has-members",
+                  "title": "Conflict",
+                  "status": 409,
+                  "detail": "Remove the other members of your account before deleting it.",
+                  "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                  "error": {
+                    "code": "account_has_members",
+                    "message": "Remove the other members of your account before deleting it."
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error: a database call failed. Nothing was deleted.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AccountErrorResponse"
+                    }
+                  ]
+                },
+                "example": {
+                  "type": "https://cloudcdn.pro/problems/internal",
+                  "title": "Internal Server Error",
+                  "status": 500,
+                  "detail": "Could not delete the account. Nothing was removed; please retry.",
+                  "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                  "error": {
+                    "code": "internal",
+                    "message": "Could not delete the account. Nothing was removed; please retry."
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable: the accounts database binding is missing.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Problem"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AccountErrorResponse"
+                    }
+                  ]
+                },
+                "example": {
+                  "type": "https://cloudcdn.pro/problems/infra-missing",
+                  "title": "Service Unavailable",
+                  "status": 503,
+                  "detail": "Auth bindings not configured.",
+                  "instance": "urn:cloudcdn:trace:4bf92f3577b34da6a3ce929d0e0e4736",
+                  "error": {
+                    "code": "infra_missing",
+                    "message": "Auth bindings not configured."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-omitted-responses": {
+          "403": "Any signed-in user may delete their own account, with or without an account row.",
+          "429": "This route has no rate limiter of its own, and the zone's rule covers only GET and HEAD.",
+          "502": "This route calls no upstream service; a failed database call is a 500."
+        }
+      }
+    },
     "/api/account/cap": {
       "get": {
         "operationId": "getAccountSpendCap",

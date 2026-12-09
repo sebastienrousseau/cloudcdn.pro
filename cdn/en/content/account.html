@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Account · CloudCDN</title>
+  <meta name="description" content="Sign out of your CloudCDN account or delete it, with the data linked to it.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#08090d">
+  <link rel="canonical" href="https://cloudcdn.pro/content/account">
+  <link rel="icon" href="/favicon.ico">
+  <script src="/shared/theme-boot.js"></script>
+  <link rel="stylesheet" href="/shared/theme.css">
+  <link rel="stylesheet" href="/shared/legal.css">
+  <script defer src="/shared/theme-toggle.js"></script>
+  <script defer src="/shared/account.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="legal-header">
+    <a class="legal-brand" href="/">Cloud<span class="accent">CDN</span></a>
+    <nav aria-label="Legal"><a href="/content/privacy">Privacy Policy</a></nav>
+  </header>
+
+  <main id="main" class="legal">
+    <h1>Account</h1>
+    <p class="legal-meta" id="account-status" role="status">Checking whether you are signed in…</p>
+
+    <section id="signed-out" hidden>
+      <p>You are not signed in. <a href="/sign-up">Create an account</a> or <a href="/dashboard/login">log in</a>.</p>
+    </section>
+
+    <section id="signed-in" hidden>
+      <h2 id="sign-out-heading">Sign out</h2>
+      <p>Ends this session on this device.</p>
+      <button type="button" class="account-button" id="sign-out">Sign out</button>
+
+      <h2 id="delete-heading">Delete your account</h2>
+      <p>This deletes your account at once, with the projects and API keys it owns, your sign-in methods and passkeys, sessions, consent records, sign-up attempts and audit events. It cannot be undone. The <a href="/content/privacy#rights">Privacy Policy</a> lists the few copies that expire later.</p>
+      <form id="delete-form" class="account-form" novalidate>
+        <label for="delete-confirm">Type <strong id="delete-email"></strong> to confirm</label>
+        <input type="email" id="delete-confirm" autocomplete="off" spellcheck="false" required>
+        <button type="submit" class="account-button account-danger" id="delete-submit" disabled>Delete my account</button>
+      </form>
+    </section>
+
+    <p id="account-message" class="account-message" role="alert" hidden></p>
+  </main>
+
+  <footer class="legal-footer">
+    © 2026 <a href="https://sebastienrousseau.com/" rel="author">Sebastien Rousseau</a> · <a href="/content/privacy">Privacy</a> · <a href="/content/terms">Terms</a>
+  </footer>
+</body>
+</html>

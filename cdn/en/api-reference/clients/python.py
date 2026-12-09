@@ -170,6 +170,22 @@ class CloudCDNClient:
         """
         return self._request('POST', f'/api/account/api-keys', scheme='SessionCookie', json_body=body, timeout=timeout)
 
+    def delete_account(self, *, body: Optional[dict] = None, timeout: Optional[float] = None) -> Any:
+        """Delete your account -- [DELETE /api/account].
+
+        Deletes the signed-in user and the accounts they own, with every linked row: projects, API keys, sign-in methods, passkeys, sessions, consent records, audit events, sign-up attempts and email codes. All of it goes in one transaction, so a failure removes nothing. The body must repeat the account's email address. Refused with 409 while an owned account has other members. Clears the session cookies.
+
+        Args:
+            body: Request body (JSON-serialised).
+            timeout: Per-call timeout in seconds (overrides the client default).
+
+        Returns: Parsed JSON or raw ``requests.Response`` for non-JSON.
+
+        Raises:
+            CloudCDNError: For any non-2xx response.
+        """
+        return self._request('DELETE', f'/api/account', scheme='SessionCookie', json_body=body, timeout=timeout)
+
     def get_account_spend_cap(self, *, timeout: Optional[float] = None) -> Any:
         """Read the monthly spend cap -- [GET /api/account/cap].
 
