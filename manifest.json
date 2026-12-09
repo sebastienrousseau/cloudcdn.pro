@@ -24776,6 +24776,14 @@
     "size": 41562
   },
   {
+    "name": "demo.webp",
+    "path": "rssgen/v1/images/demo.webp",
+    "project": "rssgen",
+    "category": "images",
+    "format": "webp",
+    "size": 416348
+  },
+  {
     "name": "rssgen.svg",
     "path": "rssgen/v1/logos/rssgen.svg",
     "project": "rssgen",

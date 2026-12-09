@@ -3105,6 +3105,7 @@ export type CdnPath =
   | "rssgen/v1/icons/180x180.png"
   | "rssgen/v1/icons/192x192.png"
   | "rssgen/v1/icons/rssgen-512x512.png"
+  | "rssgen/v1/images/demo.webp"
   | "rssgen/v1/logos/rssgen.svg"
   | "rustdev/favicon.ico"
   | "rustdev/v1/banners/banner-rustdev.svg"
