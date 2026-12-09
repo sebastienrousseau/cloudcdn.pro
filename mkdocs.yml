@@ -60,6 +60,7 @@ nav:
       - Policies & Stability: POLICIES.md
       - Ecosystem Comparison: COMPARISON.md
       - Benchmarks: BENCHMARKS.md
+      - Implementation Plan: IMPLEMENTATION-PLAN.md
   - Developer & Agent Surfaces:
       - MCP Server: mcp.md
       - CLI Reference: cli.md

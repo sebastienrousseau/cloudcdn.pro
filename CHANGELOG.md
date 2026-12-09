@@ -43,6 +43,10 @@ into the *sprints* used during development.
 - **Tests against the real schema**: the deletion and retention tests
   apply the D1 migrations to Node's built-in SQLite with foreign keys
   on, so a delete in the wrong order fails as it would in D1.
+- **Implementation plan**: `docs/IMPLEMENTATION-PLAN.md` replaces the
+  2026-12-08 research report as the plan, in the standard template:
+  status, open decisions, 44 open findings re-checked against the code,
+  a 14-category scorecard and work packages for v0.0.35 to v0.0.46.
 
 ## [0.0.34]
 
