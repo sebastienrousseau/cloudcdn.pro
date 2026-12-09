@@ -36,8 +36,22 @@ into the *sprints* used during development.
   to redirect with 301 to `https://cloudcdn.pro/`, and tenant SVGs to carry
   `sandbox` in their Content-Security-Policy.
 
+- **pain001.com images**: the page-top band photos (148, each in AVIF and
+  WebP at 640 to 1600 px), the six homepage photos, the Open Graph card
+  and two README screenshots now live under `clients/pain001/v1/images/`
+  (1,523 files), credited in its `CREDITS.md`, so pain001.com can serve
+  every image from cloudcdn.pro.
+
 ### Fixed
 
+- **Passkey sign-in to the dashboard**: a synced passkey (iCloud
+  Keychain, Google Password Manager) failed with "Response counter value
+  0 was lower than expected 23". Before v0.0.33 the dashboard stored a
+  login count in `signCount`; such passkeys always report 0, which
+  WebAuthn defines as "no counter". A reported 0 is no longer compared
+  with the stored value and is stored back, which clears the old count;
+  any other counter must still go up, so a cloned counting authenticator
+  is still refused.
 - **Implementation plan**: v0.0.35 work marked done; F1's cause recorded;
   S-15 (Pages default host not redirecting) corrected to a wrong premise,
   because the curl that measured it followed redirects.
