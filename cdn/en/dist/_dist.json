@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T22:05:14.425Z",
+  "generated_at": "2026-12-09T17:53:46.610Z",
   "featured": "stratos",
   "categories": [
     {
@@ -95,7 +95,7 @@
         {
           "type": "npm",
           "name": "@sebastienrousseau/cloudcdn-mcp",
-          "version": "0.1.3",
+          "version": "0.2.0",
           "ok": true,
           "page": "https://www.npmjs.com/package/@sebastienrousseau/cloudcdn-mcp",
           "error": null
@@ -103,7 +103,7 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/cloudcdn.pro",
-          "version": "0.0.20",
+          "version": "0.0.36",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/cloudcdn.pro/releases/latest",
           "error": null
@@ -113,7 +113,7 @@
         "npx": "npx -y @sebastienrousseau/cloudcdn-mcp",
         "npm": "npm install -g @sebastienrousseau/cloudcdn-mcp"
       },
-      "primary_version": "0.1.3",
+      "primary_version": "0.2.0",
       "primary_registry": "npm"
     },
     {
@@ -349,7 +349,7 @@
         {
           "type": "crates.io",
           "name": "kyberlib",
-          "version": "0.0.22",
+          "version": "0.0.24",
           "ok": true,
           "page": "https://crates.io/crates/kyberlib",
           "error": null
@@ -357,7 +357,7 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/kyberlib",
-          "version": "0.0.22",
+          "version": "0.0.24",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/kyberlib/releases/latest",
           "error": null
@@ -366,7 +366,7 @@
       "install": {
         "cargo": "cargo add kyberlib"
       },
-      "primary_version": "0.0.22",
+      "primary_version": "0.0.24",
       "primary_registry": "crates.io"
     },
     {
@@ -380,7 +380,7 @@
         {
           "type": "crates.io",
           "name": "kyberlib-wasm",
-          "version": "0.0.22",
+          "version": "0.0.24",
           "ok": true,
           "page": "https://crates.io/crates/kyberlib-wasm",
           "error": null
@@ -388,7 +388,7 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/kyberlib",
-          "version": "0.0.22",
+          "version": "0.0.24",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/kyberlib/releases/latest",
           "error": null
@@ -397,7 +397,7 @@
       "install": {
         "cargo": "cargo add kyberlib-wasm"
       },
-      "primary_version": "0.0.22",
+      "primary_version": "0.0.24",
       "primary_registry": "crates.io"
     },
     {
@@ -450,7 +450,7 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/password-generator",
-          "version": "0.0.24",
+          "version": "0.0.25",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/password-generator/releases/latest",
           "error": null
@@ -493,6 +493,7 @@
         "linux": "curl -sL https://github.com/sebastienrousseau/static-site-generator/releases/latest/download/ssg-installer.sh | bash",
         "windows": "irm https://github.com/sebastienrousseau/static-site-generator/releases/latest/download/ssg-installer.ps1 | iex"
       },
+      "logo": "/static-site-generator/v1/logos/static-site-generator.svg",
       "primary_version": "0.0.77",
       "primary_registry": "crates.io"
     },
@@ -523,6 +524,7 @@
       "install": {
         "cargo": "cargo add html-generator"
       },
+      "logo": "/html-generator/v1/logos/html-generator.svg",
       "primary_version": "0.0.16",
       "primary_registry": "crates.io"
     },
@@ -553,6 +555,7 @@
       "install": {
         "cargo": "cargo add mdx-gen"
       },
+      "logo": "/mdx-gen/v1/logos/mdx-gen.svg",
       "primary_version": "0.0.8",
       "primary_registry": "crates.io"
     },
@@ -583,6 +586,7 @@
       "install": {
         "cargo": "cargo add nucleusflow"
       },
+      "logo": "/nucleusflow/v1/logos/nucleusflow.svg",
       "primary_version": "0.0.14",
       "primary_registry": "crates.io"
     },
@@ -613,6 +617,7 @@
       "install": {
         "cargo": "cargo add frontmatter-gen"
       },
+      "logo": "/frontmatter-gen/v1/logos/frontmatter-gen.svg",
       "primary_version": "0.0.18",
       "primary_registry": "crates.io"
     },
@@ -643,6 +648,7 @@
       "install": {
         "cargo": "cargo add metadata-gen"
       },
+      "logo": "/metadata-gen/v1/logos/metadata-gen.svg",
       "primary_version": "0.0.11",
       "primary_registry": "crates.io"
     },
@@ -673,6 +679,7 @@
       "install": {
         "cargo": "cargo add sitemap-gen"
       },
+      "logo": "/sitemap-gen/v1/logos/sitemap-gen.svg",
       "primary_version": "0.0.7",
       "primary_registry": "crates.io"
     },
@@ -703,6 +710,7 @@
       "install": {
         "cargo": "cargo add staticdatagen"
       },
+      "logo": "/staticdatagen/v1/logos/staticdatagen.svg",
       "primary_version": "0.0.36",
       "primary_registry": "crates.io"
     },
@@ -733,6 +741,7 @@
       "install": {
         "cargo": "cargo add staticweaver"
       },
+      "logo": "/staticweaver/v1/logos/staticweaver.svg",
       "primary_version": "0.0.9",
       "primary_registry": "crates.io"
     },
@@ -747,7 +756,7 @@
         {
           "type": "crates.io",
           "name": "noyalib",
-          "version": "0.0.64",
+          "version": "0.0.65",
           "ok": true,
           "page": "https://crates.io/crates/noyalib",
           "error": null
@@ -755,7 +764,7 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/noyalib",
-          "version": "0.0.64",
+          "version": "0.0.65",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/noyalib/releases/latest",
           "error": null
@@ -764,7 +773,7 @@
       "install": {
         "cargo": "cargo add noyalib"
       },
-      "primary_version": "0.0.64",
+      "primary_version": "0.0.65",
       "primary_registry": "crates.io"
     },
     {
@@ -778,7 +787,7 @@
         {
           "type": "crates.io",
           "name": "noya-cli",
-          "version": "0.0.64",
+          "version": "0.0.65",
           "ok": true,
           "page": "https://crates.io/crates/noya-cli",
           "error": null
@@ -786,7 +795,7 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/noya-cli",
-          "version": "0.0.64",
+          "version": "0.0.65",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/noya-cli/releases/latest",
           "error": null
@@ -795,7 +804,7 @@
       "install": {
         "cargo install": "cargo install noya-cli"
       },
-      "primary_version": "0.0.64",
+      "primary_version": "0.0.65",
       "primary_registry": "crates.io"
     },
     {
@@ -809,7 +818,7 @@
         {
           "type": "crates.io",
           "name": "noyalib-mcp",
-          "version": "0.0.64",
+          "version": "0.0.65",
           "ok": true,
           "page": "https://crates.io/crates/noyalib-mcp",
           "error": null
@@ -817,7 +826,7 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/noyalib-mcp",
-          "version": "0.0.64",
+          "version": "0.0.65",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/noyalib-mcp/releases/latest",
           "error": null
@@ -826,7 +835,7 @@
       "install": {
         "cargo install": "cargo install noyalib-mcp"
       },
-      "primary_version": "0.0.64",
+      "primary_version": "0.0.65",
       "primary_registry": "crates.io"
     },
     {
@@ -840,7 +849,7 @@
         {
           "type": "crates.io",
           "name": "noyalib-lsp",
-          "version": "0.0.64",
+          "version": "0.0.65",
           "ok": true,
           "page": "https://crates.io/crates/noyalib-lsp",
           "error": null
@@ -848,7 +857,7 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/noyalib-lsp",
-          "version": "0.0.64",
+          "version": "0.0.65",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/noyalib-lsp/releases/latest",
           "error": null
@@ -857,7 +866,7 @@
       "install": {
         "cargo install": "cargo install noyalib-lsp"
       },
-      "primary_version": "0.0.64",
+      "primary_version": "0.0.65",
       "primary_registry": "crates.io"
     },
     {
@@ -942,6 +951,7 @@
         "pipx": "pipx install talkwave",
         "pip": "pip install talkwave"
       },
+      "logo": "/talkwave/v1/logos/talkwave.svg",
       "primary_version": "0.0.6",
       "primary_registry": "pypi"
     },
@@ -1004,6 +1014,7 @@
       "install": {
         "cargo": "cargo add cmn"
       },
+      "logo": "/cmn/v1/logos/cmn.svg",
       "primary_version": "0.0.8",
       "primary_registry": "crates.io"
     },
@@ -1065,6 +1076,7 @@
       "install": {
         "cargo": "cargo add http-handle"
       },
+      "logo": "/http-handle/v1/logos/http-handle.svg",
       "primary_version": "0.0.11",
       "primary_registry": "crates.io"
     },
@@ -1095,6 +1107,7 @@
       "install": {
         "cargo": "cargo add langweave"
       },
+      "logo": "/langweave/v1/logos/langweave.svg",
       "primary_version": "0.0.4",
       "primary_registry": "crates.io"
     },
@@ -1125,6 +1138,7 @@
       "install": {
         "cargo install": "cargo install libmake"
       },
+      "logo": "/libmake/v1/logos/libmake.svg",
       "primary_version": "0.2.6",
       "primary_registry": "crates.io"
     },
@@ -1155,6 +1169,7 @@
       "install": {
         "cargo": "cargo add mini-functions"
       },
+      "logo": "/mini-functions/v1/logos/mini-functions.svg",
       "primary_version": "0.0.13",
       "primary_registry": "crates.io"
     },
@@ -1185,6 +1200,7 @@
       "install": {
         "cargo": "cargo add qrc"
       },
+      "logo": "/qrc/v1/logos/qrc.svg",
       "primary_version": "0.0.8",
       "primary_registry": "crates.io"
     },
@@ -1215,6 +1231,7 @@
       "install": {
         "cargo": "cargo add rlg"
       },
+      "logo": "/rlg/v1/logos/rlg.svg",
       "primary_version": "0.0.23",
       "primary_registry": "crates.io"
     },
@@ -1245,6 +1262,7 @@
       "install": {
         "cargo": "cargo add vrd"
       },
+      "logo": "/vrd/v1/logos/vrd.svg",
       "primary_version": "0.0.15",
       "primary_registry": "crates.io"
     },
@@ -1306,6 +1324,7 @@
       "install": {
         "cargo": "cargo add xtasks"
       },
+      "logo": "/xtasks/v1/logos/xtasks.svg",
       "primary_version": "0.0.6",
       "primary_registry": "crates.io"
     },
@@ -1416,6 +1435,7 @@
       "install": {
         "github": "gh release download --repo sebastienrousseau/agtmls"
       },
+      "logo": "/agtmls/v1/logos/agtmls.svg",
       "primary_version": "0.0.35",
       "primary_registry": "github-releases"
     },
@@ -1462,6 +1482,7 @@
       "install": {
         "github": "gh release download --repo sebastienrousseau/askiso"
       },
+      "logo": "/askiso/v1/logos/askiso.svg",
       "primary_version": "0.0.8",
       "primary_registry": "github-releases"
     },
@@ -1476,7 +1497,7 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/audioanalyser.github.io",
-          "version": "0.0.8",
+          "version": "0.0.11",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/audioanalyser.github.io/releases/latest",
           "error": null
@@ -1485,7 +1506,8 @@
       "install": {
         "github": "gh release view --repo sebastienrousseau/audioanalyser.github.io --web"
       },
-      "primary_version": "0.0.8",
+      "logo": "/audioanalyser/v1/logos/audioanalyser.svg",
+      "primary_version": "0.0.11",
       "primary_registry": "github-releases"
     },
     {
@@ -1531,6 +1553,7 @@
       "install": {
         "github": "gh release view --repo sebastienrousseau/bankstatementparser-loader-bacs --web"
       },
+      "logo": "/bankstatementparser/v1/logos/bankstatementparser.svg",
       "primary_version": "0.0.37",
       "primary_registry": "github-releases"
     },
@@ -1554,6 +1577,7 @@
       "install": {
         "github": "gh release download --repo sebastienrousseau/bankstatementparser-loader-bai2"
       },
+      "logo": "/bankstatementparser/v1/logos/bankstatementparser.svg",
       "primary_version": "0.0.37",
       "primary_registry": "github-releases"
     },
@@ -1577,6 +1601,7 @@
       "install": {
         "github": "gh release view --repo sebastienrousseau/bankstatementparser-loader-camt054 --web"
       },
+      "logo": "/bankstatementparser/v1/logos/bankstatementparser.svg",
       "primary_version": "0.0.37",
       "primary_registry": "github-releases"
     },
@@ -1600,6 +1625,7 @@
       "install": {
         "github": "gh release view --repo sebastienrousseau/bankstatementparser-loader-cfonb --web"
       },
+      "logo": "/bankstatementparser/v1/logos/bankstatementparser.svg",
       "primary_version": "0.0.37",
       "primary_registry": "github-releases"
     },
@@ -1623,6 +1649,7 @@
       "install": {
         "github": "gh release download --repo sebastienrousseau/bankstatementparser-loader-mt942"
       },
+      "logo": "/bankstatementparser/v1/logos/bankstatementparser.svg",
       "primary_version": "0.0.37",
       "primary_registry": "github-releases"
     },
@@ -1646,6 +1673,7 @@
       "install": {
         "github": "gh release view --repo sebastienrousseau/bankstatementparser-loader-sepa --web"
       },
+      "logo": "/bankstatementparser/v1/logos/bankstatementparser.svg",
       "primary_version": "0.0.37",
       "primary_registry": "github-releases"
     },
@@ -1669,6 +1697,7 @@
       "install": {
         "github": "gh release download --repo sebastienrousseau/bankstatementparser-lsp"
       },
+      "logo": "/bankstatementparser/v1/logos/bankstatementparser.svg",
       "primary_version": "0.0.37",
       "primary_registry": "github-releases"
     },
@@ -1692,6 +1721,7 @@
       "install": {
         "github": "gh release download --repo sebastienrousseau/bankstatementparser-mcp"
       },
+      "logo": "/bankstatementparser/v1/logos/bankstatementparser.svg",
       "primary_version": "0.0.37",
       "primary_registry": "github-releases"
     },
@@ -1715,6 +1745,7 @@
       "install": {
         "github": "gh release view --repo sebastienrousseau/bankstatementparser-transport-ebics --web"
       },
+      "logo": "/bankstatementparser/v1/logos/bankstatementparser.svg",
       "primary_version": "0.0.37",
       "primary_registry": "github-releases"
     },
@@ -1738,6 +1769,7 @@
       "install": {
         "github": "gh release view --repo sebastienrousseau/bankstatementparser-writer-ofx --web"
       },
+      "logo": "/bankstatementparser/v1/logos/bankstatementparser.svg",
       "primary_version": "0.0.37",
       "primary_registry": "github-releases"
     },
@@ -1761,6 +1793,7 @@
       "install": {
         "github": "gh release view --repo sebastienrousseau/bankstatementparser-writer-qif --web"
       },
+      "logo": "/bankstatementparser/v1/logos/bankstatementparser.svg",
       "primary_version": "0.0.37",
       "primary_registry": "github-releases"
     },
@@ -1775,17 +1808,18 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/bankstatementparser-writer-swift",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 403"
+          "version": "0.0.37",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/bankstatementparser-writer-swift/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release view --repo sebastienrousseau/bankstatementparser-writer-swift --web"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "logo": "/bankstatementparser/v1/logos/bankstatementparser.svg",
+      "primary_version": "0.0.37",
+      "primary_registry": "github-releases"
     },
     {
       "name": "bankstatementparser-writer-xlsx",
@@ -1798,17 +1832,18 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/bankstatementparser-writer-xlsx",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 403"
+          "version": "0.0.37",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/bankstatementparser-writer-xlsx/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release download --repo sebastienrousseau/bankstatementparser-writer-xlsx"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "logo": "/bankstatementparser/v1/logos/bankstatementparser.svg",
+      "primary_version": "0.0.37",
+      "primary_registry": "github-releases"
     },
     {
       "name": "bankstatementparser.github.io",
@@ -1821,17 +1856,18 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/bankstatementparser.github.io",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 403"
+          "version": "0.0.37",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/bankstatementparser.github.io/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release download --repo sebastienrousseau/bankstatementparser.github.io"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "logo": "/bankstatementparser/v1/logos/bankstatementparser.svg",
+      "primary_version": "0.0.37",
+      "primary_registry": "github-releases"
     },
     {
       "name": "biome-config",
@@ -1844,17 +1880,17 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/biome-config",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 403"
+          "version": "0.0.9",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/biome-config/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release view --repo sebastienrousseau/biome-config --web"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "primary_version": "0.0.9",
+      "primary_registry": "github-releases"
     },
     {
       "name": "browserslist-config",
@@ -1867,17 +1903,17 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/browserslist-config",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 403"
+          "version": "0.0.9",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/browserslist-config/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release view --repo sebastienrousseau/browserslist-config --web"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "primary_version": "0.0.9",
+      "primary_registry": "github-releases"
     },
     {
       "name": "c-config",
@@ -1890,17 +1926,17 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/c-config",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 403"
+          "version": "0.0.9",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/c-config/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release view --repo sebastienrousseau/c-config --web"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "primary_version": "0.0.9",
+      "primary_registry": "github-releases"
     },
     {
       "name": "c8-config",
@@ -1913,17 +1949,17 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/c8-config",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 403"
+          "version": "0.0.9",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/c8-config/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release view --repo sebastienrousseau/c8-config --web"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "primary_version": "0.0.9",
+      "primary_registry": "github-releases"
     },
     {
       "name": "camt-exceptions",
@@ -1936,17 +1972,17 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/camt-exceptions",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 403"
+          "version": "0.0.20",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/camt-exceptions/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release download --repo sebastienrousseau/camt-exceptions"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "primary_version": "0.0.20",
+      "primary_registry": "github-releases"
     },
     {
       "name": "camt053",
@@ -1959,17 +1995,18 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/camt053",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 403"
+          "version": "0.0.26",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/camt053/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release download --repo sebastienrousseau/camt053"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "logo": "/camt053/v1/logos/camt053.svg",
+      "primary_version": "0.0.26",
+      "primary_registry": "github-releases"
     },
     {
       "name": "camt053-loader-mt940",
@@ -1982,17 +2019,18 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/camt053-loader-mt940",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 403"
+          "version": "0.0.26",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/camt053-loader-mt940/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release download --repo sebastienrousseau/camt053-loader-mt940"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "logo": "/camt053/v1/logos/camt053.svg",
+      "primary_version": "0.0.26",
+      "primary_registry": "github-releases"
     },
     {
       "name": "camt053-lsp",
@@ -2005,17 +2043,18 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/camt053-lsp",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 403"
+          "version": "0.0.26",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/camt053-lsp/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release download --repo sebastienrousseau/camt053-lsp"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "logo": "/camt053/v1/logos/camt053.svg",
+      "primary_version": "0.0.26",
+      "primary_registry": "github-releases"
     },
     {
       "name": "camt053-mcp",
@@ -2028,17 +2067,18 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/camt053-mcp",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 403"
+          "version": "0.0.26",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/camt053-mcp/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release download --repo sebastienrousseau/camt053-mcp"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "logo": "/camt053/v1/logos/camt053.svg",
+      "primary_version": "0.0.26",
+      "primary_registry": "github-releases"
     },
     {
       "name": "camt053-writer-xlsx",
@@ -2051,17 +2091,18 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/camt053-writer-xlsx",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 403"
+          "version": "0.0.26",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/camt053-writer-xlsx/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release download --repo sebastienrousseau/camt053-writer-xlsx"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "logo": "/camt053/v1/logos/camt053.svg",
+      "primary_version": "0.0.26",
+      "primary_registry": "github-releases"
     },
     {
       "name": "codex",
@@ -2074,17 +2115,17 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/codex",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 403"
+          "version": "0.0.1",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/codex/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release view --repo sebastienrousseau/codex --web"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "primary_version": "0.0.1",
+      "primary_registry": "github-releases"
     },
     {
       "name": "commitlint-config",
@@ -2097,17 +2138,17 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/commitlint-config",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 403"
+          "version": "0.0.9",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/commitlint-config/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release view --repo sebastienrousseau/commitlint-config --web"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "primary_version": "0.0.9",
+      "primary_registry": "github-releases"
     },
     {
       "name": "commons",
@@ -2120,17 +2161,17 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/commons",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 403"
+          "version": "0.0.9",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/commons/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release view --repo sebastienrousseau/commons --web"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "primary_version": "0.0.9",
+      "primary_registry": "github-releases"
     },
     {
       "name": "config",
@@ -2143,17 +2184,17 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/config",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 403"
+          "version": "0.0.9",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/config/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release view --repo sebastienrousseau/config --web"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "primary_version": "0.0.9",
+      "primary_registry": "github-releases"
     },
     {
       "name": "config-kit",
@@ -2166,17 +2207,17 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/config-kit",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 403"
+          "version": "0.0.10",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/config-kit/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release view --repo sebastienrousseau/config-kit --web"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "primary_version": "0.0.10",
+      "primary_registry": "github-releases"
     },
     {
       "name": "corral-sync",
@@ -2192,12 +2233,13 @@
           "version": null,
           "ok": false,
           "page": null,
-          "error": "HTTP 403"
+          "error": "HTTP 404"
         }
       ],
       "install": {
         "github": "gh release download --repo sebastienrousseau/corral-sync"
       },
+      "logo": "/corral/v1/logos/corral.svg",
       "primary_version": null,
       "primary_registry": null
     },
@@ -2212,17 +2254,17 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/corralctl",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 403"
+          "version": "0.0.66",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/corralctl/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release download --repo sebastienrousseau/corralctl"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "primary_version": "0.0.66",
+      "primary_registry": "github-releases"
     },
     {
       "name": "cpp-config",
@@ -2235,17 +2277,17 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/cpp-config",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 403"
+          "version": "0.0.9",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/cpp-config/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release view --repo sebastienrousseau/cpp-config --web"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "primary_version": "0.0.9",
+      "primary_registry": "github-releases"
     },
     {
       "name": "csharp-config",
@@ -2258,17 +2300,17 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/csharp-config",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 403"
+          "version": "0.0.9",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/csharp-config/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release view --repo sebastienrousseau/csharp-config --web"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "primary_version": "0.0.9",
+      "primary_registry": "github-releases"
     },
     {
       "name": "dart-config",
@@ -2281,17 +2323,17 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/dart-config",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 403"
+          "version": "0.0.9",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/dart-config/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release view --repo sebastienrousseau/dart-config --web"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "primary_version": "0.0.9",
+      "primary_registry": "github-releases"
     },
     {
       "name": "devkit",
@@ -2304,17 +2346,17 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/devkit",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 403"
+          "version": "0.0.1",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/devkit/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release view --repo sebastienrousseau/devkit --web"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "primary_version": "0.0.1",
+      "primary_registry": "github-releases"
     },
     {
       "name": "docker-config",
@@ -2327,17 +2369,17 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/docker-config",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 403"
+          "version": "0.0.9",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/docker-config/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release view --repo sebastienrousseau/docker-config --web"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "primary_version": "0.0.9",
+      "primary_registry": "github-releases"
     },
     {
       "name": "dotfiles.github.io",
@@ -2350,17 +2392,17 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/dotfiles.github.io",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 403"
+          "version": "0.2.566",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/dotfiles.github.io/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release view --repo sebastienrousseau/dotfiles.github.io --web"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "primary_version": "0.2.566",
+      "primary_registry": "github-releases"
     },
     {
       "name": "draft",
@@ -2373,17 +2415,17 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/draft",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 403"
+          "version": "0.0.58",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/draft/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release download --repo sebastienrousseau/draft"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "primary_version": "0.0.58",
+      "primary_registry": "github-releases"
     },
     {
       "name": "eslint-config",
@@ -2396,17 +2438,17 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/eslint-config",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 403"
+          "version": "0.0.9",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/eslint-config/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release view --repo sebastienrousseau/eslint-config --web"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "primary_version": "0.0.9",
+      "primary_registry": "github-releases"
     },
     {
       "name": "euxis",
@@ -2419,17 +2461,18 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/euxis",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 403"
+          "version": "0.0.20",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/euxis/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release download --repo sebastienrousseau/euxis"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "logo": "/euxis/v1/logos/euxis.svg",
+      "primary_version": "0.0.20",
+      "primary_registry": "github-releases"
     },
     {
       "name": "generator-avionic",
@@ -2442,17 +2485,17 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/generator-avionic",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 403"
+          "version": "0.0.22",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/generator-avionic/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release view --repo sebastienrousseau/generator-avionic --web"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "primary_version": "0.0.22",
+      "primary_registry": "github-releases"
     },
     {
       "name": "generator-melionic",
@@ -2465,17 +2508,17 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/generator-melionic",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 403"
+          "version": "0.02",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/generator-melionic/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release view --repo sebastienrousseau/generator-melionic --web"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "primary_version": "0.02",
+      "primary_registry": "github-releases"
     },
     {
       "name": "go-config",
@@ -2488,17 +2531,17 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/go-config",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 403"
+          "version": "0.0.9",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/go-config/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release view --repo sebastienrousseau/go-config --web"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "primary_version": "0.0.9",
+      "primary_registry": "github-releases"
     },
     {
       "name": "iso20022-bank-profile-mcp",
@@ -2511,17 +2554,17 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/iso20022-bank-profile-mcp",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 403"
+          "version": "0.0.7",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/iso20022-bank-profile-mcp/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release download --repo sebastienrousseau/iso20022-bank-profile-mcp"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "primary_version": "0.0.7",
+      "primary_registry": "github-releases"
     },
     {
       "name": "iso20022-evidence-pack-mcp",
@@ -2534,17 +2577,17 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/iso20022-evidence-pack-mcp",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 403"
+          "version": "0.0.6",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/iso20022-evidence-pack-mcp/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release download --repo sebastienrousseau/iso20022-evidence-pack-mcp"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "primary_version": "0.0.6",
+      "primary_registry": "github-releases"
     },
     {
       "name": "iso20022-mcp",
@@ -2557,17 +2600,17 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/iso20022-mcp",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 403"
+          "version": "0.0.18",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/iso20022-mcp/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release download --repo sebastienrousseau/iso20022-mcp"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "primary_version": "0.0.18",
+      "primary_registry": "github-releases"
     },
     {
       "name": "iso20022-readiness-suite-mcp",
@@ -2580,17 +2623,17 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/iso20022-readiness-suite-mcp",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 403"
+          "version": "0.0.6",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/iso20022-readiness-suite-mcp/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release download --repo sebastienrousseau/iso20022-readiness-suite-mcp"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "primary_version": "0.0.6",
+      "primary_registry": "github-releases"
     },
     {
       "name": "java-config",
@@ -2603,17 +2646,17 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/java-config",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 403"
+          "version": "0.0.9",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/java-config/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release view --repo sebastienrousseau/java-config --web"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "primary_version": "0.0.9",
+      "primary_registry": "github-releases"
     },
     {
       "name": "jsdoc-config",
@@ -2626,17 +2669,17 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/jsdoc-config",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.9",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/jsdoc-config/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release view --repo sebastienrousseau/jsdoc-config --web"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "primary_version": "0.0.9",
+      "primary_registry": "github-releases"
     },
     {
       "name": "knip-config",
@@ -2649,17 +2692,17 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/knip-config",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 403"
+          "version": "0.0.9",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/knip-config/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release view --repo sebastienrousseau/knip-config --web"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "primary_version": "0.0.9",
+      "primary_registry": "github-releases"
     },
     {
       "name": "kotlin-config",
@@ -2672,17 +2715,17 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/kotlin-config",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 403"
+          "version": "0.0.9",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/kotlin-config/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release view --repo sebastienrousseau/kotlin-config --web"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "primary_version": "0.0.9",
+      "primary_registry": "github-releases"
     },
     {
       "name": "lefthook-config",
@@ -2695,17 +2738,17 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/lefthook-config",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 403"
+          "version": "0.0.9",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/lefthook-config/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release view --repo sebastienrousseau/lefthook-config --web"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "primary_version": "0.0.9",
+      "primary_registry": "github-releases"
     },
     {
       "name": "lua-config",
@@ -2718,17 +2761,17 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/lua-config",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.9",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/lua-config/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release view --repo sebastienrousseau/lua-config --web"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "primary_version": "0.0.9",
+      "primary_registry": "github-releases"
     },
     {
       "name": "maccfg",
@@ -2741,17 +2784,17 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/maccfg",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.3",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/maccfg/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release view --repo sebastienrousseau/maccfg --web"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "primary_version": "0.0.3",
+      "primary_registry": "github-releases"
     },
     {
       "name": "markdownlint-config",
@@ -2764,17 +2807,17 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/markdownlint-config",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.9",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/markdownlint-config/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release view --repo sebastienrousseau/markdownlint-config --web"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "primary_version": "0.0.9",
+      "primary_registry": "github-releases"
     },
     {
       "name": "mocha-config",
@@ -2787,17 +2830,17 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/mocha-config",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.9",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/mocha-config/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release view --repo sebastienrousseau/mocha-config --web"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "primary_version": "0.0.9",
+      "primary_registry": "github-releases"
     },
     {
       "name": "nalufx",
@@ -2810,17 +2853,18 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/nalufx",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.24",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/nalufx/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release view --repo sebastienrousseau/nalufx --web"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "logo": "/nalufx/v1/logos/nalufx.svg",
+      "primary_version": "0.0.24",
+      "primary_registry": "github-releases"
     },
     {
       "name": "northlondonboxingtraining.github.io",
@@ -2833,17 +2877,17 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/northlondonboxingtraining.github.io",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.1",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/northlondonboxingtraining.github.io/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release view --repo sebastienrousseau/northlondonboxingtraining.github.io --web"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "primary_version": "0.0.1",
+      "primary_registry": "github-releases"
     },
     {
       "name": "noyalib-serde-yaml",
@@ -2856,17 +2900,18 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/noyalib-serde-yaml",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.65",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/noyalib-serde-yaml/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release download --repo sebastienrousseau/noyalib-serde-yaml"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "logo": "/noyalib/v1/logos/noyalib.svg",
+      "primary_version": "0.0.65",
+      "primary_registry": "github-releases"
     },
     {
       "name": "noyalib-wasm",
@@ -2879,17 +2924,18 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/noyalib-wasm",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.65",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/noyalib-wasm/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release download --repo sebastienrousseau/noyalib-wasm"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "logo": "/noyalib/v1/logos/noyalib.svg",
+      "primary_version": "0.0.65",
+      "primary_registry": "github-releases"
     },
     {
       "name": "noyalib.github.io",
@@ -2902,17 +2948,18 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/noyalib.github.io",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.1",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/noyalib.github.io/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release view --repo sebastienrousseau/noyalib.github.io --web"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "logo": "/noyalib/v1/logos/noyalib.svg",
+      "primary_version": "0.0.1",
+      "primary_registry": "github-releases"
     },
     {
       "name": "open-sans.github.io",
@@ -2925,17 +2972,17 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/open-sans.github.io",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.3",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/open-sans.github.io/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release view --repo sebastienrousseau/open-sans.github.io --web"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "primary_version": "0.0.3",
+      "primary_registry": "github-releases"
     },
     {
       "name": "oxlint-config",
@@ -2948,17 +2995,17 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/oxlint-config",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.9",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/oxlint-config/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release view --repo sebastienrousseau/oxlint-config --web"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "primary_version": "0.0.9",
+      "primary_registry": "github-releases"
     },
     {
       "name": "oxml",
@@ -2971,17 +3018,18 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/oxml",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.22",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/oxml/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release view --repo sebastienrousseau/oxml --web"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "logo": "/oxml/v1/logos/oxml.svg",
+      "primary_version": "0.0.22",
+      "primary_registry": "github-releases"
     },
     {
       "name": "oxml-cli",
@@ -2994,17 +3042,18 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/oxml-cli",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.22",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/oxml-cli/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release view --repo sebastienrousseau/oxml-cli --web"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "logo": "/oxml/v1/logos/oxml.svg",
+      "primary_version": "0.0.22",
+      "primary_registry": "github-releases"
     },
     {
       "name": "oxml-lsp",
@@ -3017,17 +3066,18 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/oxml-lsp",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.22",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/oxml-lsp/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release view --repo sebastienrousseau/oxml-lsp --web"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "logo": "/oxml/v1/logos/oxml.svg",
+      "primary_version": "0.0.22",
+      "primary_registry": "github-releases"
     },
     {
       "name": "oxml-mcp",
@@ -3040,17 +3090,18 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/oxml-mcp",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.22",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/oxml-mcp/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release view --repo sebastienrousseau/oxml-mcp --web"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "logo": "/oxml/v1/logos/oxml.svg",
+      "primary_version": "0.0.22",
+      "primary_registry": "github-releases"
     },
     {
       "name": "oxml-wasm",
@@ -3063,17 +3114,18 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/oxml-wasm",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.22",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/oxml-wasm/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release view --repo sebastienrousseau/oxml-wasm --web"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "logo": "/oxml/v1/logos/oxml.svg",
+      "primary_version": "0.0.22",
+      "primary_registry": "github-releases"
     },
     {
       "name": "pacs008-loader-mt103",
@@ -3086,17 +3138,18 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/pacs008-loader-mt103",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.16",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/pacs008-loader-mt103/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release download --repo sebastienrousseau/pacs008-loader-mt103"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "logo": "/pacs008/v1/logos/pacs008.svg",
+      "primary_version": "0.0.16",
+      "primary_registry": "github-releases"
     },
     {
       "name": "pacs008-mcp",
@@ -3109,17 +3162,18 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/pacs008-mcp",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.16",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/pacs008-mcp/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release download --repo sebastienrousseau/pacs008-mcp"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "logo": "/pacs008/v1/logos/pacs008.svg",
+      "primary_version": "0.0.16",
+      "primary_registry": "github-releases"
     },
     {
       "name": "pain001-loader-mt101",
@@ -3132,17 +3186,18 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/pain001-loader-mt101",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.96",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/pain001-loader-mt101/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release download --repo sebastienrousseau/pain001-loader-mt101"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "logo": "/pain001/v1/logos/pain001.svg",
+      "primary_version": "0.0.96",
+      "primary_registry": "github-releases"
     },
     {
       "name": "pain001-loader-xlsx",
@@ -3155,17 +3210,18 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/pain001-loader-xlsx",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.96",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/pain001-loader-xlsx/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release download --repo sebastienrousseau/pain001-loader-xlsx"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "logo": "/pain001/v1/logos/pain001.svg",
+      "primary_version": "0.0.96",
+      "primary_registry": "github-releases"
     },
     {
       "name": "pain001-lsp",
@@ -3178,17 +3234,18 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/pain001-lsp",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.96",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/pain001-lsp/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release download --repo sebastienrousseau/pain001-lsp"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "logo": "/pain001/v1/logos/pain001.svg",
+      "primary_version": "0.0.96",
+      "primary_registry": "github-releases"
     },
     {
       "name": "pain001-mcp",
@@ -3201,17 +3258,18 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/pain001-mcp",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.95",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/pain001-mcp/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release download --repo sebastienrousseau/pain001-mcp"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "logo": "/pain001/v1/logos/pain001.svg",
+      "primary_version": "0.0.95",
+      "primary_registry": "github-releases"
     },
     {
       "name": "pain001.github.io",
@@ -3224,17 +3282,18 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/pain001.github.io",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.96",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/pain001.github.io/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release download --repo sebastienrousseau/pain001.github.io"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "logo": "/pain001/v1/logos/pain001.svg",
+      "primary_version": "0.0.96",
+      "primary_registry": "github-releases"
     },
     {
       "name": "passmcp",
@@ -3247,17 +3306,17 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/passmcp",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.11",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/passmcp/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release download --repo sebastienrousseau/passmcp"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "primary_version": "0.0.11",
+      "primary_registry": "github-releases"
     },
     {
       "name": "passmcp-action",
@@ -3270,17 +3329,17 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/passmcp-action",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.11",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/passmcp-action/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release view --repo sebastienrousseau/passmcp-action --web"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "primary_version": "0.0.11",
+      "primary_registry": "github-releases"
     },
     {
       "name": "passmcp-census",
@@ -3293,17 +3352,17 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/passmcp-census",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.11",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/passmcp-census/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release view --repo sebastienrousseau/passmcp-census --web"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "primary_version": "0.0.11",
+      "primary_registry": "github-releases"
     },
     {
       "name": "passmcp-graph",
@@ -3316,17 +3375,17 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/passmcp-graph",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.11",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/passmcp-graph/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release download --repo sebastienrousseau/passmcp-graph"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "primary_version": "0.0.11",
+      "primary_registry": "github-releases"
     },
     {
       "name": "passmcp-lsp",
@@ -3339,17 +3398,17 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/passmcp-lsp",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.11",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/passmcp-lsp/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release download --repo sebastienrousseau/passmcp-lsp"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "primary_version": "0.0.11",
+      "primary_registry": "github-releases"
     },
     {
       "name": "passmcp-registry",
@@ -3362,17 +3421,17 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/passmcp-registry",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.11",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/passmcp-registry/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release view --repo sebastienrousseau/passmcp-registry --web"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "primary_version": "0.0.11",
+      "primary_registry": "github-releases"
     },
     {
       "name": "passmcp-reporting",
@@ -3385,17 +3444,17 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/passmcp-reporting",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.11",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/passmcp-reporting/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release view --repo sebastienrousseau/passmcp-reporting --web"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "primary_version": "0.0.11",
+      "primary_registry": "github-releases"
     },
     {
       "name": "passmcp-server",
@@ -3408,17 +3467,17 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/passmcp-server",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.11",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/passmcp-server/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release download --repo sebastienrousseau/passmcp-server"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "primary_version": "0.0.11",
+      "primary_registry": "github-releases"
     },
     {
       "name": "password-generator-pro",
@@ -3431,17 +3490,18 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/password-generator-pro",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.8",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/password-generator-pro/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release download --repo sebastienrousseau/password-generator-pro"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "logo": "/password-generator-pro/v1/logos/password-generator-pro.svg",
+      "primary_version": "0.0.8",
+      "primary_registry": "github-releases"
     },
     {
       "name": "php-config",
@@ -3454,17 +3514,17 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/php-config",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.9",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/php-config/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release view --repo sebastienrousseau/php-config --web"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "primary_version": "0.0.9",
+      "primary_registry": "github-releases"
     },
     {
       "name": "pipelines",
@@ -3477,17 +3537,18 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/pipelines",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.6",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/pipelines/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release view --repo sebastienrousseau/pipelines --web"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "logo": "/pipelines/v1/logos/pipelines.svg",
+      "primary_version": "0.0.6",
+      "primary_registry": "github-releases"
     },
     {
       "name": "playwright-config",
@@ -3500,17 +3561,17 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/playwright-config",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.9",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/playwright-config/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release view --repo sebastienrousseau/playwright-config --web"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "primary_version": "0.0.9",
+      "primary_registry": "github-releases"
     },
     {
       "name": "pm2md",
@@ -3523,17 +3584,17 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/pm2md",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.4",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/pm2md/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release view --repo sebastienrousseau/pm2md --web"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "primary_version": "0.0.4",
+      "primary_registry": "github-releases"
     },
     {
       "name": "prettier-config",
@@ -3546,17 +3607,17 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/prettier-config",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.9",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/prettier-config/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release view --repo sebastienrousseau/prettier-config --web"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "primary_version": "0.0.9",
+      "primary_registry": "github-releases"
     },
     {
       "name": "pulse",
@@ -3569,17 +3630,17 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/pulse",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.1",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/pulse/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release view --repo sebastienrousseau/pulse --web"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "primary_version": "0.0.1",
+      "primary_registry": "github-releases"
     },
     {
       "name": "python-config",
@@ -3592,17 +3653,17 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/python-config",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.9",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/python-config/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release view --repo sebastienrousseau/python-config --web"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "primary_version": "0.0.9",
+      "primary_registry": "github-releases"
     },
     {
       "name": "r-config",
@@ -3615,17 +3676,17 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/r-config",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.9",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/r-config/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release view --repo sebastienrousseau/r-config --web"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "primary_version": "0.0.9",
+      "primary_registry": "github-releases"
     },
     {
       "name": "reconcile-mcp",
@@ -3638,17 +3699,17 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/reconcile-mcp",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.8",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/reconcile-mcp/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release download --repo sebastienrousseau/reconcile-mcp"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "primary_version": "0.0.8",
+      "primary_registry": "github-releases"
     },
     {
       "name": "remark-config",
@@ -3661,17 +3722,17 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/remark-config",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.9",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/remark-config/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release view --repo sebastienrousseau/remark-config --web"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "primary_version": "0.0.9",
+      "primary_registry": "github-releases"
     },
     {
       "name": "rousseau-agent",
@@ -3684,17 +3745,17 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/rousseau-agent",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.17",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/rousseau-agent/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release download --repo sebastienrousseau/rousseau-agent"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "primary_version": "0.0.17",
+      "primary_registry": "github-releases"
     },
     {
       "name": "rssgen",
@@ -3707,17 +3768,18 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/rssgen",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.14",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/rssgen/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release download --repo sebastienrousseau/rssgen"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "logo": "/rssgen/v1/logos/rssgen.svg",
+      "primary_version": "0.0.14",
+      "primary_registry": "github-releases"
     },
     {
       "name": "ruby-config",
@@ -3730,17 +3792,17 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/ruby-config",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.9",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/ruby-config/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release view --repo sebastienrousseau/ruby-config --web"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "primary_version": "0.0.9",
+      "primary_registry": "github-releases"
     },
     {
       "name": "rust-config",
@@ -3753,17 +3815,17 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/rust-config",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.9",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/rust-config/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release view --repo sebastienrousseau/rust-config --web"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "primary_version": "0.0.9",
+      "primary_registry": "github-releases"
     },
     {
       "name": "satellion.github.io",
@@ -3776,17 +3838,17 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/satellion.github.io",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.11",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/satellion.github.io/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release view --repo sebastienrousseau/satellion.github.io --web"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "primary_version": "0.0.11",
+      "primary_registry": "github-releases"
     },
     {
       "name": "sebastienrousseau.github.io",
@@ -3799,17 +3861,18 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/sebastienrousseau.github.io",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.75",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/sebastienrousseau.github.io/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release view --repo sebastienrousseau/sebastienrousseau.github.io --web"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "logo": "/sebastienrousseau/v1/logos/sebastienrousseau.svg",
+      "primary_version": "0.0.75",
+      "primary_registry": "github-releases"
     },
     {
       "name": "semantic-release-config",
@@ -3822,17 +3885,17 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/semantic-release-config",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.9",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/semantic-release-config/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release view --repo sebastienrousseau/semantic-release-config --web"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "primary_version": "0.0.9",
+      "primary_registry": "github-releases"
     },
     {
       "name": "shell-config",
@@ -3845,17 +3908,17 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/shell-config",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.9",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/shell-config/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release view --repo sebastienrousseau/shell-config --web"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "primary_version": "0.0.9",
+      "primary_registry": "github-releases"
     },
     {
       "name": "sine-wave-generator",
@@ -3868,17 +3931,17 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/sine-wave-generator",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.3",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/sine-wave-generator/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release view --repo sebastienrousseau/sine-wave-generator --web"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "primary_version": "0.0.3",
+      "primary_registry": "github-releases"
     },
     {
       "name": "size-limit-config",
@@ -3891,17 +3954,17 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/size-limit-config",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.9",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/size-limit-config/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release view --repo sebastienrousseau/size-limit-config --web"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "primary_version": "0.0.9",
+      "primary_registry": "github-releases"
     },
     {
       "name": "skeletonic.github.io",
@@ -3914,17 +3977,18 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/skeletonic.github.io",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "2.0.0",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/skeletonic.github.io/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release view --repo sebastienrousseau/skeletonic.github.io --web"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "logo": "/skeletonic/v1/logos/skeletonic.svg",
+      "primary_version": "2.0.0",
+      "primary_registry": "github-releases"
     },
     {
       "name": "sql-config",
@@ -3937,17 +4001,17 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/sql-config",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.9",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/sql-config/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release view --repo sebastienrousseau/sql-config --web"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "primary_version": "0.0.9",
+      "primary_registry": "github-releases"
     },
     {
       "name": "ssg-themes.github.io",
@@ -3960,17 +4024,17 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/ssg-themes.github.io",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.4",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/ssg-themes.github.io/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release view --repo sebastienrousseau/ssg-themes.github.io --web"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "primary_version": "0.0.4",
+      "primary_registry": "github-releases"
     },
     {
       "name": "structured-address-fix",
@@ -3983,17 +4047,17 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/structured-address-fix",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.7",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/structured-address-fix/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release download --repo sebastienrousseau/structured-address-fix"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "primary_version": "0.0.7",
+      "primary_registry": "github-releases"
     },
     {
       "name": "structured-address-fix-mcp",
@@ -4006,17 +4070,17 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/structured-address-fix-mcp",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.7",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/structured-address-fix-mcp/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release download --repo sebastienrousseau/structured-address-fix-mcp"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "primary_version": "0.0.7",
+      "primary_registry": "github-releases"
     },
     {
       "name": "stylelint-config",
@@ -4029,17 +4093,17 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/stylelint-config",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.10",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/stylelint-config/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release view --repo sebastienrousseau/stylelint-config --web"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "primary_version": "0.0.10",
+      "primary_registry": "github-releases"
     },
     {
       "name": "swift-config",
@@ -4052,17 +4116,17 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/swift-config",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.9",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/swift-config/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release view --repo sebastienrousseau/swift-config --web"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "primary_version": "0.0.9",
+      "primary_registry": "github-releases"
     },
     {
       "name": "tailwindcss-config",
@@ -4075,17 +4139,17 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/tailwindcss-config",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.9",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/tailwindcss-config/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release view --repo sebastienrousseau/tailwindcss-config --web"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "primary_version": "0.0.9",
+      "primary_registry": "github-releases"
     },
     {
       "name": "tsconfig-config",
@@ -4098,17 +4162,17 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/tsconfig-config",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.9",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/tsconfig-config/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release view --repo sebastienrousseau/tsconfig-config --web"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "primary_version": "0.0.9",
+      "primary_registry": "github-releases"
     },
     {
       "name": "uon",
@@ -4121,17 +4185,18 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/uon",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.7",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/uon/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release view --repo sebastienrousseau/uon --web"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "logo": "/uon/v1/logos/uon.svg",
+      "primary_version": "0.0.7",
+      "primary_registry": "github-releases"
     },
     {
       "name": "vitest-config",
@@ -4144,17 +4209,17 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/vitest-config",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.9",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/vitest-config/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release view --repo sebastienrousseau/vitest-config --web"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "primary_version": "0.0.9",
+      "primary_registry": "github-releases"
     },
     {
       "name": "WiserOneApp",
@@ -4167,17 +4232,17 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/WiserOneApp",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.4",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/WiserOneApp/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release download --repo sebastienrousseau/WiserOneApp"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "primary_version": "0.0.4",
+      "primary_registry": "github-releases"
     },
     {
       "name": "xmlschema",
@@ -4190,17 +4255,17 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/xmlschema",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.22",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/xmlschema/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release view --repo sebastienrousseau/xmlschema --web"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "primary_version": "0.0.22",
+      "primary_registry": "github-releases"
     },
     {
       "name": "zig-config",
@@ -4213,17 +4278,17 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/zig-config",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.9",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/zig-config/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release view --repo sebastienrousseau/zig-config --web"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "primary_version": "0.0.9",
+      "primary_registry": "github-releases"
     },
     {
       "name": "oxml-json",
@@ -4236,17 +4301,18 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/oxml-json",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.22",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/oxml-json/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release view --repo sebastienrousseau/oxml-json --web"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "logo": "/oxml/v1/logos/oxml.svg",
+      "primary_version": "0.0.22",
+      "primary_registry": "github-releases"
     },
     {
       "name": "agtmls-action",
@@ -4259,17 +4325,18 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/agtmls-action",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.35",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/agtmls-action/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release view --repo sebastienrousseau/agtmls-action --web"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "logo": "/agtmls/v1/logos/agtmls.svg",
+      "primary_version": "0.0.35",
+      "primary_registry": "github-releases"
     },
     {
       "name": "agtmls-mcp",
@@ -4282,17 +4349,18 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/agtmls-mcp",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.35",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/agtmls-mcp/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release view --repo sebastienrousseau/agtmls-mcp --web"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "logo": "/agtmls/v1/logos/agtmls.svg",
+      "primary_version": "0.0.35",
+      "primary_registry": "github-releases"
     },
     {
       "name": "akande.github.io",
@@ -4305,17 +4373,18 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/akande.github.io",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.2",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/akande.github.io/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release view --repo sebastienrousseau/akande.github.io --web"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "logo": "/akande/v1/logos/akande.svg",
+      "primary_version": "0.0.2",
+      "primary_registry": "github-releases"
     },
     {
       "name": "alienstudio.github.io",
@@ -4328,17 +4397,18 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/alienstudio.github.io",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.1",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/alienstudio.github.io/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release view --repo sebastienrousseau/alienstudio.github.io --web"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "logo": "/alienstudio/v1/logos/alienstudio.svg",
+      "primary_version": "0.0.1",
+      "primary_registry": "github-releases"
     },
     {
       "name": "amandakaye.github.io",
@@ -4351,17 +4421,17 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/amandakaye.github.io",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.1",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/amandakaye.github.io/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release view --repo sebastienrousseau/amandakaye.github.io --web"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "primary_version": "0.0.1",
+      "primary_registry": "github-releases"
     },
     {
       "name": "camt053-loader-mt942",
@@ -4374,17 +4444,18 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/camt053-loader-mt942",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.26",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/camt053-loader-mt942/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release view --repo sebastienrousseau/camt053-loader-mt942 --web"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "logo": "/camt053/v1/logos/camt053.svg",
+      "primary_version": "0.0.26",
+      "primary_registry": "github-releases"
     },
     {
       "name": "crypto-service.github.io",
@@ -4397,17 +4468,18 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/crypto-service.github.io",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.41",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/crypto-service.github.io/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release view --repo sebastienrousseau/crypto-service.github.io --web"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "logo": "/crypto-service/v1/logos/crypto-service.svg",
+      "primary_version": "0.0.41",
+      "primary_registry": "github-releases"
     },
     {
       "name": "GameEngineLib",
@@ -4420,17 +4492,17 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/GameEngineLib",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.4.4",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/GameEngineLib/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release view --repo sebastienrousseau/GameEngineLib --web"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "primary_version": "0.4.4",
+      "primary_registry": "github-releases"
     },
     {
       "name": "jsdev",
@@ -4443,17 +4515,17 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/jsdev",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.1",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/jsdev/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release view --repo sebastienrousseau/jsdev --web"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "primary_version": "0.0.1",
+      "primary_registry": "github-releases"
     },
     {
       "name": "jspassgen",
@@ -4466,17 +4538,18 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/jspassgen",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.25",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/jspassgen/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release view --repo sebastienrousseau/jspassgen --web"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "logo": "/jspassgen/v1/logos/jspassgen.svg",
+      "primary_version": "0.0.25",
+      "primary_registry": "github-releases"
     },
     {
       "name": "pain001-fast",
@@ -4489,17 +4562,18 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/pain001-fast",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.96",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/pain001-fast/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release view --repo sebastienrousseau/pain001-fast --web"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "logo": "/pain001/v1/logos/pain001.svg",
+      "primary_version": "0.0.96",
+      "primary_registry": "github-releases"
     },
     {
       "name": "raidhos",
@@ -4512,17 +4586,18 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/raidhos",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.4",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/raidhos/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release view --repo sebastienrousseau/raidhos --web"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "logo": "/raidhos/v1/logos/raidhos.svg",
+      "primary_version": "0.0.4",
+      "primary_registry": "github-releases"
     },
     {
       "name": "standards",
@@ -4535,17 +4610,18 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/standards",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.18",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/standards/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release view --repo sebastienrousseau/standards --web"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "logo": "/standards/v1/logos/standards.svg",
+      "primary_version": "0.0.18",
+      "primary_registry": "github-releases"
     },
     {
       "name": "tsdev",
@@ -4558,17 +4634,17 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/tsdev",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.1",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/tsdev/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release view --repo sebastienrousseau/tsdev --web"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "primary_version": "0.0.1",
+      "primary_registry": "github-releases"
     },
     {
       "name": "PumkinRaidApp",
@@ -4581,17 +4657,17 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/PumkinRaidApp",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.2",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/PumkinRaidApp/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release view --repo sebastienrousseau/PumkinRaidApp --web"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "primary_version": "0.0.2",
+      "primary_registry": "github-releases"
     },
     {
       "name": "frontmatter-gen.github.io",
@@ -4604,17 +4680,18 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/frontmatter-gen.github.io",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.2",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/frontmatter-gen.github.io/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release download --repo sebastienrousseau/frontmatter-gen.github.io"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "logo": "/frontmatter-gen/v1/logos/frontmatter-gen.svg",
+      "primary_version": "0.0.2",
+      "primary_registry": "github-releases"
     },
     {
       "name": "nucleusflow.github.io",
@@ -4627,17 +4704,18 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/nucleusflow.github.io",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.1",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/nucleusflow.github.io/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release download --repo sebastienrousseau/nucleusflow.github.io"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "logo": "/nucleusflow/v1/logos/nucleusflow.svg",
+      "primary_version": "0.0.1",
+      "primary_registry": "github-releases"
     },
     {
       "name": "whitecollarboxingtraining.github.io",
@@ -4650,17 +4728,18 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/whitecollarboxingtraining.github.io",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.2",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/whitecollarboxingtraining.github.io/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release download --repo sebastienrousseau/whitecollarboxingtraining.github.io"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "logo": "/whitecollarboxingtraining/v1/logos/whitecollarboxingtraining.svg",
+      "primary_version": "0.0.2",
+      "primary_registry": "github-releases"
     },
     {
       "name": "agtmls-core",
@@ -4673,17 +4752,18 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/agtmls-core",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.35",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/agtmls-core/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release download --repo sebastienrousseau/agtmls-core"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "logo": "/agtmls/v1/logos/agtmls.svg",
+      "primary_version": "0.0.35",
+      "primary_registry": "github-releases"
     },
     {
       "name": "agtmls-lsp",
@@ -4696,17 +4776,18 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/agtmls-lsp",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.35",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/agtmls-lsp/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release download --repo sebastienrousseau/agtmls-lsp"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "logo": "/agtmls/v1/logos/agtmls.svg",
+      "primary_version": "0.0.35",
+      "primary_registry": "github-releases"
     },
     {
       "name": "agtmls-scorecard",
@@ -4719,17 +4800,18 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/agtmls-scorecard",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.35",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/agtmls-scorecard/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release download --repo sebastienrousseau/agtmls-scorecard"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "logo": "/agtmls/v1/logos/agtmls.svg",
+      "primary_version": "0.0.35",
+      "primary_registry": "github-releases"
     },
     {
       "name": "agtmls-spec",
@@ -4742,17 +4824,18 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/agtmls-spec",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.35",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/agtmls-spec/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release view --repo sebastienrousseau/agtmls-spec --web"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "logo": "/agtmls/v1/logos/agtmls.svg",
+      "primary_version": "0.0.35",
+      "primary_registry": "github-releases"
     },
     {
       "name": "agtmls-wasm",
@@ -4765,17 +4848,18 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/agtmls-wasm",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.35",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/agtmls-wasm/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release download --repo sebastienrousseau/agtmls-wasm"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "logo": "/agtmls/v1/logos/agtmls.svg",
+      "primary_version": "0.0.35",
+      "primary_registry": "github-releases"
     },
     {
       "name": "code-portfolio-compliance",
@@ -4788,17 +4872,17 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/code-portfolio-compliance",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.5",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/code-portfolio-compliance/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release download --repo sebastienrousseau/code-portfolio-compliance"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "primary_version": "0.0.5",
+      "primary_registry": "github-releases"
     },
     {
       "name": "mcp-serve",
@@ -4811,17 +4895,17 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/mcp-serve",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.2",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/mcp-serve/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release download --repo sebastienrousseau/mcp-serve"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "primary_version": "0.0.2",
+      "primary_registry": "github-releases"
     },
     {
       "name": "pain001-mockbank",
@@ -4834,17 +4918,18 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/pain001-mockbank",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.96",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/pain001-mockbank/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release download --repo sebastienrousseau/pain001-mockbank"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "logo": "/pain001/v1/logos/pain001.svg",
+      "primary_version": "0.0.96",
+      "primary_registry": "github-releases"
     },
     {
       "name": "pain001-plugin-template",
@@ -4857,17 +4942,18 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/pain001-plugin-template",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.96",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/pain001-plugin-template/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release download --repo sebastienrousseau/pain001-plugin-template"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "logo": "/pain001/v1/logos/pain001.svg",
+      "primary_version": "0.0.96",
+      "primary_registry": "github-releases"
     },
     {
       "name": "pain001-sdk-cpp",
@@ -4880,17 +4966,18 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/pain001-sdk-cpp",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.95",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/pain001-sdk-cpp/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release download --repo sebastienrousseau/pain001-sdk-cpp"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "logo": "/pain001/v1/logos/pain001.svg",
+      "primary_version": "0.0.95",
+      "primary_registry": "github-releases"
     },
     {
       "name": "pain001-sdk-dotnet",
@@ -4903,17 +4990,18 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/pain001-sdk-dotnet",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.95",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/pain001-sdk-dotnet/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release download --repo sebastienrousseau/pain001-sdk-dotnet"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "logo": "/pain001/v1/logos/pain001.svg",
+      "primary_version": "0.0.95",
+      "primary_registry": "github-releases"
     },
     {
       "name": "pain001-sdk-go",
@@ -4926,17 +5014,18 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/pain001-sdk-go",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.95",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/pain001-sdk-go/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release download --repo sebastienrousseau/pain001-sdk-go"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "logo": "/pain001/v1/logos/pain001.svg",
+      "primary_version": "0.0.95",
+      "primary_registry": "github-releases"
     },
     {
       "name": "pain001-sdk-java",
@@ -4949,17 +5038,18 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/pain001-sdk-java",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.95",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/pain001-sdk-java/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release download --repo sebastienrousseau/pain001-sdk-java"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "logo": "/pain001/v1/logos/pain001.svg",
+      "primary_version": "0.0.95",
+      "primary_registry": "github-releases"
     },
     {
       "name": "pain001-sdk-rust",
@@ -4972,17 +5062,18 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/pain001-sdk-rust",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.95",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/pain001-sdk-rust/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release download --repo sebastienrousseau/pain001-sdk-rust"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "logo": "/pain001/v1/logos/pain001.svg",
+      "primary_version": "0.0.95",
+      "primary_registry": "github-releases"
     },
     {
       "name": "passmcp-sdk-cpp",
@@ -4995,17 +5086,17 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/passmcp-sdk-cpp",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.11",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/passmcp-sdk-cpp/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release view --repo sebastienrousseau/passmcp-sdk-cpp --web"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "primary_version": "0.0.11",
+      "primary_registry": "github-releases"
     },
     {
       "name": "passmcp-sdk-go",
@@ -5018,17 +5109,17 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/passmcp-sdk-go",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.11",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/passmcp-sdk-go/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release view --repo sebastienrousseau/passmcp-sdk-go --web"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "primary_version": "0.0.11",
+      "primary_registry": "github-releases"
     },
     {
       "name": "passmcp-sdk-java",
@@ -5041,17 +5132,17 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/passmcp-sdk-java",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.11",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/passmcp-sdk-java/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release view --repo sebastienrousseau/passmcp-sdk-java --web"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "primary_version": "0.0.11",
+      "primary_registry": "github-releases"
     },
     {
       "name": "passmcp-sdk-python",
@@ -5064,17 +5155,17 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/passmcp-sdk-python",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.11",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/passmcp-sdk-python/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release view --repo sebastienrousseau/passmcp-sdk-python --web"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "primary_version": "0.0.11",
+      "primary_registry": "github-releases"
     },
     {
       "name": "passmcp-sdk-rust",
@@ -5087,17 +5178,17 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/passmcp-sdk-rust",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.11",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/passmcp-sdk-rust/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release view --repo sebastienrousseau/passmcp-sdk-rust --web"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "primary_version": "0.0.11",
+      "primary_registry": "github-releases"
     },
     {
       "name": "passmcp-sdk-typescript",
@@ -5110,17 +5201,17 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/passmcp-sdk-typescript",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.11",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/passmcp-sdk-typescript/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release view --repo sebastienrousseau/passmcp-sdk-typescript --web"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "primary_version": "0.0.11",
+      "primary_registry": "github-releases"
     },
     {
       "name": "sebastienrousseau",
@@ -5133,17 +5224,18 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/sebastienrousseau",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.18",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/sebastienrousseau/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release download --repo sebastienrousseau/sebastienrousseau"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "logo": "/sebastienrousseau/v1/logos/sebastienrousseau.svg",
+      "primary_version": "0.0.18",
+      "primary_registry": "github-releases"
     },
     {
       "name": "tunnelward",
@@ -5156,17 +5248,18 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/tunnelward",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.37",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/tunnelward/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release download --repo sebastienrousseau/tunnelward"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "logo": "/tunnelward/v1/logos/tunnelward.svg",
+      "primary_version": "0.0.37",
+      "primary_registry": "github-releases"
     },
     {
       "name": "crypto-service-sdk-cpp",
@@ -5179,17 +5272,17 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/crypto-service-sdk-cpp",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.42",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/crypto-service-sdk-cpp/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release download --repo sebastienrousseau/crypto-service-sdk-cpp"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "primary_version": "0.0.42",
+      "primary_registry": "github-releases"
     },
     {
       "name": "crypto-service-sdk-dotnet",
@@ -5202,17 +5295,17 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/crypto-service-sdk-dotnet",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.42",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/crypto-service-sdk-dotnet/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release download --repo sebastienrousseau/crypto-service-sdk-dotnet"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "primary_version": "0.0.42",
+      "primary_registry": "github-releases"
     },
     {
       "name": "crypto-service-sdk-go",
@@ -5225,17 +5318,17 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/crypto-service-sdk-go",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.42",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/crypto-service-sdk-go/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release download --repo sebastienrousseau/crypto-service-sdk-go"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "primary_version": "0.0.42",
+      "primary_registry": "github-releases"
     },
     {
       "name": "crypto-service-sdk-java",
@@ -5248,17 +5341,17 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/crypto-service-sdk-java",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.42",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/crypto-service-sdk-java/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release download --repo sebastienrousseau/crypto-service-sdk-java"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "primary_version": "0.0.42",
+      "primary_registry": "github-releases"
     },
     {
       "name": "crypto-service-sdk-python",
@@ -5271,17 +5364,17 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/crypto-service-sdk-python",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.42",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/crypto-service-sdk-python/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release download --repo sebastienrousseau/crypto-service-sdk-python"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "primary_version": "0.0.42",
+      "primary_registry": "github-releases"
     },
     {
       "name": "crypto-service-sdk-rust",
@@ -5294,17 +5387,17 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/crypto-service-sdk-rust",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.42",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/crypto-service-sdk-rust/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release download --repo sebastienrousseau/crypto-service-sdk-rust"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "primary_version": "0.0.42",
+      "primary_registry": "github-releases"
     },
     {
       "name": "jspassgen-cli",
@@ -5317,17 +5410,18 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/jspassgen-cli",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.25",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/jspassgen-cli/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release download --repo sebastienrousseau/jspassgen-cli"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "logo": "/jspassgen/v1/logos/jspassgen.svg",
+      "primary_version": "0.0.25",
+      "primary_registry": "github-releases"
     },
     {
       "name": "jspassgen-lsp",
@@ -5340,17 +5434,18 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/jspassgen-lsp",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.25",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/jspassgen-lsp/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release download --repo sebastienrousseau/jspassgen-lsp"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "logo": "/jspassgen/v1/logos/jspassgen.svg",
+      "primary_version": "0.0.25",
+      "primary_registry": "github-releases"
     },
     {
       "name": "jspassgen-mcp",
@@ -5363,17 +5458,18 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/jspassgen-mcp",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.25",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/jspassgen-mcp/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release download --repo sebastienrousseau/jspassgen-mcp"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "logo": "/jspassgen/v1/logos/jspassgen.svg",
+      "primary_version": "0.0.25",
+      "primary_registry": "github-releases"
     },
     {
       "name": "jspassgen-sdk-cpp",
@@ -5386,17 +5482,18 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/jspassgen-sdk-cpp",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.25",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/jspassgen-sdk-cpp/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release download --repo sebastienrousseau/jspassgen-sdk-cpp"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "logo": "/jspassgen/v1/logos/jspassgen.svg",
+      "primary_version": "0.0.25",
+      "primary_registry": "github-releases"
     },
     {
       "name": "jspassgen-sdk-dotnet",
@@ -5409,17 +5506,18 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/jspassgen-sdk-dotnet",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.25",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/jspassgen-sdk-dotnet/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release download --repo sebastienrousseau/jspassgen-sdk-dotnet"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "logo": "/jspassgen/v1/logos/jspassgen.svg",
+      "primary_version": "0.0.25",
+      "primary_registry": "github-releases"
     },
     {
       "name": "jspassgen-sdk-java",
@@ -5432,17 +5530,18 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/jspassgen-sdk-java",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.25",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/jspassgen-sdk-java/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release download --repo sebastienrousseau/jspassgen-sdk-java"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "logo": "/jspassgen/v1/logos/jspassgen.svg",
+      "primary_version": "0.0.25",
+      "primary_registry": "github-releases"
     },
     {
       "name": "jspassgen-sdk-python",
@@ -5455,17 +5554,18 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/jspassgen-sdk-python",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.25",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/jspassgen-sdk-python/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release download --repo sebastienrousseau/jspassgen-sdk-python"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "logo": "/jspassgen/v1/logos/jspassgen.svg",
+      "primary_version": "0.0.25",
+      "primary_registry": "github-releases"
     },
     {
       "name": "jspassgen-sdk-rust",
@@ -5478,17 +5578,18 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/jspassgen-sdk-rust",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.25",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/jspassgen-sdk-rust/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release download --repo sebastienrousseau/jspassgen-sdk-rust"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "logo": "/jspassgen/v1/logos/jspassgen.svg",
+      "primary_version": "0.0.25",
+      "primary_registry": "github-releases"
     },
     {
       "name": "jspassgen.github.io",
@@ -5501,17 +5602,18 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/jspassgen.github.io",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.25",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/jspassgen.github.io/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release download --repo sebastienrousseau/jspassgen.github.io"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "logo": "/jspassgen/v1/logos/jspassgen.svg",
+      "primary_version": "0.0.25",
+      "primary_registry": "github-releases"
     },
     {
       "name": "corrallib.github.io",
@@ -5524,17 +5626,17 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/corrallib.github.io",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.56",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/corrallib.github.io/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release view --repo sebastienrousseau/corrallib.github.io --web"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "primary_version": "0.0.56",
+      "primary_registry": "github-releases"
     },
     {
       "name": "godev",
@@ -5547,17 +5649,17 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/godev",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.1",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/godev/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release view --repo sebastienrousseau/godev --web"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "primary_version": "0.0.1",
+      "primary_registry": "github-releases"
     },
     {
       "name": "javadev",
@@ -5570,17 +5672,17 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/javadev",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.1",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/javadev/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release view --repo sebastienrousseau/javadev --web"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "primary_version": "0.0.1",
+      "primary_registry": "github-releases"
     },
     {
       "name": "kotlindev",
@@ -5593,17 +5695,17 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/kotlindev",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.1",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/kotlindev/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release view --repo sebastienrousseau/kotlindev --web"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "primary_version": "0.0.1",
+      "primary_registry": "github-releases"
     },
     {
       "name": "langdev",
@@ -5616,17 +5718,17 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/langdev",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.1",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/langdev/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release view --repo sebastienrousseau/langdev --web"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "primary_version": "0.0.1",
+      "primary_registry": "github-releases"
     },
     {
       "name": "petitcarnets",
@@ -5639,17 +5741,17 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/petitcarnets",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.12",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/petitcarnets/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release download --repo sebastienrousseau/petitcarnets"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "primary_version": "0.0.12",
+      "primary_registry": "github-releases"
     },
     {
       "name": "pythondev",
@@ -5662,17 +5764,18 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/pythondev",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.1",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/pythondev/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release view --repo sebastienrousseau/pythondev --web"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "logo": "/pythondev/v1/logos/pythondev.svg",
+      "primary_version": "0.0.1",
+      "primary_registry": "github-releases"
     },
     {
       "name": "rustlogs.github.io",
@@ -5685,17 +5788,17 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/rustlogs.github.io",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.23",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/rustlogs.github.io/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release view --repo sebastienrousseau/rustlogs.github.io --web"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "primary_version": "0.0.23",
+      "primary_registry": "github-releases"
     },
     {
       "name": "swiftdev",
@@ -5708,17 +5811,17 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/swiftdev",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.1",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/swiftdev/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release view --repo sebastienrousseau/swiftdev --web"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "primary_version": "0.0.1",
+      "primary_registry": "github-releases"
     },
     {
       "name": "oxmllib.github.io",
@@ -5731,17 +5834,40 @@
         {
           "type": "github-releases",
           "repo": "sebastienrousseau/oxmllib.github.io",
-          "version": null,
-          "ok": false,
-          "page": null,
-          "error": "HTTP 429"
+          "version": "0.0.20",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/oxmllib.github.io/releases/latest",
+          "error": null
         }
       ],
       "install": {
         "github": "gh release download --repo sebastienrousseau/oxmllib.github.io"
       },
-      "primary_version": null,
-      "primary_registry": null
+      "primary_version": "0.0.20",
+      "primary_registry": "github-releases"
+    },
+    {
+      "name": "dot-top",
+      "slug": "dot-top",
+      "category": "ai",
+      "tagline": "Pure-Go terminal system and AI coding-agent monitor for the .dotfiles ecosystem (dot top) on macOS, Linux, and Windows: zero-allocation sample ring buffer, o...",
+      "repo": "sebastienrousseau/dot-top",
+      "archived": false,
+      "registries": [
+        {
+          "type": "github-releases",
+          "repo": "sebastienrousseau/dot-top",
+          "version": "0.2.566",
+          "ok": true,
+          "page": "https://github.com/sebastienrousseau/dot-top/releases/latest",
+          "error": null
+        }
+      ],
+      "install": {
+        "github": "gh release download --repo sebastienrousseau/dot-top"
+      },
+      "primary_version": "0.2.566",
+      "primary_registry": "github-releases"
     }
   ]
 }

@@ -4180,6 +4180,23 @@
       "install": {
         "github": "gh release download --repo sebastienrousseau/oxmllib.github.io"
       }
+    },
+    {
+      "name": "dot-top",
+      "slug": "dot-top",
+      "category": "ai",
+      "tagline": "Pure-Go terminal system and AI coding-agent monitor for the .dotfiles ecosystem (dot top) on macOS, Linux, and Windows: zero-allocation sample ring buffer, o...",
+      "repo": "sebastienrousseau/dot-top",
+      "archived": false,
+      "registries": [
+        {
+          "type": "github-releases",
+          "repo": "sebastienrousseau/dot-top"
+        }
+      ],
+      "install": {
+        "github": "gh release download --repo sebastienrousseau/dot-top"
+      }
     }
   ]
 }
