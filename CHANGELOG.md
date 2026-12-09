@@ -13,6 +13,37 @@ into the *sprints* used during development.
 
 ## [Unreleased]
 
+## [0.0.35]
+
+### Security
+
+- **Self-serve account deletion**: The Privacy Policy promised deletion
+  on request because no code deleted accounts. The new Account page
+  (`/content/account`) signs out or deletes the account once its email
+  address is typed, through the new `DELETE /api/account`. It removes
+  the user and the accounts they own with every linked row (projects,
+  API keys, sign-in methods, passkeys, sessions, consent records, audit
+  events, sign-up attempts and email codes) in one D1 transaction, so a
+  failure removes nothing. It refuses while an owned account has other
+  members. The onboarding page's email pill links to it.
+- **Retention purge**: Sign-up attempts, account audit events, expired
+  sessions and expired email codes were kept forever. They are now
+  deleted after 30 days, 1 year, expiry and expiry respectively, by a
+  purge that runs from sign-in and sign-up at most every 10 minutes
+  per isolate, since Pages Functions have no cron.
+- **Privacy contact**: privacy requests go to `privacy@cloudcdn.pro`,
+  forwarded by Cloudflare Email Routing, as well as GitHub security
+  advisories. The Privacy Policy and Terms move to version 2026-12-09
+  with the new address, deletion and retention periods.
+
+### Added
+
+- **API**: `DELETE /api/account` in the OpenAPI spec and the
+  generated JavaScript, TypeScript, Python and curl clients.
+- **Tests against the real schema**: the deletion and retention tests
+  apply the D1 migrations to Node's built-in SQLite with foreign keys
+  on, so a delete in the wrong order fails as it would in D1.
+
 ## [0.0.34]
 
 ### Security
