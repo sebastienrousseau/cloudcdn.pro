@@ -16,6 +16,7 @@ into the *sprints* used during development.
 ### Added
 
 - **rss-gen README demo** at `clients/rssgen/v1/images/demo.webp`, so the rss-gen README loads every image from the CDN. It is an animated WebP converted losslessly from the repository's `.github/demo.gif` (same 25.76 s duration, looping), because GIF is not a served asset type.
+- **metadata-gen README demo** at `clients/metadata-gen/v1/images/demo.webp`, so the metadata-gen README loads every image from the CDN. It is an animated WebP converted losslessly from the repository's `.github/demo.gif` (same 15.48 s duration, looping), because GIF is not a served asset type.
 
 ## [0.0.36]
 
