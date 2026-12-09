@@ -35,12 +35,17 @@ into the *sprints* used during development.
   `standards/v1/images/demo-0.0.19.gif`, copied from `.github/logo.svg`
   and `.github/demo.gif` in `sebastienrousseau/standards`, whose README
   moves to these URLs in its 0.0.19 release.
+- **jspassgen.com screenshot**:
+  `jspassgen/v1/images/site-screenshot-0.0.26.png`, the 1500x1000 home
+  page screenshot the jspassgen.com README shows, copied from
+  `static/images/screenshot.png` on its `feat/v0.0.26`, with WebP and
+  AVIF variants made with the `compress-images` settings.
 - **Reserved slugs**: `jspassgen-cli`, `jspassgen-lsp`, `jspassgen-mcp`,
   `jspassgen-sdk-cpp` and `standards` join
   `functions/api/_legacy-tenants.json`, so no self-service account can
   claim them.
 - **Asset manifest**: `manifest.json` and `cloudcdn-paths.d.ts` list the
-  standards logo.
+  standards logo and the jspassgen.com screenshot with its variants.
 
 ## [0.0.33]
 
