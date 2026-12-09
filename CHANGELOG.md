@@ -20,18 +20,21 @@ into the *sprints* used during development.
 - **Demo GIFs for the jspassgen family**: each member's README demo,
   copied from its `.github/demo.gif` on `feat/v0.0.26`, so the READMEs
   load it from here instead of `raw.githubusercontent.com`:
-  `jspassgen/v1/images/demo.gif` (existing tenant), and the new tenants
-  `jspassgen-cli`, `jspassgen-mcp`, `jspassgen-lsp` and
-  `jspassgen-sdk-cpp`, each at `<tenant>/v1/images/demo.gif`. `_headers`
-  gives GIFs no immutable long-cache rule, so a GIF re-rendered at a
-  later release replaces the old one at the same URL. They are served
-  as static files and are not listed in `manifest.json`, which holds no
-  GIFs.
+  `jspassgen/v1/images/demo-0.0.26.gif` (existing tenant), and the new
+  tenants `jspassgen-cli`, `jspassgen-mcp`, `jspassgen-lsp` and
+  `jspassgen-sdk-cpp`, each at `<tenant>/v1/images/demo-0.0.26.gif`.
+  A published file never changes: the zone's cache rule caches static
+  files by extension for 30 days at the edge and 7 in browsers
+  (`docs/cloudflare-zone.md`), and `_headers` marks PNG, SVG, WebP and
+  AVIF immutable for a year, so a new render is
+  published under the version of the release that ships it and the
+  README moves to the new name. The GIFs are served as static files and
+  are not listed in `manifest.json`, which holds no GIFs.
 - **standards logo and demo**: the new `standards` tenant serves
-  `standards/v1/logos/standards.svg` and `standards/v1/images/demo.gif`,
-  copied from `.github/logo.svg` and `.github/demo.gif` in
-  `sebastienrousseau/standards`, whose README moves to these URLs in its
-  0.0.19 release.
+  `standards/v1/logos/standards.svg` and
+  `standards/v1/images/demo-0.0.19.gif`, copied from `.github/logo.svg`
+  and `.github/demo.gif` in `sebastienrousseau/standards`, whose README
+  moves to these URLs in its 0.0.19 release.
 - **Reserved slugs**: `jspassgen-cli`, `jspassgen-lsp`, `jspassgen-mcp`,
   `jspassgen-sdk-cpp` and `standards` join
   `functions/api/_legacy-tenants.json`, so no self-service account can
