@@ -16,6 +16,7 @@ import { finishApiResponse } from "./_api_envelope.js";
 import { BASELINE_CSP, API_REFERENCE_CSP, REPORTING_ENDPOINTS, routeCsp } from "./_csp.js";
 import { LOCALES } from "./api/_routing.js";
 import { applyTenantHeaders } from "./api/storage/_content-policy.js";
+import { isDeployedPath } from "./_deployed.js";
 
 // ── Canonical host ──
 // The Pages project's default address serves the same deployment as the
@@ -336,9 +337,7 @@ async function routeRequest(context) {
   }
 
   // ── 2. Root static files — no rewrite ──
-  if (path === "/favicon.ico") {
-    return context.next();
-  }
+  if (path === "/favicon.ico") return context.next();
   // manifest.json is large (~320 KB) and served on every dashboard load.
   // Add a 1 h browser cache so repeat visits don't re-download it.
   // Cloudflare handles transport compression based on Accept-Encoding.
@@ -519,6 +518,7 @@ async function serveClientAsset(context, path) {
   const clientUrl = rawUrl.slice(0, pathStart) + "/clients" + rawUrl.slice(pathStart);
   const response = await context.env.ASSETS.fetch(new Request(clientUrl, context.request));
   if (response.status !== 404) return tenantResponse(path, response);
+  if (!isDeployedPath(path)) return new Response(null, { status: 404 });
   const fallthrough = await context.next();
   return path.startsWith("/clients/") ? tenantResponse("", fallthrough) : fallthrough;
 }
