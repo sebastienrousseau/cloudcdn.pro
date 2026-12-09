@@ -26,6 +26,11 @@ into the *sprints* used during development.
 
 ### Added
 
+- **dotfiles demo**: `dotfiles/v2/images/demo-0.2.567.gif`, copied from
+  `.github/demo.gif` on `feat/v0.2.567` of `sebastienrousseau/dotfiles`,
+  whose README loads it from here in its 0.2.567 release. Like the other
+  demos it is named for that release, served as a static file and not
+  listed in `manifest.json`.
 - **Edge probes**: the edge header check now expects `/wrangler.toml` to
   answer 404 (asked without a cache-busting query), the Pages default host
   to redirect with 301 to `https://cloudcdn.pro/`, and tenant SVGs to carry
