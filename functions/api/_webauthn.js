@@ -83,6 +83,25 @@ export async function verifyPasskeyRegistration({ response, isChallengeValid, or
 }
 
 /**
+ * The signature counter an assertion reports (authenticator data bytes
+ * 33 to 36), or -1 when the data is too short to hold one.
+ */
+function assertionCounter(response) {
+  try {
+    const data = fromB64url(response?.response?.authenticatorData || "");
+    return data.length >= 37 ? new DataView(data.buffer).getUint32(33) : -1;
+  } catch {
+    return -1;
+  }
+}
+
+/**
+ * A reported counter of 0 means the authenticator keeps none (WebAuthn
+ * section 6.1.1): synced passkeys always send 0. The stored value is then
+ * not compared, and the caller stores 0 back. This also clears the login
+ * count the dashboard kept in signCount before v0.0.33, which made those
+ * passkeys fail as "counter lower than expected". Any other counter must
+ * still go up.
  * @param {{ publicKeyB64: string, counter: number }} stored
  * @returns {Promise<{ ok: true, newCounter: number } | { ok: false, reason: string }>}
  */
@@ -93,7 +112,7 @@ export async function verifyPasskeyLogin({ response, isChallengeValid, origin, r
     const { verifyAuthenticationResponse } = await lib();
     const v = await verifyAuthenticationResponse({
       response, expectedChallenge: isChallengeValid, expectedOrigin: origin, expectedRPID: rpId,
-      credential: { id: response.id, publicKey, counter: Number(stored.counter) || 0 },
+      credential: { id: response.id, publicKey, counter: assertionCounter(response) === 0 ? 0 : Number(stored.counter) || 0 },
       requireUserVerification: false,
     });
     return v.verified ? { ok: true, newCounter: v.authenticationInfo.newCounter } : { ok: false, reason: "signature not verified" };

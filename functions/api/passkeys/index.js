@@ -169,7 +169,9 @@ export async function recordPasskeyUse(kv, credentialId, newCounter) {
   const live = current.find(c => c.credentialId === credentialId);
   if (!live) return;
   live.lastUsedAt = new Date().toISOString();
-  live.signCount = Math.max(Number(live.signCount) || 0, Number(newCounter) || 0);
+  // The verifier refused any counter that went backwards; 0 means the
+  // authenticator keeps none, and clears a pre-v0.0.33 login count.
+  live.signCount = Number(newCounter) || 0;
   await saveCredentials(kv, current);
 }
 

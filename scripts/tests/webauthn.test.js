@@ -71,6 +71,26 @@ describe('verifyPasskeyLogin', () => {
     expect((await login(a, { stored: { counter: 5 } })).ok).toBe(false);
   });
 
+  // Synced passkeys (iCloud Keychain, Google Password Manager) always
+  // report 0, which WebAuthn defines as "no counter". Before v0.0.33 the
+  // dashboard stored a login count in signCount, so such a passkey met a
+  // stored 23 and could no longer sign in.
+  it('accepts an authenticator without a counter over a stored count', async () => {
+    const a = await softAuthenticator();
+    expect(await login(a, { stored: { counter: 23 } })).toMatchObject({ ok: true, newCounter: 0 });
+  });
+
+  it.each([
+    ['not base64url', '!!!'],
+    ['too short to hold a counter', 'AAAA'],
+  ])('refuses authenticator data that is %s', async (_l, authenticatorData) => {
+    const a = await softAuthenticator();
+    const response = await a.login(CHALLENGE);
+    response.response.authenticatorData = authenticatorData;
+    const r = await verifyPasskeyLogin({ response, isChallengeValid: accept, ...RP, stored: { publicKeyB64: a.coseB64, counter: 23 } });
+    expect(r.ok).toBe(false);
+  });
+
   it.each([
     ['another origin', { origin: 'https://evil.example' }],
     ['no user presence', { flags: 0 }],
