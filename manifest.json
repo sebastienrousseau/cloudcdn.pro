@@ -13632,6 +13632,14 @@
     "size": 76821
   },
   {
+    "name": "standards.svg",
+    "path": "standards/v1/logos/standards.svg",
+    "project": "standards",
+    "category": "logos",
+    "format": "svg",
+    "size": 446
+  },
+  {
     "name": "favicon.ico",
     "path": "static-site-generator/favicon.ico",
     "project": "static-site-generator",

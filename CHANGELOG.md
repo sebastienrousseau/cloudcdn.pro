@@ -27,9 +27,17 @@ into the *sprints* used during development.
   later release replaces the old one at the same URL. They are served
   as static files and are not listed in `manifest.json`, which holds no
   GIFs.
-- **Reserved slugs**: `jspassgen-cli`, `jspassgen-lsp`, `jspassgen-mcp`
-  and `jspassgen-sdk-cpp` join `functions/api/_legacy-tenants.json`, so
-  no self-service account can claim them.
+- **standards logo and demo**: the new `standards` tenant serves
+  `standards/v1/logos/standards.svg` and `standards/v1/images/demo.gif`,
+  copied from `.github/logo.svg` and `.github/demo.gif` in
+  `sebastienrousseau/standards`, whose README moves to these URLs in its
+  0.0.19 release.
+- **Reserved slugs**: `jspassgen-cli`, `jspassgen-lsp`, `jspassgen-mcp`,
+  `jspassgen-sdk-cpp` and `standards` join
+  `functions/api/_legacy-tenants.json`, so no self-service account can
+  claim them.
+- **Asset manifest**: `manifest.json` and `cloudcdn-paths.d.ts` list the
+  standards logo.
 
 ## [0.0.33]
 
