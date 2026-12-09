@@ -37,7 +37,12 @@ export const CHECKS = [
   { path: '/clients/sebastienrousseau/favicon.ico', type: 'image/', headers: ASSET_HEADERS },
   { path: '/clients/sebastienrousseau/v1/icons/192x192.png', type: 'image/', headers: ASSET_HEADERS },
   { path: '/stocks/images/sebastienrousseau-320.webp', type: 'image/', headers: ASSET_HEADERS },
-  { path: '/clients/common/images/buttons/x-black.svg', type: 'image/', headers: ASSET_HEADERS },
+  {
+    path: '/clients/common/images/buttons/x-black.svg',
+    type: 'image/',
+    headers: ASSET_HEADERS,
+    contains: { 'content-security-policy': 'sandbox' },
+  },
   { path: '/cdn/shared/theme.css', type: 'text/css', headers: ASSET_HEADERS },
   {
     path: '/',
@@ -51,14 +56,21 @@ export const CHECKS = [
     type: 'application/json',
     headers: { 'access-control-allow-origin': '*' },
   },
+  // A repository file must stay absent, asked without a query string:
+  // Pages' asset layer once kept serving them for exactly that key (F1).
+  { path: '/wrangler.toml', status: 404, cacheBust: false, type: '', headers: {} },
+  // The Pages default host is a duplicate of the site; it must redirect.
+  {
+    url: 'https://cloudcdn-pro.pages.dev/',
+    status: 301,
+    cacheBust: false,
+    type: '',
+    headers: { location: 'https://cloudcdn.pro/' },
+  },
 ];
 
-/** Returns a list of human-readable problems for one response. */
-export function evaluate(check, status, headers) {
+function headerProblems(check, headers) {
   const problems = [];
-  if (status !== 200) problems.push(`status ${status}, expected 200`);
-  const type = headers.get('content-type') ?? '';
-  if (!type.startsWith(check.type)) problems.push(`content-type "${type}", expected ${check.type}*`);
   for (const [name, want] of Object.entries(check.headers)) {
     const got = headers.get(name);
     if (got !== want) problems.push(`${name}: "${got}", expected "${want}"`);
@@ -66,16 +78,32 @@ export function evaluate(check, status, headers) {
   for (const name of check.present ?? []) {
     if (!headers.get(name)) problems.push(`${name} missing`);
   }
+  for (const [name, part] of Object.entries(check.contains ?? {})) {
+    const got = headers.get(name) ?? '';
+    if (!got.includes(part)) problems.push(`${name}: "${got}", expected to contain "${part}"`);
+  }
   return problems;
+}
+
+/** Returns a list of human-readable problems for one response. */
+export function evaluate(check, status, headers) {
+  const problems = [];
+  const wantStatus = check.status ?? 200;
+  if (status !== wantStatus) problems.push(`status ${status}, expected ${wantStatus}`);
+  const type = headers.get('content-type') ?? '';
+  if (!type.startsWith(check.type)) problems.push(`content-type "${type}", expected ${check.type}*`);
+  return [...problems, ...headerProblems(check, headers)];
 }
 
 export async function runChecks(base, fetchImpl = fetch) {
   const results = [];
   for (const check of CHECKS) {
     const method = check.method ?? 'GET';
-    const url = `${base}${check.path}?edge-check=${Date.now()}`;
+    const target = check.url ?? `${base}${check.path}`;
+    const url = check.cacheBust === false ? target : `${target}?edge-check=${Date.now()}`;
     const res = await fetchImpl(url, { method, headers: CROSS_SITE_REQUEST, redirect: 'manual' });
-    const label = check.method ? `${check.method} ${check.path}` : check.path;
+    const where = check.url ?? check.path;
+    const label = check.method ? `${check.method} ${where}` : where;
     results.push({ path: label, problems: evaluate(check, res.status, res.headers) });
   }
   return results;
