@@ -191,6 +191,19 @@ createAccountApiKey() {
     "$url"
 }
 
+# Delete your account  [DELETE /api/account]
+# Auth: SessionCookie (set the matching env var above)
+# Args: json_body
+deleteAccount() {
+  local url="$CLOUDCDN_BASE_URL/api/account"
+  curl -sS --fail-with-body \
+    -X DELETE \
+    $(__cloudcdn_auth_flag 'SessionCookie') \
+    -H 'Content-Type: application/json' \
+    -d "${1}" \
+    "$url"
+}
+
 # Read the monthly spend cap  [GET /api/account/cap]
 # Auth: SessionCookie (set the matching env var above)
 getAccountSpendCap() {

@@ -35,6 +35,22 @@ Recorded 2026-11-01. Plan: Free.
   Early Hints, Tiered Cache, Always Use HTTPS, HSTS (1 year, preload),
   minimum TLS 1.2.
 
+## Mail
+
+- Inbound: Cloudflare Email Routing, enabled 2026-12-09. One rule,
+  `privacy@cloudcdn.pro` (the contact in the Privacy Policy and Terms),
+  forwards to the maintainer's verified mailbox; the catch-all is off, so
+  every other address bounces.
+- Records (managed and locked by Email Routing): MX `route1` (41),
+  `route3` (89) and `route2` (99) `.mx.cloudflare.net`; TXT
+  `cf2024-1._domainkey` (DKIM); SPF on the apex
+  `v=spf1 include:_spf.mx.cloudflare.net ~all`. They replaced the null MX
+  (`0 .`) and `v=spf1 -all`.
+- Outbound: Resend sends the sign-up mail, signed with its DKIM key at
+  `resend._domainkey`.
+- `_dmarc` stays `p=reject`; `*._domainkey` stays an empty key, so no
+  other selector can sign as cloudcdn.pro.
+
 ## Using the CDN from another domain
 
 No setup is needed on the other zone. The consuming site only has to allow

@@ -182,6 +182,20 @@ export class CloudCDNClient {
   }
 
   /**
+   * Delete your account — [DELETE /api/account]
+   *
+   * @param {object} [opts]
+   * @param {object} [opts.body] - Request body.
+   * @param {AbortSignal} [opts.signal]
+   * @param {number} [opts.timeoutMs]
+   * @returns {Promise<unknown>}
+   * @throws {CloudCDNError}
+   */
+  async deleteAccount(opts = {}) {
+    return this._request('DELETE', `/api/account`, { scheme: 'SessionCookie', body: opts.body, signal: opts.signal, timeoutMs: opts.timeoutMs });
+  }
+
+  /**
    * Read the monthly spend cap — [GET /api/account/cap]
    *
    * The account's cap in US dollars. `0` means degrade-only: past the free allowance requests get 402 and nothing is ever billed.
@@ -1348,6 +1362,8 @@ export class CloudCDNClient {
 
 /** Create an API key [POST /api/account/api-keys] */
 export async function createAccountApiKey(opts = {}) { return new CloudCDNClient({ baseUrl: opts.baseUrl }).createAccountApiKey(opts); }
+/** Delete your account [DELETE /api/account] */
+export async function deleteAccount(opts = {}) { return new CloudCDNClient({ baseUrl: opts.baseUrl }).deleteAccount(opts); }
 /** Read the monthly spend cap [GET /api/account/cap] */
 export async function getAccountSpendCap(opts = {}) { return new CloudCDNClient({ baseUrl: opts.baseUrl }).getAccountSpendCap(opts); }
 /** List the account's API keys [GET /api/account/api-keys] */

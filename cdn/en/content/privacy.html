@@ -22,13 +22,13 @@
 
   <main id="main" class="legal">
     <h1>Privacy Policy</h1>
-    <p class="legal-meta">Version 2026-12-08. Applies to the hosted service at cloudcdn.pro.</p>
+    <p class="legal-meta">Version 2026-12-09. Applies to the hosted service at cloudcdn.pro.</p>
 
     <p>This policy explains what personal data the hosted CloudCDN service collects, why, who receives it, how long it is kept and what rights you have. It covers cloudcdn.pro only. If you run your own copy of the open-source code, you are responsible for your own instance.</p>
 
     <h2 id="who">Who is responsible</h2>
     <p>cloudcdn.pro is run by Sebastien Rousseau, an individual, who is the data controller for the personal data described here ("we", "us"). There are no paid plans and no other company is involved in running the service.</p>
-    <p>To contact us about your data, open a private report at <a href="https://github.com/sebastienrousseau/cloudcdn.pro/security/advisories/new">GitHub security advisories</a>, which only the maintainer can read. For questions that are not private, you can use <a href="https://github.com/sebastienrousseau/cloudcdn.pro/issues">GitHub issues</a>.</p>
+    <p>To contact us about your data, email <a href="mailto:privacy@cloudcdn.pro">privacy@cloudcdn.pro</a>, which only the maintainer reads. You can also open a private report at <a href="https://github.com/sebastienrousseau/cloudcdn.pro/security/advisories/new">GitHub security advisories</a>. For questions that are not private, you can use <a href="https://github.com/sebastienrousseau/cloudcdn.pro/issues">GitHub issues</a>.</p>
 
     <h2 id="data">What we collect and why</h2>
     <table>
@@ -51,7 +51,7 @@
     <h2 id="recipients">Who receives your data</h2>
     <p>We use these service providers, each only for the purpose shown:</p>
     <ul>
-      <li><strong>Cloudflare, Inc.</strong> hosts the site and stores account, session, audit and metrics data (Pages, Workers, D1, KV, Durable Objects, Analytics Engine). It also runs the Turnstile check on the sign-up form and the Workers AI models that answer Concierge questions.</li>
+      <li><strong>Cloudflare, Inc.</strong> hosts the site and stores account, session, audit and metrics data (Pages, Workers, D1, KV, Durable Objects, Analytics Engine). It also runs the Turnstile check on the sign-up form and the Workers AI models that answer Concierge questions. Its Email Routing forwards mail sent to privacy@cloudcdn.pro to the maintainer's own mailbox.</li>
       <li><strong>Resend</strong> sends account email, such as email verification codes, from its Ireland (eu-west-1) region. It receives your email address and the message.</li>
       <li><strong>Google, GitHub or Apple</strong>, only if you choose to sign in with one of them. They tell us your email address and account identifier, under their own privacy policies.</li>
       <li><strong>Have I Been Pwned</strong> checks new passwords against known breaches. Only the first five characters of the password's SHA-1 hash are sent, never the password or your email address.</li>
@@ -63,14 +63,17 @@
     <p>Cloudflare serves the site from data centres worldwide and is based in the United States. Where personal data leaves the UK or the European Economic Area, the transfer relies on the providers' safeguards, such as the UK International Data Transfer Addendum and the EU Standard Contractual Clauses in their data processing terms.</p>
 
     <h2 id="retention">How long we keep it</h2>
+    <p>Expired records are deleted the next time someone signs in or signs up, so a record may outlast its period by however long the service sits idle.</p>
     <ul>
-      <li><strong>Account data and consent records:</strong> until your account is deleted.</li>
-      <li><strong>Sessions:</strong> a session stops working after 7 days or when you sign out.</li>
+      <li><strong>Account data and consent records:</strong> until you delete your account.</li>
+      <li><strong>Sessions:</strong> a session stops working after 7 days or when you sign out, and its record is deleted after that.</li>
+      <li><strong>Email verification codes:</strong> deleted once they expire, 10 minutes after they are sent.</li>
+      <li><strong>Sign-up attempts:</strong> 30 days.</li>
+      <li><strong>Account audit events:</strong> 1 year, or until you delete your account.</li>
       <li><strong>Control-plane audit log:</strong> 90 days.</li>
       <li><strong>Rate-limit counters:</strong> the length of the limit window, usually a minute.</li>
       <li><strong>Request metrics:</strong> kept by Cloudflare Analytics Engine for up to three months.</li>
       <li><strong>Concierge answers:</strong> cached for up to 24 hours, keyed by a hash of the question. The conversation itself stays in your browser tab.</li>
-      <li><strong>Sign-up attempts and account audit events:</strong> until your account is deleted, or until you ask us to delete them.</li>
     </ul>
 
     <h2 id="cookies">Cookies</h2>
@@ -92,7 +95,7 @@
       <li>give you your data in a portable format;</li>
       <li>stop processing based on consent, at any time.</li>
     </ul>
-    <p>Account deletion is not yet available as a button in the dashboard. Ask us through the private contact above and we will delete your account and the data linked to it. We answer requests within one month.</p>
+    <p>You can delete your account yourself on the <a href="/content/account">Account page</a>. That removes your account, the projects and API keys it owns, your sign-in methods, sessions, consent records, sign-up attempts and audit events from our database at once. Copies in the control-plane audit log expire within 90 days and request metrics within three months. For any other request, contact us at the address above; we answer within one month.</p>
     <p>You can also complain to a data protection authority: in the UK, the <a href="https://ico.org.uk/make-a-complaint/">Information Commissioner's Office</a>; in the EU, the authority where you live or work.</p>
 
     <h2 id="children">Children</h2>
