@@ -26,7 +26,7 @@ export const LOGIN_RATE_LIMIT = 5;                      // per IP per 15 min
 export const LOGIN_RATE_WINDOW = 15 * 60;
 export const SIGNUP_RATE_LIMIT = 5;                     // per IP per hour
 export const SIGNUP_RATE_WINDOW = 60 * 60;
-export const POLICY_VERSION = "2026-06-21";             // bump on ToS/Privacy revision
+export const POLICY_VERSION = "2026-12-08";             // bump on ToS/Privacy revision
 
 // Signup → onboarding API key handoff via short-lived HttpOnly cookie.
 // The cookie is HMAC-signed so a tampered value can't trick the reveal

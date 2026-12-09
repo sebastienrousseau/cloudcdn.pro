@@ -7232,6 +7232,30 @@
     "size": 357
   },
   {
+    "name": "site-screenshot-0.0.26.avif",
+    "path": "jspassgen/v1/images/site-screenshot-0.0.26.avif",
+    "project": "jspassgen",
+    "category": "images",
+    "format": "avif",
+    "size": 35517
+  },
+  {
+    "name": "site-screenshot-0.0.26.png",
+    "path": "jspassgen/v1/images/site-screenshot-0.0.26.png",
+    "project": "jspassgen",
+    "category": "images",
+    "format": "png",
+    "size": 184759
+  },
+  {
+    "name": "site-screenshot-0.0.26.webp",
+    "path": "jspassgen/v1/images/site-screenshot-0.0.26.webp",
+    "project": "jspassgen",
+    "category": "images",
+    "format": "webp",
+    "size": 55488
+  },
+  {
     "name": "jspassgen.svg",
     "path": "jspassgen/v1/logos/jspassgen.svg",
     "project": "jspassgen",
@@ -13630,6 +13654,14 @@
     "category": "titles",
     "format": "svg",
     "size": 76821
+  },
+  {
+    "name": "standards.svg",
+    "path": "standards/v1/logos/standards.svg",
+    "project": "standards",
+    "category": "logos",
+    "format": "svg",
+    "size": 446
   },
   {
     "name": "favicon.ico",
@@ -34509,7 +34541,7 @@
     "project": "whitecollarboxingtraining",
     "category": "logos",
     "format": "svg",
-    "size": 18421
+    "size": 18234
   },
   {
     "name": "favicon.ico",

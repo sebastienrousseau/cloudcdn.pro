@@ -13,6 +13,59 @@ into the *sprints* used during development.
 
 ## [Unreleased]
 
+## [0.0.34]
+
+### Security
+
+- **Privacy Policy and Terms of Service**: Sign-up asked people to
+  accept a Privacy Policy and Terms of Service at `/content/privacy`
+  and `/content/terms`, and recorded that consent at version
+  2026-06-21, but neither page existed. Both are now published at
+  those paths, and `POLICY_VERSION` moves to 2026-12-08, the version
+  the pages carry. The Privacy Policy lists the data the code stores,
+  why, the providers that receive it (Cloudflare, Resend, the OAuth
+  providers, Have I Been Pwned), retention and your rights; account
+  deletion is by request until the dashboard offers it. A test keeps
+  the sign-up links, the pages and the consent version in step.
+
+### Added
+
+- **Demo GIFs for the jspassgen family**: each member's README demo,
+  copied from its `.github/demo.gif` on `feat/v0.0.26`, so the READMEs
+  load it from here instead of `raw.githubusercontent.com`:
+  `jspassgen/v1/images/demo-0.0.26.gif` (existing tenant), and the new
+  tenants `jspassgen-cli`, `jspassgen-mcp`, `jspassgen-lsp` and
+  `jspassgen-sdk-cpp`, each at `<tenant>/v1/images/demo-0.0.26.gif`.
+  A published file never changes: the zone's cache rule caches static
+  files by extension for 30 days at the edge and 7 in browsers
+  (`docs/cloudflare-zone.md`), and `_headers` marks PNG, SVG, WebP and
+  AVIF immutable for a year, so a new render is
+  published under the version of the release that ships it and the
+  README moves to the new name. The GIFs are served as static files and
+  are not listed in `manifest.json`, which holds no GIFs.
+- **standards logo and demo**: the new `standards` tenant serves
+  `standards/v1/logos/standards.svg` and
+  `standards/v1/images/demo-0.0.19.gif`, copied from `.github/logo.svg`
+  and `.github/demo.gif` in `sebastienrousseau/standards`, whose README
+  moves to these URLs in its 0.0.19 release.
+- **jspassgen.com screenshot**:
+  `jspassgen/v1/images/site-screenshot-0.0.26.png`, the 1500x1000 home
+  page screenshot the jspassgen.com README shows, copied from
+  `static/images/screenshot.png` on its `feat/v0.0.26`, with WebP and
+  AVIF variants made with the `compress-images` settings.
+- **Reserved slugs**: `jspassgen-cli`, `jspassgen-lsp`, `jspassgen-mcp`,
+  `jspassgen-sdk-cpp` and `standards` join
+  `functions/api/_legacy-tenants.json`, so no self-service account can
+  claim them.
+- **Asset manifest**: `manifest.json` and `cloudcdn-paths.d.ts` list the
+  standards logo and the jspassgen.com screenshot with its variants.
+
+### Changed
+
+- **Footer links**: the homepage footer, in every language, links the
+  Privacy Policy and Terms of Service. The data handling page points
+  to both.
+
 ## [0.0.33]
 
 ### Security
