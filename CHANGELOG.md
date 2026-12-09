@@ -13,6 +13,30 @@ into the *sprints* used during development.
 
 ## [Unreleased]
 
+### Security
+
+- **Repository files no longer served**: `/wrangler.toml`, `/AGENTS.md`,
+  `/SECRETS.md`, `/package.json` and `/migrations/0001_init.sql` still
+  answered 200 with their v0.0.30 content, although v0.0.31 stopped
+  deploying them. A path that missed under `/clients/` fell through to
+  Pages, whose asset layer answered from a past deployment, and a zone
+  purge does not reach that layer. The middleware now answers 404 itself
+  for any path outside the deployed tree (`functions/_deployed.js`), and a
+  test keeps that tree in step with `scripts/build-public.mjs`.
+
+### Added
+
+- **Edge probes**: the edge header check now expects `/wrangler.toml` to
+  answer 404 (asked without a cache-busting query), the Pages default host
+  to redirect with 301 to `https://cloudcdn.pro/`, and tenant SVGs to carry
+  `sandbox` in their Content-Security-Policy.
+
+### Fixed
+
+- **Implementation plan**: v0.0.35 work marked done; F1's cause recorded;
+  S-15 (Pages default host not redirecting) corrected to a wrong premise,
+  because the curl that measured it followed redirects.
+
 ## [0.0.35]
 
 ### Security

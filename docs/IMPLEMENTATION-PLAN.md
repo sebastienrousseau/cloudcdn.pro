@@ -49,11 +49,11 @@ instructions only in the rendered artifact, never in the repository copy.
 | --- | --- |
 | Status | Draft |
 | As of | 2026-12-09 |
-| Baseline | `sebastienrousseau/cloudcdn.pro` at `8833296`, release v0.0.34 (plus `feat/v0.0.35` at `9ba212a`, signed, open as PR #270) |
+| Baseline | `sebastienrousseau/cloudcdn.pro` at `70dc379`, release v0.0.35 (plus `feat/v0.0.36`) |
 | Scope | The cloudcdn.pro service (Pages site, Functions API, D1, KV, Durable Object, Vectorize and Workers AI bindings), the MCP server package `mcp/`, and the `cloudcdn.pro` zone |
 | Owner | Sebastien Rousseau |
 | Next review | 2027-01-08, or at v0.0.36, whichever comes first |
-| Plan version | 2 (history in section 15) |
+| Plan version | 3 (history in section 15) |
 | View | <https://claude.ai/artifact/VhRW2VhTKoofpbNqEdYvs4> |
 
 ## 1. Status
@@ -63,22 +63,21 @@ previous status to one dated line under "Earlier status". -->
 
 ### Status on 2026-12-09
 
-Four releases since the v1 report (v0.0.31 to v0.0.34, 2026-12-08 to
-2026-12-09) closed 40 of its 74 findings, including every live critical and
-high security finding, and the site went public on 2026-12-09
-(`LAUNCH_PUBLIC = "1"`, `wrangler.toml:34`). v0.0.35 (self-serve account
-deletion, retention purge, privacy contact) is committed and signed on
-`feat/v0.0.35` (`9ba212a`) and open as PR #270; the privacy address it
-publishes cannot receive mail until the owner turns on Cloudflare Email Routing. Next comes
-v0.0.35, then a v0.0.36 that closes the rest of the launch hardening before
-the Workers migration starts.
+v0.0.35 shipped on 2026-12-09 (PR #270, `70dc379`): self-serve account
+deletion, the retention purge and `privacy@cloudcdn.pro`, which Cloudflare
+Email Routing now forwards (test mail delivered 2026-12-09). A full zone
+purge the same day fixed the cached tenant SVGs, but not the repository
+files the edge still served: those come from Pages' asset layer, which a
+zone purge does not reach, and v0.0.36 stops the middleware handing such
+paths to Pages (WP-103). S-15 was a measurement error: the Pages default
+host has redirected all along.
 
 | Measure | Value | How it was measured |
 | --- | --- | --- |
-| Release | v0.0.34 (Latest, 2026-12-09T07:58:22Z) | `gh release list -L 6`, 2026-12-09 |
+| Release | v0.0.35 (Latest, 2026-12-09T14:27:03Z) | `gh release list -L 3`, 2026-12-09 |
 | MCP package | `@sebastienrousseau/cloudcdn-mcp` 0.2.0, tag `mcp/v0.2.0`, npm provenance | `mcp/package.json:3`; publish confirmed in session, 2026-12-08 |
 | Category average | 5.9 / 10 (14 categories) | section 7, scored 2026-12-09 |
-| Open findings | 44: 0 CRITICAL, 16 HIGH, 19 MEDIUM, 9 LOW | section 6, 2026-12-09 |
+| Open findings | 42: 0 CRITICAL, 16 HIGH, 17 MEDIUM, 9 LOW | section 6, 2026-12-09 |
 | Closed findings from v1 | 40 of 74 | section 6, 2026-12-09 |
 | Open Dependabot, code-scanning, secret-scanning alerts | 0, 0, 0 | `gh api repos/sebastienrousseau/cloudcdn.pro/{dependabot,code-scanning,secret-scanning}/alerts?state=open --jq length`, 2026-12-09 |
 | Open PRs, open issues | 1 (#270, the v0.0.35 release PR), 0 | `gh pr list --state open`, `gh issue list --state open`, 2026-12-09 |
@@ -93,16 +92,17 @@ the Workers migration starts.
 | v1 Phase 1, part 1 (v0.0.32) | DONE | PR #267, commit `874cd98`, tag v0.0.32 | Operator actions unconfirmed (F4) |
 | v1 Phase 1, part 2 (v0.0.33) | DONE | PR #268, commit `48aa6d6`, tag v0.0.33 | Nothing |
 | Privacy Policy and Terms (v0.0.34) | DONE | PR #269, commit `8833296`, tag v0.0.34 | Nothing |
-| M1 / WP-101 account deletion and retention | PARTIAL | PR #270, commits `7e3f803` to `9ba212a` (signature `G`) | Review, CI, merge on the owner's OK; D12 decides merge order |
-| M1 / WP-102 privacy mailbox | BLOCKED | zone has null MX `0 .`, `v=spf1 -all` (session check, 2026-12-09) | Owner turns on Email Routing |
-| M1 / WP-103 edge cache purge | BLOCKED | `CLOUDFLARE_PURGE_TOKEN not set` in the 2026-12-09 deploy log | Owner creates the token and purges |
+| M1 / WP-101 account deletion and retention | DONE | PR #270, `70dc379`, tag v0.0.35; live `DELETE /api/account` without a session answers 401 | Nothing |
+| M1 / WP-102 privacy mailbox | DONE | Email Routing enabled, rule `privacy@` active, MX/SPF/DKIM live on the zone nameservers; test mail delivered, 2026-12-09 | Nothing |
+| M1 / WP-103 stale edge copies | PARTIAL | full zone purge 2026-12-09 (tenant logo now `sandbox`); middleware fix on `feat/v0.0.36` | Deploy v0.0.36; owner binds `CLOUDFLARE_PURGE_TOKEN` (P-03) |
 | M2 to M12 | OPEN | this plan | Everything in section 10 |
 
-**Next:** v0.0.35 (M1). First task: the owner turns on Email Routing for
-`privacy@cloudcdn.pro` (WP-102), then merges PR #270 once CI is green.
+**Next:** v0.0.36 (M2). First task: ship the WP-103 middleware fix on
+`feat/v0.0.36` and confirm `/wrangler.toml` answers 404 live.
 
 ### Earlier status
 
+- 2026-12-09 (morning): v0.0.31 to v0.0.34 had closed 40 of 74 v1 findings; v0.0.35 open as PR #270, waiting on Email Routing.
 - 2026-12-08: v1 research report scored the repository at about 4/10 on its own 10-category scale, with one live critical (S-01) and five live mediums; Phase 0 not started.
 
 ## 2. Decisions
@@ -203,7 +203,7 @@ tier; any image host other than cloudcdn.pro for the project's own assets.
 | `curl .../clients/cloudcdn/v1/logos/cloudcdn.svg` | HIT, `age: 730250`, CSP without `sandbox`; with a fresh query: MISS, CSP `default-src 'none'; ... sandbox` | 2026-12-09 |
 | `curl .../clients/cloudcdn/v1/logos/cloudcdn.svg?x=<new>` twice | MISS then HIT per distinct query string | 2026-12-09 |
 | `curl https://cloudcdn.pro/cloudcdn/v1/logos/cloudcdn.svg` | 200, 664,518 B | 2026-12-09 |
-| `curl https://cloudcdn-pro.pages.dev/` and `/api/auth/session` | 200 and 200 (no redirect to cloudcdn.pro) | 2026-12-09 |
+| `curl -q -sI https://cloudcdn-pro.pages.dev/` | 301 to `https://cloudcdn.pro/` (an earlier run without `-q` followed the redirect and read 200) | 2026-12-09 |
 | `curl https://cloudcdn.pro/api/analytics`; `/api/health?deep=1` | 401; 401 | 2026-12-09 |
 | `curl https://cloudcdn.pro/api/nope` | 404, `application/problem+json`, `x-api-version: 2026-04-01`, `x-request-id` set | 2026-12-09 |
 | `curl 'https://cloudcdn.pro/api/lqip?url=/%5Cevil.example/x.png'` | 400 | 2026-12-09 |
@@ -233,7 +233,7 @@ one work item. Corrections to earlier findings stay, marked WRONG-PREMISE. -->
 
 IDs A-, P-, S- and D- come from the v1 report (architecture, performance,
 security, DX audits); F-numbers are new in v2. Re-verification on 2026-12-09
-found no WRONG-PREMISE finding. Severity below is today's, which can differ
+found S-15 WRONG-PREMISE (see Corrections). Severity below is today's, which can differ
 from v1.
 
 ### Open findings
@@ -256,9 +256,7 @@ from v1.
 | A-08 | HIGH | P4 | `account_zones.origin_url` and `edge_hostname` are stored and never served: no origin pull, no per-tenant hostnames | `migrations/0002_account_zones.sql`; v1 arch audit | CLAIMED | WP-1206 |
 | A-09 | HIGH | P5 | RBAC is schema only: `memberships.role` is written as `owner` and never read; no invites | v1 arch audit; `functions/api/auth/signup.js` | CLAIMED | WP-1205 |
 | A-10 | HIGH | P5 | Metering is global (`global-transform`, `global-chat`); `enforceCap` guards only `/api/assets/process` | `functions/api/assets/process.js:83`; `functions/api/account/_quota.js:13` | READ | WP-1204 |
-| F1 | MEDIUM | P3 | The edge still serves objects cached before v0.0.31 and v0.0.32: `/wrangler.toml`, `/AGENTS.md`, `/SECRETS.md`, `/package.json`, `/migrations/0001_init.sql` return 200, and cached tenant SVGs carry the old CSP without `sandbox` | `curl` 2026-12-09: `/wrangler.toml` 200, 6,351 B, `age: 125823`; logo `age: 730250` | VERIFIED | WP-103 |
-| S-15 | MEDIUM | P3 | `https://cloudcdn-pro.pages.dev/` serves the full site and live API with 200 instead of the 301 that `canonicalHostRedirect` should send, outside the zone WAF and rate rules; per-deployment preview hosts are behind Access (D19) | `curl` 2026-12-09; `functions/_middleware.js:226-235,263` | VERIFIED | WP-202 |
-| F2 | MEDIUM | P3 | Account deletion is by email request and retention is unbounded in production: v0.0.35, which fixes both, is not merged | `curl /content/account` 404, 2026-12-09; PR #270 open | VERIFIED | WP-101 |
+| F1 | MEDIUM | P3 | Repository files (`/wrangler.toml`, `/AGENTS.md`, `/SECRETS.md`, `/package.json`, `/migrations/0001_init.sql`) still answer 200 with v0.0.30 content: a miss under `/clients/` falls through to `context.next()`, and Pages' asset layer answers from a past deployment; a zone purge does not reach it, a query string does (404). Cached tenant SVGs without `sandbox` were cleared by the zone purge | `curl -q` 2026-12-09 after the purge: `/package.json` 200, `"version": "0.0.30"`, `cf-cache-status: DYNAMIC`, `age: 110676`; `functions/_middleware.js` `serveClientAsset` | VERIFIED | WP-103 |
 | F3 | MEDIUM | P1 | No real end-to-end sign-up (email, Turnstile, Resend confirmation) has been confirmed in production since launch | session, 2026-12-09: owner asked, answer unknown | INFERRED | WP-104 |
 | F4 | MEDIUM | P3 | The v0.0.31 and v0.0.32 operator actions are unconfirmed: migration `0003` on the remote D1, redeploys of the four helper Workers (`workers_dev = false`), and the rate-limiter `/peek` route | `CHANGELOG.md` 0.0.31 and 0.0.32 "Operator actions"; `workers/*/wrangler.toml:8-9` | INFERRED | WP-105 |
 | S-19 | MEDIUM | C4 | `release.yml` has no `environment` gate with a required reviewer, no `git verify-tag`, no ancestor check on `origin/main`; the tag-injection part closed in v0.0.31 | `grep environment\|verify-tag\|is-ancestor .github/workflows/release.yml` (no match), 2026-12-09 | READ | WP-204 |
@@ -326,6 +324,13 @@ from v1.
 | D-06 | HIGH | Health checks omitted D1 and helpers | v0.0.32 (#267) | `functions/api/health.js:137-146` | READ |
 | D-09 | MEDIUM | OpenAPI incomplete | v0.0.33 (#268) | spec-sync at 100% both ways; 61 paths in `openapi.json` (`feat/v0.0.35`) | READ |
 | D-13 | MEDIUM | Analytics schema could not bill | v0.0.33 (#268) | CHANGELOG 0.0.33 "Account dimension" | READ |
+| F2 | MEDIUM | Account deletion by email request only; retention unbounded | v0.0.35 (#270) | live `/content/account` 200 and `DELETE /api/account` 401, 2026-12-09 | VERIFIED |
+
+### Corrections
+
+| ID | Severity | Finding as raised | Evidence it was wrong | Provenance | Fixed by |
+| --- | --- | --- | --- | --- | --- |
+| S-15 | WRONG-PREMISE | `https://cloudcdn-pro.pages.dev/` answers 200 instead of redirecting | The measuring curl followed redirects (a curl config file); `curl -q -sI https://cloudcdn-pro.pages.dev/` answers 301 to `https://cloudcdn.pro/`, 2026-12-09 | VERIFIED | none needed; WP-202 keeps only the live probe |
 
 ## 7. Scorecard and the 10/10 bar
 
@@ -500,7 +505,7 @@ v0.0.31 to v0.0.34. Adds `DELETE /api/account`; breaks no caller.
 
 #### WP-101. Ship self-serve account deletion and the retention purge
 
-- **State:** PARTIAL (PR #270 open, commits `7e3f803` to `9ba212a`, all signed; not merged; D12 open)
+- **State:** DONE (PR #270 merged as `70dc379`, tag v0.0.35, 2026-12-09)
 - **Problem:** F2: deletion is by email request and retention is unbounded; `/content/account` returns 404 (2026-12-09).
 - **Change:** `DELETE /api/account` erases the user, owned accounts and every linked row in one D1 transaction; the Account page signs out or deletes after the email is typed; the retention purge deletes sign-up attempts after 30 days, audit events after 1 year, sessions and email codes at expiry; Privacy Policy and Terms move to 2026-12-09.
 - **Files:** `functions/api/account/index.js`, `functions/api/auth/_erase.js`, `functions/api/auth/_retention.js`, `functions/api/auth/_lib.js`, `cdn/en/content/account.html`, `cdn/shared/account.js`, `cdn/en/content/privacy.html`, `cdn/en/content/terms.html`, `cdn/en/api-reference/openapi.json`, `scripts/tests/account-delete.test.js`, `scripts/tests/retention.test.js`, `scripts/tests/support/sqlite-d1.js`.
@@ -523,7 +528,7 @@ Content-Type: application/json
 
 #### WP-102. Turn on Email Routing for the privacy address
 
-- **State:** BLOCKED (owner action: zone has null MX `0 .` and `v=spf1 -all`, session check 2026-12-09)
+- **State:** DONE (Email Routing enabled, null MX and `v=spf1 -all` replaced, test mail delivered, 2026-12-09)
 - **Problem:** S-20: the privacy address in v0.0.35 cannot receive mail.
 - **Change:** enable Cloudflare Email Routing on the zone, replacing the null MX and adjusting SPF so DMARC `p=reject` still holds for outbound Resend mail; route `privacy@` to the owner's mailbox. Optionally restrict the Resend API key to sending from `cloudcdn.pro`.
 - **Files:** none in the repo; `docs/cloudflare-zone.md` gains one line in the same PR (zone-posture change).
@@ -537,12 +542,12 @@ Content-Type: application/json
 
 #### WP-103. Bind the purge token and purge the edge once
 
-- **State:** BLOCKED (owner action: `CLOUDFLARE_PURGE_TOKEN` not set, deploy log 2026-12-09)
+- **State:** PARTIAL (full zone purge 2026-12-09; middleware fix on `feat/v0.0.36`; token still unset)
 - **Problem:** F1 (pre-fix repo files and old tenant CSP still served from cache) and P-03 (no post-deploy purge).
-- **Change:** create a zone-scoped Cache Purge token, store it as the `CLOUDFLARE_PURGE_TOKEN` Actions secret, purge everything once, then let `deploy.yml` purge `/shared/` and `/cdn/shared/` on each deploy. A handover script `/tmp/cloudcdn.pro/purge-edge.sh` runs a read-only preflight first.
-- **Files:** none in the repo (`deploy.yml:188-197` already has the step).
+- **Change:** purge the zone once (done 2026-12-09: it cleared the tenant SVGs but not the repository files). The middleware now answers 404 itself for any path outside the deployed tree (`functions/_deployed.js`, kept in step with `scripts/build-public.mjs` by a test), so Pages' asset layer, which a zone purge does not reach, is never asked for one. Then the owner creates a zone-scoped Cache Purge token as the `CLOUDFLARE_PURGE_TOKEN` Actions secret so `deploy.yml` purges `/shared/` and `/cdn/shared/` on each deploy (P-03).
+- **Files:** `functions/_deployed.js`, `functions/_middleware.js`, `scripts/tests/deployed-paths.test.js` (`deploy.yml:188-197` already has the purge step).
 - **Interface:** none.
-- **Test first:** `curl -s -o /dev/null -w '%{http_code}' https://cloudcdn.pro/wrangler.toml` returns 200 today.
+- **Test first:** `scripts/tests/deployed-paths.test.js` failed 9 of 13 against the fall-through (seen 2026-12-09); live, `curl -q -s -o /dev/null -w '%{http_code}' https://cloudcdn.pro/wrangler.toml` returns 200 today.
 - **Done when:** that request returns 404, the cached logo carries `sandbox` in its CSP, and the next deploy log prints `purged /cdn/shared/ and /shared/`.
 - **Gate:** `edge-headers.yml` gains probes for `/wrangler.toml` 404 and the tenant `sandbox` CSP (added in WP-202).
 - **Breaking:** none; the first requests after the purge are cache misses.
@@ -599,17 +604,17 @@ endpoint.
 - **Rollback:** revert the config change; tests stay.
 - **Effort:** L · **Depends on:** WP-101 · **Owner:** Sebastien Rousseau
 
-#### WP-202. Make the Pages default host redirect, and probe it
+#### WP-202. Probe the Pages default host redirect
 
-- **State:** OPEN
-- **Problem:** S-15: `https://cloudcdn-pro.pages.dev/` and `/api/auth/session` return 200 (2026-12-09) although `canonicalHostRedirect` (`functions/_middleware.js:226-235`) should send 301.
-- **Change:** reproduce on a preview, find why the host check misses on Pages (the comparison reads `request.url`), fix it, and add live probes to `edge-headers.yml` for the redirect, `/wrangler.toml` 404 and the tenant `sandbox` CSP.
+- **State:** OPEN (the redirect works; S-15 was WRONG-PREMISE, 2026-12-09)
+- **Problem:** nothing checks the redirect, `/wrangler.toml` 404 or the tenant `sandbox` CSP on the live site, so a regression or a stale copy (F1) goes unseen.
+- **Change:** add live probes to `edge-headers.yml` for the `cloudcdn-pro.pages.dev` 301, `/wrangler.toml` 404 and the tenant `sandbox` CSP, using `curl -q` or `fetch` with `redirect: "manual"`.
 - **Files:** `functions/_middleware.js`, `scripts/tests/middleware*.test.js`, `scripts/check-edge-headers.mjs`.
 - **Interface:** `GET https://cloudcdn-pro.pages.dev/<path>` returns 301 to `https://cloudcdn.pro/<path>`; other methods 308.
-- **Test first:** the live probe fails today (200).
+- **Test first:** the `/wrangler.toml` probe fails today (200).
 - **Done when:** `curl -s -o /dev/null -w '%{http_code}' https://cloudcdn-pro.pages.dev/` returns 301.
 - **Gate:** Edge header check.
-- **Breaking:** clients calling the API on the Pages host must use `cloudcdn.pro` (308 keeps method and body).
+- **Breaking:** none.
 - **Rollback:** revert the commit.
 - **Effort:** S · **Depends on:** none · **Owner:** Sebastien Rousseau
 
@@ -1145,8 +1150,8 @@ commercialisation (C). C items wait for D1.
 | 0.0.45 | M11 | WP-1101, WP-1102 | No | C4, C7 | 2027-04 (INFERRED) |
 | 0.0.46+ | M12 | WP-1201 to WP-1208 | Per package | P5, P1 | after D1 |
 
-**This week:** WP-102 (owner: Email Routing), then WP-101 (review and
-merge PR #270); WP-103 (owner: purge token and one full purge).
+**This week:** ship WP-103 in v0.0.36 and confirm `/wrangler.toml` 404
+live; WP-202 probes; owner: purge token (P-03).
 
 ## 12. Risks
 
@@ -1209,5 +1214,6 @@ The plan is complete when:
 
 | Plan version | Date | Change |
 | --- | --- | --- |
+| 3 | 2026-12-09 | v0.0.35 shipped (WP-101, WP-102 DONE, F2 closed); WP-103 partial with F1's cause found in Pages' asset layer; S-15 corrected to WRONG-PREMISE |
 | 2 | 2026-12-09 | Rewrite in the template shape; every v1 finding re-verified against `8833296` and the `feat/v0.0.35` tree (40 closed, 34 open, 10 new); milestones M1 to M12 from v0.0.35; markdownlint and link check run on this file |
 | 1 | 2026-12-08 | Research report `reports/CloudCDN 2027 roadmap research.md`, audits of `643d01f` (v0.0.29), phases 0 to 4 |
