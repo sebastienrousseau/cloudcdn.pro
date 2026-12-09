@@ -170,6 +170,49 @@ describe('generate-dist-catalogue.mjs', () => {
     expect(out.packages[0].registries[0].error).toBe('HTTP 404');
   });
 
+  it('keeps the last published version when a lookup fails', async () => {
+    fs.writeFileSync(tmpSpec, JSON.stringify({
+      featured: 'kept',
+      categories: [{ id: 'cli', name: 'CLI', tagline: 't' }],
+      packages: [
+        { name: 'Kept', slug: 'kept', category: 'cli', tagline: '.',
+          registries: [{ type: 'github-releases', repo: 'o/kept' }], install: { github: 'x' } },
+      ],
+    }));
+    fs.writeFileSync(tmpOut, JSON.stringify({ packages: [{ slug: 'kept',
+      registries: [{ type: 'github-releases', repo: 'o/kept', version: '1.2.3', ok: true }] }] }));
+    globalThis.fetch = vi.fn().mockResolvedValue(new Response('slow down', { status: 429 }));
+
+    const { main } = await import('../dist/generate-dist-catalogue.mjs');
+    await main(tmpSpec, tmpOut, tmpDir);
+    const pkg = JSON.parse(fs.readFileSync(tmpOut, 'utf-8')).packages[0];
+    expect(pkg.primary_version).toBe('1.2.3');
+    expect(pkg.registries[0]).toMatchObject({ version: '1.2.3', ok: true, stale: true, error: 'HTTP 429' });
+  });
+
+  it.each([
+    ['its own tenant logo', { slug: 'foo', repo: 'o/foo' }, '/foo/v1/logos/foo.svg'],
+    ['the logo named after its repository', { slug: 'bar-github-io', repo: 'o/Bar.github.io' }, '/bar/v1/logos/bar.svg'],
+    ['its project family logo', { slug: 'foo-lsp', repo: 'o/foo-lsp' }, '/foo/v1/logos/foo.svg'],
+    ['the logo it declares', { slug: 'foo', repo: 'o/foo', logo: '/x/v1/logos/x.svg' }, '/x/v1/logos/x.svg'],
+    ['no logo when none exists', { slug: 'nope', repo: 'o/nope' }, undefined],
+  ])('gives a package %s', async (_label, fields, logo) => {
+    for (const t of ['foo', 'bar']) {
+      fs.mkdirSync(path.join(tmpDir, t, 'v1', 'logos'), { recursive: true });
+      fs.writeFileSync(path.join(tmpDir, t, 'v1', 'logos', `${t}.svg`), '<svg/>');
+    }
+    fs.writeFileSync(tmpSpec, JSON.stringify({
+      featured: fields.slug,
+      categories: [{ id: 'cli', name: 'CLI', tagline: 't' }],
+      packages: [{ name: 'P', category: 'cli', tagline: '.', registries: [], install: { github: 'x' }, ...fields }],
+    }));
+    globalThis.fetch = vi.fn();
+
+    const { main } = await import('../dist/generate-dist-catalogue.mjs');
+    await main(tmpSpec, tmpOut, tmpDir);
+    expect(JSON.parse(fs.readFileSync(tmpOut, 'utf-8')).packages[0].logo).toBe(logo);
+  });
+
   it('records error text when fetch throws (network failure)', async () => {
     fs.writeFileSync(tmpSpec, JSON.stringify({
       featured: 'flaky',

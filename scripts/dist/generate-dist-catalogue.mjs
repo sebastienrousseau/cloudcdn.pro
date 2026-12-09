@@ -24,13 +24,14 @@
  * @module scripts/dist/generate-dist-catalogue
  */
 
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const SPEC_PATH = resolve(__dirname, 'packages-catalogue.json');
 const OUT_PATH = resolve(__dirname, '../../cdn/en/dist/_dist.json');
+const CLIENTS_DIR = resolve(__dirname, '../../clients');
 
 // Registry priority when choosing the displayed "primary" version of a
 // package that's published to more than one registry.
@@ -105,31 +106,68 @@ async function fetchLatestVersion({ type, name, repo }) {
   };
 }
 
-/** Augment a single package with per-registry version info + primary. */
-async function augment(pkg) {
-  const registries = pkg.registries || [];
-  const results = await Promise.all(registries.map(fetchLatestVersion));
-  // Pick the primary version following REGISTRY_PRIORITY; fall back to the
-  // first registry with a hit.
-  let primary = null;
+/** Choose the primary result following REGISTRY_PRIORITY, else any hit. */
+function pickPrimary(results) {
   for (const rt of REGISTRY_PRIORITY) {
-    primary = results.find((r) => r?.ok && r.type === rt);
-    if (primary) break;
+    const hit = results.find((r) => r?.ok && r.type === rt);
+    if (hit) return hit;
   }
-  if (!primary) primary = results.find((r) => r?.ok) ?? null;
+  return results.find((r) => r?.ok) ?? null;
+}
+
+/**
+ * A failed lookup (rate limit, outage, no token) keeps the version the
+ * last run published, marked stale, instead of blanking the package.
+ */
+function withPrevious(result, prev) {
+  if (result?.ok || !prev?.ok || !prev.version) return result;
+  return { ...result, ok: true, stale: true, version: prev.version, page: prev.page ?? null };
+}
+
+/**
+ * The served path of the first logo that exists, by tenant name: the
+ * slug, the repository name (without .github.io), then its family (the
+ * part before the first hyphen, as for bankstatementparser-writer-ofx).
+ */
+export function resolveLogo(pkg, clientsDir = CLIENTS_DIR) {
+  if (pkg.logo) return pkg.logo;
+  const repoName = String(pkg.repo || '').split('/').pop().toLowerCase().replace(/\.github\.io$/, '');
+  const names = [pkg.slug, repoName, repoName.split('-')[0]];
+  const hit = names.find((n) => n && existsSync(resolve(clientsDir, n, 'v1', 'logos', `${n}.svg`)));
+  return hit ? `/${hit}/v1/logos/${hit}.svg` : undefined;
+}
+
+/** One registry's entry in the output: its spec plus the lookup result. */
+function registryEntry(reg, result) {
+  const r = result || {};
+  const error = r.error ?? (r.status ? `HTTP ${r.status}` : null);
+  const entry = { ...reg, version: r.version ?? null, ok: !!r.ok, page: r.page ?? null, error };
+  if (r.stale) entry.stale = true;
+  return entry;
+}
+
+/** Augment a single package with per-registry version info + primary. */
+async function augment(pkg, previous, clientsDir) {
+  const registries = pkg.registries || [];
+  const fetched = await Promise.all(registries.map(fetchLatestVersion));
+  const results = fetched.map((r, i) => withPrevious(r, previous?.registries?.[i]));
+  const primary = pickPrimary(results);
+  const logo = resolveLogo(pkg, clientsDir);
 
   return {
     ...pkg,
+    ...(logo ? { logo } : {}),
     primary_version: primary?.version ?? null,
     primary_registry: primary?.type ?? null,
-    registries: registries.map((r, i) => ({
-      ...r,
-      version: results[i]?.version ?? null,
-      ok: !!results[i]?.ok,
-      page: results[i]?.page ?? null,
-      error: results[i]?.error ?? (results[i]?.status ? `HTTP ${results[i].status}` : null),
-    })),
+    registries: registries.map((r, i) => registryEntry(r, results[i])),
   };
+}
+
+/** The packages of the last published output, by slug; empty when absent. */
+function readPrevious(outFile) {
+  if (!existsSync(outFile)) return new Map();
+  const prev = JSON.parse(readFileSync(outFile, 'utf-8'));
+  return new Map((prev.packages || []).map((p) => [p.slug, p]));
 }
 
 /** Run an async map with a bounded concurrency. */
@@ -151,14 +189,18 @@ async function mapConcurrent(items, fn, concurrency) {
  *
  * @param {string} [specPathOverride]
  * @param {string} [outPathOverride]
+ * @param {string} [clientsDirOverride]
  * @returns {Promise<{ packages: number, registries: number }>}
  */
-export async function main(specPathOverride, outPathOverride) {
+export async function main(specPathOverride, outPathOverride, clientsDirOverride) {
   const specFile = specPathOverride || SPEC_PATH;
   const outFile = outPathOverride || OUT_PATH;
   const spec = JSON.parse(readFileSync(specFile, 'utf-8'));
 
-  const augmented = await mapConcurrent(spec.packages, augment, PER_PKG_CONCURRENCY);
+  const previous = readPrevious(outFile);
+  const clientsDir = clientsDirOverride || CLIENTS_DIR;
+  const augmented = await mapConcurrent(
+    spec.packages, (pkg) => augment(pkg, previous.get(pkg.slug), clientsDir), PER_PKG_CONCURRENCY);
 
   const out = {
     generated_at: new Date().toISOString(),
