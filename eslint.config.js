@@ -33,6 +33,7 @@ export default [
       'playwright-report/**',
       'test-results/**',
       '.wrangler/**',
+      '.claude/**',
     ],
   },
   js.configs.recommended,
