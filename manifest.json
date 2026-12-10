@@ -25744,6 +25744,14 @@
     "size": 42586
   },
   {
+    "name": "demo.webp",
+    "path": "sitemap-gen/v1/images/demo.webp",
+    "project": "sitemap-gen",
+    "category": "images",
+    "format": "webp",
+    "size": 346530
+  },
+  {
     "name": "sitemap-gen.svg",
     "path": "sitemap-gen/v1/logos/sitemap-gen.svg",
     "project": "sitemap-gen",
