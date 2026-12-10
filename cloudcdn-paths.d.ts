@@ -3226,6 +3226,7 @@ export type CdnPath =
   | "sitemap-gen/v1/icons/180x180.png"
   | "sitemap-gen/v1/icons/192x192.png"
   | "sitemap-gen/v1/icons/512x512.png"
+  | "sitemap-gen/v1/images/demo.webp"
   | "sitemap-gen/v1/logos/sitemap-gen.svg"
   | "sitemap-gen/v1/titles/title-sitemap-gen.svg"
   | "skeletonic/v1/banner/skeletonic.webp"
