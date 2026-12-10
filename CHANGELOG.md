@@ -18,6 +18,7 @@ into the *sprints* used during development.
 - **rss-gen README demo** at `clients/rssgen/v1/images/demo.webp`, so the rss-gen README loads every image from the CDN. It is an animated WebP converted losslessly from the repository's `.github/demo.gif` (same 25.76 s duration, looping), because GIF is not a served asset type.
 - **metadata-gen README demo** at `clients/metadata-gen/v1/images/demo.webp`, so the metadata-gen README loads every image from the CDN. It is an animated WebP converted losslessly from the repository's `.github/demo.gif` (same 15.48 s duration, looping), because GIF is not a served asset type.
 - **sitemap-gen README demo** at `clients/sitemap-gen/v1/images/demo.webp`, so the sitemap-gen README loads every image from the CDN. It is an animated WebP converted losslessly from the repository's `.github/demo.gif` (same 24.20 s duration, looping), because GIF is not a served asset type.
+- **oxml logo and favicon in Luminous Blue** at `clients/oxml/v1/logos/oxml-0.0.22.svg` and `clients/oxml/v1/favicon-0.0.22.ico`, for oxmllib.com 0.0.22 and its Lapis theme. The `<o/>` tile is #13427c (was #08417f) and the ring #93b6ff (was #93bef7). New names rather than replacements, because a published image is cached for up to a year; `logos/oxml.svg` and `favicon.ico` are unchanged.
 
 ## [0.0.36]
 
