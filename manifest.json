@@ -9504,6 +9504,14 @@
     "size": 15086
   },
   {
+    "name": "favicon-0.0.22.ico",
+    "path": "oxml/v1/favicon-0.0.22.ico",
+    "project": "oxml",
+    "category": "favicon-0.0.22.ico",
+    "format": "ico",
+    "size": 15086
+  },
+  {
     "name": "favicon.ico",
     "path": "oxml/v1/favicon.ico",
     "project": "oxml",
@@ -9566,6 +9574,14 @@
     "category": "images",
     "format": "webp",
     "size": 171360
+  },
+  {
+    "name": "oxml-0.0.22.svg",
+    "path": "oxml/v1/logos/oxml-0.0.22.svg",
+    "project": "oxml",
+    "category": "logos",
+    "format": "svg",
+    "size": 387
   },
   {
     "name": "oxml.svg",
