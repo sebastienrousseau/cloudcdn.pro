@@ -1230,6 +1230,19 @@ export type CdnPath =
   | "pacs008/v1/logos/pacs008.svg"
   | "pacs008/v1/logos/pacs008.webp"
   | "pacs008/v1/titles/title-pacs008.svg"
+  | "pain001-fast/v1/logos/pain001-fast.svg"
+  | "pain001-loader-mt101/v1/logos/pain001-loader-mt101.svg"
+  | "pain001-loader-xlsx/v1/logos/pain001-loader-xlsx.svg"
+  | "pain001-lsp/v1/logos/pain001-lsp.svg"
+  | "pain001-mcp/v1/logos/pain001-mcp.svg"
+  | "pain001-mockbank/v1/logos/pain001-mockbank.svg"
+  | "pain001-plugin-template/v1/logos/pain001-plugin-template.svg"
+  | "pain001-sdk-cpp/v1/logos/pain001-sdk-cpp.svg"
+  | "pain001-sdk-dotnet/v1/logos/pain001-sdk-dotnet.svg"
+  | "pain001-sdk-go/v1/logos/pain001-sdk-go.svg"
+  | "pain001-sdk-java/v1/logos/pain001-sdk-java.svg"
+  | "pain001-sdk-rust/v1/logos/pain001-sdk-rust.svg"
+  | "pain001-web/v1/logos/pain001-web.svg"
   | "pain001/favicon.ico"
   | "pain001/images/banners/banner-pain001.svg"
   | "pain001/images/favicon.ico"
@@ -5882,7 +5895,7 @@ export type CdnPath =
   | "xtasks/v1/titles/title-xtasks.svg";
 
 /** All project namespaces */
-export type CdnProject = "acmt001" | "agtmls" | "akande" | "alienstudio" | "askiso" | "audioanalyser" | "audiotextpro" | "audiowave" | "bankingonai" | "bankingoncloudnative" | "bankingonquantum" | "bankstatementparser" | "beonux" | "camt053" | "cloudcdn" | "cmn" | "common" | "corral" | "crypto-service" | "cs50x" | "dotfiles" | "dtt" | "euxis" | "frontmatter-gen" | "hsh" | "html-generator" | "http-handle" | "iceunit" | "inclusio" | "jspassgen" | "kaishi" | "kyberlib" | "l90s" | "langweave" | "libmake" | "libyml" | "llamadev" | "maccfg" | "mdx-gen" | "metadata-gen" | "mini-functions" | "nalufx" | "neferankh" | "noyalib" | "nucleusflow" | "open-sans" | "oxml" | "pacs008" | "pain001" | "password-generator-pro" | "pipelines" | "pm2md" | "publications" | "pythondev" | "qrc" | "raidhos" | "rlg" | "rousseau" | "routefinder" | "rssgen" | "rustdev" | "sebastienrousseau" | "serde_yml" | "shokunin" | "sinewavegenerator" | "sitemap-gen" | "skeletonic" | "standards" | "static-site-generator" | "staticdatagen" | "staticrux" | "staticweaver" | "stocks" | "stratos" | "talkwave" | "tunnelward" | "uon" | "vrd" | "whitecollarboxingtraining" | "wiserone" | "xtasks";
+export type CdnProject = "acmt001" | "agtmls" | "akande" | "alienstudio" | "askiso" | "audioanalyser" | "audiotextpro" | "audiowave" | "bankingonai" | "bankingoncloudnative" | "bankingonquantum" | "bankstatementparser" | "beonux" | "camt053" | "cloudcdn" | "cmn" | "common" | "corral" | "crypto-service" | "cs50x" | "dotfiles" | "dtt" | "euxis" | "frontmatter-gen" | "hsh" | "html-generator" | "http-handle" | "iceunit" | "inclusio" | "jspassgen" | "kaishi" | "kyberlib" | "l90s" | "langweave" | "libmake" | "libyml" | "llamadev" | "maccfg" | "mdx-gen" | "metadata-gen" | "mini-functions" | "nalufx" | "neferankh" | "noyalib" | "nucleusflow" | "open-sans" | "oxml" | "pacs008" | "pain001" | "pain001-fast" | "pain001-loader-mt101" | "pain001-loader-xlsx" | "pain001-lsp" | "pain001-mcp" | "pain001-mockbank" | "pain001-plugin-template" | "pain001-sdk-cpp" | "pain001-sdk-dotnet" | "pain001-sdk-go" | "pain001-sdk-java" | "pain001-sdk-rust" | "pain001-web" | "password-generator-pro" | "pipelines" | "pm2md" | "publications" | "pythondev" | "qrc" | "raidhos" | "rlg" | "rousseau" | "routefinder" | "rssgen" | "rustdev" | "sebastienrousseau" | "serde_yml" | "shokunin" | "sinewavegenerator" | "sitemap-gen" | "skeletonic" | "standards" | "static-site-generator" | "staticdatagen" | "staticrux" | "staticweaver" | "stocks" | "stratos" | "talkwave" | "tunnelward" | "uon" | "vrd" | "whitecollarboxingtraining" | "wiserone" | "xtasks";
 
 /** All available formats */
 export type CdnFormat = "avif" | "ico" | "png" | "svg" | "webp";

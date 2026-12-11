@@ -15,6 +15,7 @@ into the *sprints* used during development.
 
 ### Added
 
+- **pain001 v0.0.98 canonical logos and demos**: per-project SVG logos (`clients/<project>/v1/logos/<project>.svg`) and immutable `demo-0.0.98.gif` screens (`clients/<project>/v1/images/demo-0.0.98.gif`) across all fourteen repositories in the `pain001` ecosystem, including `clients/pain001-web/` for `pain001.github.io` and refreshed `0.0.98` recordings for `pain001-mcp` and the typed SDKs.
 - **rss-gen README demo** at `clients/rssgen/v1/images/demo.webp`, so the rss-gen README loads every image from the CDN. It is an animated WebP converted losslessly from the repository's `.github/demo.gif` (same 25.76 s duration, looping), because GIF is not a served asset type.
 - **metadata-gen README demo** at `clients/metadata-gen/v1/images/demo.webp`, so the metadata-gen README loads every image from the CDN. It is an animated WebP converted losslessly from the repository's `.github/demo.gif` (same 15.48 s duration, looping), because GIF is not a served asset type.
 - **sitemap-gen README demo** at `clients/sitemap-gen/v1/images/demo.webp`, so the sitemap-gen README loads every image from the CDN. It is an animated WebP converted losslessly from the repository's `.github/demo.gif` (same 24.20 s duration, looping), because GIF is not a served asset type.
