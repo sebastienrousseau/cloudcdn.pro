@@ -7408,324 +7408,116 @@
     "size": 47655
   },
   {
-    "name": "cables-vick-card-480.avif",
-    "path": "kyberlib/v1/images/cables-vick-card-480.avif",
+    "name": "chip-chosen-soul-card-480.avif",
+    "path": "kyberlib/v1/images/chip-chosen-soul-card-480.avif",
     "project": "kyberlib",
     "category": "images",
     "format": "avif",
-    "size": 16035
+    "size": 20003
   },
   {
-    "name": "cables-vick-card-480.webp",
-    "path": "kyberlib/v1/images/cables-vick-card-480.webp",
+    "name": "chip-chosen-soul-card-480.webp",
+    "path": "kyberlib/v1/images/chip-chosen-soul-card-480.webp",
     "project": "kyberlib",
     "category": "images",
     "format": "webp",
-    "size": 24946
+    "size": 36218
   },
   {
-    "name": "cables-vick-card-960.avif",
-    "path": "kyberlib/v1/images/cables-vick-card-960.avif",
+    "name": "chip-chosen-soul-card-960.avif",
+    "path": "kyberlib/v1/images/chip-chosen-soul-card-960.avif",
     "project": "kyberlib",
     "category": "images",
     "format": "avif",
-    "size": 61212
+    "size": 55318
   },
   {
-    "name": "cables-vick-card-960.webp",
-    "path": "kyberlib/v1/images/cables-vick-card-960.webp",
+    "name": "chip-chosen-soul-card-960.webp",
+    "path": "kyberlib/v1/images/chip-chosen-soul-card-960.webp",
     "project": "kyberlib",
     "category": "images",
     "format": "webp",
-    "size": 103604
+    "size": 97958
   },
   {
-    "name": "cables-vick-wide-1280.avif",
-    "path": "kyberlib/v1/images/cables-vick-wide-1280.avif",
+    "name": "chip-chosen-soul-wide-1280.avif",
+    "path": "kyberlib/v1/images/chip-chosen-soul-wide-1280.avif",
     "project": "kyberlib",
     "category": "images",
     "format": "avif",
-    "size": 77313
+    "size": 67340
   },
   {
-    "name": "cables-vick-wide-1280.webp",
-    "path": "kyberlib/v1/images/cables-vick-wide-1280.webp",
+    "name": "chip-chosen-soul-wide-1280.webp",
+    "path": "kyberlib/v1/images/chip-chosen-soul-wide-1280.webp",
     "project": "kyberlib",
     "category": "images",
     "format": "webp",
-    "size": 129342
+    "size": 118512
   },
   {
-    "name": "cables-vick-wide-1920.avif",
-    "path": "kyberlib/v1/images/cables-vick-wide-1920.avif",
+    "name": "chip-chosen-soul-wide-1920.avif",
+    "path": "kyberlib/v1/images/chip-chosen-soul-wide-1920.avif",
     "project": "kyberlib",
     "category": "images",
     "format": "avif",
-    "size": 157017
+    "size": 115220
   },
   {
-    "name": "cables-vick-wide-1920.webp",
-    "path": "kyberlib/v1/images/cables-vick-wide-1920.webp",
+    "name": "chip-chosen-soul-wide-1920.webp",
+    "path": "kyberlib/v1/images/chip-chosen-soul-wide-1920.webp",
     "project": "kyberlib",
     "category": "images",
     "format": "webp",
-    "size": 261564
+    "size": 199442
   },
   {
-    "name": "cables-vick-wide-768.avif",
-    "path": "kyberlib/v1/images/cables-vick-wide-768.avif",
+    "name": "chip-chosen-soul-wide-768.avif",
+    "path": "kyberlib/v1/images/chip-chosen-soul-wide-768.avif",
     "project": "kyberlib",
     "category": "images",
     "format": "avif",
-    "size": 29801
+    "size": 32378
   },
   {
-    "name": "cables-vick-wide-768.webp",
-    "path": "kyberlib/v1/images/cables-vick-wide-768.webp",
+    "name": "chip-chosen-soul-wide-768.webp",
+    "path": "kyberlib/v1/images/chip-chosen-soul-wide-768.webp",
     "project": "kyberlib",
     "category": "images",
     "format": "webp",
-    "size": 47568
+    "size": 58364
   },
   {
-    "name": "fans-chen-card-480.avif",
-    "path": "kyberlib/v1/images/fans-chen-card-480.avif",
+    "name": "dune-olah-card-480.avif",
+    "path": "kyberlib/v1/images/dune-olah-card-480.avif",
     "project": "kyberlib",
     "category": "images",
     "format": "avif",
-    "size": 22349
+    "size": 3274
   },
   {
-    "name": "fans-chen-card-480.webp",
-    "path": "kyberlib/v1/images/fans-chen-card-480.webp",
+    "name": "dune-olah-card-480.webp",
+    "path": "kyberlib/v1/images/dune-olah-card-480.webp",
     "project": "kyberlib",
     "category": "images",
     "format": "webp",
-    "size": 42564
+    "size": 4526
   },
   {
-    "name": "fans-chen-card-960.avif",
-    "path": "kyberlib/v1/images/fans-chen-card-960.avif",
+    "name": "dune-olah-card-960.avif",
+    "path": "kyberlib/v1/images/dune-olah-card-960.avif",
     "project": "kyberlib",
     "category": "images",
     "format": "avif",
-    "size": 56438
+    "size": 10922
   },
   {
-    "name": "fans-chen-card-960.webp",
-    "path": "kyberlib/v1/images/fans-chen-card-960.webp",
+    "name": "dune-olah-card-960.webp",
+    "path": "kyberlib/v1/images/dune-olah-card-960.webp",
     "project": "kyberlib",
     "category": "images",
     "format": "webp",
-    "size": 107134
-  },
-  {
-    "name": "fans-chen-wide-1280.avif",
-    "path": "kyberlib/v1/images/fans-chen-wide-1280.avif",
-    "project": "kyberlib",
-    "category": "images",
-    "format": "avif",
-    "size": 63200
-  },
-  {
-    "name": "fans-chen-wide-1280.webp",
-    "path": "kyberlib/v1/images/fans-chen-wide-1280.webp",
-    "project": "kyberlib",
-    "category": "images",
-    "format": "webp",
-    "size": 119896
-  },
-  {
-    "name": "fans-chen-wide-1920.avif",
-    "path": "kyberlib/v1/images/fans-chen-wide-1920.avif",
-    "project": "kyberlib",
-    "category": "images",
-    "format": "avif",
-    "size": 107840
-  },
-  {
-    "name": "fans-chen-wide-1920.webp",
-    "path": "kyberlib/v1/images/fans-chen-wide-1920.webp",
-    "project": "kyberlib",
-    "category": "images",
-    "format": "webp",
-    "size": 202470
-  },
-  {
-    "name": "fans-chen-wide-768.avif",
-    "path": "kyberlib/v1/images/fans-chen-wide-768.avif",
-    "project": "kyberlib",
-    "category": "images",
-    "format": "avif",
-    "size": 31926
-  },
-  {
-    "name": "fans-chen-wide-768.webp",
-    "path": "kyberlib/v1/images/fans-chen-wide-768.webp",
-    "project": "kyberlib",
-    "category": "images",
-    "format": "webp",
-    "size": 60572
-  },
-  {
-    "name": "fibre-kirill-sh-card-480.avif",
-    "path": "kyberlib/v1/images/fibre-kirill-sh-card-480.avif",
-    "project": "kyberlib",
-    "category": "images",
-    "format": "avif",
-    "size": 17612
-  },
-  {
-    "name": "fibre-kirill-sh-card-480.webp",
-    "path": "kyberlib/v1/images/fibre-kirill-sh-card-480.webp",
-    "project": "kyberlib",
-    "category": "images",
-    "format": "webp",
-    "size": 31160
-  },
-  {
-    "name": "fibre-kirill-sh-card-960.avif",
-    "path": "kyberlib/v1/images/fibre-kirill-sh-card-960.avif",
-    "project": "kyberlib",
-    "category": "images",
-    "format": "avif",
-    "size": 43954
-  },
-  {
-    "name": "fibre-kirill-sh-card-960.webp",
-    "path": "kyberlib/v1/images/fibre-kirill-sh-card-960.webp",
-    "project": "kyberlib",
-    "category": "images",
-    "format": "webp",
-    "size": 74052
-  },
-  {
-    "name": "fibre-kirill-sh-wide-1280.avif",
-    "path": "kyberlib/v1/images/fibre-kirill-sh-wide-1280.avif",
-    "project": "kyberlib",
-    "category": "images",
-    "format": "avif",
-    "size": 49966
-  },
-  {
-    "name": "fibre-kirill-sh-wide-1280.webp",
-    "path": "kyberlib/v1/images/fibre-kirill-sh-wide-1280.webp",
-    "project": "kyberlib",
-    "category": "images",
-    "format": "webp",
-    "size": 79412
-  },
-  {
-    "name": "fibre-kirill-sh-wide-1920.avif",
-    "path": "kyberlib/v1/images/fibre-kirill-sh-wide-1920.avif",
-    "project": "kyberlib",
-    "category": "images",
-    "format": "avif",
-    "size": 81811
-  },
-  {
-    "name": "fibre-kirill-sh-wide-1920.webp",
-    "path": "kyberlib/v1/images/fibre-kirill-sh-wide-1920.webp",
-    "project": "kyberlib",
-    "category": "images",
-    "format": "webp",
-    "size": 120624
-  },
-  {
-    "name": "fibre-kirill-sh-wide-768.avif",
-    "path": "kyberlib/v1/images/fibre-kirill-sh-wide-768.avif",
-    "project": "kyberlib",
-    "category": "images",
-    "format": "avif",
-    "size": 25658
-  },
-  {
-    "name": "fibre-kirill-sh-wide-768.webp",
-    "path": "kyberlib/v1/images/fibre-kirill-sh-wide-768.webp",
-    "project": "kyberlib",
-    "category": "images",
-    "format": "webp",
-    "size": 45180
-  },
-  {
-    "name": "hexagons-chuttersnap-card-480.avif",
-    "path": "kyberlib/v1/images/hexagons-chuttersnap-card-480.avif",
-    "project": "kyberlib",
-    "category": "images",
-    "format": "avif",
-    "size": 18052
-  },
-  {
-    "name": "hexagons-chuttersnap-card-480.webp",
-    "path": "kyberlib/v1/images/hexagons-chuttersnap-card-480.webp",
-    "project": "kyberlib",
-    "category": "images",
-    "format": "webp",
-    "size": 32840
-  },
-  {
-    "name": "hexagons-chuttersnap-card-960.avif",
-    "path": "kyberlib/v1/images/hexagons-chuttersnap-card-960.avif",
-    "project": "kyberlib",
-    "category": "images",
-    "format": "avif",
-    "size": 41419
-  },
-  {
-    "name": "hexagons-chuttersnap-card-960.webp",
-    "path": "kyberlib/v1/images/hexagons-chuttersnap-card-960.webp",
-    "project": "kyberlib",
-    "category": "images",
-    "format": "webp",
-    "size": 76670
-  },
-  {
-    "name": "hexagons-chuttersnap-wide-1280.avif",
-    "path": "kyberlib/v1/images/hexagons-chuttersnap-wide-1280.avif",
-    "project": "kyberlib",
-    "category": "images",
-    "format": "avif",
-    "size": 46093
-  },
-  {
-    "name": "hexagons-chuttersnap-wide-1280.webp",
-    "path": "kyberlib/v1/images/hexagons-chuttersnap-wide-1280.webp",
-    "project": "kyberlib",
-    "category": "images",
-    "format": "webp",
-    "size": 80214
-  },
-  {
-    "name": "hexagons-chuttersnap-wide-1920.avif",
-    "path": "kyberlib/v1/images/hexagons-chuttersnap-wide-1920.avif",
-    "project": "kyberlib",
-    "category": "images",
-    "format": "avif",
-    "size": 78024
-  },
-  {
-    "name": "hexagons-chuttersnap-wide-1920.webp",
-    "path": "kyberlib/v1/images/hexagons-chuttersnap-wide-1920.webp",
-    "project": "kyberlib",
-    "category": "images",
-    "format": "webp",
-    "size": 125214
-  },
-  {
-    "name": "hexagons-chuttersnap-wide-768.avif",
-    "path": "kyberlib/v1/images/hexagons-chuttersnap-wide-768.avif",
-    "project": "kyberlib",
-    "category": "images",
-    "format": "avif",
-    "size": 23654
-  },
-  {
-    "name": "hexagons-chuttersnap-wide-768.webp",
-    "path": "kyberlib/v1/images/hexagons-chuttersnap-wide-768.webp",
-    "project": "kyberlib",
-    "category": "images",
-    "format": "webp",
-    "size": 43900
+    "size": 15756
   },
   {
     "name": "kyberlib-com-0.0.25.png",
@@ -7733,87 +7525,7 @@
     "project": "kyberlib",
     "category": "images",
     "format": "png",
-    "size": 1339884
-  },
-  {
-    "name": "lattice-koletic-card-480.avif",
-    "path": "kyberlib/v1/images/lattice-koletic-card-480.avif",
-    "project": "kyberlib",
-    "category": "images",
-    "format": "avif",
-    "size": 26713
-  },
-  {
-    "name": "lattice-koletic-card-480.webp",
-    "path": "kyberlib/v1/images/lattice-koletic-card-480.webp",
-    "project": "kyberlib",
-    "category": "images",
-    "format": "webp",
-    "size": 47010
-  },
-  {
-    "name": "lattice-koletic-card-960.avif",
-    "path": "kyberlib/v1/images/lattice-koletic-card-960.avif",
-    "project": "kyberlib",
-    "category": "images",
-    "format": "avif",
-    "size": 67250
-  },
-  {
-    "name": "lattice-koletic-card-960.webp",
-    "path": "kyberlib/v1/images/lattice-koletic-card-960.webp",
-    "project": "kyberlib",
-    "category": "images",
-    "format": "webp",
-    "size": 131376
-  },
-  {
-    "name": "lattice-koletic-wide-1280.avif",
-    "path": "kyberlib/v1/images/lattice-koletic-wide-1280.avif",
-    "project": "kyberlib",
-    "category": "images",
-    "format": "avif",
-    "size": 73923
-  },
-  {
-    "name": "lattice-koletic-wide-1280.webp",
-    "path": "kyberlib/v1/images/lattice-koletic-wide-1280.webp",
-    "project": "kyberlib",
-    "category": "images",
-    "format": "webp",
-    "size": 148202
-  },
-  {
-    "name": "lattice-koletic-wide-1920.avif",
-    "path": "kyberlib/v1/images/lattice-koletic-wide-1920.avif",
-    "project": "kyberlib",
-    "category": "images",
-    "format": "avif",
-    "size": 135681
-  },
-  {
-    "name": "lattice-koletic-wide-1920.webp",
-    "path": "kyberlib/v1/images/lattice-koletic-wide-1920.webp",
-    "project": "kyberlib",
-    "category": "images",
-    "format": "webp",
-    "size": 254920
-  },
-  {
-    "name": "lattice-koletic-wide-768.avif",
-    "path": "kyberlib/v1/images/lattice-koletic-wide-768.avif",
-    "project": "kyberlib",
-    "category": "images",
-    "format": "avif",
-    "size": 37037
-  },
-  {
-    "name": "lattice-koletic-wide-768.webp",
-    "path": "kyberlib/v1/images/lattice-koletic-wide-768.webp",
-    "project": "kyberlib",
-    "category": "images",
-    "format": "webp",
-    "size": 71716
+    "size": 230096
   },
   {
     "name": "og-about-0.0.25.png",
@@ -7944,6 +7656,102 @@
     "size": 72846
   },
   {
+    "name": "quantum-nelyubova-wide-1280.avif",
+    "path": "kyberlib/v1/images/quantum-nelyubova-wide-1280.avif",
+    "project": "kyberlib",
+    "category": "images",
+    "format": "avif",
+    "size": 23566
+  },
+  {
+    "name": "quantum-nelyubova-wide-1280.webp",
+    "path": "kyberlib/v1/images/quantum-nelyubova-wide-1280.webp",
+    "project": "kyberlib",
+    "category": "images",
+    "format": "webp",
+    "size": 43752
+  },
+  {
+    "name": "quantum-nelyubova-wide-1920.avif",
+    "path": "kyberlib/v1/images/quantum-nelyubova-wide-1920.avif",
+    "project": "kyberlib",
+    "category": "images",
+    "format": "avif",
+    "size": 41385
+  },
+  {
+    "name": "quantum-nelyubova-wide-1920.webp",
+    "path": "kyberlib/v1/images/quantum-nelyubova-wide-1920.webp",
+    "project": "kyberlib",
+    "category": "images",
+    "format": "webp",
+    "size": 78178
+  },
+  {
+    "name": "quantum-nelyubova-wide-768.avif",
+    "path": "kyberlib/v1/images/quantum-nelyubova-wide-768.avif",
+    "project": "kyberlib",
+    "category": "images",
+    "format": "avif",
+    "size": 11028
+  },
+  {
+    "name": "quantum-nelyubova-wide-768.webp",
+    "path": "kyberlib/v1/images/quantum-nelyubova-wide-768.webp",
+    "project": "kyberlib",
+    "category": "images",
+    "format": "webp",
+    "size": 19404
+  },
+  {
+    "name": "quantum-white-nelyubova-wide-1280.avif",
+    "path": "kyberlib/v1/images/quantum-white-nelyubova-wide-1280.avif",
+    "project": "kyberlib",
+    "category": "images",
+    "format": "avif",
+    "size": 38750
+  },
+  {
+    "name": "quantum-white-nelyubova-wide-1280.webp",
+    "path": "kyberlib/v1/images/quantum-white-nelyubova-wide-1280.webp",
+    "project": "kyberlib",
+    "category": "images",
+    "format": "webp",
+    "size": 62490
+  },
+  {
+    "name": "quantum-white-nelyubova-wide-1920.avif",
+    "path": "kyberlib/v1/images/quantum-white-nelyubova-wide-1920.avif",
+    "project": "kyberlib",
+    "category": "images",
+    "format": "avif",
+    "size": 68281
+  },
+  {
+    "name": "quantum-white-nelyubova-wide-1920.webp",
+    "path": "kyberlib/v1/images/quantum-white-nelyubova-wide-1920.webp",
+    "project": "kyberlib",
+    "category": "images",
+    "format": "webp",
+    "size": 109192
+  },
+  {
+    "name": "quantum-white-nelyubova-wide-768.avif",
+    "path": "kyberlib/v1/images/quantum-white-nelyubova-wide-768.avif",
+    "project": "kyberlib",
+    "category": "images",
+    "format": "avif",
+    "size": 18532
+  },
+  {
+    "name": "quantum-white-nelyubova-wide-768.webp",
+    "path": "kyberlib/v1/images/quantum-white-nelyubova-wide-768.webp",
+    "project": "kyberlib",
+    "category": "images",
+    "format": "webp",
+    "size": 30340
+  },
+  {
     "name": "screenshot.avif",
     "path": "kyberlib/v1/images/screenshot.avif",
     "project": "kyberlib",
@@ -7966,6 +7774,134 @@
     "category": "images",
     "format": "webp",
     "size": 48832
+  },
+  {
+    "name": "signal-rousseau-wide-1280.avif",
+    "path": "kyberlib/v1/images/signal-rousseau-wide-1280.avif",
+    "project": "kyberlib",
+    "category": "images",
+    "format": "avif",
+    "size": 38816
+  },
+  {
+    "name": "signal-rousseau-wide-1280.webp",
+    "path": "kyberlib/v1/images/signal-rousseau-wide-1280.webp",
+    "project": "kyberlib",
+    "category": "images",
+    "format": "webp",
+    "size": 75898
+  },
+  {
+    "name": "signal-rousseau-wide-1920.avif",
+    "path": "kyberlib/v1/images/signal-rousseau-wide-1920.avif",
+    "project": "kyberlib",
+    "category": "images",
+    "format": "avif",
+    "size": 66756
+  },
+  {
+    "name": "signal-rousseau-wide-1920.webp",
+    "path": "kyberlib/v1/images/signal-rousseau-wide-1920.webp",
+    "project": "kyberlib",
+    "category": "images",
+    "format": "webp",
+    "size": 129098
+  },
+  {
+    "name": "signal-rousseau-wide-768.avif",
+    "path": "kyberlib/v1/images/signal-rousseau-wide-768.avif",
+    "project": "kyberlib",
+    "category": "images",
+    "format": "avif",
+    "size": 17547
+  },
+  {
+    "name": "signal-rousseau-wide-768.webp",
+    "path": "kyberlib/v1/images/signal-rousseau-wide-768.webp",
+    "project": "kyberlib",
+    "category": "images",
+    "format": "webp",
+    "size": 32366
+  },
+  {
+    "name": "wafer-ockel-wide-1280.avif",
+    "path": "kyberlib/v1/images/wafer-ockel-wide-1280.avif",
+    "project": "kyberlib",
+    "category": "images",
+    "format": "avif",
+    "size": 40712
+  },
+  {
+    "name": "wafer-ockel-wide-1280.webp",
+    "path": "kyberlib/v1/images/wafer-ockel-wide-1280.webp",
+    "project": "kyberlib",
+    "category": "images",
+    "format": "webp",
+    "size": 79450
+  },
+  {
+    "name": "wafer-ockel-wide-1920.avif",
+    "path": "kyberlib/v1/images/wafer-ockel-wide-1920.avif",
+    "project": "kyberlib",
+    "category": "images",
+    "format": "avif",
+    "size": 70737
+  },
+  {
+    "name": "wafer-ockel-wide-1920.webp",
+    "path": "kyberlib/v1/images/wafer-ockel-wide-1920.webp",
+    "project": "kyberlib",
+    "category": "images",
+    "format": "webp",
+    "size": 135034
+  },
+  {
+    "name": "wafer-ockel-wide-768.avif",
+    "path": "kyberlib/v1/images/wafer-ockel-wide-768.avif",
+    "project": "kyberlib",
+    "category": "images",
+    "format": "avif",
+    "size": 20605
+  },
+  {
+    "name": "wafer-ockel-wide-768.webp",
+    "path": "kyberlib/v1/images/wafer-ockel-wide-768.webp",
+    "project": "kyberlib",
+    "category": "images",
+    "format": "webp",
+    "size": 39428
+  },
+  {
+    "name": "wave-rousseau-card-480.avif",
+    "path": "kyberlib/v1/images/wave-rousseau-card-480.avif",
+    "project": "kyberlib",
+    "category": "images",
+    "format": "avif",
+    "size": 9862
+  },
+  {
+    "name": "wave-rousseau-card-480.webp",
+    "path": "kyberlib/v1/images/wave-rousseau-card-480.webp",
+    "project": "kyberlib",
+    "category": "images",
+    "format": "webp",
+    "size": 17782
+  },
+  {
+    "name": "wave-rousseau-card-960.avif",
+    "path": "kyberlib/v1/images/wave-rousseau-card-960.avif",
+    "project": "kyberlib",
+    "category": "images",
+    "format": "avif",
+    "size": 35288
+  },
+  {
+    "name": "wave-rousseau-card-960.webp",
+    "path": "kyberlib/v1/images/wave-rousseau-card-960.webp",
+    "project": "kyberlib",
+    "category": "images",
+    "format": "webp",
+    "size": 67436
   },
   {
     "name": "kyberlib.svg",
