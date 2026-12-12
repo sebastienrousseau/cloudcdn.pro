@@ -7488,6 +7488,38 @@
     "size": 58364
   },
   {
+    "name": "circuit-rousseau-card-480.avif",
+    "path": "kyberlib/v1/images/circuit-rousseau-card-480.avif",
+    "project": "kyberlib",
+    "category": "images",
+    "format": "avif",
+    "size": 16520
+  },
+  {
+    "name": "circuit-rousseau-card-480.webp",
+    "path": "kyberlib/v1/images/circuit-rousseau-card-480.webp",
+    "project": "kyberlib",
+    "category": "images",
+    "format": "webp",
+    "size": 27848
+  },
+  {
+    "name": "circuit-rousseau-card-960.avif",
+    "path": "kyberlib/v1/images/circuit-rousseau-card-960.avif",
+    "project": "kyberlib",
+    "category": "images",
+    "format": "avif",
+    "size": 40081
+  },
+  {
+    "name": "circuit-rousseau-card-960.webp",
+    "path": "kyberlib/v1/images/circuit-rousseau-card-960.webp",
+    "project": "kyberlib",
+    "category": "images",
+    "format": "webp",
+    "size": 66890
+  },
+  {
     "name": "dune-olah-card-480.avif",
     "path": "kyberlib/v1/images/dune-olah-card-480.avif",
     "project": "kyberlib",
@@ -7526,6 +7558,38 @@
     "category": "images",
     "format": "png",
     "size": 230096
+  },
+  {
+    "name": "london-rousseau-card-480.avif",
+    "path": "kyberlib/v1/images/london-rousseau-card-480.avif",
+    "project": "kyberlib",
+    "category": "images",
+    "format": "avif",
+    "size": 16306
+  },
+  {
+    "name": "london-rousseau-card-480.webp",
+    "path": "kyberlib/v1/images/london-rousseau-card-480.webp",
+    "project": "kyberlib",
+    "category": "images",
+    "format": "webp",
+    "size": 29830
+  },
+  {
+    "name": "london-rousseau-card-960.avif",
+    "path": "kyberlib/v1/images/london-rousseau-card-960.avif",
+    "project": "kyberlib",
+    "category": "images",
+    "format": "avif",
+    "size": 59944
+  },
+  {
+    "name": "london-rousseau-card-960.webp",
+    "path": "kyberlib/v1/images/london-rousseau-card-960.webp",
+    "project": "kyberlib",
+    "category": "images",
+    "format": "webp",
+    "size": 111008
   },
   {
     "name": "og-about-0.0.25.png",
@@ -7720,6 +7784,54 @@
     "size": 19404
   },
   {
+    "name": "quantum-room-rousseau-wide-1280.avif",
+    "path": "kyberlib/v1/images/quantum-room-rousseau-wide-1280.avif",
+    "project": "kyberlib",
+    "category": "images",
+    "format": "avif",
+    "size": 44904
+  },
+  {
+    "name": "quantum-room-rousseau-wide-1280.webp",
+    "path": "kyberlib/v1/images/quantum-room-rousseau-wide-1280.webp",
+    "project": "kyberlib",
+    "category": "images",
+    "format": "webp",
+    "size": 82200
+  },
+  {
+    "name": "quantum-room-rousseau-wide-1920.avif",
+    "path": "kyberlib/v1/images/quantum-room-rousseau-wide-1920.avif",
+    "project": "kyberlib",
+    "category": "images",
+    "format": "avif",
+    "size": 78097
+  },
+  {
+    "name": "quantum-room-rousseau-wide-1920.webp",
+    "path": "kyberlib/v1/images/quantum-room-rousseau-wide-1920.webp",
+    "project": "kyberlib",
+    "category": "images",
+    "format": "webp",
+    "size": 146598
+  },
+  {
+    "name": "quantum-room-rousseau-wide-768.avif",
+    "path": "kyberlib/v1/images/quantum-room-rousseau-wide-768.avif",
+    "project": "kyberlib",
+    "category": "images",
+    "format": "avif",
+    "size": 21516
+  },
+  {
+    "name": "quantum-room-rousseau-wide-768.webp",
+    "path": "kyberlib/v1/images/quantum-room-rousseau-wide-768.webp",
+    "project": "kyberlib",
+    "category": "images",
+    "format": "webp",
+    "size": 39216
+  },
+  {
     "name": "quantum-white-nelyubova-wide-1280.avif",
     "path": "kyberlib/v1/images/quantum-white-nelyubova-wide-1280.avif",
     "project": "kyberlib",
@@ -7838,6 +7950,38 @@
     "category": "images",
     "format": "webp",
     "size": 32366
+  },
+  {
+    "name": "summit-rousseau-card-480.avif",
+    "path": "kyberlib/v1/images/summit-rousseau-card-480.avif",
+    "project": "kyberlib",
+    "category": "images",
+    "format": "avif",
+    "size": 22129
+  },
+  {
+    "name": "summit-rousseau-card-480.webp",
+    "path": "kyberlib/v1/images/summit-rousseau-card-480.webp",
+    "project": "kyberlib",
+    "category": "images",
+    "format": "webp",
+    "size": 44390
+  },
+  {
+    "name": "summit-rousseau-card-960.avif",
+    "path": "kyberlib/v1/images/summit-rousseau-card-960.avif",
+    "project": "kyberlib",
+    "category": "images",
+    "format": "avif",
+    "size": 70005
+  },
+  {
+    "name": "summit-rousseau-card-960.webp",
+    "path": "kyberlib/v1/images/summit-rousseau-card-960.webp",
+    "project": "kyberlib",
+    "category": "images",
+    "format": "webp",
+    "size": 133896
   },
   {
     "name": "wafer-ockel-wide-1280.avif",
