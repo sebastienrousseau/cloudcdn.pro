@@ -966,6 +966,7 @@ export type CdnPath =
   | "kyberlib/v1/images/og-privacy-0.0.25.png"
   | "kyberlib/v1/images/og-security-0.0.25.png"
   | "kyberlib/v1/images/og-terms-0.0.25.png"
+  | "kyberlib/v1/images/og-why-0.0.25.png"
   | "kyberlib/v1/images/quantum-nelyubova-wide-1280.avif"
   | "kyberlib/v1/images/quantum-nelyubova-wide-1280.webp"
   | "kyberlib/v1/images/quantum-nelyubova-wide-1920.avif"
