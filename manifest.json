@@ -7488,36 +7488,84 @@
     "size": 58364
   },
   {
-    "name": "circuit-rousseau-card-480.avif",
-    "path": "kyberlib/v1/images/circuit-rousseau-card-480.avif",
+    "name": "chip-corbeel-card-480.avif",
+    "path": "kyberlib/v1/images/chip-corbeel-card-480.avif",
     "project": "kyberlib",
     "category": "images",
     "format": "avif",
-    "size": 16520
+    "size": 11567
   },
   {
-    "name": "circuit-rousseau-card-480.webp",
-    "path": "kyberlib/v1/images/circuit-rousseau-card-480.webp",
+    "name": "chip-corbeel-card-480.webp",
+    "path": "kyberlib/v1/images/chip-corbeel-card-480.webp",
     "project": "kyberlib",
     "category": "images",
     "format": "webp",
-    "size": 27848
+    "size": 20900
   },
   {
-    "name": "circuit-rousseau-card-960.avif",
-    "path": "kyberlib/v1/images/circuit-rousseau-card-960.avif",
+    "name": "chip-corbeel-card-960.avif",
+    "path": "kyberlib/v1/images/chip-corbeel-card-960.avif",
     "project": "kyberlib",
     "category": "images",
     "format": "avif",
-    "size": 40081
+    "size": 29686
   },
   {
-    "name": "circuit-rousseau-card-960.webp",
-    "path": "kyberlib/v1/images/circuit-rousseau-card-960.webp",
+    "name": "chip-corbeel-card-960.webp",
+    "path": "kyberlib/v1/images/chip-corbeel-card-960.webp",
     "project": "kyberlib",
     "category": "images",
     "format": "webp",
-    "size": 66890
+    "size": 56264
+  },
+  {
+    "name": "chip-corbeel-wide-1280.avif",
+    "path": "kyberlib/v1/images/chip-corbeel-wide-1280.avif",
+    "project": "kyberlib",
+    "category": "images",
+    "format": "avif",
+    "size": 35512
+  },
+  {
+    "name": "chip-corbeel-wide-1280.webp",
+    "path": "kyberlib/v1/images/chip-corbeel-wide-1280.webp",
+    "project": "kyberlib",
+    "category": "images",
+    "format": "webp",
+    "size": 71786
+  },
+  {
+    "name": "chip-corbeel-wide-1920.avif",
+    "path": "kyberlib/v1/images/chip-corbeel-wide-1920.avif",
+    "project": "kyberlib",
+    "category": "images",
+    "format": "avif",
+    "size": 60155
+  },
+  {
+    "name": "chip-corbeel-wide-1920.webp",
+    "path": "kyberlib/v1/images/chip-corbeel-wide-1920.webp",
+    "project": "kyberlib",
+    "category": "images",
+    "format": "webp",
+    "size": 124904
+  },
+  {
+    "name": "chip-corbeel-wide-768.avif",
+    "path": "kyberlib/v1/images/chip-corbeel-wide-768.avif",
+    "project": "kyberlib",
+    "category": "images",
+    "format": "avif",
+    "size": 17965
+  },
+  {
+    "name": "chip-corbeel-wide-768.webp",
+    "path": "kyberlib/v1/images/chip-corbeel-wide-768.webp",
+    "project": "kyberlib",
+    "category": "images",
+    "format": "webp",
+    "size": 33664
   },
   {
     "name": "dune-olah-card-480.avif",
@@ -7560,36 +7608,36 @@
     "size": 230096
   },
   {
-    "name": "london-rousseau-card-480.avif",
-    "path": "kyberlib/v1/images/london-rousseau-card-480.avif",
+    "name": "london-davies-card-480.avif",
+    "path": "kyberlib/v1/images/london-davies-card-480.avif",
     "project": "kyberlib",
     "category": "images",
     "format": "avif",
-    "size": 16306
+    "size": 18129
   },
   {
-    "name": "london-rousseau-card-480.webp",
-    "path": "kyberlib/v1/images/london-rousseau-card-480.webp",
+    "name": "london-davies-card-480.webp",
+    "path": "kyberlib/v1/images/london-davies-card-480.webp",
     "project": "kyberlib",
     "category": "images",
     "format": "webp",
-    "size": 29830
+    "size": 35900
   },
   {
-    "name": "london-rousseau-card-960.avif",
-    "path": "kyberlib/v1/images/london-rousseau-card-960.avif",
+    "name": "london-davies-card-960.avif",
+    "path": "kyberlib/v1/images/london-davies-card-960.avif",
     "project": "kyberlib",
     "category": "images",
     "format": "avif",
-    "size": 59944
+    "size": 68958
   },
   {
-    "name": "london-rousseau-card-960.webp",
-    "path": "kyberlib/v1/images/london-rousseau-card-960.webp",
+    "name": "london-davies-card-960.webp",
+    "path": "kyberlib/v1/images/london-davies-card-960.webp",
     "project": "kyberlib",
     "category": "images",
     "format": "webp",
-    "size": 111008
+    "size": 136790
   },
   {
     "name": "og-about-0.0.25.png",
@@ -7784,54 +7832,6 @@
     "size": 19404
   },
   {
-    "name": "quantum-room-rousseau-wide-1280.avif",
-    "path": "kyberlib/v1/images/quantum-room-rousseau-wide-1280.avif",
-    "project": "kyberlib",
-    "category": "images",
-    "format": "avif",
-    "size": 44904
-  },
-  {
-    "name": "quantum-room-rousseau-wide-1280.webp",
-    "path": "kyberlib/v1/images/quantum-room-rousseau-wide-1280.webp",
-    "project": "kyberlib",
-    "category": "images",
-    "format": "webp",
-    "size": 82200
-  },
-  {
-    "name": "quantum-room-rousseau-wide-1920.avif",
-    "path": "kyberlib/v1/images/quantum-room-rousseau-wide-1920.avif",
-    "project": "kyberlib",
-    "category": "images",
-    "format": "avif",
-    "size": 78097
-  },
-  {
-    "name": "quantum-room-rousseau-wide-1920.webp",
-    "path": "kyberlib/v1/images/quantum-room-rousseau-wide-1920.webp",
-    "project": "kyberlib",
-    "category": "images",
-    "format": "webp",
-    "size": 146598
-  },
-  {
-    "name": "quantum-room-rousseau-wide-768.avif",
-    "path": "kyberlib/v1/images/quantum-room-rousseau-wide-768.avif",
-    "project": "kyberlib",
-    "category": "images",
-    "format": "avif",
-    "size": 21516
-  },
-  {
-    "name": "quantum-room-rousseau-wide-768.webp",
-    "path": "kyberlib/v1/images/quantum-room-rousseau-wide-768.webp",
-    "project": "kyberlib",
-    "category": "images",
-    "format": "webp",
-    "size": 39216
-  },
-  {
     "name": "quantum-white-nelyubova-wide-1280.avif",
     "path": "kyberlib/v1/images/quantum-white-nelyubova-wide-1280.avif",
     "project": "kyberlib",
@@ -7880,6 +7880,54 @@
     "size": 30340
   },
   {
+    "name": "rings-corbeel-wide-1280.avif",
+    "path": "kyberlib/v1/images/rings-corbeel-wide-1280.avif",
+    "project": "kyberlib",
+    "category": "images",
+    "format": "avif",
+    "size": 25372
+  },
+  {
+    "name": "rings-corbeel-wide-1280.webp",
+    "path": "kyberlib/v1/images/rings-corbeel-wide-1280.webp",
+    "project": "kyberlib",
+    "category": "images",
+    "format": "webp",
+    "size": 52056
+  },
+  {
+    "name": "rings-corbeel-wide-1920.avif",
+    "path": "kyberlib/v1/images/rings-corbeel-wide-1920.avif",
+    "project": "kyberlib",
+    "category": "images",
+    "format": "avif",
+    "size": 42877
+  },
+  {
+    "name": "rings-corbeel-wide-1920.webp",
+    "path": "kyberlib/v1/images/rings-corbeel-wide-1920.webp",
+    "project": "kyberlib",
+    "category": "images",
+    "format": "webp",
+    "size": 86946
+  },
+  {
+    "name": "rings-corbeel-wide-768.avif",
+    "path": "kyberlib/v1/images/rings-corbeel-wide-768.avif",
+    "project": "kyberlib",
+    "category": "images",
+    "format": "avif",
+    "size": 13732
+  },
+  {
+    "name": "rings-corbeel-wide-768.webp",
+    "path": "kyberlib/v1/images/rings-corbeel-wide-768.webp",
+    "project": "kyberlib",
+    "category": "images",
+    "format": "webp",
+    "size": 26200
+  },
+  {
     "name": "screenshot.avif",
     "path": "kyberlib/v1/images/screenshot.avif",
     "project": "kyberlib",
@@ -7904,52 +7952,36 @@
     "size": 48832
   },
   {
-    "name": "signal-rousseau-wide-1280.avif",
-    "path": "kyberlib/v1/images/signal-rousseau-wide-1280.avif",
+    "name": "structure-chosen-soul-card-480.avif",
+    "path": "kyberlib/v1/images/structure-chosen-soul-card-480.avif",
     "project": "kyberlib",
     "category": "images",
     "format": "avif",
-    "size": 38816
+    "size": 14644
   },
   {
-    "name": "signal-rousseau-wide-1280.webp",
-    "path": "kyberlib/v1/images/signal-rousseau-wide-1280.webp",
+    "name": "structure-chosen-soul-card-480.webp",
+    "path": "kyberlib/v1/images/structure-chosen-soul-card-480.webp",
     "project": "kyberlib",
     "category": "images",
     "format": "webp",
-    "size": 75898
+    "size": 28088
   },
   {
-    "name": "signal-rousseau-wide-1920.avif",
-    "path": "kyberlib/v1/images/signal-rousseau-wide-1920.avif",
+    "name": "structure-chosen-soul-card-960.avif",
+    "path": "kyberlib/v1/images/structure-chosen-soul-card-960.avif",
     "project": "kyberlib",
     "category": "images",
     "format": "avif",
-    "size": 66756
+    "size": 40792
   },
   {
-    "name": "signal-rousseau-wide-1920.webp",
-    "path": "kyberlib/v1/images/signal-rousseau-wide-1920.webp",
+    "name": "structure-chosen-soul-card-960.webp",
+    "path": "kyberlib/v1/images/structure-chosen-soul-card-960.webp",
     "project": "kyberlib",
     "category": "images",
     "format": "webp",
-    "size": 129098
-  },
-  {
-    "name": "signal-rousseau-wide-768.avif",
-    "path": "kyberlib/v1/images/signal-rousseau-wide-768.avif",
-    "project": "kyberlib",
-    "category": "images",
-    "format": "avif",
-    "size": 17547
-  },
-  {
-    "name": "signal-rousseau-wide-768.webp",
-    "path": "kyberlib/v1/images/signal-rousseau-wide-768.webp",
-    "project": "kyberlib",
-    "category": "images",
-    "format": "webp",
-    "size": 32366
+    "size": 78240
   },
   {
     "name": "summit-rousseau-card-480.avif",
@@ -8030,38 +8062,6 @@
     "category": "images",
     "format": "webp",
     "size": 39428
-  },
-  {
-    "name": "wave-rousseau-card-480.avif",
-    "path": "kyberlib/v1/images/wave-rousseau-card-480.avif",
-    "project": "kyberlib",
-    "category": "images",
-    "format": "avif",
-    "size": 9862
-  },
-  {
-    "name": "wave-rousseau-card-480.webp",
-    "path": "kyberlib/v1/images/wave-rousseau-card-480.webp",
-    "project": "kyberlib",
-    "category": "images",
-    "format": "webp",
-    "size": 17782
-  },
-  {
-    "name": "wave-rousseau-card-960.avif",
-    "path": "kyberlib/v1/images/wave-rousseau-card-960.avif",
-    "project": "kyberlib",
-    "category": "images",
-    "format": "avif",
-    "size": 35288
-  },
-  {
-    "name": "wave-rousseau-card-960.webp",
-    "path": "kyberlib/v1/images/wave-rousseau-card-960.webp",
-    "project": "kyberlib",
-    "category": "images",
-    "format": "webp",
-    "size": 67436
   },
   {
     "name": "kyberlib.svg",
