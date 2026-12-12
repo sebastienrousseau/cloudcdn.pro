@@ -9776,6 +9776,110 @@
     "size": 310
   },
   {
+    "name": "pain001-fast.svg",
+    "path": "pain001-fast/v1/logos/pain001-fast.svg",
+    "project": "pain001-fast",
+    "category": "logos",
+    "format": "svg",
+    "size": 6925
+  },
+  {
+    "name": "pain001-loader-mt101.svg",
+    "path": "pain001-loader-mt101/v1/logos/pain001-loader-mt101.svg",
+    "project": "pain001-loader-mt101",
+    "category": "logos",
+    "format": "svg",
+    "size": 6925
+  },
+  {
+    "name": "pain001-loader-xlsx.svg",
+    "path": "pain001-loader-xlsx/v1/logos/pain001-loader-xlsx.svg",
+    "project": "pain001-loader-xlsx",
+    "category": "logos",
+    "format": "svg",
+    "size": 6925
+  },
+  {
+    "name": "pain001-lsp.svg",
+    "path": "pain001-lsp/v1/logos/pain001-lsp.svg",
+    "project": "pain001-lsp",
+    "category": "logos",
+    "format": "svg",
+    "size": 6925
+  },
+  {
+    "name": "pain001-mcp.svg",
+    "path": "pain001-mcp/v1/logos/pain001-mcp.svg",
+    "project": "pain001-mcp",
+    "category": "logos",
+    "format": "svg",
+    "size": 6925
+  },
+  {
+    "name": "pain001-mockbank.svg",
+    "path": "pain001-mockbank/v1/logos/pain001-mockbank.svg",
+    "project": "pain001-mockbank",
+    "category": "logos",
+    "format": "svg",
+    "size": 6925
+  },
+  {
+    "name": "pain001-plugin-template.svg",
+    "path": "pain001-plugin-template/v1/logos/pain001-plugin-template.svg",
+    "project": "pain001-plugin-template",
+    "category": "logos",
+    "format": "svg",
+    "size": 6925
+  },
+  {
+    "name": "pain001-sdk-cpp.svg",
+    "path": "pain001-sdk-cpp/v1/logos/pain001-sdk-cpp.svg",
+    "project": "pain001-sdk-cpp",
+    "category": "logos",
+    "format": "svg",
+    "size": 6925
+  },
+  {
+    "name": "pain001-sdk-dotnet.svg",
+    "path": "pain001-sdk-dotnet/v1/logos/pain001-sdk-dotnet.svg",
+    "project": "pain001-sdk-dotnet",
+    "category": "logos",
+    "format": "svg",
+    "size": 6925
+  },
+  {
+    "name": "pain001-sdk-go.svg",
+    "path": "pain001-sdk-go/v1/logos/pain001-sdk-go.svg",
+    "project": "pain001-sdk-go",
+    "category": "logos",
+    "format": "svg",
+    "size": 6925
+  },
+  {
+    "name": "pain001-sdk-java.svg",
+    "path": "pain001-sdk-java/v1/logos/pain001-sdk-java.svg",
+    "project": "pain001-sdk-java",
+    "category": "logos",
+    "format": "svg",
+    "size": 6925
+  },
+  {
+    "name": "pain001-sdk-rust.svg",
+    "path": "pain001-sdk-rust/v1/logos/pain001-sdk-rust.svg",
+    "project": "pain001-sdk-rust",
+    "category": "logos",
+    "format": "svg",
+    "size": 6925
+  },
+  {
+    "name": "pain001-web.svg",
+    "path": "pain001-web/v1/logos/pain001-web.svg",
+    "project": "pain001-web",
+    "category": "logos",
+    "format": "svg",
+    "size": 6925
+  },
+  {
     "name": "favicon.ico",
     "path": "pain001/favicon.ico",
     "project": "pain001",
