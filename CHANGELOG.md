@@ -13,6 +13,16 @@ into the *sprints* used during development.
 
 ## [Unreleased]
 
+## [0.0.38]
+
+### Added
+
+- **CloudCDN, `@sebastienrousseau/config`, and Stratos README assets**: Adds immutable `clients/cloudcdn/v1/images/demo-0.0.38.gif`, `clients/config/v1/logos/config.svg`, `clients/config/v1/images/demo-0.0.11.gif`, and `clients/stratos/v1/images/{health,purge,signed,doctor}-0.0.26.gif`, and refreshes `manifest.json` and `cloudcdn-paths.d.ts`.
+
+### Fixed
+
+- **README and policy documentation accuracy**: Aligns `README.md` with the `Node.js >= 22.0.0` floor enforced in `package.json` and `mcp/package.json`, serves the `README.md` terminal demo from `cloudcdn.pro` instead of `raw.githubusercontent.com` (enforced by `scripts/readme-check.sh`), updates `docs/POLICIES.md` and `docs/cli.md`, and updates the `@sebastienrousseau/config` marketplace entry to reflect all 21 presets.
+
 ## [0.0.37]
 
 ### Added

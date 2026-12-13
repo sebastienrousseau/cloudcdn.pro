@@ -4336,6 +4336,14 @@
     "size": 500
   },
   {
+    "name": "config.svg",
+    "path": "config/v1/logos/config.svg",
+    "project": "config",
+    "category": "logos",
+    "format": "svg",
+    "size": 12931
+  },
+  {
     "name": "favicon.ico",
     "path": "corral/favicon.ico",
     "project": "corral",
