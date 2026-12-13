@@ -13,6 +13,8 @@ into the *sprints* used during development.
 
 ## [Unreleased]
 
+## [0.0.37]
+
 ### Added
 
 - **kyberlib 0.0.25 site images and demo**: the immutable `demo-0.0.25.gif` (`clients/kyberlib/v1/images/`), eighteen 1200x630 Open Graph cards (`og-*-0.0.25.png`), the `kyberlib-com-0.0.25.png` screenshot, and AVIF and WebP crops (2:1 `-wide-768/1280/1920`, 3:2 `-card-480/960`) of nine images for kyberlib.com: two Unsplash+ renders by Galina Nelyubova, and Unsplash License photographs by Laura Ockel, A Chosen Soul (two), Daniel Olah, Brecht Corbeel (two) and Benjamin Davies, cropped from `stocks/images/` or from the Unsplash originals; plus the maintainer's own photograph of the Commercialising Quantum Global 2026 stage. Each author is credited on the site.
