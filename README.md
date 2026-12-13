@@ -22,7 +22,7 @@
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/sebastienrousseau/cloudcdn.pro/main/.github/demo.gif" alt="CloudCDN manifest generation, Stratos CLI signed URL generation, and MCP server test suite demo" width="100%" />
+  <img src="https://cloudcdn.pro/cloudcdn/v1/images/demo-0.0.38.gif" alt="CloudCDN manifest generation, Stratos CLI signed URL generation, and MCP server test suite demo" width="100%" />
 </p>
 
 ---
@@ -108,16 +108,16 @@ irm https://cloudcdn.pro/dist/stratos/install.ps1 | iex
 
 ## Requirements
 
-- **Node.js `>= 20.0.0`** (`engines.node` in [`package.json`](package.json), enforced in [`.github/workflows/test.yml`](.github/workflows/test.yml)).
-- **`@sebastienrousseau/cloudcdn-mcp`** supports **Node.js `>= 18.0.0`** (`mcp/package.json`).
+- **Node.js `>= 22.0.0`** (`engines.node` in [`package.json`](package.json), enforced in [`.github/workflows/test.yml`](.github/workflows/test.yml)).
+- **`@sebastienrousseau/cloudcdn-mcp`** requires **Node.js `>= 22.0.0`** (`mcp/package.json`).
 - **Cloudflare account** with Pages, Workers KV, and (optionally) D1, Vectorize, Workers AI, Durable Objects, Queues, and Image Resizing for production edge deployments.
 
 ### Minimum toolchain policy
 
 | Surface | Floor | Raised when | Recorded in |
 | :--- | :--- | :--- | :--- |
-| Root build, tests, and Wrangler (`cloudcdn.pro`) | Node.js `20+` | Active Node.js LTS line reaches upstream end-of-life | [`docs/POLICIES.md`](docs/POLICIES.md) & [`CHANGELOG.md`](CHANGELOG.md) |
-| MCP server (`@sebastienrousseau/cloudcdn-mcp`) | Node.js `18+` | Major SemVer release of `@sebastienrousseau/cloudcdn-mcp` | [`docs/POLICIES.md`](docs/POLICIES.md) & `mcp/package.json` |
+| Root build, tests, and Wrangler (`cloudcdn.pro`) | Node.js `22+` | Active Node.js LTS line reaches upstream end-of-life | [`docs/POLICIES.md`](docs/POLICIES.md) & [`CHANGELOG.md`](CHANGELOG.md) |
+| MCP server (`@sebastienrousseau/cloudcdn-mcp`) | Node.js `22+` | Major SemVer release of `@sebastienrousseau/cloudcdn-mcp` | [`docs/POLICIES.md`](docs/POLICIES.md) & `mcp/package.json` |
 | Cloudflare Workers runtime | `2026-06-01` | Deliberate compatibility upgrade verified by `make check` | [`wrangler.toml`](wrangler.toml) |
 
 ---
@@ -363,7 +363,7 @@ Report vulnerabilities according to [`SECURITY.md`](SECURITY.md).
 - **HTTP API (`X-API-Version: 2026-04-01`)**: Date-versioned envelope. Previous API versions remain supported for **at least 12 months**, with RFC 8594 `Deprecation` and `Sunset` response headers emitted **at least 90 days** before retirement.
 - **Asset URL & manifest stability**: Versioned `/<project>/v1/...` asset paths are immutable (`max-age=31536000, immutable`). Incompatible path changes require a new `/v2/` prefix, and `manifest.json` / `cloudcdn-paths.d.ts` output shapes are pinned by automated tests.
 - **MCP package (`@sebastienrousseau/cloudcdn-mcp`)**: Follows Semantic Versioning; breaking changes to tool schemas or client exports ship only in major releases.
-- **Minimum toolchain floor**: Node.js `>= 20` raises only when an active LTS line reaches end-of-life, recorded in [`docs/POLICIES.md`](docs/POLICIES.md) and [`CHANGELOG.md`](CHANGELOG.md).
+- **Minimum toolchain floor**: Node.js `>= 22` raises only when an active LTS line reaches end-of-life, recorded in [`docs/POLICIES.md`](docs/POLICIES.md) and [`CHANGELOG.md`](CHANGELOG.md).
 
 ---
 

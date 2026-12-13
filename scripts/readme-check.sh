@@ -82,14 +82,14 @@ grep -q "img.shields.io/badge/Node.js-${floor}%2B-" <<<"${badges}" || {
   exit 1
 }
 
-demo_block='^  <img src="https://raw\.githubusercontent\.com/[^/"]*/[^/"]*/main/\.github/demo\.gif" alt="[^"][^"]*" width="100%" />$'
-demo_line=$(grep -n "${demo_block}" "${readme}" | head -1 | cut -d: -f1 || true)
+demo_block='^  <img src="https://cloudcdn\.pro/[^/"]*/v1/images/demo-[0-9]+\.[0-9]+\.[0-9]+\.gif" alt="[^"][^"]*" width="100%" />$'
+demo_line=$(grep -nE "${demo_block}" "${readme}" | head -1 | cut -d: -f1 || true)
 last_badge=$(grep -n '<img src="https://img.shields.io/' "${readme}" | tail -1 | cut -d: -f1 || true)
 contents=$(grep -n '^## Contents$' "${readme}" | head -1 | cut -d: -f1 || true)
 if [ -z "${demo_line}" ] || [ -z "${last_badge}" ] || [ -z "${contents}" ] ||
   [ "${demo_line}" -lt "${last_badge}" ] || [ "${demo_line}" -gt "${contents}" ]; then
   echo "readme-check: no demo block under the badge row:" >&2
-  echo '  <img src="https://raw.githubusercontent.com/<owner>/<repo>/main/.github/demo.gif" alt="what the demo shows" width="100%" />' >&2
+  echo '  <img src="https://cloudcdn.pro/<project>/v1/images/demo-<version>.gif" alt="what the demo shows" width="100%" />' >&2
   exit 1
 fi
 [ -f .github/demo.gif ] || { echo "readme-check: .github/demo.gif is missing; run make demo" >&2; exit 1; }

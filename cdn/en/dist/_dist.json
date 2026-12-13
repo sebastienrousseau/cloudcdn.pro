@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T17:53:46.610Z",
+  "generated_at": "2026-12-13T15:26:52.454Z",
   "featured": "stratos",
   "categories": [
     {
@@ -73,7 +73,8 @@
           "version": "0.0.24",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/stratos/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -98,7 +99,8 @@
           "version": "0.2.0",
           "ok": true,
           "page": "https://www.npmjs.com/package/@sebastienrousseau/cloudcdn-mcp",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         },
         {
           "type": "github-releases",
@@ -106,7 +108,8 @@
           "version": "0.0.36",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/cloudcdn.pro/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -130,7 +133,8 @@
           "version": "0.0.96",
           "ok": true,
           "page": "https://pypi.org/project/pain001/",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         },
         {
           "type": "github-releases",
@@ -138,7 +142,8 @@
           "version": "0.0.96",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/pain001/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -162,7 +167,8 @@
           "version": "0.0.16",
           "ok": true,
           "page": "https://pypi.org/project/pacs008/",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         },
         {
           "type": "github-releases",
@@ -170,7 +176,8 @@
           "version": "0.0.16",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/pacs008/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -194,7 +201,8 @@
           "version": "0.0.15",
           "ok": true,
           "page": "https://pypi.org/project/acmt001/",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         },
         {
           "type": "github-releases",
@@ -202,7 +210,8 @@
           "version": "0.0.15",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/acmt001/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -226,7 +235,8 @@
           "version": "0.0.15",
           "ok": true,
           "page": "https://pypi.org/project/acmt001-lsp/",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         },
         {
           "type": "github-releases",
@@ -234,7 +244,8 @@
           "version": "0.0.15",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/acmt001-lsp/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -258,7 +269,8 @@
           "version": "0.0.15",
           "ok": true,
           "page": "https://pypi.org/project/acmt001-mcp/",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         },
         {
           "type": "github-releases",
@@ -266,7 +278,8 @@
           "version": "0.0.15",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/acmt001-mcp/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -290,7 +303,8 @@
           "version": "0.0.37",
           "ok": true,
           "page": "https://pypi.org/project/bankstatementparser/",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         },
         {
           "type": "github-releases",
@@ -298,7 +312,8 @@
           "version": "0.0.37",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/bankstatementparser/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -321,7 +336,8 @@
           "version": "0.0.1",
           "ok": true,
           "page": "https://crates.io/crates/pain",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         },
         {
           "type": "github-releases",
@@ -329,7 +345,8 @@
           "version": "0.0.2",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/pain/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -352,7 +369,8 @@
           "version": "0.0.24",
           "ok": true,
           "page": "https://crates.io/crates/kyberlib",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         },
         {
           "type": "github-releases",
@@ -360,7 +378,8 @@
           "version": "0.0.24",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/kyberlib/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -383,7 +402,8 @@
           "version": "0.0.24",
           "ok": true,
           "page": "https://crates.io/crates/kyberlib-wasm",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         },
         {
           "type": "github-releases",
@@ -391,7 +411,8 @@
           "version": "0.0.24",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/kyberlib/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -414,7 +435,8 @@
           "version": "0.0.14",
           "ok": true,
           "page": "https://crates.io/crates/hsh",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         },
         {
           "type": "github-releases",
@@ -422,7 +444,8 @@
           "version": "0.0.14",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/hsh/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -445,7 +468,8 @@
           "version": "3.0.1",
           "ok": true,
           "page": "https://www.npmjs.com/package/password-generator",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         },
         {
           "type": "github-releases",
@@ -453,7 +477,8 @@
           "version": "0.0.25",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/password-generator/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -476,7 +501,8 @@
           "version": "0.0.77",
           "ok": true,
           "page": "https://crates.io/crates/ssg",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         },
         {
           "type": "github-releases",
@@ -484,7 +510,8 @@
           "version": "0.0.77",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/static-site-generator/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -510,7 +537,8 @@
           "version": "0.0.16",
           "ok": true,
           "page": "https://crates.io/crates/html-generator",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         },
         {
           "type": "github-releases",
@@ -518,7 +546,8 @@
           "version": "0.0.16",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/html-generator/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -541,7 +570,8 @@
           "version": "0.0.8",
           "ok": true,
           "page": "https://crates.io/crates/mdx-gen",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         },
         {
           "type": "github-releases",
@@ -549,7 +579,8 @@
           "version": "0.0.8",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/mdx-gen/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -572,7 +603,8 @@
           "version": "0.0.14",
           "ok": true,
           "page": "https://crates.io/crates/nucleusflow",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         },
         {
           "type": "github-releases",
@@ -580,7 +612,8 @@
           "version": "0.0.14",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/nucleusflow/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -603,7 +636,8 @@
           "version": "0.0.18",
           "ok": true,
           "page": "https://crates.io/crates/frontmatter-gen",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         },
         {
           "type": "github-releases",
@@ -611,7 +645,8 @@
           "version": "0.0.18",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/frontmatter-gen/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -634,7 +669,8 @@
           "version": "0.0.11",
           "ok": true,
           "page": "https://crates.io/crates/metadata-gen",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         },
         {
           "type": "github-releases",
@@ -642,7 +678,8 @@
           "version": "0.0.11",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/metadata-gen/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -665,7 +702,8 @@
           "version": "0.0.7",
           "ok": true,
           "page": "https://crates.io/crates/sitemap-gen",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         },
         {
           "type": "github-releases",
@@ -673,7 +711,8 @@
           "version": "0.0.7",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/sitemap-gen/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -696,7 +735,8 @@
           "version": "0.0.36",
           "ok": true,
           "page": "https://crates.io/crates/staticdatagen",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         },
         {
           "type": "github-releases",
@@ -704,7 +744,8 @@
           "version": "0.0.36",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/staticdatagen/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -727,7 +768,8 @@
           "version": "0.0.9",
           "ok": true,
           "page": "https://crates.io/crates/staticweaver",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         },
         {
           "type": "github-releases",
@@ -735,7 +777,8 @@
           "version": "0.0.10",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/staticweaver/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -759,7 +802,8 @@
           "version": "0.0.65",
           "ok": true,
           "page": "https://crates.io/crates/noyalib",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         },
         {
           "type": "github-releases",
@@ -767,7 +811,8 @@
           "version": "0.0.65",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/noyalib/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -790,7 +835,8 @@
           "version": "0.0.65",
           "ok": true,
           "page": "https://crates.io/crates/noya-cli",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         },
         {
           "type": "github-releases",
@@ -798,7 +844,8 @@
           "version": "0.0.65",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/noya-cli/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -821,7 +868,8 @@
           "version": "0.0.65",
           "ok": true,
           "page": "https://crates.io/crates/noyalib-mcp",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         },
         {
           "type": "github-releases",
@@ -829,7 +877,8 @@
           "version": "0.0.65",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/noyalib-mcp/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -852,7 +901,8 @@
           "version": "0.0.65",
           "ok": true,
           "page": "https://crates.io/crates/noyalib-lsp",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         },
         {
           "type": "github-releases",
@@ -860,7 +910,8 @@
           "version": "0.0.65",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/noyalib-lsp/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -883,7 +934,8 @@
           "version": "0.0.14",
           "ok": true,
           "page": "https://pypi.org/project/akande/",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         },
         {
           "type": "github-releases",
@@ -891,7 +943,8 @@
           "version": "0.0.14",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/akande/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -914,7 +967,8 @@
           "version": "0.0.4",
           "ok": true,
           "page": "https://pypi.org/project/audiotext/",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -936,7 +990,8 @@
           "version": "0.0.6",
           "ok": true,
           "page": "https://pypi.org/project/talkwave/",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         },
         {
           "type": "github-releases",
@@ -944,7 +999,8 @@
           "version": "0.0.6",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/talkwave/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -969,7 +1025,8 @@
           "version": "0.0.8",
           "ok": true,
           "page": "https://pypi.org/project/inclusio/",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         },
         {
           "type": "github-releases",
@@ -977,7 +1034,8 @@
           "version": "0.0.8",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/inclusio/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -1000,7 +1058,8 @@
           "version": "0.0.8",
           "ok": true,
           "page": "https://crates.io/crates/cmn",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         },
         {
           "type": "github-releases",
@@ -1008,7 +1067,8 @@
           "version": "0.0.8",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/cmn/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -1032,7 +1092,8 @@
           "version": "0.0.15",
           "ok": true,
           "page": "https://crates.io/crates/dtt",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         },
         {
           "type": "github-releases",
@@ -1040,7 +1101,8 @@
           "version": "0.0.15",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/dtt/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -1062,7 +1124,8 @@
           "version": "0.0.11",
           "ok": true,
           "page": "https://crates.io/crates/http-handle",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         },
         {
           "type": "github-releases",
@@ -1070,7 +1133,8 @@
           "version": "0.0.11",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/http-handle/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -1093,7 +1157,8 @@
           "version": "0.0.4",
           "ok": true,
           "page": "https://crates.io/crates/langweave",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         },
         {
           "type": "github-releases",
@@ -1101,7 +1166,8 @@
           "version": "0.0.4",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/langweave/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -1124,7 +1190,8 @@
           "version": "0.2.6",
           "ok": true,
           "page": "https://crates.io/crates/libmake",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         },
         {
           "type": "github-releases",
@@ -1132,7 +1199,8 @@
           "version": "0.2.7",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/libmake/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -1155,7 +1223,8 @@
           "version": "0.0.13",
           "ok": true,
           "page": "https://crates.io/crates/mini-functions",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         },
         {
           "type": "github-releases",
@@ -1163,7 +1232,8 @@
           "version": "0.0.13",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/mini-functions/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -1186,7 +1256,8 @@
           "version": "0.0.8",
           "ok": true,
           "page": "https://crates.io/crates/qrc",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         },
         {
           "type": "github-releases",
@@ -1194,7 +1265,8 @@
           "version": "0.0.8",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/qrc/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -1217,7 +1289,8 @@
           "version": "0.0.23",
           "ok": true,
           "page": "https://crates.io/crates/rlg",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         },
         {
           "type": "github-releases",
@@ -1225,7 +1298,8 @@
           "version": "0.0.23",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/rlg/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -1248,7 +1322,8 @@
           "version": "0.0.15",
           "ok": true,
           "page": "https://crates.io/crates/vrd",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         },
         {
           "type": "github-releases",
@@ -1256,7 +1331,8 @@
           "version": "0.0.15",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/vrd/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -1280,7 +1356,8 @@
           "version": "0.0.25",
           "ok": true,
           "page": "https://crates.io/crates/wiserone",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         },
         {
           "type": "github-releases",
@@ -1288,7 +1365,8 @@
           "version": "0.0.25",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/wiserone/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -1310,7 +1388,8 @@
           "version": "0.0.6",
           "ok": true,
           "page": "https://crates.io/crates/xtasks",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         },
         {
           "type": "github-releases",
@@ -1318,7 +1397,8 @@
           "version": "0.0.6",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/xtasks/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -1342,7 +1422,8 @@
           "version": "3.0.0",
           "ok": true,
           "page": "https://www.npmjs.com/package/@sebastienrousseau/skeletonic-stylus",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         },
         {
           "type": "github-releases",
@@ -1350,7 +1431,8 @@
           "version": "3.0.0",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/skeletonic-stylus/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -1374,7 +1456,8 @@
           "version": "0.1.1",
           "ok": true,
           "page": "https://www.npmjs.com/package/crypto-service",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         },
         {
           "type": "github-releases",
@@ -1382,7 +1465,8 @@
           "version": "0.0.42",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/crypto-service/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -1405,7 +1489,8 @@
           "version": "0.2.566",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/dotfiles/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -1429,7 +1514,8 @@
           "version": "0.0.35",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/agtmls/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -1453,7 +1539,8 @@
           "version": "0.0.7",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/ap2-iso20022/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -1476,7 +1563,8 @@
           "version": "0.0.8",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/askiso/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -1500,7 +1588,8 @@
           "version": "0.0.11",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/audioanalyser.github.io/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -1524,7 +1613,8 @@
           "version": "0.0.3",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/AudioWaveLib/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -1547,7 +1637,8 @@
           "version": "0.0.37",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/bankstatementparser-loader-bacs/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -1571,7 +1662,8 @@
           "version": "0.0.37",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/bankstatementparser-loader-bai2/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -1595,7 +1687,8 @@
           "version": "0.0.37",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/bankstatementparser-loader-camt054/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -1619,7 +1712,8 @@
           "version": "0.0.37",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/bankstatementparser-loader-cfonb/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -1643,7 +1737,8 @@
           "version": "0.0.37",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/bankstatementparser-loader-mt942/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -1667,7 +1762,8 @@
           "version": "0.0.37",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/bankstatementparser-loader-sepa/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -1691,7 +1787,8 @@
           "version": "0.0.37",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/bankstatementparser-lsp/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -1715,7 +1812,8 @@
           "version": "0.0.37",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/bankstatementparser-mcp/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -1739,7 +1837,8 @@
           "version": "0.0.37",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/bankstatementparser-transport-ebics/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -1763,7 +1862,8 @@
           "version": "0.0.37",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/bankstatementparser-writer-ofx/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -1787,7 +1887,8 @@
           "version": "0.0.37",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/bankstatementparser-writer-qif/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -1811,7 +1912,8 @@
           "version": "0.0.37",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/bankstatementparser-writer-swift/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -1835,7 +1937,8 @@
           "version": "0.0.37",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/bankstatementparser-writer-xlsx/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -1859,7 +1962,8 @@
           "version": "0.0.37",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/bankstatementparser.github.io/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -1883,7 +1987,8 @@
           "version": "0.0.9",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/biome-config/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -1906,7 +2011,8 @@
           "version": "0.0.9",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/browserslist-config/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -1929,7 +2035,8 @@
           "version": "0.0.9",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/c-config/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -1952,7 +2059,8 @@
           "version": "0.0.9",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/c8-config/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -1975,7 +2083,8 @@
           "version": "0.0.20",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/camt-exceptions/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -1998,7 +2107,8 @@
           "version": "0.0.26",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/camt053/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -2022,7 +2132,8 @@
           "version": "0.0.26",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/camt053-loader-mt940/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -2046,7 +2157,8 @@
           "version": "0.0.26",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/camt053-lsp/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -2070,7 +2182,8 @@
           "version": "0.0.26",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/camt053-mcp/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -2094,7 +2207,8 @@
           "version": "0.0.26",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/camt053-writer-xlsx/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -2118,7 +2232,8 @@
           "version": "0.0.1",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/codex/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -2141,7 +2256,8 @@
           "version": "0.0.9",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/commitlint-config/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -2164,7 +2280,8 @@
           "version": "0.0.9",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/commons/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -2177,7 +2294,7 @@
       "name": "config",
       "slug": "config",
       "category": "developer-tools",
-      "tagline": "Master configuration suite providing 14 standardized lint, format, coverage, build, test, and release configurations.",
+      "tagline": "Master configuration suite providing 21 standardized lint, format, coverage, build, test, and release configurations.",
       "repo": "sebastienrousseau/config",
       "archived": false,
       "registries": [
@@ -2187,12 +2304,14 @@
           "version": "0.0.9",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/config/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
         "github": "gh release view --repo sebastienrousseau/config --web"
       },
+      "logo": "/config/v1/logos/config.svg",
       "primary_version": "0.0.9",
       "primary_registry": "github-releases"
     },
@@ -2210,12 +2329,14 @@
           "version": "0.0.10",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/config-kit/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
         "github": "gh release view --repo sebastienrousseau/config-kit --web"
       },
+      "logo": "/config/v1/logos/config.svg",
       "primary_version": "0.0.10",
       "primary_registry": "github-releases"
     },
@@ -2233,7 +2354,7 @@
           "version": null,
           "ok": false,
           "page": null,
-          "error": "HTTP 404"
+          "error": "fetch failed"
         }
       ],
       "install": {
@@ -2257,7 +2378,8 @@
           "version": "0.0.66",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/corralctl/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -2280,7 +2402,8 @@
           "version": "0.0.9",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/cpp-config/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -2303,7 +2426,8 @@
           "version": "0.0.9",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/csharp-config/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -2326,7 +2450,8 @@
           "version": "0.0.9",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/dart-config/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -2349,7 +2474,8 @@
           "version": "0.0.1",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/devkit/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -2372,7 +2498,8 @@
           "version": "0.0.9",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/docker-config/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -2395,7 +2522,8 @@
           "version": "0.2.566",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/dotfiles.github.io/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -2418,7 +2546,8 @@
           "version": "0.0.58",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/draft/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -2441,7 +2570,8 @@
           "version": "0.0.9",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/eslint-config/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -2464,7 +2594,8 @@
           "version": "0.0.20",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/euxis/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -2488,7 +2619,8 @@
           "version": "0.0.22",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/generator-avionic/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -2511,7 +2643,8 @@
           "version": "0.02",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/generator-melionic/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -2534,7 +2667,8 @@
           "version": "0.0.9",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/go-config/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -2557,7 +2691,8 @@
           "version": "0.0.7",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/iso20022-bank-profile-mcp/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -2580,7 +2715,8 @@
           "version": "0.0.6",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/iso20022-evidence-pack-mcp/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -2603,7 +2739,8 @@
           "version": "0.0.18",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/iso20022-mcp/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -2626,7 +2763,8 @@
           "version": "0.0.6",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/iso20022-readiness-suite-mcp/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -2649,7 +2787,8 @@
           "version": "0.0.9",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/java-config/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -2672,7 +2811,8 @@
           "version": "0.0.9",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/jsdoc-config/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -2695,7 +2835,8 @@
           "version": "0.0.9",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/knip-config/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -2718,7 +2859,8 @@
           "version": "0.0.9",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/kotlin-config/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -2741,7 +2883,8 @@
           "version": "0.0.9",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/lefthook-config/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -2764,7 +2907,8 @@
           "version": "0.0.9",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/lua-config/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -2787,7 +2931,8 @@
           "version": "0.0.3",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/maccfg/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -2810,7 +2955,8 @@
           "version": "0.0.9",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/markdownlint-config/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -2833,7 +2979,8 @@
           "version": "0.0.9",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/mocha-config/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -2856,7 +3003,8 @@
           "version": "0.0.24",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/nalufx/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -2880,7 +3028,8 @@
           "version": "0.0.1",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/northlondonboxingtraining.github.io/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -2903,7 +3052,8 @@
           "version": "0.0.65",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/noyalib-serde-yaml/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -2927,7 +3077,8 @@
           "version": "0.0.65",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/noyalib-wasm/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -2951,7 +3102,8 @@
           "version": "0.0.1",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/noyalib.github.io/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -2975,7 +3127,8 @@
           "version": "0.0.3",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/open-sans.github.io/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -2998,7 +3151,8 @@
           "version": "0.0.9",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/oxlint-config/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -3021,7 +3175,8 @@
           "version": "0.0.22",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/oxml/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -3045,7 +3200,8 @@
           "version": "0.0.22",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/oxml-cli/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -3069,7 +3225,8 @@
           "version": "0.0.22",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/oxml-lsp/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -3093,7 +3250,8 @@
           "version": "0.0.22",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/oxml-mcp/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -3117,7 +3275,8 @@
           "version": "0.0.22",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/oxml-wasm/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -3141,7 +3300,8 @@
           "version": "0.0.16",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/pacs008-loader-mt103/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -3165,7 +3325,8 @@
           "version": "0.0.16",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/pacs008-mcp/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -3189,13 +3350,14 @@
           "version": "0.0.96",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/pain001-loader-mt101/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
         "github": "gh release download --repo sebastienrousseau/pain001-loader-mt101"
       },
-      "logo": "/pain001/v1/logos/pain001.svg",
+      "logo": "/pain001-loader-mt101/v1/logos/pain001-loader-mt101.svg",
       "primary_version": "0.0.96",
       "primary_registry": "github-releases"
     },
@@ -3213,13 +3375,14 @@
           "version": "0.0.96",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/pain001-loader-xlsx/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
         "github": "gh release download --repo sebastienrousseau/pain001-loader-xlsx"
       },
-      "logo": "/pain001/v1/logos/pain001.svg",
+      "logo": "/pain001-loader-xlsx/v1/logos/pain001-loader-xlsx.svg",
       "primary_version": "0.0.96",
       "primary_registry": "github-releases"
     },
@@ -3237,13 +3400,14 @@
           "version": "0.0.96",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/pain001-lsp/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
         "github": "gh release download --repo sebastienrousseau/pain001-lsp"
       },
-      "logo": "/pain001/v1/logos/pain001.svg",
+      "logo": "/pain001-lsp/v1/logos/pain001-lsp.svg",
       "primary_version": "0.0.96",
       "primary_registry": "github-releases"
     },
@@ -3261,13 +3425,14 @@
           "version": "0.0.95",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/pain001-mcp/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
         "github": "gh release download --repo sebastienrousseau/pain001-mcp"
       },
-      "logo": "/pain001/v1/logos/pain001.svg",
+      "logo": "/pain001-mcp/v1/logos/pain001-mcp.svg",
       "primary_version": "0.0.95",
       "primary_registry": "github-releases"
     },
@@ -3285,7 +3450,8 @@
           "version": "0.0.96",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/pain001.github.io/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -3309,7 +3475,8 @@
           "version": "0.0.11",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/passmcp/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -3332,7 +3499,8 @@
           "version": "0.0.11",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/passmcp-action/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -3355,7 +3523,8 @@
           "version": "0.0.11",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/passmcp-census/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -3378,7 +3547,8 @@
           "version": "0.0.11",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/passmcp-graph/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -3401,7 +3571,8 @@
           "version": "0.0.11",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/passmcp-lsp/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -3424,7 +3595,8 @@
           "version": "0.0.11",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/passmcp-registry/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -3447,7 +3619,8 @@
           "version": "0.0.11",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/passmcp-reporting/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -3470,7 +3643,8 @@
           "version": "0.0.11",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/passmcp-server/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -3493,7 +3667,8 @@
           "version": "0.0.8",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/password-generator-pro/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -3517,7 +3692,8 @@
           "version": "0.0.9",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/php-config/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -3540,7 +3716,8 @@
           "version": "0.0.6",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/pipelines/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -3564,7 +3741,8 @@
           "version": "0.0.9",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/playwright-config/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -3587,7 +3765,8 @@
           "version": "0.0.4",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/pm2md/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -3610,7 +3789,8 @@
           "version": "0.0.9",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/prettier-config/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -3633,7 +3813,8 @@
           "version": "0.0.1",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/pulse/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -3656,7 +3837,8 @@
           "version": "0.0.9",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/python-config/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -3679,7 +3861,8 @@
           "version": "0.0.9",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/r-config/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -3702,7 +3885,8 @@
           "version": "0.0.8",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/reconcile-mcp/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -3725,7 +3909,8 @@
           "version": "0.0.9",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/remark-config/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -3748,7 +3933,8 @@
           "version": "0.0.17",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/rousseau-agent/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -3771,7 +3957,8 @@
           "version": "0.0.14",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/rssgen/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -3795,7 +3982,8 @@
           "version": "0.0.9",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/ruby-config/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -3818,7 +4006,8 @@
           "version": "0.0.9",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/rust-config/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -3841,7 +4030,8 @@
           "version": "0.0.11",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/satellion.github.io/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -3864,7 +4054,8 @@
           "version": "0.0.75",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/sebastienrousseau.github.io/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -3888,7 +4079,8 @@
           "version": "0.0.9",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/semantic-release-config/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -3911,7 +4103,8 @@
           "version": "0.0.9",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/shell-config/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -3934,7 +4127,8 @@
           "version": "0.0.3",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/sine-wave-generator/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -3957,7 +4151,8 @@
           "version": "0.0.9",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/size-limit-config/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -3980,7 +4175,8 @@
           "version": "2.0.0",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/skeletonic.github.io/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -4004,7 +4200,8 @@
           "version": "0.0.9",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/sql-config/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -4027,7 +4224,8 @@
           "version": "0.0.4",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/ssg-themes.github.io/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -4050,7 +4248,8 @@
           "version": "0.0.7",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/structured-address-fix/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -4073,7 +4272,8 @@
           "version": "0.0.7",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/structured-address-fix-mcp/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -4096,7 +4296,8 @@
           "version": "0.0.10",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/stylelint-config/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -4119,7 +4320,8 @@
           "version": "0.0.9",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/swift-config/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -4142,7 +4344,8 @@
           "version": "0.0.9",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/tailwindcss-config/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -4165,7 +4368,8 @@
           "version": "0.0.9",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/tsconfig-config/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -4188,7 +4392,8 @@
           "version": "0.0.7",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/uon/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -4212,7 +4417,8 @@
           "version": "0.0.9",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/vitest-config/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -4235,7 +4441,8 @@
           "version": "0.0.4",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/WiserOneApp/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -4258,7 +4465,8 @@
           "version": "0.0.22",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/xmlschema/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -4281,7 +4489,8 @@
           "version": "0.0.9",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/zig-config/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -4304,7 +4513,8 @@
           "version": "0.0.22",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/oxml-json/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -4328,7 +4538,8 @@
           "version": "0.0.35",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/agtmls-action/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -4352,7 +4563,8 @@
           "version": "0.0.35",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/agtmls-mcp/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -4376,7 +4588,8 @@
           "version": "0.0.2",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/akande.github.io/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -4400,7 +4613,8 @@
           "version": "0.0.1",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/alienstudio.github.io/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -4424,7 +4638,8 @@
           "version": "0.0.1",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/amandakaye.github.io/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -4447,7 +4662,8 @@
           "version": "0.0.26",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/camt053-loader-mt942/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -4471,7 +4687,8 @@
           "version": "0.0.41",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/crypto-service.github.io/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -4495,7 +4712,8 @@
           "version": "0.4.4",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/GameEngineLib/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -4518,7 +4736,8 @@
           "version": "0.0.1",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/jsdev/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -4541,7 +4760,8 @@
           "version": "0.0.25",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/jspassgen/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -4565,13 +4785,14 @@
           "version": "0.0.96",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/pain001-fast/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
         "github": "gh release view --repo sebastienrousseau/pain001-fast --web"
       },
-      "logo": "/pain001/v1/logos/pain001.svg",
+      "logo": "/pain001-fast/v1/logos/pain001-fast.svg",
       "primary_version": "0.0.96",
       "primary_registry": "github-releases"
     },
@@ -4589,7 +4810,8 @@
           "version": "0.0.4",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/raidhos/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -4613,7 +4835,8 @@
           "version": "0.0.18",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/standards/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -4637,7 +4860,8 @@
           "version": "0.0.1",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/tsdev/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -4660,7 +4884,8 @@
           "version": "0.0.2",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/PumkinRaidApp/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -4683,7 +4908,8 @@
           "version": "0.0.2",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/frontmatter-gen.github.io/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -4707,7 +4933,8 @@
           "version": "0.0.1",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/nucleusflow.github.io/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -4731,7 +4958,8 @@
           "version": "0.0.2",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/whitecollarboxingtraining.github.io/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -4755,7 +4983,8 @@
           "version": "0.0.35",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/agtmls-core/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -4779,7 +5008,8 @@
           "version": "0.0.35",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/agtmls-lsp/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -4803,7 +5033,8 @@
           "version": "0.0.35",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/agtmls-scorecard/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -4827,7 +5058,8 @@
           "version": "0.0.35",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/agtmls-spec/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -4851,7 +5083,8 @@
           "version": "0.0.35",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/agtmls-wasm/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -4875,7 +5108,8 @@
           "version": "0.0.5",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/code-portfolio-compliance/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -4898,7 +5132,8 @@
           "version": "0.0.2",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/mcp-serve/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -4921,13 +5156,14 @@
           "version": "0.0.96",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/pain001-mockbank/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
         "github": "gh release download --repo sebastienrousseau/pain001-mockbank"
       },
-      "logo": "/pain001/v1/logos/pain001.svg",
+      "logo": "/pain001-mockbank/v1/logos/pain001-mockbank.svg",
       "primary_version": "0.0.96",
       "primary_registry": "github-releases"
     },
@@ -4945,13 +5181,14 @@
           "version": "0.0.96",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/pain001-plugin-template/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
         "github": "gh release download --repo sebastienrousseau/pain001-plugin-template"
       },
-      "logo": "/pain001/v1/logos/pain001.svg",
+      "logo": "/pain001-plugin-template/v1/logos/pain001-plugin-template.svg",
       "primary_version": "0.0.96",
       "primary_registry": "github-releases"
     },
@@ -4969,13 +5206,14 @@
           "version": "0.0.95",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/pain001-sdk-cpp/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
         "github": "gh release download --repo sebastienrousseau/pain001-sdk-cpp"
       },
-      "logo": "/pain001/v1/logos/pain001.svg",
+      "logo": "/pain001-sdk-cpp/v1/logos/pain001-sdk-cpp.svg",
       "primary_version": "0.0.95",
       "primary_registry": "github-releases"
     },
@@ -4993,13 +5231,14 @@
           "version": "0.0.95",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/pain001-sdk-dotnet/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
         "github": "gh release download --repo sebastienrousseau/pain001-sdk-dotnet"
       },
-      "logo": "/pain001/v1/logos/pain001.svg",
+      "logo": "/pain001-sdk-dotnet/v1/logos/pain001-sdk-dotnet.svg",
       "primary_version": "0.0.95",
       "primary_registry": "github-releases"
     },
@@ -5017,13 +5256,14 @@
           "version": "0.0.95",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/pain001-sdk-go/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
         "github": "gh release download --repo sebastienrousseau/pain001-sdk-go"
       },
-      "logo": "/pain001/v1/logos/pain001.svg",
+      "logo": "/pain001-sdk-go/v1/logos/pain001-sdk-go.svg",
       "primary_version": "0.0.95",
       "primary_registry": "github-releases"
     },
@@ -5041,13 +5281,14 @@
           "version": "0.0.95",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/pain001-sdk-java/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
         "github": "gh release download --repo sebastienrousseau/pain001-sdk-java"
       },
-      "logo": "/pain001/v1/logos/pain001.svg",
+      "logo": "/pain001-sdk-java/v1/logos/pain001-sdk-java.svg",
       "primary_version": "0.0.95",
       "primary_registry": "github-releases"
     },
@@ -5065,13 +5306,14 @@
           "version": "0.0.95",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/pain001-sdk-rust/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
         "github": "gh release download --repo sebastienrousseau/pain001-sdk-rust"
       },
-      "logo": "/pain001/v1/logos/pain001.svg",
+      "logo": "/pain001-sdk-rust/v1/logos/pain001-sdk-rust.svg",
       "primary_version": "0.0.95",
       "primary_registry": "github-releases"
     },
@@ -5089,7 +5331,8 @@
           "version": "0.0.11",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/passmcp-sdk-cpp/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -5112,7 +5355,8 @@
           "version": "0.0.11",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/passmcp-sdk-go/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -5135,7 +5379,8 @@
           "version": "0.0.11",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/passmcp-sdk-java/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -5158,7 +5403,8 @@
           "version": "0.0.11",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/passmcp-sdk-python/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -5181,7 +5427,8 @@
           "version": "0.0.11",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/passmcp-sdk-rust/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -5204,7 +5451,8 @@
           "version": "0.0.11",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/passmcp-sdk-typescript/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -5227,7 +5475,8 @@
           "version": "0.0.18",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/sebastienrousseau/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -5251,7 +5500,8 @@
           "version": "0.0.37",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/tunnelward/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -5275,7 +5525,8 @@
           "version": "0.0.42",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/crypto-service-sdk-cpp/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -5298,7 +5549,8 @@
           "version": "0.0.42",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/crypto-service-sdk-dotnet/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -5321,7 +5573,8 @@
           "version": "0.0.42",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/crypto-service-sdk-go/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -5344,7 +5597,8 @@
           "version": "0.0.42",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/crypto-service-sdk-java/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -5367,7 +5621,8 @@
           "version": "0.0.42",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/crypto-service-sdk-python/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -5390,7 +5645,8 @@
           "version": "0.0.42",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/crypto-service-sdk-rust/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -5413,7 +5669,8 @@
           "version": "0.0.25",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/jspassgen-cli/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -5437,7 +5694,8 @@
           "version": "0.0.25",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/jspassgen-lsp/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -5461,7 +5719,8 @@
           "version": "0.0.25",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/jspassgen-mcp/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -5485,7 +5744,8 @@
           "version": "0.0.25",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/jspassgen-sdk-cpp/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -5509,7 +5769,8 @@
           "version": "0.0.25",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/jspassgen-sdk-dotnet/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -5533,7 +5794,8 @@
           "version": "0.0.25",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/jspassgen-sdk-java/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -5557,7 +5819,8 @@
           "version": "0.0.25",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/jspassgen-sdk-python/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -5581,7 +5844,8 @@
           "version": "0.0.25",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/jspassgen-sdk-rust/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -5605,7 +5869,8 @@
           "version": "0.0.25",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/jspassgen.github.io/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -5629,7 +5894,8 @@
           "version": "0.0.56",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/corrallib.github.io/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -5652,7 +5918,8 @@
           "version": "0.0.1",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/godev/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -5675,7 +5942,8 @@
           "version": "0.0.1",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/javadev/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -5698,7 +5966,8 @@
           "version": "0.0.1",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/kotlindev/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -5721,7 +5990,8 @@
           "version": "0.0.1",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/langdev/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -5744,7 +6014,8 @@
           "version": "0.0.12",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/petitcarnets/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -5767,7 +6038,8 @@
           "version": "0.0.1",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/pythondev/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -5791,7 +6063,8 @@
           "version": "0.0.23",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/rustlogs.github.io/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -5814,7 +6087,8 @@
           "version": "0.0.1",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/swiftdev/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -5837,7 +6111,8 @@
           "version": "0.0.20",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/oxmllib.github.io/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
@@ -5860,7 +6135,8 @@
           "version": "0.2.566",
           "ok": true,
           "page": "https://github.com/sebastienrousseau/dot-top/releases/latest",
-          "error": null
+          "error": "fetch failed",
+          "stale": true
         }
       ],
       "install": {
