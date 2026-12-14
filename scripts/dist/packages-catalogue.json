@@ -4197,6 +4197,142 @@
       "install": {
         "github": "gh release download --repo sebastienrousseau/dot-top"
       }
+    },
+    {
+      "name": "code-editor",
+      "slug": "code-editor",
+      "category": "web",
+      "tagline": "A lightweight, zero-dependency browser-based code and diff editor powered by Monaco Editor.",
+      "repo": "sebastienrousseau/code-editor",
+      "archived": false,
+      "registries": [
+        {
+          "type": "github-releases",
+          "repo": "sebastienrousseau/code-editor"
+        }
+      ],
+      "install": {
+        "github": "gh release download --repo sebastienrousseau/code-editor"
+      }
+    },
+    {
+      "name": "kyberlib-c",
+      "slug": "kyberlib-c",
+      "category": "apps",
+      "tagline": "Experimental preview of a C ABI for kyberlib (FIPS 203 ML-KEM): one function that checks an ML-KEM-768 encapsulation key's length. Not published; build from...",
+      "repo": "sebastienrousseau/kyberlib-c",
+      "archived": false,
+      "registries": [
+        {
+          "type": "github-releases",
+          "repo": "sebastienrousseau/kyberlib-c"
+        }
+      ],
+      "install": {
+        "github": "gh release download --repo sebastienrousseau/kyberlib-c"
+      }
+    },
+    {
+      "name": "kyberlib-cli",
+      "slug": "kyberlib-cli",
+      "category": "cli",
+      "tagline": "Experimental preview CLI for kyberlib (FIPS 203 ML-KEM): runs an ML-KEM round trip, and all three parameter sets in a terminal UI. Not published; build from...",
+      "repo": "sebastienrousseau/kyberlib-cli",
+      "archived": false,
+      "registries": [
+        {
+          "type": "github-releases",
+          "repo": "sebastienrousseau/kyberlib-cli"
+        }
+      ],
+      "install": {
+        "github": "gh release download --repo sebastienrousseau/kyberlib-cli"
+      }
+    },
+    {
+      "name": "kyberlib-sdk-python",
+      "slug": "kyberlib-sdk-python",
+      "category": "apps",
+      "tagline": "Experimental preview Python SDK for kyberlib (FIPS 203 ML-KEM): checks ML-KEM-768 key lengths in pure Python; does not call kyberlib yet. Not on PyPI; build...",
+      "repo": "sebastienrousseau/kyberlib-sdk-python",
+      "archived": false,
+      "registries": [
+        {
+          "type": "github-releases",
+          "repo": "sebastienrousseau/kyberlib-sdk-python"
+        }
+      ],
+      "install": {
+        "github": "gh release download --repo sebastienrousseau/kyberlib-sdk-python"
+      }
+    },
+    {
+      "name": "kyberlib-sdk-typescript",
+      "slug": "kyberlib-sdk-typescript",
+      "category": "apps",
+      "tagline": "Experimental preview TypeScript SDK for kyberlib (FIPS 203 ML-KEM): checks ML-KEM-768 key lengths; does not call kyberlib-wasm yet. Not on npm; build from so...",
+      "repo": "sebastienrousseau/kyberlib-sdk-typescript",
+      "archived": false,
+      "registries": [
+        {
+          "type": "github-releases",
+          "repo": "sebastienrousseau/kyberlib-sdk-typescript"
+        }
+      ],
+      "install": {
+        "github": "gh release download --repo sebastienrousseau/kyberlib-sdk-typescript"
+      }
+    },
+    {
+      "name": "pacs008.github.io",
+      "slug": "pacs008-github-io",
+      "category": "iso20022",
+      "tagline": "Official multilingual documentation portal for pacs008 (pacs008.com): ISO 20022 pacs.008 FI-to-FI Customer Credit Transfer message generator, validator, and...",
+      "repo": "sebastienrousseau/pacs008.github.io",
+      "archived": false,
+      "registries": [
+        {
+          "type": "github-releases",
+          "repo": "sebastienrousseau/pacs008.github.io"
+        }
+      ],
+      "install": {
+        "github": "gh release view --repo sebastienrousseau/pacs008.github.io --web"
+      }
+    },
+    {
+      "name": "sine-wave-generator.github.io",
+      "slug": "sine-wave-generator-github-io",
+      "category": "web",
+      "tagline": "Official website for Sine Wave Generator (sine-wave-generator.com): a lightweight JavaScript library for animated sine wave visualizations on HTML5 Canvas, w...",
+      "repo": "sebastienrousseau/sine-wave-generator.github.io",
+      "archived": false,
+      "registries": [
+        {
+          "type": "github-releases",
+          "repo": "sebastienrousseau/sine-wave-generator.github.io"
+        }
+      ],
+      "install": {
+        "github": "gh release view --repo sebastienrousseau/sine-wave-generator.github.io --web"
+      }
+    },
+    {
+      "name": "SwiftCore",
+      "slug": "swiftcore",
+      "category": "apps",
+      "tagline": "Zero-dependency, pure-Swift core primitives for deterministic daily clocks, PRNGs, state digests, shuffled bags, and versioned persistence.",
+      "repo": "sebastienrousseau/SwiftCore",
+      "archived": false,
+      "registries": [
+        {
+          "type": "github-releases",
+          "repo": "sebastienrousseau/SwiftCore"
+        }
+      ],
+      "install": {
+        "github": "gh release download --repo sebastienrousseau/SwiftCore"
+      }
     }
   ]
 }
