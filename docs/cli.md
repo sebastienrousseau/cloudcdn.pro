@@ -5,8 +5,8 @@
 
 [Stratos](https://github.com/sebastienrousseau/stratos) is the
 companion command-line client for CloudCDN. It lives in its own
-MIT-licensed repository so users can install it without cloning this
-one. The CLI is a single Node ≥ 18 script.
+dual-licensed (`Apache-2.0 OR MIT`) repository so users can install it
+without cloning this one. The standalone CLI is a single Node >= 20 script.
 
 ## Install
 
@@ -24,7 +24,7 @@ a CDN-side tampering would fail the integrity check before the script
 runs.
 
 Alternatively, clone the [stratos repo](https://github.com/sebastienrousseau/stratos)
-and run `bin/stratos.mjs` directly.
+and run `node stratos.mjs` directly (or install globally with `npm install -g @sebastienrousseau/stratos`).
 
 ## Configure
 

@@ -16,7 +16,23 @@ into the *sprints* used during development.
 ### Added
 
 - **kyberlib comparison card**: `og-compare-0.0.25.png` (`clients/kyberlib/v1/images/`), the 1200x630 Open Graph card for kyberlib.com/compare/, rendered by the site's `make og-cards`.
-- **kyberlib 0.0.25 site images and demo**: the immutable `demo-0.0.25.gif` (`clients/kyberlib/v1/images/`), eighteen 1200x630 Open Graph cards (`og-*-0.0.25.png`), the `kyberlib-com-0.0.25.png` screenshot, and AVIF and WebP crops (2:1 `-wide-768/1280/1920`, 3:2 `-card-480/960`) of nine images for kyberlib.com: two Unsplash+ renders by Galina Nelyubova, and Unsplash License photographs by Laura Ockel, A Chosen Soul (two), Daniel Olah, Brecht Corbeel (two) and Benjamin Davies, cropped from `stocks/images/` or from the Unsplash originals; plus the maintainer's own photograph of the Commercialising Quantum Global 2026 stage. each author is credited on the site.
+
+## [0.0.38]
+
+### Added
+
+- **CloudCDN, `@sebastienrousseau/config`, and Stratos README assets**: Adds immutable `clients/cloudcdn/v1/images/demo-0.0.38.gif`, `clients/config/v1/logos/config.svg`, `clients/config/v1/images/demo-0.0.11.gif`, and `clients/stratos/v1/images/{health,purge,signed,doctor}-0.0.26.gif`, and refreshes `manifest.json` and `cloudcdn-paths.d.ts`.
+
+### Fixed
+
+- **README and policy documentation accuracy**: Aligns `README.md` with the `Node.js >= 22.0.0` floor enforced in `package.json` and `mcp/package.json`, serves the `README.md` terminal demo from `cloudcdn.pro` instead of `raw.githubusercontent.com` (enforced by `scripts/readme-check.sh`), updates `docs/POLICIES.md` and `docs/cli.md`, and updates the `@sebastienrousseau/config` marketplace entry to reflect all 21 presets.
+
+## [0.0.37]
+
+### Added
+
+- **kyberlib 0.0.25 site images and demo**: the immutable `demo-0.0.25.gif` (`clients/kyberlib/v1/images/`), eighteen 1200x630 Open Graph cards (`og-*-0.0.25.png`), the `kyberlib-com-0.0.25.png` screenshot, and AVIF and WebP crops (2:1 `-wide-768/1280/1920`, 3:2 `-card-480/960`) of nine images for kyberlib.com: two Unsplash+ renders by Galina Nelyubova, and Unsplash License photographs by Laura Ockel, A Chosen Soul (two), Daniel Olah, Brecht Corbeel (two) and Benjamin Davies, cropped from `stocks/images/` or from the Unsplash originals; plus the maintainer's own photograph of the Commercialising Quantum Global 2026 stage. Each author is credited on the site.
+- **kyberlib.com For banks and FAQ photographs**: AVIF and WebP crops (`-wide-768/1280/1920`, `-card-480/960`) of two Unsplash License photographs, a Montreal bank facade by Etienne Martin (`facade-martin`) and blue fibre-optic light by JJ Ying (`fiber-ying`), credited on the site.
 - **pain001 v0.0.98 canonical logos and demos**: per-project SVG logos (`clients/<project>/v1/logos/<project>.svg`) and immutable `demo-0.0.98.gif` screens (`clients/<project>/v1/images/demo-0.0.98.gif`) across all fourteen repositories in the `pain001` ecosystem, including `clients/pain001-web/` for `pain001.github.io` and refreshed `0.0.98` recordings for `pain001-mcp` and the typed SDKs.
 - **rss-gen README demo** at `clients/rssgen/v1/images/demo.webp`, so the rss-gen README loads every image from the CDN. It is an animated WebP converted losslessly from the repository's `.github/demo.gif` (same 25.76 s duration, looping), because GIF is not a served asset type.
 - **metadata-gen README demo** at `clients/metadata-gen/v1/images/demo.webp`, so the metadata-gen README loads every image from the CDN. It is an animated WebP converted losslessly from the repository's `.github/demo.gif` (same 15.48 s duration, looping), because GIF is not a served asset type.

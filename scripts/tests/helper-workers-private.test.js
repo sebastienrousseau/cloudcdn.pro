@@ -13,7 +13,9 @@ import { join } from 'node:path';
 const WORKERS = join(import.meta.dirname, '../../workers');
 
 describe('helper Workers stay private', () => {
-  for (const name of readdirSync(WORKERS)) {
+  for (const entry of readdirSync(WORKERS, { withFileTypes: true })) {
+    if (!entry.isDirectory()) continue;
+    const { name } = entry;
     it(`${name} disables workers.dev and preview URLs`, () => {
       const toml = readFileSync(join(WORKERS, name, 'wrangler.toml'), 'utf8');
       expect(toml).toMatch(/^workers_dev\s*=\s*false\s*$/m);

@@ -38,6 +38,6 @@ This document records the toolchain floor, versioning rules, deprecation windows
 
 ## Dependency and supply-chain discipline
 
-- **Strict minimum dependencies**: Root runtime carries a single production dependency (`sharp` for offline build-time image conversion; the Cloudflare edge runtime itself is zero-npm-dependency).
+- **Strict minimum dependencies**: Root manifest carries two production dependencies (`@simplewebauthn/server` for WebAuthn passkey verification and `sharp` for offline build-time image conversion; the Cloudflare static asset-delivery middleware itself has zero npm dependencies).
 - **7-day release soak**: Routine npm updates observe a 7-day `min-release-age` soak window; security advisories are constrained in `overrides` or replaced by minimal audited in-house packages under `vendor/`.
 - **Pinned automation**: Every GitHub Action in `.github/workflows/` is pinned by full 40-character commit SHA and audited by CodeQL (`actions` query pack) and OpenSSF Scorecard.
