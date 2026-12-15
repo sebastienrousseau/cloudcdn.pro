@@ -967,6 +967,7 @@ export type CdnPath =
   | "kyberlib/v1/images/og-accessibility-0.0.25.png"
   | "kyberlib/v1/images/og-benchmarks-0.0.25.png"
   | "kyberlib/v1/images/og-changelog-0.0.25.png"
+  | "kyberlib/v1/images/og-compare-0.0.25.png"
   | "kyberlib/v1/images/og-contact-0.0.25.png"
   | "kyberlib/v1/images/og-contribute-0.0.25.png"
   | "kyberlib/v1/images/og-faqs-0.0.25.png"
