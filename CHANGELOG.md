@@ -13,6 +13,10 @@ into the *sprints* used during development.
 
 ## [Unreleased]
 
+### Added
+
+- **kyberlib comparison card**: `og-compare-0.0.25.png` (`clients/kyberlib/v1/images/`), the 1200x630 Open Graph card for kyberlib.com/compare/, rendered by the site's `make og-cards`.
+
 ## [0.0.38]
 
 ### Added

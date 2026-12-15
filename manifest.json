@@ -7920,6 +7920,14 @@
     "size": 33122
   },
   {
+    "name": "og-compare-0.0.25.png",
+    "path": "kyberlib/v1/images/og-compare-0.0.25.png",
+    "project": "kyberlib",
+    "category": "images",
+    "format": "png",
+    "size": 73239
+  },
+  {
     "name": "og-contact-0.0.25.avif",
     "path": "kyberlib/v1/images/og-contact-0.0.25.avif",
     "project": "kyberlib",
