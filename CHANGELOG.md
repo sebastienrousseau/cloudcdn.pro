@@ -15,6 +15,7 @@ into the *sprints* used during development.
 
 ### Added
 
+- **kyberlib 0.0.27 site cards**: nineteen 1200x630 `og-*-0.0.27.png` Open Graph cards and the `kyberlib-com-0.0.27.png` README screenshot (`clients/kyberlib/v1/images/`), rendered from the kyberlib.com 0.0.27 build by `make og-cards` and `make screenshot`. No existing file is replaced.
 - **kyberlib 0.0.26 site cards**: nineteen 1200x630 `og-*-0.0.26.png` Open Graph cards and the `kyberlib-com-0.0.26.png` README screenshot (`clients/kyberlib/v1/images/`), rendered from the kyberlib.com 0.0.26 build by `make og-cards` and `make screenshot`. No existing file is replaced.
 - **kyberlib comparison card**: `og-compare-0.0.25.png` (`clients/kyberlib/v1/images/`), the 1200x630 Open Graph card for kyberlib.com/compare/, rendered by the site's `make og-cards`.
 
