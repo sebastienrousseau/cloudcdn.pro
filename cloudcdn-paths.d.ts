@@ -1223,6 +1223,20 @@ export type CdnPath =
   | "maccfg/v1/banners/maccfg-320.webp"
   | "maccfg/v1/banners/maccfg-640.webp"
   | "maccfg/v1/banners/maccfg.webp"
+  | "makiniri/v1/favicon.ico"
+  | "makiniri/v1/icons/180x180.png"
+  | "makiniri/v1/icons/192x192.png"
+  | "makiniri/v1/icons/32x32.png"
+  | "makiniri/v1/icons/512x512.png"
+  | "makiniri/v1/images/og-404-0.0.1.png"
+  | "makiniri/v1/images/og-faq-0.0.1.png"
+  | "makiniri/v1/images/og-features-0.0.1.png"
+  | "makiniri/v1/images/og-getting-started-0.0.1.png"
+  | "makiniri/v1/images/og-home-0.0.1.png"
+  | "makiniri/v1/images/og-keys-0.0.1.png"
+  | "makiniri/v1/images/og-privacy-0.0.1.png"
+  | "makiniri/v1/images/og-security-0.0.1.png"
+  | "makiniri/v1/logos/makiniri.svg"
   | "mdx-gen/favicon.ico"
   | "mdx-gen/v1/banners/banner-mdx-gen.svg"
   | "mdx-gen/v1/favicon.ico"
@@ -6081,7 +6095,7 @@ export type CdnPath =
   | "xtasks/v1/titles/title-xtasks.svg";
 
 /** All project namespaces */
-export type CdnProject = "acmt001" | "agtmls" | "akande" | "alienstudio" | "askiso" | "audioanalyser" | "audiotextpro" | "audiowave" | "bankingonai" | "bankingoncloudnative" | "bankingonquantum" | "bankstatementparser" | "beonux" | "camt053" | "cloudcdn" | "cmn" | "common" | "config" | "corral" | "crypto-service" | "cs50x" | "dotfiles" | "dtt" | "euxis" | "frontmatter-gen" | "hsh" | "html-generator" | "http-handle" | "iceunit" | "inclusio" | "jspassgen" | "kaishi" | "kyberlib" | "l90s" | "langweave" | "libmake" | "libyml" | "llamadev" | "maccfg" | "mdx-gen" | "metadata-gen" | "mini-functions" | "nalufx" | "neferankh" | "noyalib" | "nucleusflow" | "open-sans" | "oxml" | "pacs008" | "pain001" | "pain001-fast" | "pain001-loader-mt101" | "pain001-loader-xlsx" | "pain001-lsp" | "pain001-mcp" | "pain001-mockbank" | "pain001-plugin-template" | "pain001-sdk-cpp" | "pain001-sdk-dotnet" | "pain001-sdk-go" | "pain001-sdk-java" | "pain001-sdk-rust" | "pain001-web" | "password-generator-pro" | "pipelines" | "pm2md" | "publications" | "pythondev" | "qrc" | "raidhos" | "rlg" | "rousseau" | "routefinder" | "rssgen" | "rustdev" | "sebastienrousseau" | "serde_yml" | "shokunin" | "sinewavegenerator" | "sitemap-gen" | "skeletonic" | "standards" | "static-site-generator" | "staticdatagen" | "staticrux" | "staticweaver" | "stocks" | "stratos" | "talkwave" | "tunnelward" | "uon" | "vrd" | "whitecollarboxingtraining" | "wiserone" | "xtasks";
+export type CdnProject = "acmt001" | "agtmls" | "akande" | "alienstudio" | "askiso" | "audioanalyser" | "audiotextpro" | "audiowave" | "bankingonai" | "bankingoncloudnative" | "bankingonquantum" | "bankstatementparser" | "beonux" | "camt053" | "cloudcdn" | "cmn" | "common" | "config" | "corral" | "crypto-service" | "cs50x" | "dotfiles" | "dtt" | "euxis" | "frontmatter-gen" | "hsh" | "html-generator" | "http-handle" | "iceunit" | "inclusio" | "jspassgen" | "kaishi" | "kyberlib" | "l90s" | "langweave" | "libmake" | "libyml" | "llamadev" | "maccfg" | "makiniri" | "mdx-gen" | "metadata-gen" | "mini-functions" | "nalufx" | "neferankh" | "noyalib" | "nucleusflow" | "open-sans" | "oxml" | "pacs008" | "pain001" | "pain001-fast" | "pain001-loader-mt101" | "pain001-loader-xlsx" | "pain001-lsp" | "pain001-mcp" | "pain001-mockbank" | "pain001-plugin-template" | "pain001-sdk-cpp" | "pain001-sdk-dotnet" | "pain001-sdk-go" | "pain001-sdk-java" | "pain001-sdk-rust" | "pain001-web" | "password-generator-pro" | "pipelines" | "pm2md" | "publications" | "pythondev" | "qrc" | "raidhos" | "rlg" | "rousseau" | "routefinder" | "rssgen" | "rustdev" | "sebastienrousseau" | "serde_yml" | "shokunin" | "sinewavegenerator" | "sitemap-gen" | "skeletonic" | "standards" | "static-site-generator" | "staticdatagen" | "staticrux" | "staticweaver" | "stocks" | "stratos" | "talkwave" | "tunnelward" | "uon" | "vrd" | "whitecollarboxingtraining" | "wiserone" | "xtasks";
 
 /** All available formats */
 export type CdnFormat = "avif" | "ico" | "png" | "svg" | "webp";

@@ -9721,6 +9721,118 @@
   },
   {
     "name": "favicon.ico",
+    "path": "makiniri/v1/favicon.ico",
+    "project": "makiniri",
+    "category": "favicon.ico",
+    "format": "ico",
+    "size": 1120
+  },
+  {
+    "name": "180x180.png",
+    "path": "makiniri/v1/icons/180x180.png",
+    "project": "makiniri",
+    "category": "icons",
+    "format": "png",
+    "size": 6773
+  },
+  {
+    "name": "192x192.png",
+    "path": "makiniri/v1/icons/192x192.png",
+    "project": "makiniri",
+    "category": "icons",
+    "format": "png",
+    "size": 7238
+  },
+  {
+    "name": "32x32.png",
+    "path": "makiniri/v1/icons/32x32.png",
+    "project": "makiniri",
+    "category": "icons",
+    "format": "png",
+    "size": 1098
+  },
+  {
+    "name": "512x512.png",
+    "path": "makiniri/v1/icons/512x512.png",
+    "project": "makiniri",
+    "category": "icons",
+    "format": "png",
+    "size": 10319
+  },
+  {
+    "name": "og-404-0.0.1.png",
+    "path": "makiniri/v1/images/og-404-0.0.1.png",
+    "project": "makiniri",
+    "category": "images",
+    "format": "png",
+    "size": 45226
+  },
+  {
+    "name": "og-faq-0.0.1.png",
+    "path": "makiniri/v1/images/og-faq-0.0.1.png",
+    "project": "makiniri",
+    "category": "images",
+    "format": "png",
+    "size": 55829
+  },
+  {
+    "name": "og-features-0.0.1.png",
+    "path": "makiniri/v1/images/og-features-0.0.1.png",
+    "project": "makiniri",
+    "category": "images",
+    "format": "png",
+    "size": 59599
+  },
+  {
+    "name": "og-getting-started-0.0.1.png",
+    "path": "makiniri/v1/images/og-getting-started-0.0.1.png",
+    "project": "makiniri",
+    "category": "images",
+    "format": "png",
+    "size": 55823
+  },
+  {
+    "name": "og-home-0.0.1.png",
+    "path": "makiniri/v1/images/og-home-0.0.1.png",
+    "project": "makiniri",
+    "category": "images",
+    "format": "png",
+    "size": 60521
+  },
+  {
+    "name": "og-keys-0.0.1.png",
+    "path": "makiniri/v1/images/og-keys-0.0.1.png",
+    "project": "makiniri",
+    "category": "images",
+    "format": "png",
+    "size": 59298
+  },
+  {
+    "name": "og-privacy-0.0.1.png",
+    "path": "makiniri/v1/images/og-privacy-0.0.1.png",
+    "project": "makiniri",
+    "category": "images",
+    "format": "png",
+    "size": 54967
+  },
+  {
+    "name": "og-security-0.0.1.png",
+    "path": "makiniri/v1/images/og-security-0.0.1.png",
+    "project": "makiniri",
+    "category": "images",
+    "format": "png",
+    "size": 58557
+  },
+  {
+    "name": "makiniri.svg",
+    "path": "makiniri/v1/logos/makiniri.svg",
+    "project": "makiniri",
+    "category": "logos",
+    "format": "svg",
+    "size": 847
+  },
+  {
+    "name": "favicon.ico",
     "path": "mdx-gen/favicon.ico",
     "project": "mdx-gen",
     "category": "general",
