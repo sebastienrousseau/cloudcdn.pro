@@ -7920,12 +7920,28 @@
     "size": 33122
   },
   {
+    "name": "og-compare-0.0.25.avif",
+    "path": "kyberlib/v1/images/og-compare-0.0.25.avif",
+    "project": "kyberlib",
+    "category": "images",
+    "format": "avif",
+    "size": 26049
+  },
+  {
     "name": "og-compare-0.0.25.png",
     "path": "kyberlib/v1/images/og-compare-0.0.25.png",
     "project": "kyberlib",
     "category": "images",
     "format": "png",
     "size": 73239
+  },
+  {
+    "name": "og-compare-0.0.25.webp",
+    "path": "kyberlib/v1/images/og-compare-0.0.25.webp",
+    "project": "kyberlib",
+    "category": "images",
+    "format": "webp",
+    "size": 31874
   },
   {
     "name": "og-contact-0.0.25.avif",
@@ -33134,6 +33150,46 @@
     "category": "digital-nodes.webp",
     "format": "webp",
     "size": 101898
+  },
+  {
+    "name": "doktorkleinmusic-circuit-1200.webp",
+    "path": "stocks/images/doktorkleinmusic-circuit-1200.webp",
+    "project": "stocks",
+    "category": "doktorkleinmusic-circuit-1200.webp",
+    "format": "webp",
+    "size": 93816
+  },
+  {
+    "name": "doktorkleinmusic-circuit-1920.webp",
+    "path": "stocks/images/doktorkleinmusic-circuit-1920.webp",
+    "project": "stocks",
+    "category": "doktorkleinmusic-circuit-1920.webp",
+    "format": "webp",
+    "size": 156376
+  },
+  {
+    "name": "doktorkleinmusic-circuit-320.webp",
+    "path": "stocks/images/doktorkleinmusic-circuit-320.webp",
+    "project": "stocks",
+    "category": "doktorkleinmusic-circuit-320.webp",
+    "format": "webp",
+    "size": 15368
+  },
+  {
+    "name": "doktorkleinmusic-circuit-640.webp",
+    "path": "stocks/images/doktorkleinmusic-circuit-640.webp",
+    "project": "stocks",
+    "category": "doktorkleinmusic-circuit-640.webp",
+    "format": "webp",
+    "size": 42148
+  },
+  {
+    "name": "doktorkleinmusic-circuit.webp",
+    "path": "stocks/images/doktorkleinmusic-circuit.webp",
+    "project": "stocks",
+    "category": "doktorkleinmusic-circuit.webp",
+    "format": "webp",
+    "size": 213782
   },
   {
     "name": "domaintechnik-VHmBX7FnXw0-unsplash-1200.webp",
