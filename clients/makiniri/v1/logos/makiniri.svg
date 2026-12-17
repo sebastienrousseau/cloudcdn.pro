@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-labelledby="t">
+  <title id="t">Makiniri</title>
+  <!-- SPDX-FileCopyrightText: 2026 Sebastien Rousseau
+       SPDX-License-Identifier: GPL-3.0-or-later
+       The scrolling strip: three columns side by side, the focused one
+       filled and wider, as the app's menu-bar icon draws it.
+       Colours: navy #0B1220; Aqua Splash (PANTONE 14-4812, screen
+       approximation #85CED1). -->
+  <rect width="64" height="64" rx="14" fill="#0B1220"/>
+  <rect x="9.25" y="19.25" width="9.5" height="25.5" rx="2.5" fill="none" stroke="#85CED1" stroke-width="2.5"/>
+  <rect x="22" y="18" width="20" height="28" rx="3.5" fill="#85CED1"/>
+  <rect x="45.25" y="19.25" width="9.5" height="25.5" rx="2.5" fill="none" stroke="#85CED1" stroke-width="2.5"/>
+</svg>
