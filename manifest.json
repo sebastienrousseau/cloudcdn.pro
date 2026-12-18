@@ -9728,12 +9728,36 @@
     "size": 1120
   },
   {
+    "name": "180x180.avif",
+    "path": "makiniri/v1/icons/180x180.avif",
+    "project": "makiniri",
+    "category": "icons",
+    "format": "avif",
+    "size": 1914
+  },
+  {
     "name": "180x180.png",
     "path": "makiniri/v1/icons/180x180.png",
     "project": "makiniri",
     "category": "icons",
     "format": "png",
     "size": 6773
+  },
+  {
+    "name": "180x180.webp",
+    "path": "makiniri/v1/icons/180x180.webp",
+    "project": "makiniri",
+    "category": "icons",
+    "format": "webp",
+    "size": 1772
+  },
+  {
+    "name": "192x192.avif",
+    "path": "makiniri/v1/icons/192x192.avif",
+    "project": "makiniri",
+    "category": "icons",
+    "format": "avif",
+    "size": 1985
   },
   {
     "name": "192x192.png",
@@ -9744,12 +9768,44 @@
     "size": 7238
   },
   {
+    "name": "192x192.webp",
+    "path": "makiniri/v1/icons/192x192.webp",
+    "project": "makiniri",
+    "category": "icons",
+    "format": "webp",
+    "size": 1764
+  },
+  {
+    "name": "32x32.avif",
+    "path": "makiniri/v1/icons/32x32.avif",
+    "project": "makiniri",
+    "category": "icons",
+    "format": "avif",
+    "size": 700
+  },
+  {
     "name": "32x32.png",
     "path": "makiniri/v1/icons/32x32.png",
     "project": "makiniri",
     "category": "icons",
     "format": "png",
     "size": 1098
+  },
+  {
+    "name": "32x32.webp",
+    "path": "makiniri/v1/icons/32x32.webp",
+    "project": "makiniri",
+    "category": "icons",
+    "format": "webp",
+    "size": 392
+  },
+  {
+    "name": "512x512.avif",
+    "path": "makiniri/v1/icons/512x512.avif",
+    "project": "makiniri",
+    "category": "icons",
+    "format": "avif",
+    "size": 3525
   },
   {
     "name": "512x512.png",
@@ -9760,12 +9816,68 @@
     "size": 10319
   },
   {
+    "name": "512x512.webp",
+    "path": "makiniri/v1/icons/512x512.webp",
+    "project": "makiniri",
+    "category": "icons",
+    "format": "webp",
+    "size": 4346
+  },
+  {
+    "name": "focus.svg",
+    "path": "makiniri/v1/icons/app-icon-0.0.2.icon/Assets/focus.svg",
+    "project": "makiniri",
+    "category": "icons",
+    "format": "svg",
+    "size": 464
+  },
+  {
+    "name": "sides.svg",
+    "path": "makiniri/v1/icons/app-icon-0.0.2.icon/Assets/sides.svg",
+    "project": "makiniri",
+    "category": "icons",
+    "format": "svg",
+    "size": 612
+  },
+  {
+    "name": "app-icon-0.0.2.png",
+    "path": "makiniri/v1/icons/app-icon-0.0.2.png",
+    "project": "makiniri",
+    "category": "icons",
+    "format": "png",
+    "size": 1619055
+  },
+  {
+    "name": "og-404-0.0.1.avif",
+    "path": "makiniri/v1/images/og-404-0.0.1.avif",
+    "project": "makiniri",
+    "category": "images",
+    "format": "avif",
+    "size": 13800
+  },
+  {
     "name": "og-404-0.0.1.png",
     "path": "makiniri/v1/images/og-404-0.0.1.png",
     "project": "makiniri",
     "category": "images",
     "format": "png",
     "size": 45226
+  },
+  {
+    "name": "og-404-0.0.1.webp",
+    "path": "makiniri/v1/images/og-404-0.0.1.webp",
+    "project": "makiniri",
+    "category": "images",
+    "format": "webp",
+    "size": 21930
+  },
+  {
+    "name": "og-faq-0.0.1.avif",
+    "path": "makiniri/v1/images/og-faq-0.0.1.avif",
+    "project": "makiniri",
+    "category": "images",
+    "format": "avif",
+    "size": 16969
   },
   {
     "name": "og-faq-0.0.1.png",
@@ -9776,12 +9888,44 @@
     "size": 55829
   },
   {
+    "name": "og-faq-0.0.1.webp",
+    "path": "makiniri/v1/images/og-faq-0.0.1.webp",
+    "project": "makiniri",
+    "category": "images",
+    "format": "webp",
+    "size": 26482
+  },
+  {
+    "name": "og-features-0.0.1.avif",
+    "path": "makiniri/v1/images/og-features-0.0.1.avif",
+    "project": "makiniri",
+    "category": "images",
+    "format": "avif",
+    "size": 19406
+  },
+  {
     "name": "og-features-0.0.1.png",
     "path": "makiniri/v1/images/og-features-0.0.1.png",
     "project": "makiniri",
     "category": "images",
     "format": "png",
     "size": 59599
+  },
+  {
+    "name": "og-features-0.0.1.webp",
+    "path": "makiniri/v1/images/og-features-0.0.1.webp",
+    "project": "makiniri",
+    "category": "images",
+    "format": "webp",
+    "size": 29772
+  },
+  {
+    "name": "og-getting-started-0.0.1.avif",
+    "path": "makiniri/v1/images/og-getting-started-0.0.1.avif",
+    "project": "makiniri",
+    "category": "images",
+    "format": "avif",
+    "size": 17771
   },
   {
     "name": "og-getting-started-0.0.1.png",
@@ -9792,12 +9936,44 @@
     "size": 55823
   },
   {
+    "name": "og-getting-started-0.0.1.webp",
+    "path": "makiniri/v1/images/og-getting-started-0.0.1.webp",
+    "project": "makiniri",
+    "category": "images",
+    "format": "webp",
+    "size": 27526
+  },
+  {
+    "name": "og-home-0.0.1.avif",
+    "path": "makiniri/v1/images/og-home-0.0.1.avif",
+    "project": "makiniri",
+    "category": "images",
+    "format": "avif",
+    "size": 19304
+  },
+  {
     "name": "og-home-0.0.1.png",
     "path": "makiniri/v1/images/og-home-0.0.1.png",
     "project": "makiniri",
     "category": "images",
     "format": "png",
     "size": 60521
+  },
+  {
+    "name": "og-home-0.0.1.webp",
+    "path": "makiniri/v1/images/og-home-0.0.1.webp",
+    "project": "makiniri",
+    "category": "images",
+    "format": "webp",
+    "size": 29668
+  },
+  {
+    "name": "og-keys-0.0.1.avif",
+    "path": "makiniri/v1/images/og-keys-0.0.1.avif",
+    "project": "makiniri",
+    "category": "images",
+    "format": "avif",
+    "size": 18810
   },
   {
     "name": "og-keys-0.0.1.png",
@@ -9808,6 +9984,22 @@
     "size": 59298
   },
   {
+    "name": "og-keys-0.0.1.webp",
+    "path": "makiniri/v1/images/og-keys-0.0.1.webp",
+    "project": "makiniri",
+    "category": "images",
+    "format": "webp",
+    "size": 28724
+  },
+  {
+    "name": "og-privacy-0.0.1.avif",
+    "path": "makiniri/v1/images/og-privacy-0.0.1.avif",
+    "project": "makiniri",
+    "category": "images",
+    "format": "avif",
+    "size": 18143
+  },
+  {
     "name": "og-privacy-0.0.1.png",
     "path": "makiniri/v1/images/og-privacy-0.0.1.png",
     "project": "makiniri",
@@ -9816,12 +10008,36 @@
     "size": 54967
   },
   {
+    "name": "og-privacy-0.0.1.webp",
+    "path": "makiniri/v1/images/og-privacy-0.0.1.webp",
+    "project": "makiniri",
+    "category": "images",
+    "format": "webp",
+    "size": 27784
+  },
+  {
+    "name": "og-security-0.0.1.avif",
+    "path": "makiniri/v1/images/og-security-0.0.1.avif",
+    "project": "makiniri",
+    "category": "images",
+    "format": "avif",
+    "size": 18489
+  },
+  {
     "name": "og-security-0.0.1.png",
     "path": "makiniri/v1/images/og-security-0.0.1.png",
     "project": "makiniri",
     "category": "images",
     "format": "png",
     "size": 58557
+  },
+  {
+    "name": "og-security-0.0.1.webp",
+    "path": "makiniri/v1/images/og-security-0.0.1.webp",
+    "project": "makiniri",
+    "category": "images",
+    "format": "webp",
+    "size": 28576
   },
   {
     "name": "makiniri.svg",
@@ -27464,12 +27680,28 @@
     "size": 1481223
   },
   {
+    "name": "avatar.svg",
+    "path": "skeletonic/v1/images/avatar.svg",
+    "project": "skeletonic",
+    "category": "images",
+    "format": "svg",
+    "size": 687
+  },
+  {
     "name": "banner.svg",
     "path": "skeletonic/v1/images/banner.svg",
     "project": "skeletonic",
     "category": "images",
     "format": "svg",
     "size": 1189
+  },
+  {
+    "name": "docs-screenshot.png",
+    "path": "skeletonic/v1/images/docs-screenshot.png",
+    "project": "skeletonic",
+    "category": "images",
+    "format": "png",
+    "size": 187646
   },
   {
     "name": "favicon.ico",
@@ -27600,12 +27832,484 @@
     "size": 111012
   },
   {
+    "name": "skeletonic.min.svg",
+    "path": "skeletonic/v1/logos/skeletonic.min.svg",
+    "project": "skeletonic",
+    "category": "logos",
+    "format": "svg",
+    "size": 5561
+  },
+  {
     "name": "skeletonic.svg",
     "path": "skeletonic/v1/logos/skeletonic.svg",
     "project": "skeletonic",
     "category": "logos",
     "format": "svg",
     "size": 12945
+  },
+  {
+    "name": "almanac.avif",
+    "path": "skeletonic/v1/themes/almanac.avif",
+    "project": "skeletonic",
+    "category": "themes",
+    "format": "avif",
+    "size": 1985
+  },
+  {
+    "name": "apex.avif",
+    "path": "skeletonic/v1/themes/apex.avif",
+    "project": "skeletonic",
+    "category": "themes",
+    "format": "avif",
+    "size": 2499
+  },
+  {
+    "name": "arena.avif",
+    "path": "skeletonic/v1/themes/arena.avif",
+    "project": "skeletonic",
+    "category": "themes",
+    "format": "avif",
+    "size": 2990
+  },
+  {
+    "name": "assistant.avif",
+    "path": "skeletonic/v1/themes/assistant.avif",
+    "project": "skeletonic",
+    "category": "themes",
+    "format": "avif",
+    "size": 1985
+  },
+  {
+    "name": "atlas.avif",
+    "path": "skeletonic/v1/themes/atlas.avif",
+    "project": "skeletonic",
+    "category": "themes",
+    "format": "avif",
+    "size": 2317
+  },
+  {
+    "name": "cadence.avif",
+    "path": "skeletonic/v1/themes/cadence.avif",
+    "project": "skeletonic",
+    "category": "themes",
+    "format": "avif",
+    "size": 2664
+  },
+  {
+    "name": "cipher.avif",
+    "path": "skeletonic/v1/themes/cipher.avif",
+    "project": "skeletonic",
+    "category": "themes",
+    "format": "avif",
+    "size": 2309
+  },
+  {
+    "name": "control-centre.avif",
+    "path": "skeletonic/v1/themes/control-centre.avif",
+    "project": "skeletonic",
+    "category": "themes",
+    "format": "avif",
+    "size": 2577
+  },
+  {
+    "name": "counsel.avif",
+    "path": "skeletonic/v1/themes/counsel.avif",
+    "project": "skeletonic",
+    "category": "themes",
+    "format": "avif",
+    "size": 2176
+  },
+  {
+    "name": "covenant.avif",
+    "path": "skeletonic/v1/themes/covenant.avif",
+    "project": "skeletonic",
+    "category": "themes",
+    "format": "avif",
+    "size": 2746
+  },
+  {
+    "name": "curio.avif",
+    "path": "skeletonic/v1/themes/curio.avif",
+    "project": "skeletonic",
+    "category": "themes",
+    "format": "avif",
+    "size": 2713
+  },
+  {
+    "name": "digest.avif",
+    "path": "skeletonic/v1/themes/digest.avif",
+    "project": "skeletonic",
+    "category": "themes",
+    "format": "avif",
+    "size": 2642
+  },
+  {
+    "name": "document.avif",
+    "path": "skeletonic/v1/themes/document.avif",
+    "project": "skeletonic",
+    "category": "themes",
+    "format": "avif",
+    "size": 2279
+  },
+  {
+    "name": "enclave.avif",
+    "path": "skeletonic/v1/themes/enclave.avif",
+    "project": "skeletonic",
+    "category": "themes",
+    "format": "avif",
+    "size": 1930
+  },
+  {
+    "name": "entropy.avif",
+    "path": "skeletonic/v1/themes/entropy.avif",
+    "project": "skeletonic",
+    "category": "themes",
+    "format": "avif",
+    "size": 1934
+  },
+  {
+    "name": "fleet.avif",
+    "path": "skeletonic/v1/themes/fleet.avif",
+    "project": "skeletonic",
+    "category": "themes",
+    "format": "avif",
+    "size": 1994
+  },
+  {
+    "name": "handbook.avif",
+    "path": "skeletonic/v1/themes/handbook.avif",
+    "project": "skeletonic",
+    "category": "themes",
+    "format": "avif",
+    "size": 1516
+  },
+  {
+    "name": "hearth.avif",
+    "path": "skeletonic/v1/themes/hearth.avif",
+    "project": "skeletonic",
+    "category": "themes",
+    "format": "avif",
+    "size": 2314
+  },
+  {
+    "name": "intent.avif",
+    "path": "skeletonic/v1/themes/intent.avif",
+    "project": "skeletonic",
+    "category": "themes",
+    "format": "avif",
+    "size": 3029
+  },
+  {
+    "name": "journal.avif",
+    "path": "skeletonic/v1/themes/journal.avif",
+    "project": "skeletonic",
+    "category": "themes",
+    "format": "avif",
+    "size": 2261
+  },
+  {
+    "name": "kairo.avif",
+    "path": "skeletonic/v1/themes/kairo.avif",
+    "project": "skeletonic",
+    "category": "themes",
+    "format": "avif",
+    "size": 3349
+  },
+  {
+    "name": "kaishi.avif",
+    "path": "skeletonic/v1/themes/kaishi.avif",
+    "project": "skeletonic",
+    "category": "themes",
+    "format": "avif",
+    "size": 2350
+  },
+  {
+    "name": "keyless.avif",
+    "path": "skeletonic/v1/themes/keyless.avif",
+    "project": "skeletonic",
+    "category": "themes",
+    "format": "avif",
+    "size": 1971
+  },
+  {
+    "name": "keystone.avif",
+    "path": "skeletonic/v1/themes/keystone.avif",
+    "project": "skeletonic",
+    "category": "themes",
+    "format": "avif",
+    "size": 2211
+  },
+  {
+    "name": "kinetic.avif",
+    "path": "skeletonic/v1/themes/kinetic.avif",
+    "project": "skeletonic",
+    "category": "themes",
+    "format": "avif",
+    "size": 2665
+  },
+  {
+    "name": "lapis.avif",
+    "path": "skeletonic/v1/themes/lapis.avif",
+    "project": "skeletonic",
+    "category": "themes",
+    "format": "avif",
+    "size": 2379
+  },
+  {
+    "name": "launch.avif",
+    "path": "skeletonic/v1/themes/launch.avif",
+    "project": "skeletonic",
+    "category": "themes",
+    "format": "avif",
+    "size": 2285
+  },
+  {
+    "name": "lucid.avif",
+    "path": "skeletonic/v1/themes/lucid.avif",
+    "project": "skeletonic",
+    "category": "themes",
+    "format": "avif",
+    "size": 2641
+  },
+  {
+    "name": "manual.avif",
+    "path": "skeletonic/v1/themes/manual.avif",
+    "project": "skeletonic",
+    "category": "themes",
+    "format": "avif",
+    "size": 2253
+  },
+  {
+    "name": "metadata.avif",
+    "path": "skeletonic/v1/themes/metadata.avif",
+    "project": "skeletonic",
+    "category": "themes",
+    "format": "avif",
+    "size": 2334
+  },
+  {
+    "name": "noir.avif",
+    "path": "skeletonic/v1/themes/noir.avif",
+    "project": "skeletonic",
+    "category": "themes",
+    "format": "avif",
+    "size": 2754
+  },
+  {
+    "name": "orbit.avif",
+    "path": "skeletonic/v1/themes/orbit.avif",
+    "project": "skeletonic",
+    "category": "themes",
+    "format": "avif",
+    "size": 2476
+  },
+  {
+    "name": "passkey.avif",
+    "path": "skeletonic/v1/themes/passkey.avif",
+    "project": "skeletonic",
+    "category": "themes",
+    "format": "avif",
+    "size": 2090
+  },
+  {
+    "name": "passphrase.avif",
+    "path": "skeletonic/v1/themes/passphrase.avif",
+    "project": "skeletonic",
+    "category": "themes",
+    "format": "avif",
+    "size": 2523
+  },
+  {
+    "name": "pipeline.avif",
+    "path": "skeletonic/v1/themes/pipeline.avif",
+    "project": "skeletonic",
+    "category": "themes",
+    "format": "avif",
+    "size": 3003
+  },
+  {
+    "name": "prism.avif",
+    "path": "skeletonic/v1/themes/prism.avif",
+    "project": "skeletonic",
+    "category": "themes",
+    "format": "avif",
+    "size": 2410
+  },
+  {
+    "name": "profile.avif",
+    "path": "skeletonic/v1/themes/profile.avif",
+    "project": "skeletonic",
+    "category": "themes",
+    "format": "avif",
+    "size": 1940
+  },
+  {
+    "name": "quill.avif",
+    "path": "skeletonic/v1/themes/quill.avif",
+    "project": "skeletonic",
+    "category": "themes",
+    "format": "avif",
+    "size": 3194
+  },
+  {
+    "name": "relay.avif",
+    "path": "skeletonic/v1/themes/relay.avif",
+    "project": "skeletonic",
+    "category": "themes",
+    "format": "avif",
+    "size": 3121
+  },
+  {
+    "name": "remit.avif",
+    "path": "skeletonic/v1/themes/remit.avif",
+    "project": "skeletonic",
+    "category": "themes",
+    "format": "avif",
+    "size": 2839
+  },
+  {
+    "name": "ride.avif",
+    "path": "skeletonic/v1/themes/ride.avif",
+    "project": "skeletonic",
+    "category": "themes",
+    "format": "avif",
+    "size": 2362
+  },
+  {
+    "name": "scaffold.avif",
+    "path": "skeletonic/v1/themes/scaffold.avif",
+    "project": "skeletonic",
+    "category": "themes",
+    "format": "avif",
+    "size": 1846
+  },
+  {
+    "name": "settlement.avif",
+    "path": "skeletonic/v1/themes/settlement.avif",
+    "project": "skeletonic",
+    "category": "themes",
+    "format": "avif",
+    "size": 2195
+  },
+  {
+    "name": "signal.avif",
+    "path": "skeletonic/v1/themes/signal.avif",
+    "project": "skeletonic",
+    "category": "themes",
+    "format": "avif",
+    "size": 2469
+  },
+  {
+    "name": "specimen.avif",
+    "path": "skeletonic/v1/themes/specimen.avif",
+    "project": "skeletonic",
+    "category": "themes",
+    "format": "avif",
+    "size": 1597
+  },
+  {
+    "name": "spectrum.avif",
+    "path": "skeletonic/v1/themes/spectrum.avif",
+    "project": "skeletonic",
+    "category": "themes",
+    "format": "avif",
+    "size": 1930
+  },
+  {
+    "name": "stablo.avif",
+    "path": "skeletonic/v1/themes/stablo.avif",
+    "project": "skeletonic",
+    "category": "themes",
+    "format": "avif",
+    "size": 2849
+  },
+  {
+    "name": "statement.avif",
+    "path": "skeletonic/v1/themes/statement.avif",
+    "project": "skeletonic",
+    "category": "themes",
+    "format": "avif",
+    "size": 2137
+  },
+  {
+    "name": "steward.avif",
+    "path": "skeletonic/v1/themes/steward.avif",
+    "project": "skeletonic",
+    "category": "themes",
+    "format": "avif",
+    "size": 2636
+  },
+  {
+    "name": "studio.avif",
+    "path": "skeletonic/v1/themes/studio.avif",
+    "project": "skeletonic",
+    "category": "themes",
+    "format": "avif",
+    "size": 2033
+  },
+  {
+    "name": "syntax.avif",
+    "path": "skeletonic/v1/themes/syntax.avif",
+    "project": "skeletonic",
+    "category": "themes",
+    "format": "avif",
+    "size": 1797
+  },
+  {
+    "name": "toolkit.avif",
+    "path": "skeletonic/v1/themes/toolkit.avif",
+    "project": "skeletonic",
+    "category": "themes",
+    "format": "avif",
+    "size": 2337
+  },
+  {
+    "name": "vault.avif",
+    "path": "skeletonic/v1/themes/vault.avif",
+    "project": "skeletonic",
+    "category": "themes",
+    "format": "avif",
+    "size": 2152
+  },
+  {
+    "name": "visage.avif",
+    "path": "skeletonic/v1/themes/visage.avif",
+    "project": "skeletonic",
+    "category": "themes",
+    "format": "avif",
+    "size": 2499
+  },
+  {
+    "name": "vista.avif",
+    "path": "skeletonic/v1/themes/vista.avif",
+    "project": "skeletonic",
+    "category": "themes",
+    "format": "avif",
+    "size": 2198
+  },
+  {
+    "name": "voxt.avif",
+    "path": "skeletonic/v1/themes/voxt.avif",
+    "project": "skeletonic",
+    "category": "themes",
+    "format": "avif",
+    "size": 2361
+  },
+  {
+    "name": "waveform.avif",
+    "path": "skeletonic/v1/themes/waveform.avif",
+    "project": "skeletonic",
+    "category": "themes",
+    "format": "avif",
+    "size": 1695
+  },
+  {
+    "name": "workspace.avif",
+    "path": "skeletonic/v1/themes/workspace.avif",
+    "project": "skeletonic",
+    "category": "themes",
+    "format": "avif",
+    "size": 2481
   },
   {
     "name": "title-skeletonic.svg",
