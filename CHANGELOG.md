@@ -15,6 +15,7 @@ into the *sprints* used during development.
 
 ### Added
 
+- **beonux-icons 0.0.2 README demo**: `demo-0.0.2.gif` (`clients/beonux-icons/v1/images/`), a 1440x810 two-frame GIF of the beonux desktop's bar and dock in Porcelain and Dusk, rendered from the built themes by `make demo`. `manifest.json` and `cloudcdn-paths.d.ts` regenerated. No existing file is replaced.
 - **beonux Design Guidelines 0.0.4 and Build Workbook 0.0.2**: the two PDFs (`clients/beonux-icons/v1/documents/`, 11 MB and 7 MB) that define the beonux icons and visuals; beonux-icons links them from its docs. PDFs are not in `manifest.json`, which lists images only. No existing file is replaced.
 - **beonux-icons 0.0.1 guideline figures**: fifteen 3200x1800 `guide-*-0.0.1.png` figures (`clients/beonux-icons/v1/images/`), drawn from the generated themes by `make guide-images` for the beonux icon guidelines (`docs/guidelines/`). `manifest.json` and `cloudcdn-paths.d.ts` regenerated. No existing file is replaced.
 - **Skeletonic site images**: the 58 `themes/*.avif` theme screenshots skeletonic.com shows on /templates/, `logos/skeletonic.min.svg` (the skull mark minified with svgo, 5.6 kB, for headers and favicons), `images/avatar.svg` (the component reference's placeholder portrait) and `images/docs-screenshot.png` (the 1500x1000 docs.skeletonic.com social card), all under `clients/skeletonic/v1/`. Both sites served these from their own origin; images are served only from cloudcdn.pro. `manifest.json` and `cloudcdn-paths.d.ts` regenerated. No existing file is replaced.
