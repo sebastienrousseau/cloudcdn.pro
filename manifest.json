@@ -10424,6 +10424,14 @@
     "size": 28576
   },
   {
+    "name": "makiniri-0.0.2.svg",
+    "path": "makiniri/v1/logos/makiniri-0.0.2.svg",
+    "project": "makiniri",
+    "category": "logos",
+    "format": "svg",
+    "size": 1162
+  },
+  {
     "name": "makiniri.svg",
     "path": "makiniri/v1/logos/makiniri.svg",
     "project": "makiniri",

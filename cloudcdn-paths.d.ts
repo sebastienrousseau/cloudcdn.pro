@@ -1311,6 +1311,7 @@ export type CdnPath =
   | "makiniri/v1/images/og-security-0.0.1.avif"
   | "makiniri/v1/images/og-security-0.0.1.png"
   | "makiniri/v1/images/og-security-0.0.1.webp"
+  | "makiniri/v1/logos/makiniri-0.0.2.svg"
   | "makiniri/v1/logos/makiniri.svg"
   | "mdx-gen/favicon.ico"
   | "mdx-gen/v1/banners/banner-mdx-gen.svg"
