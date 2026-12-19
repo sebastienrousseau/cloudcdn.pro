@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-labelledby="t">
+  <title id="t">Makiniri</title>
+  <!-- SPDX-FileCopyrightText: 2026 Sebastien Rousseau
+       SPDX-License-Identifier: GPL-3.0-or-later
+       The scrolling strip: three columns side by side, the focused one
+       wider, as the app's menu-bar icon draws it. Drawn to the beonux
+       icon guidelines: a neutral-dark tile for a system tool (#2A303C to
+       #12151C), white ink, every closed shape glazed at 18% of the ink.
+       Replaces makiniri.svg (navy and Aqua Splash) from Makiniri 0.0.2. -->
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2A303C"/>
+      <stop offset="1" stop-color="#12151C"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#tile)"/>
+  <g fill="#FFFFFF" fill-opacity="0.18" stroke="#FFFFFF" stroke-width="2.5">
+    <rect x="9.25" y="19.25" width="9.5" height="25.5" rx="2.5"/>
+    <rect x="23.25" y="19.25" width="17.5" height="25.5" rx="2.5"/>
+    <rect x="45.25" y="19.25" width="9.5" height="25.5" rx="2.5"/>
+  </g>
+</svg>
