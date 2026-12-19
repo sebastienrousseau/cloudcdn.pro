@@ -2968,6 +2968,126 @@
     "size": 321
   },
   {
+    "name": "guide-accessibility-0.0.1.png",
+    "path": "beonux-icons/v1/images/guide-accessibility-0.0.1.png",
+    "project": "beonux-icons",
+    "category": "images",
+    "format": "png",
+    "size": 155523
+  },
+  {
+    "name": "guide-app-icon-anatomy-0.0.1.png",
+    "path": "beonux-icons/v1/images/guide-app-icon-anatomy-0.0.1.png",
+    "project": "beonux-icons",
+    "category": "images",
+    "format": "png",
+    "size": 280233
+  },
+  {
+    "name": "guide-app-icon-sizes-0.0.1.png",
+    "path": "beonux-icons/v1/images/guide-app-icon-sizes-0.0.1.png",
+    "project": "beonux-icons",
+    "category": "images",
+    "format": "png",
+    "size": 134266
+  },
+  {
+    "name": "guide-appearances-0.0.1.png",
+    "path": "beonux-icons/v1/images/guide-appearances-0.0.1.png",
+    "project": "beonux-icons",
+    "category": "images",
+    "format": "png",
+    "size": 265620
+  },
+  {
+    "name": "guide-color-0.0.1.png",
+    "path": "beonux-icons/v1/images/guide-color-0.0.1.png",
+    "project": "beonux-icons",
+    "category": "images",
+    "format": "png",
+    "size": 449488
+  },
+  {
+    "name": "guide-dark-mode-0.0.1.png",
+    "path": "beonux-icons/v1/images/guide-dark-mode-0.0.1.png",
+    "project": "beonux-icons",
+    "category": "images",
+    "format": "png",
+    "size": 215564
+  },
+  {
+    "name": "guide-devices-0.0.1.png",
+    "path": "beonux-icons/v1/images/guide-devices-0.0.1.png",
+    "project": "beonux-icons",
+    "category": "images",
+    "format": "png",
+    "size": 128933
+  },
+  {
+    "name": "guide-folders-and-documents-0.0.1.png",
+    "path": "beonux-icons/v1/images/guide-folders-and-documents-0.0.1.png",
+    "project": "beonux-icons",
+    "category": "images",
+    "format": "png",
+    "size": 120387
+  },
+  {
+    "name": "guide-overview-0.0.1.png",
+    "path": "beonux-icons/v1/images/guide-overview-0.0.1.png",
+    "project": "beonux-icons",
+    "category": "images",
+    "format": "png",
+    "size": 255628
+  },
+  {
+    "name": "guide-right-to-left-0.0.1.png",
+    "path": "beonux-icons/v1/images/guide-right-to-left-0.0.1.png",
+    "project": "beonux-icons",
+    "category": "images",
+    "format": "png",
+    "size": 100811
+  },
+  {
+    "name": "guide-settings-badges-0.0.1.png",
+    "path": "beonux-icons/v1/images/guide-settings-badges-0.0.1.png",
+    "project": "beonux-icons",
+    "category": "images",
+    "format": "png",
+    "size": 190111
+  },
+  {
+    "name": "guide-status-and-emblems-0.0.1.png",
+    "path": "beonux-icons/v1/images/guide-status-and-emblems-0.0.1.png",
+    "project": "beonux-icons",
+    "category": "images",
+    "format": "png",
+    "size": 128334
+  },
+  {
+    "name": "guide-symbol-keylines-0.0.1.png",
+    "path": "beonux-icons/v1/images/guide-symbol-keylines-0.0.1.png",
+    "project": "beonux-icons",
+    "category": "images",
+    "format": "png",
+    "size": 136648
+  },
+  {
+    "name": "guide-symbol-pixel-fitting-0.0.1.png",
+    "path": "beonux-icons/v1/images/guide-symbol-pixel-fitting-0.0.1.png",
+    "project": "beonux-icons",
+    "category": "images",
+    "format": "png",
+    "size": 58716
+  },
+  {
+    "name": "guide-symbol-sizes-0.0.1.png",
+    "path": "beonux-icons/v1/images/guide-symbol-sizes-0.0.1.png",
+    "project": "beonux-icons",
+    "category": "images",
+    "format": "png",
+    "size": 94592
+  },
+  {
     "name": "beonux-icons.svg",
     "path": "beonux-icons/v1/logos/beonux-icons.svg",
     "project": "beonux-icons",
@@ -9832,6 +9952,14 @@
     "size": 4346
   },
   {
+    "name": "app-icon-0.0.2.avif",
+    "path": "makiniri/v1/icons/app-icon-0.0.2.avif",
+    "project": "makiniri",
+    "category": "icons",
+    "format": "avif",
+    "size": 11477
+  },
+  {
     "name": "focus.svg",
     "path": "makiniri/v1/icons/app-icon-0.0.2.icon/Assets/focus.svg",
     "project": "makiniri",
@@ -9854,6 +9982,14 @@
     "category": "icons",
     "format": "png",
     "size": 1619055
+  },
+  {
+    "name": "app-icon-0.0.2.webp",
+    "path": "makiniri/v1/icons/app-icon-0.0.2.webp",
+    "project": "makiniri",
+    "category": "icons",
+    "format": "webp",
+    "size": 14980
   },
   {
     "name": "og-404-0.0.1.avif",
@@ -27704,12 +27840,28 @@
     "size": 1189
   },
   {
+    "name": "docs-screenshot.avif",
+    "path": "skeletonic/v1/images/docs-screenshot.avif",
+    "project": "skeletonic",
+    "category": "images",
+    "format": "avif",
+    "size": 44065
+  },
+  {
     "name": "docs-screenshot.png",
     "path": "skeletonic/v1/images/docs-screenshot.png",
     "project": "skeletonic",
     "category": "images",
     "format": "png",
     "size": 187646
+  },
+  {
+    "name": "docs-screenshot.webp",
+    "path": "skeletonic/v1/images/docs-screenshot.webp",
+    "project": "skeletonic",
+    "category": "images",
+    "format": "webp",
+    "size": 71956
   },
   {
     "name": "favicon.ico",
