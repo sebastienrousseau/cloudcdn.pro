@@ -15,6 +15,7 @@ into the *sprints* used during development.
 
 ### Added
 
+- **beonux-icons 0.0.2 README demo, second cut**: `demo-0.0.2-2.gif` (`clients/beonux-icons/v1/images/`), a 1280x720, 20-second GIF of someone using beonux: launcher, Files, Terminal and Settings on the niri strip, the control centre switching Dusk to Porcelain, and the overview, rendered from the built themes by `make demo`. It replaces `demo-0.0.2.gif` in the README; that file stays published. `manifest.json` and `cloudcdn-paths.d.ts` regenerated. No existing file is replaced.
 - **beonux-icons 0.0.2 README demo**: `demo-0.0.2.gif` (`clients/beonux-icons/v1/images/`), a 1440x810 two-frame GIF of the beonux desktop's bar and dock in Porcelain and Dusk, rendered from the built themes by `make demo`. `manifest.json` and `cloudcdn-paths.d.ts` regenerated. No existing file is replaced.
 - **beonux Design Guidelines 0.0.4 and Build Workbook 0.0.2**: the two PDFs (`clients/beonux-icons/v1/documents/`, 11 MB and 7 MB) that define the beonux icons and visuals; beonux-icons links them from its docs. PDFs are not in `manifest.json`, which lists images only. No existing file is replaced.
 - **beonux-icons 0.0.1 guideline figures**: fifteen 3200x1800 `guide-*-0.0.1.png` figures (`clients/beonux-icons/v1/images/`), drawn from the generated themes by `make guide-images` for the beonux icon guidelines (`docs/guidelines/`). `manifest.json` and `cloudcdn-paths.d.ts` regenerated. No existing file is replaced.
