@@ -2968,12 +2968,36 @@
     "size": 321
   },
   {
+    "name": "guide-accessibility-0.0.1.avif",
+    "path": "beonux-icons/v1/images/guide-accessibility-0.0.1.avif",
+    "project": "beonux-icons",
+    "category": "images",
+    "format": "avif",
+    "size": 35915
+  },
+  {
     "name": "guide-accessibility-0.0.1.png",
     "path": "beonux-icons/v1/images/guide-accessibility-0.0.1.png",
     "project": "beonux-icons",
     "category": "images",
     "format": "png",
     "size": 155523
+  },
+  {
+    "name": "guide-accessibility-0.0.1.webp",
+    "path": "beonux-icons/v1/images/guide-accessibility-0.0.1.webp",
+    "project": "beonux-icons",
+    "category": "images",
+    "format": "webp",
+    "size": 58166
+  },
+  {
+    "name": "guide-app-icon-anatomy-0.0.1.avif",
+    "path": "beonux-icons/v1/images/guide-app-icon-anatomy-0.0.1.avif",
+    "project": "beonux-icons",
+    "category": "images",
+    "format": "avif",
+    "size": 36194
   },
   {
     "name": "guide-app-icon-anatomy-0.0.1.png",
@@ -2984,12 +3008,44 @@
     "size": 280233
   },
   {
+    "name": "guide-app-icon-anatomy-0.0.1.webp",
+    "path": "beonux-icons/v1/images/guide-app-icon-anatomy-0.0.1.webp",
+    "project": "beonux-icons",
+    "category": "images",
+    "format": "webp",
+    "size": 56770
+  },
+  {
+    "name": "guide-app-icon-sizes-0.0.1.avif",
+    "path": "beonux-icons/v1/images/guide-app-icon-sizes-0.0.1.avif",
+    "project": "beonux-icons",
+    "category": "images",
+    "format": "avif",
+    "size": 15820
+  },
+  {
     "name": "guide-app-icon-sizes-0.0.1.png",
     "path": "beonux-icons/v1/images/guide-app-icon-sizes-0.0.1.png",
     "project": "beonux-icons",
     "category": "images",
     "format": "png",
     "size": 134266
+  },
+  {
+    "name": "guide-app-icon-sizes-0.0.1.webp",
+    "path": "beonux-icons/v1/images/guide-app-icon-sizes-0.0.1.webp",
+    "project": "beonux-icons",
+    "category": "images",
+    "format": "webp",
+    "size": 28288
+  },
+  {
+    "name": "guide-appearances-0.0.1.avif",
+    "path": "beonux-icons/v1/images/guide-appearances-0.0.1.avif",
+    "project": "beonux-icons",
+    "category": "images",
+    "format": "avif",
+    "size": 36633
   },
   {
     "name": "guide-appearances-0.0.1.png",
@@ -3000,12 +3056,44 @@
     "size": 265620
   },
   {
+    "name": "guide-appearances-0.0.1.webp",
+    "path": "beonux-icons/v1/images/guide-appearances-0.0.1.webp",
+    "project": "beonux-icons",
+    "category": "images",
+    "format": "webp",
+    "size": 57388
+  },
+  {
+    "name": "guide-color-0.0.1.avif",
+    "path": "beonux-icons/v1/images/guide-color-0.0.1.avif",
+    "project": "beonux-icons",
+    "category": "images",
+    "format": "avif",
+    "size": 57984
+  },
+  {
     "name": "guide-color-0.0.1.png",
     "path": "beonux-icons/v1/images/guide-color-0.0.1.png",
     "project": "beonux-icons",
     "category": "images",
     "format": "png",
     "size": 449488
+  },
+  {
+    "name": "guide-color-0.0.1.webp",
+    "path": "beonux-icons/v1/images/guide-color-0.0.1.webp",
+    "project": "beonux-icons",
+    "category": "images",
+    "format": "webp",
+    "size": 90302
+  },
+  {
+    "name": "guide-dark-mode-0.0.1.avif",
+    "path": "beonux-icons/v1/images/guide-dark-mode-0.0.1.avif",
+    "project": "beonux-icons",
+    "category": "images",
+    "format": "avif",
+    "size": 26075
   },
   {
     "name": "guide-dark-mode-0.0.1.png",
@@ -3016,12 +3104,44 @@
     "size": 215564
   },
   {
+    "name": "guide-dark-mode-0.0.1.webp",
+    "path": "beonux-icons/v1/images/guide-dark-mode-0.0.1.webp",
+    "project": "beonux-icons",
+    "category": "images",
+    "format": "webp",
+    "size": 42774
+  },
+  {
+    "name": "guide-devices-0.0.1.avif",
+    "path": "beonux-icons/v1/images/guide-devices-0.0.1.avif",
+    "project": "beonux-icons",
+    "category": "images",
+    "format": "avif",
+    "size": 16149
+  },
+  {
     "name": "guide-devices-0.0.1.png",
     "path": "beonux-icons/v1/images/guide-devices-0.0.1.png",
     "project": "beonux-icons",
     "category": "images",
     "format": "png",
     "size": 128933
+  },
+  {
+    "name": "guide-devices-0.0.1.webp",
+    "path": "beonux-icons/v1/images/guide-devices-0.0.1.webp",
+    "project": "beonux-icons",
+    "category": "images",
+    "format": "webp",
+    "size": 30794
+  },
+  {
+    "name": "guide-folders-and-documents-0.0.1.avif",
+    "path": "beonux-icons/v1/images/guide-folders-and-documents-0.0.1.avif",
+    "project": "beonux-icons",
+    "category": "images",
+    "format": "avif",
+    "size": 23278
   },
   {
     "name": "guide-folders-and-documents-0.0.1.png",
@@ -3032,12 +3152,44 @@
     "size": 120387
   },
   {
+    "name": "guide-folders-and-documents-0.0.1.webp",
+    "path": "beonux-icons/v1/images/guide-folders-and-documents-0.0.1.webp",
+    "project": "beonux-icons",
+    "category": "images",
+    "format": "webp",
+    "size": 37602
+  },
+  {
+    "name": "guide-overview-0.0.1.avif",
+    "path": "beonux-icons/v1/images/guide-overview-0.0.1.avif",
+    "project": "beonux-icons",
+    "category": "images",
+    "format": "avif",
+    "size": 34428
+  },
+  {
     "name": "guide-overview-0.0.1.png",
     "path": "beonux-icons/v1/images/guide-overview-0.0.1.png",
     "project": "beonux-icons",
     "category": "images",
     "format": "png",
     "size": 255628
+  },
+  {
+    "name": "guide-overview-0.0.1.webp",
+    "path": "beonux-icons/v1/images/guide-overview-0.0.1.webp",
+    "project": "beonux-icons",
+    "category": "images",
+    "format": "webp",
+    "size": 53612
+  },
+  {
+    "name": "guide-right-to-left-0.0.1.avif",
+    "path": "beonux-icons/v1/images/guide-right-to-left-0.0.1.avif",
+    "project": "beonux-icons",
+    "category": "images",
+    "format": "avif",
+    "size": 14853
   },
   {
     "name": "guide-right-to-left-0.0.1.png",
@@ -3048,12 +3200,44 @@
     "size": 100811
   },
   {
+    "name": "guide-right-to-left-0.0.1.webp",
+    "path": "beonux-icons/v1/images/guide-right-to-left-0.0.1.webp",
+    "project": "beonux-icons",
+    "category": "images",
+    "format": "webp",
+    "size": 29886
+  },
+  {
+    "name": "guide-settings-badges-0.0.1.avif",
+    "path": "beonux-icons/v1/images/guide-settings-badges-0.0.1.avif",
+    "project": "beonux-icons",
+    "category": "images",
+    "format": "avif",
+    "size": 39644
+  },
+  {
     "name": "guide-settings-badges-0.0.1.png",
     "path": "beonux-icons/v1/images/guide-settings-badges-0.0.1.png",
     "project": "beonux-icons",
     "category": "images",
     "format": "png",
     "size": 190111
+  },
+  {
+    "name": "guide-settings-badges-0.0.1.webp",
+    "path": "beonux-icons/v1/images/guide-settings-badges-0.0.1.webp",
+    "project": "beonux-icons",
+    "category": "images",
+    "format": "webp",
+    "size": 59942
+  },
+  {
+    "name": "guide-status-and-emblems-0.0.1.avif",
+    "path": "beonux-icons/v1/images/guide-status-and-emblems-0.0.1.avif",
+    "project": "beonux-icons",
+    "category": "images",
+    "format": "avif",
+    "size": 33199
   },
   {
     "name": "guide-status-and-emblems-0.0.1.png",
@@ -3064,12 +3248,44 @@
     "size": 128334
   },
   {
+    "name": "guide-status-and-emblems-0.0.1.webp",
+    "path": "beonux-icons/v1/images/guide-status-and-emblems-0.0.1.webp",
+    "project": "beonux-icons",
+    "category": "images",
+    "format": "webp",
+    "size": 57914
+  },
+  {
+    "name": "guide-symbol-keylines-0.0.1.avif",
+    "path": "beonux-icons/v1/images/guide-symbol-keylines-0.0.1.avif",
+    "project": "beonux-icons",
+    "category": "images",
+    "format": "avif",
+    "size": 41650
+  },
+  {
     "name": "guide-symbol-keylines-0.0.1.png",
     "path": "beonux-icons/v1/images/guide-symbol-keylines-0.0.1.png",
     "project": "beonux-icons",
     "category": "images",
     "format": "png",
     "size": 136648
+  },
+  {
+    "name": "guide-symbol-keylines-0.0.1.webp",
+    "path": "beonux-icons/v1/images/guide-symbol-keylines-0.0.1.webp",
+    "project": "beonux-icons",
+    "category": "images",
+    "format": "webp",
+    "size": 94088
+  },
+  {
+    "name": "guide-symbol-pixel-fitting-0.0.1.avif",
+    "path": "beonux-icons/v1/images/guide-symbol-pixel-fitting-0.0.1.avif",
+    "project": "beonux-icons",
+    "category": "images",
+    "format": "avif",
+    "size": 21369
   },
   {
     "name": "guide-symbol-pixel-fitting-0.0.1.png",
@@ -3080,12 +3296,36 @@
     "size": 58716
   },
   {
+    "name": "guide-symbol-pixel-fitting-0.0.1.webp",
+    "path": "beonux-icons/v1/images/guide-symbol-pixel-fitting-0.0.1.webp",
+    "project": "beonux-icons",
+    "category": "images",
+    "format": "webp",
+    "size": 66872
+  },
+  {
+    "name": "guide-symbol-sizes-0.0.1.avif",
+    "path": "beonux-icons/v1/images/guide-symbol-sizes-0.0.1.avif",
+    "project": "beonux-icons",
+    "category": "images",
+    "format": "avif",
+    "size": 17352
+  },
+  {
     "name": "guide-symbol-sizes-0.0.1.png",
     "path": "beonux-icons/v1/images/guide-symbol-sizes-0.0.1.png",
     "project": "beonux-icons",
     "category": "images",
     "format": "png",
     "size": 94592
+  },
+  {
+    "name": "guide-symbol-sizes-0.0.1.webp",
+    "path": "beonux-icons/v1/images/guide-symbol-sizes-0.0.1.webp",
+    "project": "beonux-icons",
+    "category": "images",
+    "format": "webp",
+    "size": 29856
   },
   {
     "name": "beonux-icons.svg",
