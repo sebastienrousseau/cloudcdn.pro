@@ -1,0 +1,705 @@
+[
+  {
+    "keyword": "manual",
+    "name": "ssg-manual",
+    "title": "Manual",
+    "hue": "blue",
+    "inks": {
+      "light": "#1A5CC2",
+      "dark": "#3A8DF5"
+    },
+    "meaning": "an open book",
+    "files": [
+      "manual-dark.svg",
+      "manual-favicon.svg",
+      "manual-icon.svg",
+      "manual-light.svg",
+      "manual-symbolic.svg",
+      "manual.svg"
+    ]
+  },
+  {
+    "keyword": "cli",
+    "name": "ssg-cli",
+    "title": "CLI",
+    "hue": "neutral-dark",
+    "inks": {
+      "light": "#12151C",
+      "dark": "#7C8391"
+    },
+    "meaning": "a prompt",
+    "files": [
+      "cli-dark.svg",
+      "cli-favicon.svg",
+      "cli-icon.svg",
+      "cli-light.svg",
+      "cli-symbolic.svg",
+      "cli.svg"
+    ]
+  },
+  {
+    "keyword": "library",
+    "name": "ssg-library",
+    "title": "Library",
+    "hue": "blue",
+    "inks": {
+      "light": "#1A5CC2",
+      "dark": "#3A8DF5"
+    },
+    "meaning": "books on a shelf, one leaning",
+    "files": [
+      "library-dark.svg",
+      "library-favicon.svg",
+      "library-icon.svg",
+      "library-light.svg",
+      "library-symbolic.svg",
+      "library.svg"
+    ]
+  },
+  {
+    "keyword": "cryptography",
+    "name": "ssg-cryptography",
+    "title": "Cryptography",
+    "hue": "green",
+    "inks": {
+      "light": "#007146",
+      "dark": "#1CA971"
+    },
+    "meaning": "a key",
+    "files": [
+      "cryptography-dark.svg",
+      "cryptography-favicon.svg",
+      "cryptography-icon.svg",
+      "cryptography-light.svg",
+      "cryptography-symbolic.svg",
+      "cryptography.svg"
+    ]
+  },
+  {
+    "keyword": "science",
+    "name": "ssg-science",
+    "title": "Science",
+    "hue": "lime",
+    "inks": {
+      "light": "#458102",
+      "dark": "#86C23F"
+    },
+    "meaning": "a flask",
+    "files": [
+      "science-dark.svg",
+      "science-favicon.svg",
+      "science-icon.svg",
+      "science-light.svg",
+      "science-symbolic.svg",
+      "science.svg"
+    ]
+  },
+  {
+    "keyword": "opensource",
+    "name": "ssg-opensource",
+    "title": "Opensource",
+    "hue": "violet",
+    "inks": {
+      "light": "#4C37C0",
+      "dark": "#806EF7"
+    },
+    "meaning": "a branch that forks and joins",
+    "files": [
+      "opensource-dark.svg",
+      "opensource-favicon.svg",
+      "opensource-icon.svg",
+      "opensource-light.svg",
+      "opensource-symbolic.svg",
+      "opensource.svg"
+    ]
+  },
+  {
+    "keyword": "ide",
+    "name": "ssg-ide",
+    "title": "IDE",
+    "hue": "violet",
+    "inks": {
+      "light": "#4C37C0",
+      "dark": "#806EF7"
+    },
+    "meaning": "angle brackets with a bar",
+    "files": [
+      "ide-dark.svg",
+      "ide-favicon.svg",
+      "ide-icon.svg",
+      "ide-light.svg",
+      "ide-symbolic.svg",
+      "ide.svg"
+    ]
+  },
+  {
+    "keyword": "app",
+    "name": "ssg-app",
+    "title": "App",
+    "hue": "coral",
+    "inks": {
+      "light": "#C23A22",
+      "dark": "#F2694B"
+    },
+    "meaning": "a 2 x 2 grid of apps",
+    "files": [
+      "app-dark.svg",
+      "app-favicon.svg",
+      "app-icon.svg",
+      "app-light.svg",
+      "app-symbolic.svg",
+      "app.svg"
+    ]
+  },
+  {
+    "keyword": "security",
+    "name": "ssg-security",
+    "title": "Security",
+    "hue": "green",
+    "inks": {
+      "light": "#007146",
+      "dark": "#1CA971"
+    },
+    "meaning": "a shield and a check",
+    "files": [
+      "security-dark.svg",
+      "security-favicon.svg",
+      "security-icon.svg",
+      "security-light.svg",
+      "security-symbolic.svg",
+      "security.svg"
+    ]
+  },
+  {
+    "keyword": "platform",
+    "name": "ssg-platform",
+    "title": "Platform",
+    "hue": "neutral-mid",
+    "inks": {
+      "light": "#434C5A",
+      "dark": "#778292"
+    },
+    "meaning": "three modules stacked on a base",
+    "files": [
+      "platform-dark.svg",
+      "platform-favicon.svg",
+      "platform-icon.svg",
+      "platform-light.svg",
+      "platform-symbolic.svg",
+      "platform.svg"
+    ]
+  },
+  {
+    "keyword": "api",
+    "name": "ssg-api",
+    "title": "API",
+    "hue": "teal",
+    "inks": {
+      "light": "#006D7A",
+      "dark": "#00A2B1"
+    },
+    "meaning": "a plug",
+    "files": [
+      "api-dark.svg",
+      "api-favicon.svg",
+      "api-icon.svg",
+      "api-light.svg",
+      "api-symbolic.svg",
+      "api.svg"
+    ]
+  },
+  {
+    "keyword": "ai",
+    "name": "ssg-ai",
+    "title": "AI",
+    "hue": "violet",
+    "inks": {
+      "light": "#4C37C0",
+      "dark": "#806EF7"
+    },
+    "meaning": "two sparkles",
+    "files": [
+      "ai-dark.svg",
+      "ai-favicon.svg",
+      "ai-icon.svg",
+      "ai-light.svg",
+      "ai-symbolic.svg",
+      "ai.svg"
+    ]
+  },
+  {
+    "keyword": "docs",
+    "name": "ssg-docs",
+    "title": "Docs",
+    "hue": "blue",
+    "inks": {
+      "light": "#1A5CC2",
+      "dark": "#3A8DF5"
+    },
+    "meaning": "a page with index tabs",
+    "files": [
+      "docs-dark.svg",
+      "docs-favicon.svg",
+      "docs-icon.svg",
+      "docs-light.svg",
+      "docs-symbolic.svg",
+      "docs.svg"
+    ]
+  },
+  {
+    "keyword": "specification",
+    "name": "ssg-specification",
+    "title": "Specification",
+    "hue": "violet",
+    "inks": {
+      "light": "#4C37C0",
+      "dark": "#806EF7"
+    },
+    "meaning": "a sheet with a set-square",
+    "files": [
+      "specification-dark.svg",
+      "specification-favicon.svg",
+      "specification-icon.svg",
+      "specification-light.svg",
+      "specification-symbolic.svg",
+      "specification.svg"
+    ]
+  },
+  {
+    "keyword": "generator",
+    "name": "ssg-generator",
+    "title": "Generator",
+    "hue": "amber",
+    "inks": {
+      "light": "#A56300",
+      "dark": "#F5B23A"
+    },
+    "meaning": "a bolt",
+    "files": [
+      "generator-dark.svg",
+      "generator-favicon.svg",
+      "generator-icon.svg",
+      "generator-light.svg",
+      "generator-symbolic.svg",
+      "generator.svg"
+    ]
+  },
+  {
+    "keyword": "saas",
+    "name": "ssg-saas",
+    "title": "SaaS",
+    "hue": "teal",
+    "inks": {
+      "light": "#006D7A",
+      "dark": "#00A2B1"
+    },
+    "meaning": "a cloud",
+    "files": [
+      "saas-dark.svg",
+      "saas-favicon.svg",
+      "saas-icon.svg",
+      "saas-light.svg",
+      "saas-symbolic.svg",
+      "saas.svg"
+    ]
+  },
+  {
+    "keyword": "fintech",
+    "name": "ssg-fintech",
+    "title": "Fintech",
+    "hue": "teal",
+    "inks": {
+      "light": "#006D7A",
+      "dark": "#00A2B1"
+    },
+    "meaning": "a wallet",
+    "files": [
+      "fintech-dark.svg",
+      "fintech-favicon.svg",
+      "fintech-icon.svg",
+      "fintech-light.svg",
+      "fintech-symbolic.svg",
+      "fintech.svg"
+    ]
+  },
+  {
+    "keyword": "payments",
+    "name": "ssg-payments",
+    "title": "Payments",
+    "hue": "amber",
+    "inks": {
+      "light": "#A56300",
+      "dark": "#F5B23A"
+    },
+    "meaning": "a card",
+    "files": [
+      "payments-dark.svg",
+      "payments-favicon.svg",
+      "payments-icon.svg",
+      "payments-light.svg",
+      "payments-symbolic.svg",
+      "payments.svg"
+    ]
+  },
+  {
+    "keyword": "banking",
+    "name": "ssg-banking",
+    "title": "Banking",
+    "hue": "green",
+    "inks": {
+      "light": "#007146",
+      "dark": "#1CA971"
+    },
+    "meaning": "a bank: pediment and columns",
+    "files": [
+      "banking-dark.svg",
+      "banking-favicon.svg",
+      "banking-icon.svg",
+      "banking-light.svg",
+      "banking-symbolic.svg",
+      "banking.svg"
+    ]
+  },
+  {
+    "keyword": "accounting",
+    "name": "ssg-accounting",
+    "title": "Accounting",
+    "hue": "lime",
+    "inks": {
+      "light": "#458102",
+      "dark": "#86C23F"
+    },
+    "meaning": "a calculator",
+    "files": [
+      "accounting-dark.svg",
+      "accounting-favicon.svg",
+      "accounting-icon.svg",
+      "accounting-light.svg",
+      "accounting-symbolic.svg",
+      "accounting.svg"
+    ]
+  },
+  {
+    "keyword": "data",
+    "name": "ssg-data",
+    "title": "Data",
+    "hue": "teal",
+    "inks": {
+      "light": "#006D7A",
+      "dark": "#00A2B1"
+    },
+    "meaning": "a database cylinder",
+    "files": [
+      "data-dark.svg",
+      "data-favicon.svg",
+      "data-icon.svg",
+      "data-light.svg",
+      "data-symbolic.svg",
+      "data.svg"
+    ]
+  },
+  {
+    "keyword": "dashboard",
+    "name": "ssg-dashboard",
+    "title": "Dashboard",
+    "hue": "neutral-dark",
+    "inks": {
+      "light": "#12151C",
+      "dark": "#7C8391"
+    },
+    "meaning": "a bar chart",
+    "files": [
+      "dashboard-dark.svg",
+      "dashboard-favicon.svg",
+      "dashboard-icon.svg",
+      "dashboard-light.svg",
+      "dashboard-symbolic.svg",
+      "dashboard.svg"
+    ]
+  },
+  {
+    "keyword": "audio",
+    "name": "ssg-audio",
+    "title": "Audio",
+    "hue": "purple",
+    "inks": {
+      "light": "#7632B0",
+      "dark": "#B266E6"
+    },
+    "meaning": "headphones",
+    "files": [
+      "audio-dark.svg",
+      "audio-favicon.svg",
+      "audio-icon.svg",
+      "audio-light.svg",
+      "audio-symbolic.svg",
+      "audio.svg"
+    ]
+  },
+  {
+    "keyword": "consulting",
+    "name": "ssg-consulting",
+    "title": "Consulting",
+    "hue": "blue",
+    "inks": {
+      "light": "#1A5CC2",
+      "dark": "#3A8DF5"
+    },
+    "meaning": "two speech bubbles",
+    "files": [
+      "consulting-dark.svg",
+      "consulting-favicon.svg",
+      "consulting-icon.svg",
+      "consulting-light.svg",
+      "consulting-symbolic.svg",
+      "consulting.svg"
+    ]
+  },
+  {
+    "keyword": "investment",
+    "name": "ssg-investment",
+    "title": "Investment",
+    "hue": "amber",
+    "inks": {
+      "light": "#A56300",
+      "dark": "#F5B23A"
+    },
+    "meaning": "a rising line with an arrow",
+    "files": [
+      "investment-dark.svg",
+      "investment-favicon.svg",
+      "investment-icon.svg",
+      "investment-light.svg",
+      "investment-symbolic.svg",
+      "investment.svg"
+    ]
+  },
+  {
+    "keyword": "advisor",
+    "name": "ssg-advisor",
+    "title": "Advisor",
+    "hue": "neutral-dark",
+    "inks": {
+      "light": "#12151C",
+      "dark": "#7C8391"
+    },
+    "meaning": "a compass",
+    "files": [
+      "advisor-dark.svg",
+      "advisor-favicon.svg",
+      "advisor-icon.svg",
+      "advisor-light.svg",
+      "advisor-symbolic.svg",
+      "advisor.svg"
+    ]
+  },
+  {
+    "keyword": "agency",
+    "name": "ssg-agency",
+    "title": "Agency",
+    "hue": "magenta",
+    "inks": {
+      "light": "#962A5A",
+      "dark": "#D2558C"
+    },
+    "meaning": "a briefcase",
+    "files": [
+      "agency-dark.svg",
+      "agency-favicon.svg",
+      "agency-icon.svg",
+      "agency-light.svg",
+      "agency-symbolic.svg",
+      "agency.svg"
+    ]
+  },
+  {
+    "keyword": "portfolio",
+    "name": "ssg-portfolio",
+    "title": "Portfolio",
+    "hue": "magenta",
+    "inks": {
+      "light": "#962A5A",
+      "dark": "#D2558C"
+    },
+    "meaning": "a stack of pictures",
+    "files": [
+      "portfolio-dark.svg",
+      "portfolio-favicon.svg",
+      "portfolio-icon.svg",
+      "portfolio-light.svg",
+      "portfolio-symbolic.svg",
+      "portfolio.svg"
+    ]
+  },
+  {
+    "keyword": "academic",
+    "name": "ssg-academic",
+    "title": "Academic",
+    "hue": "lime",
+    "inks": {
+      "light": "#458102",
+      "dark": "#86C23F"
+    },
+    "meaning": "a mortarboard",
+    "files": [
+      "academic-dark.svg",
+      "academic-favicon.svg",
+      "academic-icon.svg",
+      "academic-light.svg",
+      "academic-symbolic.svg",
+      "academic.svg"
+    ]
+  },
+  {
+    "keyword": "research",
+    "name": "ssg-research",
+    "title": "Research",
+    "hue": "lime",
+    "inks": {
+      "light": "#458102",
+      "dark": "#86C23F"
+    },
+    "meaning": "a lens over a rising line",
+    "files": [
+      "research-dark.svg",
+      "research-favicon.svg",
+      "research-icon.svg",
+      "research-light.svg",
+      "research-symbolic.svg",
+      "research.svg"
+    ]
+  },
+  {
+    "keyword": "blog",
+    "name": "ssg-blog",
+    "title": "Blog",
+    "hue": "magenta",
+    "inks": {
+      "light": "#962A5A",
+      "dark": "#D2558C"
+    },
+    "meaning": "a pencil writing a line",
+    "files": [
+      "blog-dark.svg",
+      "blog-favicon.svg",
+      "blog-icon.svg",
+      "blog-light.svg",
+      "blog-symbolic.svg",
+      "blog.svg"
+    ]
+  },
+  {
+    "keyword": "font",
+    "name": "ssg-font",
+    "title": "Font",
+    "hue": "magenta",
+    "inks": {
+      "light": "#962A5A",
+      "dark": "#D2558C"
+    },
+    "meaning": "a type cursor",
+    "files": [
+      "font-dark.svg",
+      "font-favicon.svg",
+      "font-icon.svg",
+      "font-light.svg",
+      "font-symbolic.svg",
+      "font.svg"
+    ]
+  },
+  {
+    "keyword": "planner",
+    "name": "ssg-planner",
+    "title": "Planner",
+    "hue": "amber",
+    "inks": {
+      "light": "#A56300",
+      "dark": "#F5B23A"
+    },
+    "meaning": "a calendar",
+    "files": [
+      "planner-dark.svg",
+      "planner-favicon.svg",
+      "planner-icon.svg",
+      "planner-light.svg",
+      "planner-symbolic.svg",
+      "planner.svg"
+    ]
+  },
+  {
+    "keyword": "gym",
+    "name": "ssg-gym",
+    "title": "Gym",
+    "hue": "green",
+    "inks": {
+      "light": "#007146",
+      "dark": "#1CA971"
+    },
+    "meaning": "a dumbbell",
+    "files": [
+      "gym-dark.svg",
+      "gym-favicon.svg",
+      "gym-icon.svg",
+      "gym-light.svg",
+      "gym-symbolic.svg",
+      "gym.svg"
+    ]
+  },
+  {
+    "keyword": "cycling",
+    "name": "ssg-cycling",
+    "title": "Cycling",
+    "hue": "teal",
+    "inks": {
+      "light": "#006D7A",
+      "dark": "#00A2B1"
+    },
+    "meaning": "a bicycle",
+    "files": [
+      "cycling-dark.svg",
+      "cycling-favicon.svg",
+      "cycling-icon.svg",
+      "cycling-light.svg",
+      "cycling-symbolic.svg",
+      "cycling.svg"
+    ]
+  },
+  {
+    "keyword": "product",
+    "name": "ssg-product",
+    "title": "Product",
+    "hue": "coral",
+    "inks": {
+      "light": "#C23A22",
+      "dark": "#F2694B"
+    },
+    "meaning": "a box",
+    "files": [
+      "product-dark.svg",
+      "product-favicon.svg",
+      "product-icon.svg",
+      "product-light.svg",
+      "product-symbolic.svg",
+      "product.svg"
+    ]
+  },
+  {
+    "keyword": "ecommerce",
+    "name": "ssg-ecommerce",
+    "title": "Ecommerce",
+    "hue": "coral",
+    "inks": {
+      "light": "#C23A22",
+      "dark": "#F2694B"
+    },
+    "meaning": "a shopping bag",
+    "files": [
+      "ecommerce-dark.svg",
+      "ecommerce-favicon.svg",
+      "ecommerce-icon.svg",
+      "ecommerce-light.svg",
+      "ecommerce-symbolic.svg",
+      "ecommerce.svg"
+    ]
+  }
+]
