@@ -13,6 +13,17 @@ into the *sprints* used during development.
 
 ## [Unreleased]
 
+## [0.0.40] - 2026-12-20
+
+### Added
+
+- **beonux Icons Review 0.0.2**: the 26-page review document (`clients/beonux-icons/v1/documents/beonux-icons-review-0.0.2.pdf`, 1.2 MB, SHA-256 `801294d53f597496219de93f0b8f79738528c98bca819b4265f3f2ab4cfeb9f5`) showing every beonux web mark, glyph, icon style and round flag on Porcelain and Dusk, and its 2246x1588 cover (`clients/beonux-icons/v1/images/review-cover-0.0.2.png`) for the beonux-icons README. Both are built by `make review` from beonux-icons main at `a4a23106` (PR #11), reproducibly from the committed LaTeX sources. PDFs are not in `manifest.json`, which lists images only. No existing file is replaced.
+- **AVIF and WebP touch icons**: the 30 `clients/beonux-icons/v2/ssg-themes/<theme>-touch-180.png` icons in AVIF and WebP, converted by the image workflow (folded in from #301).
+
+### Changed
+
+- `package.json` and `package-lock.json` carry 0.0.40; `manifest.json` and `cloudcdn-paths.d.ts` regenerated.
+
 ## [0.0.39] - 2026-12-20
 
 ### Added
