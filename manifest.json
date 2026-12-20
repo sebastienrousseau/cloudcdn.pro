@@ -35760,6 +35760,54 @@
     "size": 31442
   },
   {
+    "name": "graph-320.webp",
+    "path": "static-site-generator/v1/themes/platform/graph-320.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 1810
+  },
+  {
+    "name": "graph-640.webp",
+    "path": "static-site-generator/v1/themes/platform/graph-640.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 3702
+  },
+  {
+    "name": "graph.webp",
+    "path": "static-site-generator/v1/themes/platform/graph.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 10276
+  },
+  {
+    "name": "hero-320.webp",
+    "path": "static-site-generator/v1/themes/platform/hero-320.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 3524
+  },
+  {
+    "name": "hero-640.webp",
+    "path": "static-site-generator/v1/themes/platform/hero-640.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 8220
+  },
+  {
+    "name": "hero.webp",
+    "path": "static-site-generator/v1/themes/platform/hero.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 22592
+  },
+  {
     "name": "title-static-site-generator.svg",
     "path": "static-site-generator/v1/titles/title-static-site-generator.svg",
     "project": "static-site-generator",
