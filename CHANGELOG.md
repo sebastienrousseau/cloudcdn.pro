@@ -13,6 +13,17 @@ into the *sprints* used during development.
 
 ## [Unreleased]
 
+## [0.0.41] - 2026-12-20
+
+### Added
+
+- **SSG Platform theme drawings**: the Platform theme's two original illustrations, the orbit hero and the dependency graph, each at 1200, 640 and 320 px wide (`clients/static-site-generator/v1/themes/platform/{hero,graph}{,-640,-320}.webp`). They are byte-identical to the copies the ssg-themes gallery ships, so the gallery's CloudCDN provenance check traces every theme raster. No existing file is replaced.
+- **beonux shell media** (already on main from the image workflow): the v0.0.1 desktop tour and its screenshots under `clients/beonux-shell/v1/images/`, and the AVIF and WebP variants of the beonux Icons review cover.
+
+### Changed
+
+- `package.json` and `package-lock.json` carry 0.0.41; `manifest.json` and `cloudcdn-paths.d.ts` regenerated.
+
 ## [0.0.40] - 2026-12-20
 
 ### Added
