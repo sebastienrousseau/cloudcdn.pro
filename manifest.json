@@ -5824,6 +5824,14 @@
     "size": 29856
   },
   {
+    "name": "review-cover-0.0.2.png",
+    "path": "beonux-icons/v1/images/review-cover-0.0.2.png",
+    "project": "beonux-icons",
+    "category": "images",
+    "format": "png",
+    "size": 479714
+  },
+  {
     "name": "beonux-icons.svg",
     "path": "beonux-icons/v1/logos/beonux-icons.svg",
     "project": "beonux-icons",

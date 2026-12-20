@@ -736,6 +736,7 @@ export type CdnPath =
   | "beonux-icons/v1/images/guide-symbol-sizes-0.0.1.avif"
   | "beonux-icons/v1/images/guide-symbol-sizes-0.0.1.png"
   | "beonux-icons/v1/images/guide-symbol-sizes-0.0.1.webp"
+  | "beonux-icons/v1/images/review-cover-0.0.2.png"
   | "beonux-icons/v1/logos/beonux-icons.svg"
   | "beonux-icons/v1/ssg-themes/academic-dark.svg"
   | "beonux-icons/v1/ssg-themes/academic-favicon.svg"
