@@ -2968,6 +2968,2062 @@
     "size": 321
   },
   {
+    "name": "ad.svg",
+    "path": "beonux-icons/v1/flags/ad.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 897
+  },
+  {
+    "name": "ae.svg",
+    "path": "beonux-icons/v1/flags/ae.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 621
+  },
+  {
+    "name": "af.svg",
+    "path": "beonux-icons/v1/flags/af.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 915
+  },
+  {
+    "name": "ag.svg",
+    "path": "beonux-icons/v1/flags/ag.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 1088
+  },
+  {
+    "name": "ai.svg",
+    "path": "beonux-icons/v1/flags/ai.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 1572
+  },
+  {
+    "name": "al.svg",
+    "path": "beonux-icons/v1/flags/al.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 1147
+  },
+  {
+    "name": "am.svg",
+    "path": "beonux-icons/v1/flags/am.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 550
+  },
+  {
+    "name": "ao.svg",
+    "path": "beonux-icons/v1/flags/ao.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 867
+  },
+  {
+    "name": "aq.svg",
+    "path": "beonux-icons/v1/flags/aq.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 752
+  },
+  {
+    "name": "ar.svg",
+    "path": "beonux-icons/v1/flags/ar.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 1073
+  },
+  {
+    "name": "as.svg",
+    "path": "beonux-icons/v1/flags/as.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 1084
+  },
+  {
+    "name": "at.svg",
+    "path": "beonux-icons/v1/flags/at.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 550
+  },
+  {
+    "name": "au.svg",
+    "path": "beonux-icons/v1/flags/au.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 2417
+  },
+  {
+    "name": "aw.svg",
+    "path": "beonux-icons/v1/flags/aw.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 806
+  },
+  {
+    "name": "ax.svg",
+    "path": "beonux-icons/v1/flags/ax.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 678
+  },
+  {
+    "name": "az.svg",
+    "path": "beonux-icons/v1/flags/az.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 873
+  },
+  {
+    "name": "ba.svg",
+    "path": "beonux-icons/v1/flags/ba.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 1908
+  },
+  {
+    "name": "bb.svg",
+    "path": "beonux-icons/v1/flags/bb.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 795
+  },
+  {
+    "name": "bd.svg",
+    "path": "beonux-icons/v1/flags/bd.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 537
+  },
+  {
+    "name": "be.svg",
+    "path": "beonux-icons/v1/flags/be.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 550
+  },
+  {
+    "name": "bf.svg",
+    "path": "beonux-icons/v1/flags/bf.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 692
+  },
+  {
+    "name": "bg.svg",
+    "path": "beonux-icons/v1/flags/bg.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 551
+  },
+  {
+    "name": "bh.svg",
+    "path": "beonux-icons/v1/flags/bh.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 563
+  },
+  {
+    "name": "bi.svg",
+    "path": "beonux-icons/v1/flags/bi.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 2112
+  },
+  {
+    "name": "bj.svg",
+    "path": "beonux-icons/v1/flags/bj.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 543
+  },
+  {
+    "name": "bl.svg",
+    "path": "beonux-icons/v1/flags/bl.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 560
+  },
+  {
+    "name": "bm.svg",
+    "path": "beonux-icons/v1/flags/bm.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 2296
+  },
+  {
+    "name": "bn.svg",
+    "path": "beonux-icons/v1/flags/bn.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 924
+  },
+  {
+    "name": "bo.svg",
+    "path": "beonux-icons/v1/flags/bo.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 550
+  },
+  {
+    "name": "bq.svg",
+    "path": "beonux-icons/v1/flags/bq.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 564
+  },
+  {
+    "name": "br.svg",
+    "path": "beonux-icons/v1/flags/br.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 1026
+  },
+  {
+    "name": "bs.svg",
+    "path": "beonux-icons/v1/flags/bs.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 599
+  },
+  {
+    "name": "bt.svg",
+    "path": "beonux-icons/v1/flags/bt.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 1895
+  },
+  {
+    "name": "bv.svg",
+    "path": "beonux-icons/v1/flags/bv.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 675
+  },
+  {
+    "name": "bw.svg",
+    "path": "beonux-icons/v1/flags/bw.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 674
+  },
+  {
+    "name": "by.svg",
+    "path": "beonux-icons/v1/flags/by.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 1044
+  },
+  {
+    "name": "bz.svg",
+    "path": "beonux-icons/v1/flags/bz.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 846
+  },
+  {
+    "name": "ca.svg",
+    "path": "beonux-icons/v1/flags/ca.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 867
+  },
+  {
+    "name": "cc.svg",
+    "path": "beonux-icons/v1/flags/cc.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 2125
+  },
+  {
+    "name": "cd.svg",
+    "path": "beonux-icons/v1/flags/cd.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 786
+  },
+  {
+    "name": "cf.svg",
+    "path": "beonux-icons/v1/flags/cf.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 888
+  },
+  {
+    "name": "cg.svg",
+    "path": "beonux-icons/v1/flags/cg.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 528
+  },
+  {
+    "name": "ch.svg",
+    "path": "beonux-icons/v1/flags/ch.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 610
+  },
+  {
+    "name": "ci.svg",
+    "path": "beonux-icons/v1/flags/ci.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 557
+  },
+  {
+    "name": "ck.svg",
+    "path": "beonux-icons/v1/flags/ck.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 3440
+  },
+  {
+    "name": "cl.svg",
+    "path": "beonux-icons/v1/flags/cl.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 744
+  },
+  {
+    "name": "cm.svg",
+    "path": "beonux-icons/v1/flags/cm.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 751
+  },
+  {
+    "name": "cn.svg",
+    "path": "beonux-icons/v1/flags/cn.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 1202
+  },
+  {
+    "name": "co.svg",
+    "path": "beonux-icons/v1/flags/co.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 549
+  },
+  {
+    "name": "cr.svg",
+    "path": "beonux-icons/v1/flags/cr.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 678
+  },
+  {
+    "name": "cu.svg",
+    "path": "beonux-icons/v1/flags/cu.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 918
+  },
+  {
+    "name": "cv.svg",
+    "path": "beonux-icons/v1/flags/cv.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 2081
+  },
+  {
+    "name": "cw.svg",
+    "path": "beonux-icons/v1/flags/cw.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 956
+  },
+  {
+    "name": "cx.svg",
+    "path": "beonux-icons/v1/flags/cx.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 1933
+  },
+  {
+    "name": "cy.svg",
+    "path": "beonux-icons/v1/flags/cy.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 1967
+  },
+  {
+    "name": "cz.svg",
+    "path": "beonux-icons/v1/flags/cz.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 536
+  },
+  {
+    "name": "de.svg",
+    "path": "beonux-icons/v1/flags/de.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 550
+  },
+  {
+    "name": "dj.svg",
+    "path": "beonux-icons/v1/flags/dj.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 738
+  },
+  {
+    "name": "dk.svg",
+    "path": "beonux-icons/v1/flags/dk.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 547
+  },
+  {
+    "name": "dm.svg",
+    "path": "beonux-icons/v1/flags/dm.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 2399
+  },
+  {
+    "name": "do.svg",
+    "path": "beonux-icons/v1/flags/do.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 929
+  },
+  {
+    "name": "dz.svg",
+    "path": "beonux-icons/v1/flags/dz.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 770
+  },
+  {
+    "name": "ec.svg",
+    "path": "beonux-icons/v1/flags/ec.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 1303
+  },
+  {
+    "name": "ee.svg",
+    "path": "beonux-icons/v1/flags/ee.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 550
+  },
+  {
+    "name": "eg.svg",
+    "path": "beonux-icons/v1/flags/eg.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 1094
+  },
+  {
+    "name": "eh.svg",
+    "path": "beonux-icons/v1/flags/eh.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 878
+  },
+  {
+    "name": "er.svg",
+    "path": "beonux-icons/v1/flags/er.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 786
+  },
+  {
+    "name": "es-ct.svg",
+    "path": "beonux-icons/v1/flags/es-ct.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 933
+  },
+  {
+    "name": "es-ga.svg",
+    "path": "beonux-icons/v1/flags/es-ga.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 509
+  },
+  {
+    "name": "es-pv.svg",
+    "path": "beonux-icons/v1/flags/es-pv.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 716
+  },
+  {
+    "name": "es.svg",
+    "path": "beonux-icons/v1/flags/es.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 1285
+  },
+  {
+    "name": "et.svg",
+    "path": "beonux-icons/v1/flags/et.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 807
+  },
+  {
+    "name": "eu.svg",
+    "path": "beonux-icons/v1/flags/eu.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 2184
+  },
+  {
+    "name": "fi.svg",
+    "path": "beonux-icons/v1/flags/fi.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 537
+  },
+  {
+    "name": "fj.svg",
+    "path": "beonux-icons/v1/flags/fj.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 1541
+  },
+  {
+    "name": "fk.svg",
+    "path": "beonux-icons/v1/flags/fk.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 1545
+  },
+  {
+    "name": "fm.svg",
+    "path": "beonux-icons/v1/flags/fm.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 1030
+  },
+  {
+    "name": "fo.svg",
+    "path": "beonux-icons/v1/flags/fo.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 675
+  },
+  {
+    "name": "fr.svg",
+    "path": "beonux-icons/v1/flags/fr.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 549
+  },
+  {
+    "name": "ga.svg",
+    "path": "beonux-icons/v1/flags/ga.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 548
+  },
+  {
+    "name": "gb-eng.svg",
+    "path": "beonux-icons/v1/flags/gb-eng.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 551
+  },
+  {
+    "name": "gb-sct.svg",
+    "path": "beonux-icons/v1/flags/gb-sct.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 592
+  },
+  {
+    "name": "gb-wls.svg",
+    "path": "beonux-icons/v1/flags/gb-wls.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 1801
+  },
+  {
+    "name": "gb.svg",
+    "path": "beonux-icons/v1/flags/gb.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 1134
+  },
+  {
+    "name": "gd.svg",
+    "path": "beonux-icons/v1/flags/gd.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 2057
+  },
+  {
+    "name": "ge.svg",
+    "path": "beonux-icons/v1/flags/ge.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 1311
+  },
+  {
+    "name": "gf.svg",
+    "path": "beonux-icons/v1/flags/gf.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 556
+  },
+  {
+    "name": "gg.svg",
+    "path": "beonux-icons/v1/flags/gg.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 735
+  },
+  {
+    "name": "gh.svg",
+    "path": "beonux-icons/v1/flags/gh.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 748
+  },
+  {
+    "name": "gi.svg",
+    "path": "beonux-icons/v1/flags/gi.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 1023
+  },
+  {
+    "name": "gl.svg",
+    "path": "beonux-icons/v1/flags/gl.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 657
+  },
+  {
+    "name": "gm.svg",
+    "path": "beonux-icons/v1/flags/gm.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 674
+  },
+  {
+    "name": "gn.svg",
+    "path": "beonux-icons/v1/flags/gn.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 549
+  },
+  {
+    "name": "gp.svg",
+    "path": "beonux-icons/v1/flags/gp.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 553
+  },
+  {
+    "name": "gq.svg",
+    "path": "beonux-icons/v1/flags/gq.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 1850
+  },
+  {
+    "name": "gr.svg",
+    "path": "beonux-icons/v1/flags/gr.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 1117
+  },
+  {
+    "name": "gs.svg",
+    "path": "beonux-icons/v1/flags/gs.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 2368
+  },
+  {
+    "name": "gt.svg",
+    "path": "beonux-icons/v1/flags/gt.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 1075
+  },
+  {
+    "name": "gu.svg",
+    "path": "beonux-icons/v1/flags/gu.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 1162
+  },
+  {
+    "name": "gw.svg",
+    "path": "beonux-icons/v1/flags/gw.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 752
+  },
+  {
+    "name": "gy.svg",
+    "path": "beonux-icons/v1/flags/gy.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 629
+  },
+  {
+    "name": "hk.svg",
+    "path": "beonux-icons/v1/flags/hk.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 1787
+  },
+  {
+    "name": "hm.svg",
+    "path": "beonux-icons/v1/flags/hm.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 2441
+  },
+  {
+    "name": "hn.svg",
+    "path": "beonux-icons/v1/flags/hn.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 1290
+  },
+  {
+    "name": "hr.svg",
+    "path": "beonux-icons/v1/flags/hr.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 1845
+  },
+  {
+    "name": "ht.svg",
+    "path": "beonux-icons/v1/flags/ht.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 1158
+  },
+  {
+    "name": "hu.svg",
+    "path": "beonux-icons/v1/flags/hu.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 550
+  },
+  {
+    "name": "id.svg",
+    "path": "beonux-icons/v1/flags/id.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 489
+  },
+  {
+    "name": "ie.svg",
+    "path": "beonux-icons/v1/flags/ie.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 550
+  },
+  {
+    "name": "il.svg",
+    "path": "beonux-icons/v1/flags/il.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 803
+  },
+  {
+    "name": "im.svg",
+    "path": "beonux-icons/v1/flags/im.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 1142
+  },
+  {
+    "name": "in.svg",
+    "path": "beonux-icons/v1/flags/in.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 2250
+  },
+  {
+    "name": "io.svg",
+    "path": "beonux-icons/v1/flags/io.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 3216
+  },
+  {
+    "name": "iq.svg",
+    "path": "beonux-icons/v1/flags/iq.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 896
+  },
+  {
+    "name": "ir.svg",
+    "path": "beonux-icons/v1/flags/ir.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 906
+  },
+  {
+    "name": "is.svg",
+    "path": "beonux-icons/v1/flags/is.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 671
+  },
+  {
+    "name": "it.svg",
+    "path": "beonux-icons/v1/flags/it.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 548
+  },
+  {
+    "name": "je.svg",
+    "path": "beonux-icons/v1/flags/je.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 1240
+  },
+  {
+    "name": "jm.svg",
+    "path": "beonux-icons/v1/flags/jm.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 687
+  },
+  {
+    "name": "jo.svg",
+    "path": "beonux-icons/v1/flags/jo.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 838
+  },
+  {
+    "name": "jp.svg",
+    "path": "beonux-icons/v1/flags/jp.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 531
+  },
+  {
+    "name": "ke.svg",
+    "path": "beonux-icons/v1/flags/ke.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 1281
+  },
+  {
+    "name": "kg.svg",
+    "path": "beonux-icons/v1/flags/kg.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 1693
+  },
+  {
+    "name": "kh.svg",
+    "path": "beonux-icons/v1/flags/kh.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 1028
+  },
+  {
+    "name": "ki.svg",
+    "path": "beonux-icons/v1/flags/ki.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 1467
+  },
+  {
+    "name": "km.svg",
+    "path": "beonux-icons/v1/flags/km.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 1334
+  },
+  {
+    "name": "kn.svg",
+    "path": "beonux-icons/v1/flags/kn.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 1046
+  },
+  {
+    "name": "kp.svg",
+    "path": "beonux-icons/v1/flags/kp.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 927
+  },
+  {
+    "name": "kr.svg",
+    "path": "beonux-icons/v1/flags/kr.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 1979
+  },
+  {
+    "name": "kw.svg",
+    "path": "beonux-icons/v1/flags/kw.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 611
+  },
+  {
+    "name": "ky.svg",
+    "path": "beonux-icons/v1/flags/ky.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 1983
+  },
+  {
+    "name": "kz.svg",
+    "path": "beonux-icons/v1/flags/kz.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 1713
+  },
+  {
+    "name": "la.svg",
+    "path": "beonux-icons/v1/flags/la.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 656
+  },
+  {
+    "name": "lb.svg",
+    "path": "beonux-icons/v1/flags/lb.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 862
+  },
+  {
+    "name": "lc.svg",
+    "path": "beonux-icons/v1/flags/lc.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 658
+  },
+  {
+    "name": "li.svg",
+    "path": "beonux-icons/v1/flags/li.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 782
+  },
+  {
+    "name": "lk.svg",
+    "path": "beonux-icons/v1/flags/lk.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 1815
+  },
+  {
+    "name": "lr.svg",
+    "path": "beonux-icons/v1/flags/lr.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 1280
+  },
+  {
+    "name": "ls.svg",
+    "path": "beonux-icons/v1/flags/ls.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 781
+  },
+  {
+    "name": "lt.svg",
+    "path": "beonux-icons/v1/flags/lt.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 552
+  },
+  {
+    "name": "lu.svg",
+    "path": "beonux-icons/v1/flags/lu.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 553
+  },
+  {
+    "name": "lv.svg",
+    "path": "beonux-icons/v1/flags/lv.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 547
+  },
+  {
+    "name": "ly.svg",
+    "path": "beonux-icons/v1/flags/ly.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 824
+  },
+  {
+    "name": "ma.svg",
+    "path": "beonux-icons/v1/flags/ma.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 634
+  },
+  {
+    "name": "mc.svg",
+    "path": "beonux-icons/v1/flags/mc.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 486
+  },
+  {
+    "name": "md.svg",
+    "path": "beonux-icons/v1/flags/md.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 1249
+  },
+  {
+    "name": "me.svg",
+    "path": "beonux-icons/v1/flags/me.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 1198
+  },
+  {
+    "name": "mf.svg",
+    "path": "beonux-icons/v1/flags/mf.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 555
+  },
+  {
+    "name": "mg.svg",
+    "path": "beonux-icons/v1/flags/mg.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 548
+  },
+  {
+    "name": "mh.svg",
+    "path": "beonux-icons/v1/flags/mh.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 1232
+  },
+  {
+    "name": "mk.svg",
+    "path": "beonux-icons/v1/flags/mk.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 1071
+  },
+  {
+    "name": "ml.svg",
+    "path": "beonux-icons/v1/flags/ml.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 547
+  },
+  {
+    "name": "mm.svg",
+    "path": "beonux-icons/v1/flags/mm.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 750
+  },
+  {
+    "name": "mn.svg",
+    "path": "beonux-icons/v1/flags/mn.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 1236
+  },
+  {
+    "name": "mo.svg",
+    "path": "beonux-icons/v1/flags/mo.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 1637
+  },
+  {
+    "name": "mp.svg",
+    "path": "beonux-icons/v1/flags/mp.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 915
+  },
+  {
+    "name": "mq.svg",
+    "path": "beonux-icons/v1/flags/mq.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 553
+  },
+  {
+    "name": "mr.svg",
+    "path": "beonux-icons/v1/flags/mr.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 844
+  },
+  {
+    "name": "ms.svg",
+    "path": "beonux-icons/v1/flags/ms.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 1665
+  },
+  {
+    "name": "mt.svg",
+    "path": "beonux-icons/v1/flags/mt.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 810
+  },
+  {
+    "name": "mu.svg",
+    "path": "beonux-icons/v1/flags/mu.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 610
+  },
+  {
+    "name": "mv.svg",
+    "path": "beonux-icons/v1/flags/mv.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 639
+  },
+  {
+    "name": "mw.svg",
+    "path": "beonux-icons/v1/flags/mw.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 1388
+  },
+  {
+    "name": "mx.svg",
+    "path": "beonux-icons/v1/flags/mx.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 1357
+  },
+  {
+    "name": "my.svg",
+    "path": "beonux-icons/v1/flags/my.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 1754
+  },
+  {
+    "name": "mz.svg",
+    "path": "beonux-icons/v1/flags/mz.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 1147
+  },
+  {
+    "name": "na.svg",
+    "path": "beonux-icons/v1/flags/na.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 1040
+  },
+  {
+    "name": "nc.svg",
+    "path": "beonux-icons/v1/flags/nc.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 556
+  },
+  {
+    "name": "ne.svg",
+    "path": "beonux-icons/v1/flags/ne.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 658
+  },
+  {
+    "name": "nf.svg",
+    "path": "beonux-icons/v1/flags/nf.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 952
+  },
+  {
+    "name": "ng.svg",
+    "path": "beonux-icons/v1/flags/ng.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 550
+  },
+  {
+    "name": "ni.svg",
+    "path": "beonux-icons/v1/flags/ni.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 802
+  },
+  {
+    "name": "nl.svg",
+    "path": "beonux-icons/v1/flags/nl.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 554
+  },
+  {
+    "name": "no.svg",
+    "path": "beonux-icons/v1/flags/no.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 668
+  },
+  {
+    "name": "np.svg",
+    "path": "beonux-icons/v1/flags/np.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 1326
+  },
+  {
+    "name": "nr.svg",
+    "path": "beonux-icons/v1/flags/nr.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 802
+  },
+  {
+    "name": "nu.svg",
+    "path": "beonux-icons/v1/flags/nu.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 1921
+  },
+  {
+    "name": "nz.svg",
+    "path": "beonux-icons/v1/flags/nz.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 2404
+  },
+  {
+    "name": "om.svg",
+    "path": "beonux-icons/v1/flags/om.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 937
+  },
+  {
+    "name": "pa.svg",
+    "path": "beonux-icons/v1/flags/pa.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 944
+  },
+  {
+    "name": "pe.svg",
+    "path": "beonux-icons/v1/flags/pe.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 547
+  },
+  {
+    "name": "pf.svg",
+    "path": "beonux-icons/v1/flags/pf.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 940
+  },
+  {
+    "name": "pg.svg",
+    "path": "beonux-icons/v1/flags/pg.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 1661
+  },
+  {
+    "name": "ph.svg",
+    "path": "beonux-icons/v1/flags/ph.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 1457
+  },
+  {
+    "name": "pk.svg",
+    "path": "beonux-icons/v1/flags/pk.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 779
+  },
+  {
+    "name": "pl.svg",
+    "path": "beonux-icons/v1/flags/pl.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 486
+  },
+  {
+    "name": "pm.svg",
+    "path": "beonux-icons/v1/flags/pm.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 568
+  },
+  {
+    "name": "pn.svg",
+    "path": "beonux-icons/v1/flags/pn.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 1545
+  },
+  {
+    "name": "pr.svg",
+    "path": "beonux-icons/v1/flags/pr.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 925
+  },
+  {
+    "name": "ps.svg",
+    "path": "beonux-icons/v1/flags/ps.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 602
+  },
+  {
+    "name": "pt.svg",
+    "path": "beonux-icons/v1/flags/pt.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 1208
+  },
+  {
+    "name": "pw.svg",
+    "path": "beonux-icons/v1/flags/pw.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 532
+  },
+  {
+    "name": "py.svg",
+    "path": "beonux-icons/v1/flags/py.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 951
+  },
+  {
+    "name": "qa.svg",
+    "path": "beonux-icons/v1/flags/qa.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 645
+  },
+  {
+    "name": "re.svg",
+    "path": "beonux-icons/v1/flags/re.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 551
+  },
+  {
+    "name": "ro.svg",
+    "path": "beonux-icons/v1/flags/ro.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 550
+  },
+  {
+    "name": "rs.svg",
+    "path": "beonux-icons/v1/flags/rs.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 1716
+  },
+  {
+    "name": "ru.svg",
+    "path": "beonux-icons/v1/flags/ru.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 549
+  },
+  {
+    "name": "rw.svg",
+    "path": "beonux-icons/v1/flags/rw.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 1228
+  },
+  {
+    "name": "sa.svg",
+    "path": "beonux-icons/v1/flags/sa.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 1073
+  },
+  {
+    "name": "sb.svg",
+    "path": "beonux-icons/v1/flags/sb.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 1260
+  },
+  {
+    "name": "sc.svg",
+    "path": "beonux-icons/v1/flags/sc.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 723
+  },
+  {
+    "name": "sd.svg",
+    "path": "beonux-icons/v1/flags/sd.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 598
+  },
+  {
+    "name": "se.svg",
+    "path": "beonux-icons/v1/flags/se.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 542
+  },
+  {
+    "name": "sg.svg",
+    "path": "beonux-icons/v1/flags/sg.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 1335
+  },
+  {
+    "name": "sh.svg",
+    "path": "beonux-icons/v1/flags/sh.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 1568
+  },
+  {
+    "name": "si.svg",
+    "path": "beonux-icons/v1/flags/si.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 1395
+  },
+  {
+    "name": "sj.svg",
+    "path": "beonux-icons/v1/flags/sj.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 684
+  },
+  {
+    "name": "sk.svg",
+    "path": "beonux-icons/v1/flags/sk.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 1120
+  },
+  {
+    "name": "sl.svg",
+    "path": "beonux-icons/v1/flags/sl.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 555
+  },
+  {
+    "name": "sm.svg",
+    "path": "beonux-icons/v1/flags/sm.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 1306
+  },
+  {
+    "name": "sn.svg",
+    "path": "beonux-icons/v1/flags/sn.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 750
+  },
+  {
+    "name": "so.svg",
+    "path": "beonux-icons/v1/flags/so.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 623
+  },
+  {
+    "name": "sr.svg",
+    "path": "beonux-icons/v1/flags/sr.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 872
+  },
+  {
+    "name": "ss.svg",
+    "path": "beonux-icons/v1/flags/ss.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 929
+  },
+  {
+    "name": "st.svg",
+    "path": "beonux-icons/v1/flags/st.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 1017
+  },
+  {
+    "name": "sv.svg",
+    "path": "beonux-icons/v1/flags/sv.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 797
+  },
+  {
+    "name": "sx.svg",
+    "path": "beonux-icons/v1/flags/sx.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 911
+  },
+  {
+    "name": "sy.svg",
+    "path": "beonux-icons/v1/flags/sy.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 1151
+  },
+  {
+    "name": "sz.svg",
+    "path": "beonux-icons/v1/flags/sz.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 934
+  },
+  {
+    "name": "tc.svg",
+    "path": "beonux-icons/v1/flags/tc.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 1676
+  },
+  {
+    "name": "td.svg",
+    "path": "beonux-icons/v1/flags/td.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 547
+  },
+  {
+    "name": "tf.svg",
+    "path": "beonux-icons/v1/flags/tf.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 1522
+  },
+  {
+    "name": "tg.svg",
+    "path": "beonux-icons/v1/flags/tg.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 931
+  },
+  {
+    "name": "th.svg",
+    "path": "beonux-icons/v1/flags/th.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 676
+  },
+  {
+    "name": "tj.svg",
+    "path": "beonux-icons/v1/flags/tj.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 1875
+  },
+  {
+    "name": "tk.svg",
+    "path": "beonux-icons/v1/flags/tk.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 1164
+  },
+  {
+    "name": "tl.svg",
+    "path": "beonux-icons/v1/flags/tl.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 741
+  },
+  {
+    "name": "tm.svg",
+    "path": "beonux-icons/v1/flags/tm.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 1656
+  },
+  {
+    "name": "tn.svg",
+    "path": "beonux-icons/v1/flags/tn.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 744
+  },
+  {
+    "name": "to.svg",
+    "path": "beonux-icons/v1/flags/to.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 661
+  },
+  {
+    "name": "tr.svg",
+    "path": "beonux-icons/v1/flags/tr.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 698
+  },
+  {
+    "name": "tt.svg",
+    "path": "beonux-icons/v1/flags/tt.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 595
+  },
+  {
+    "name": "tv.svg",
+    "path": "beonux-icons/v1/flags/tv.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 2681
+  },
+  {
+    "name": "tw.svg",
+    "path": "beonux-icons/v1/flags/tw.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 941
+  },
+  {
+    "name": "tz.svg",
+    "path": "beonux-icons/v1/flags/tz.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 625
+  },
+  {
+    "name": "ua.svg",
+    "path": "beonux-icons/v1/flags/ua.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 487
+  },
+  {
+    "name": "ug.svg",
+    "path": "beonux-icons/v1/flags/ug.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 1323
+  },
+  {
+    "name": "um.svg",
+    "path": "beonux-icons/v1/flags/um.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 2726
+  },
+  {
+    "name": "un.svg",
+    "path": "beonux-icons/v1/flags/un.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 907
+  },
+  {
+    "name": "us.svg",
+    "path": "beonux-icons/v1/flags/us.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 2703
+  },
+  {
+    "name": "uy.svg",
+    "path": "beonux-icons/v1/flags/uy.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 1465
+  },
+  {
+    "name": "uz.svg",
+    "path": "beonux-icons/v1/flags/uz.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 2457
+  },
+  {
+    "name": "va.svg",
+    "path": "beonux-icons/v1/flags/va.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 921
+  },
+  {
+    "name": "vc.svg",
+    "path": "beonux-icons/v1/flags/vc.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 841
+  },
+  {
+    "name": "ve.svg",
+    "path": "beonux-icons/v1/flags/ve.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 1763
+  },
+  {
+    "name": "vg.svg",
+    "path": "beonux-icons/v1/flags/vg.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 1776
+  },
+  {
+    "name": "vi.svg",
+    "path": "beonux-icons/v1/flags/vi.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 1271
+  },
+  {
+    "name": "vn.svg",
+    "path": "beonux-icons/v1/flags/vn.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 623
+  },
+  {
+    "name": "vu.svg",
+    "path": "beonux-icons/v1/flags/vu.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 1115
+  },
+  {
+    "name": "wf.svg",
+    "path": "beonux-icons/v1/flags/wf.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 560
+  },
+  {
+    "name": "ws.svg",
+    "path": "beonux-icons/v1/flags/ws.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 1230
+  },
+  {
+    "name": "ye.svg",
+    "path": "beonux-icons/v1/flags/ye.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 548
+  },
+  {
+    "name": "yt.svg",
+    "path": "beonux-icons/v1/flags/yt.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 550
+  },
+  {
+    "name": "za.svg",
+    "path": "beonux-icons/v1/flags/za.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 898
+  },
+  {
+    "name": "zm.svg",
+    "path": "beonux-icons/v1/flags/zm.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 1157
+  },
+  {
+    "name": "zw.svg",
+    "path": "beonux-icons/v1/flags/zw.svg",
+    "project": "beonux-icons",
+    "category": "flags",
+    "format": "svg",
+    "size": 1653
+  },
+  {
     "name": "agent.svg",
     "path": "beonux-icons/v1/glyphs/agent.svg",
     "project": "beonux-icons",
@@ -5550,6 +7606,1686 @@
     "category": "ssg-themes",
     "format": "svg",
     "size": 498
+  },
+  {
+    "name": "academic-dark.svg",
+    "path": "beonux-icons/v2/ssg-themes/academic-dark.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 478
+  },
+  {
+    "name": "academic-favicon.svg",
+    "path": "beonux-icons/v2/ssg-themes/academic-favicon.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 519
+  },
+  {
+    "name": "academic-icon.svg",
+    "path": "beonux-icons/v2/ssg-themes/academic-icon.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 572
+  },
+  {
+    "name": "academic-light.svg",
+    "path": "beonux-icons/v2/ssg-themes/academic-light.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 478
+  },
+  {
+    "name": "academic-symbolic.svg",
+    "path": "beonux-icons/v2/ssg-themes/academic-symbolic.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 483
+  },
+  {
+    "name": "academic-touch-180.png",
+    "path": "beonux-icons/v2/ssg-themes/academic-touch-180.png",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "png",
+    "size": 5531
+  },
+  {
+    "name": "academic.svg",
+    "path": "beonux-icons/v2/ssg-themes/academic.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 570
+  },
+  {
+    "name": "accounting-dark.svg",
+    "path": "beonux-icons/v2/ssg-themes/accounting-dark.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 386
+  },
+  {
+    "name": "accounting-favicon.svg",
+    "path": "beonux-icons/v2/ssg-themes/accounting-favicon.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 494
+  },
+  {
+    "name": "accounting-icon.svg",
+    "path": "beonux-icons/v2/ssg-themes/accounting-icon.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 480
+  },
+  {
+    "name": "accounting-light.svg",
+    "path": "beonux-icons/v2/ssg-themes/accounting-light.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 386
+  },
+  {
+    "name": "accounting-symbolic.svg",
+    "path": "beonux-icons/v2/ssg-themes/accounting-symbolic.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 391
+  },
+  {
+    "name": "accounting-touch-180.png",
+    "path": "beonux-icons/v2/ssg-themes/accounting-touch-180.png",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "png",
+    "size": 2100
+  },
+  {
+    "name": "accounting.svg",
+    "path": "beonux-icons/v2/ssg-themes/accounting.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 478
+  },
+  {
+    "name": "advisor-dark.svg",
+    "path": "beonux-icons/v2/ssg-themes/advisor-dark.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 363
+  },
+  {
+    "name": "advisor-favicon.svg",
+    "path": "beonux-icons/v2/ssg-themes/advisor-favicon.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 555
+  },
+  {
+    "name": "advisor-icon.svg",
+    "path": "beonux-icons/v2/ssg-themes/advisor-icon.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 457
+  },
+  {
+    "name": "advisor-light.svg",
+    "path": "beonux-icons/v2/ssg-themes/advisor-light.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 363
+  },
+  {
+    "name": "advisor-symbolic.svg",
+    "path": "beonux-icons/v2/ssg-themes/advisor-symbolic.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 368
+  },
+  {
+    "name": "advisor-touch-180.png",
+    "path": "beonux-icons/v2/ssg-themes/advisor-touch-180.png",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "png",
+    "size": 2348
+  },
+  {
+    "name": "advisor.svg",
+    "path": "beonux-icons/v2/ssg-themes/advisor.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 455
+  },
+  {
+    "name": "ai-dark.svg",
+    "path": "beonux-icons/v2/ssg-themes/ai-dark.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 575
+  },
+  {
+    "name": "ai-favicon.svg",
+    "path": "beonux-icons/v2/ssg-themes/ai-favicon.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 850
+  },
+  {
+    "name": "ai-icon.svg",
+    "path": "beonux-icons/v2/ssg-themes/ai-icon.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 669
+  },
+  {
+    "name": "ai-light.svg",
+    "path": "beonux-icons/v2/ssg-themes/ai-light.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 575
+  },
+  {
+    "name": "ai-symbolic.svg",
+    "path": "beonux-icons/v2/ssg-themes/ai-symbolic.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 580
+  },
+  {
+    "name": "ai-touch-180.png",
+    "path": "beonux-icons/v2/ssg-themes/ai-touch-180.png",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "png",
+    "size": 5767
+  },
+  {
+    "name": "ai.svg",
+    "path": "beonux-icons/v2/ssg-themes/ai.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 667
+  },
+  {
+    "name": "app-dark.svg",
+    "path": "beonux-icons/v2/ssg-themes/app-dark.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 641
+  },
+  {
+    "name": "app-favicon.svg",
+    "path": "beonux-icons/v2/ssg-themes/app-favicon.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 1149
+  },
+  {
+    "name": "app-icon.svg",
+    "path": "beonux-icons/v2/ssg-themes/app-icon.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 740
+  },
+  {
+    "name": "app-light.svg",
+    "path": "beonux-icons/v2/ssg-themes/app-light.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 641
+  },
+  {
+    "name": "app-symbolic.svg",
+    "path": "beonux-icons/v2/ssg-themes/app-symbolic.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 651
+  },
+  {
+    "name": "app-touch-180.png",
+    "path": "beonux-icons/v2/ssg-themes/app-touch-180.png",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "png",
+    "size": 3296
+  },
+  {
+    "name": "app.svg",
+    "path": "beonux-icons/v2/ssg-themes/app.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 738
+  },
+  {
+    "name": "audio-dark.svg",
+    "path": "beonux-icons/v2/ssg-themes/audio-dark.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 349
+  },
+  {
+    "name": "audio-favicon.svg",
+    "path": "beonux-icons/v2/ssg-themes/audio-favicon.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 420
+  },
+  {
+    "name": "audio-icon.svg",
+    "path": "beonux-icons/v2/ssg-themes/audio-icon.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 443
+  },
+  {
+    "name": "audio-light.svg",
+    "path": "beonux-icons/v2/ssg-themes/audio-light.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 349
+  },
+  {
+    "name": "audio-symbolic.svg",
+    "path": "beonux-icons/v2/ssg-themes/audio-symbolic.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 354
+  },
+  {
+    "name": "audio-touch-180.png",
+    "path": "beonux-icons/v2/ssg-themes/audio-touch-180.png",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "png",
+    "size": 1915
+  },
+  {
+    "name": "audio.svg",
+    "path": "beonux-icons/v2/ssg-themes/audio.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 441
+  },
+  {
+    "name": "banking-dark.svg",
+    "path": "beonux-icons/v2/ssg-themes/banking-dark.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 459
+  },
+  {
+    "name": "banking-favicon.svg",
+    "path": "beonux-icons/v2/ssg-themes/banking-favicon.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 463
+  },
+  {
+    "name": "banking-icon.svg",
+    "path": "beonux-icons/v2/ssg-themes/banking-icon.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 558
+  },
+  {
+    "name": "banking-light.svg",
+    "path": "beonux-icons/v2/ssg-themes/banking-light.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 459
+  },
+  {
+    "name": "banking-symbolic.svg",
+    "path": "beonux-icons/v2/ssg-themes/banking-symbolic.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 469
+  },
+  {
+    "name": "banking-touch-180.png",
+    "path": "beonux-icons/v2/ssg-themes/banking-touch-180.png",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "png",
+    "size": 2988
+  },
+  {
+    "name": "banking.svg",
+    "path": "beonux-icons/v2/ssg-themes/banking.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 556
+  },
+  {
+    "name": "blog-dark.svg",
+    "path": "beonux-icons/v2/ssg-themes/blog-dark.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 356
+  },
+  {
+    "name": "blog-favicon.svg",
+    "path": "beonux-icons/v2/ssg-themes/blog-favicon.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 443
+  },
+  {
+    "name": "blog-icon.svg",
+    "path": "beonux-icons/v2/ssg-themes/blog-icon.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 450
+  },
+  {
+    "name": "blog-light.svg",
+    "path": "beonux-icons/v2/ssg-themes/blog-light.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 356
+  },
+  {
+    "name": "blog-symbolic.svg",
+    "path": "beonux-icons/v2/ssg-themes/blog-symbolic.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 361
+  },
+  {
+    "name": "blog-touch-180.png",
+    "path": "beonux-icons/v2/ssg-themes/blog-touch-180.png",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "png",
+    "size": 4914
+  },
+  {
+    "name": "blog.svg",
+    "path": "beonux-icons/v2/ssg-themes/blog.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 448
+  },
+  {
+    "name": "cli-dark.svg",
+    "path": "beonux-icons/v2/ssg-themes/cli-dark.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 399
+  },
+  {
+    "name": "cli-favicon.svg",
+    "path": "beonux-icons/v2/ssg-themes/cli-favicon.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 567
+  },
+  {
+    "name": "cli-icon.svg",
+    "path": "beonux-icons/v2/ssg-themes/cli-icon.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 493
+  },
+  {
+    "name": "cli-light.svg",
+    "path": "beonux-icons/v2/ssg-themes/cli-light.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 399
+  },
+  {
+    "name": "cli-symbolic.svg",
+    "path": "beonux-icons/v2/ssg-themes/cli-symbolic.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 404
+  },
+  {
+    "name": "cli-touch-180.png",
+    "path": "beonux-icons/v2/ssg-themes/cli-touch-180.png",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "png",
+    "size": 3220
+  },
+  {
+    "name": "cli.svg",
+    "path": "beonux-icons/v2/ssg-themes/cli.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 491
+  },
+  {
+    "name": "club-dark.svg",
+    "path": "beonux-icons/v2/ssg-themes/club-dark.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 448
+  },
+  {
+    "name": "club-favicon.svg",
+    "path": "beonux-icons/v2/ssg-themes/club-favicon.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 468
+  },
+  {
+    "name": "club-icon.svg",
+    "path": "beonux-icons/v2/ssg-themes/club-icon.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 542
+  },
+  {
+    "name": "club-light.svg",
+    "path": "beonux-icons/v2/ssg-themes/club-light.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 448
+  },
+  {
+    "name": "club-symbolic.svg",
+    "path": "beonux-icons/v2/ssg-themes/club-symbolic.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 453
+  },
+  {
+    "name": "club-touch-180.png",
+    "path": "beonux-icons/v2/ssg-themes/club-touch-180.png",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "png",
+    "size": 10801
+  },
+  {
+    "name": "club.svg",
+    "path": "beonux-icons/v2/ssg-themes/club.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 540
+  },
+  {
+    "name": "consulting-dark.svg",
+    "path": "beonux-icons/v2/ssg-themes/consulting-dark.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 623
+  },
+  {
+    "name": "consulting-favicon.svg",
+    "path": "beonux-icons/v2/ssg-themes/consulting-favicon.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 771
+  },
+  {
+    "name": "consulting-icon.svg",
+    "path": "beonux-icons/v2/ssg-themes/consulting-icon.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 722
+  },
+  {
+    "name": "consulting-light.svg",
+    "path": "beonux-icons/v2/ssg-themes/consulting-light.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 623
+  },
+  {
+    "name": "consulting-symbolic.svg",
+    "path": "beonux-icons/v2/ssg-themes/consulting-symbolic.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 633
+  },
+  {
+    "name": "consulting-touch-180.png",
+    "path": "beonux-icons/v2/ssg-themes/consulting-touch-180.png",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "png",
+    "size": 5677
+  },
+  {
+    "name": "consulting.svg",
+    "path": "beonux-icons/v2/ssg-themes/consulting.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 720
+  },
+  {
+    "name": "dashboard-dark.svg",
+    "path": "beonux-icons/v2/ssg-themes/dashboard-dark.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 464
+  },
+  {
+    "name": "dashboard-favicon.svg",
+    "path": "beonux-icons/v2/ssg-themes/dashboard-favicon.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 617
+  },
+  {
+    "name": "dashboard-icon.svg",
+    "path": "beonux-icons/v2/ssg-themes/dashboard-icon.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 558
+  },
+  {
+    "name": "dashboard-light.svg",
+    "path": "beonux-icons/v2/ssg-themes/dashboard-light.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 464
+  },
+  {
+    "name": "dashboard-symbolic.svg",
+    "path": "beonux-icons/v2/ssg-themes/dashboard-symbolic.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 469
+  },
+  {
+    "name": "dashboard-touch-180.png",
+    "path": "beonux-icons/v2/ssg-themes/dashboard-touch-180.png",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "png",
+    "size": 4080
+  },
+  {
+    "name": "dashboard.svg",
+    "path": "beonux-icons/v2/ssg-themes/dashboard.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 556
+  },
+  {
+    "name": "data-dark.svg",
+    "path": "beonux-icons/v2/ssg-themes/data-dark.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 604
+  },
+  {
+    "name": "data-favicon.svg",
+    "path": "beonux-icons/v2/ssg-themes/data-favicon.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 863
+  },
+  {
+    "name": "data-icon.svg",
+    "path": "beonux-icons/v2/ssg-themes/data-icon.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 703
+  },
+  {
+    "name": "data-light.svg",
+    "path": "beonux-icons/v2/ssg-themes/data-light.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 604
+  },
+  {
+    "name": "data-symbolic.svg",
+    "path": "beonux-icons/v2/ssg-themes/data-symbolic.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 614
+  },
+  {
+    "name": "data-touch-180.png",
+    "path": "beonux-icons/v2/ssg-themes/data-touch-180.png",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "png",
+    "size": 3053
+  },
+  {
+    "name": "data.svg",
+    "path": "beonux-icons/v2/ssg-themes/data.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 701
+  },
+  {
+    "name": "docs-dark.svg",
+    "path": "beonux-icons/v2/ssg-themes/docs-dark.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 479
+  },
+  {
+    "name": "docs-favicon.svg",
+    "path": "beonux-icons/v2/ssg-themes/docs-favicon.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 624
+  },
+  {
+    "name": "docs-icon.svg",
+    "path": "beonux-icons/v2/ssg-themes/docs-icon.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 573
+  },
+  {
+    "name": "docs-light.svg",
+    "path": "beonux-icons/v2/ssg-themes/docs-light.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 479
+  },
+  {
+    "name": "docs-symbolic.svg",
+    "path": "beonux-icons/v2/ssg-themes/docs-symbolic.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 484
+  },
+  {
+    "name": "docs-touch-180.png",
+    "path": "beonux-icons/v2/ssg-themes/docs-touch-180.png",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "png",
+    "size": 5865
+  },
+  {
+    "name": "docs.svg",
+    "path": "beonux-icons/v2/ssg-themes/docs.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 571
+  },
+  {
+    "name": "ecommerce-dark.svg",
+    "path": "beonux-icons/v2/ssg-themes/ecommerce-dark.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 405
+  },
+  {
+    "name": "ecommerce-favicon.svg",
+    "path": "beonux-icons/v2/ssg-themes/ecommerce-favicon.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 668
+  },
+  {
+    "name": "ecommerce-icon.svg",
+    "path": "beonux-icons/v2/ssg-themes/ecommerce-icon.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 499
+  },
+  {
+    "name": "ecommerce-light.svg",
+    "path": "beonux-icons/v2/ssg-themes/ecommerce-light.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 405
+  },
+  {
+    "name": "ecommerce-symbolic.svg",
+    "path": "beonux-icons/v2/ssg-themes/ecommerce-symbolic.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 410
+  },
+  {
+    "name": "ecommerce-touch-180.png",
+    "path": "beonux-icons/v2/ssg-themes/ecommerce-touch-180.png",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "png",
+    "size": 3641
+  },
+  {
+    "name": "ecommerce.svg",
+    "path": "beonux-icons/v2/ssg-themes/ecommerce.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 497
+  },
+  {
+    "name": "font-dark.svg",
+    "path": "beonux-icons/v2/ssg-themes/font-dark.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 467
+  },
+  {
+    "name": "font-favicon.svg",
+    "path": "beonux-icons/v2/ssg-themes/font-favicon.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 652
+  },
+  {
+    "name": "font-icon.svg",
+    "path": "beonux-icons/v2/ssg-themes/font-icon.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 561
+  },
+  {
+    "name": "font-light.svg",
+    "path": "beonux-icons/v2/ssg-themes/font-light.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 467
+  },
+  {
+    "name": "font-symbolic.svg",
+    "path": "beonux-icons/v2/ssg-themes/font-symbolic.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 472
+  },
+  {
+    "name": "font-touch-180.png",
+    "path": "beonux-icons/v2/ssg-themes/font-touch-180.png",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "png",
+    "size": 3642
+  },
+  {
+    "name": "font.svg",
+    "path": "beonux-icons/v2/ssg-themes/font.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 559
+  },
+  {
+    "name": "generator-dark.svg",
+    "path": "beonux-icons/v2/ssg-themes/generator-dark.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 443
+  },
+  {
+    "name": "generator-favicon.svg",
+    "path": "beonux-icons/v2/ssg-themes/generator-favicon.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 660
+  },
+  {
+    "name": "generator-icon.svg",
+    "path": "beonux-icons/v2/ssg-themes/generator-icon.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 537
+  },
+  {
+    "name": "generator-light.svg",
+    "path": "beonux-icons/v2/ssg-themes/generator-light.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 443
+  },
+  {
+    "name": "generator-symbolic.svg",
+    "path": "beonux-icons/v2/ssg-themes/generator-symbolic.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 448
+  },
+  {
+    "name": "generator-touch-180.png",
+    "path": "beonux-icons/v2/ssg-themes/generator-touch-180.png",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "png",
+    "size": 3795
+  },
+  {
+    "name": "generator.svg",
+    "path": "beonux-icons/v2/ssg-themes/generator.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 535
+  },
+  {
+    "name": "ide-dark.svg",
+    "path": "beonux-icons/v2/ssg-themes/ide-dark.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 409
+  },
+  {
+    "name": "ide-favicon.svg",
+    "path": "beonux-icons/v2/ssg-themes/ide-favicon.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 611
+  },
+  {
+    "name": "ide-icon.svg",
+    "path": "beonux-icons/v2/ssg-themes/ide-icon.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 503
+  },
+  {
+    "name": "ide-light.svg",
+    "path": "beonux-icons/v2/ssg-themes/ide-light.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 409
+  },
+  {
+    "name": "ide-symbolic.svg",
+    "path": "beonux-icons/v2/ssg-themes/ide-symbolic.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 414
+  },
+  {
+    "name": "ide-touch-180.png",
+    "path": "beonux-icons/v2/ssg-themes/ide-touch-180.png",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "png",
+    "size": 3066
+  },
+  {
+    "name": "ide.svg",
+    "path": "beonux-icons/v2/ssg-themes/ide.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 501
+  },
+  {
+    "name": "investment-dark.svg",
+    "path": "beonux-icons/v2/ssg-themes/investment-dark.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 706
+  },
+  {
+    "name": "investment-favicon.svg",
+    "path": "beonux-icons/v2/ssg-themes/investment-favicon.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 1020
+  },
+  {
+    "name": "investment-icon.svg",
+    "path": "beonux-icons/v2/ssg-themes/investment-icon.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 800
+  },
+  {
+    "name": "investment-light.svg",
+    "path": "beonux-icons/v2/ssg-themes/investment-light.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 706
+  },
+  {
+    "name": "investment-symbolic.svg",
+    "path": "beonux-icons/v2/ssg-themes/investment-symbolic.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 711
+  },
+  {
+    "name": "investment-touch-180.png",
+    "path": "beonux-icons/v2/ssg-themes/investment-touch-180.png",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "png",
+    "size": 2200
+  },
+  {
+    "name": "investment.svg",
+    "path": "beonux-icons/v2/ssg-themes/investment.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 798
+  },
+  {
+    "name": "opensource-dark.svg",
+    "path": "beonux-icons/v2/ssg-themes/opensource-dark.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 434
+  },
+  {
+    "name": "opensource-favicon.svg",
+    "path": "beonux-icons/v2/ssg-themes/opensource-favicon.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 528
+  },
+  {
+    "name": "opensource-icon.svg",
+    "path": "beonux-icons/v2/ssg-themes/opensource-icon.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 528
+  },
+  {
+    "name": "opensource-light.svg",
+    "path": "beonux-icons/v2/ssg-themes/opensource-light.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 434
+  },
+  {
+    "name": "opensource-symbolic.svg",
+    "path": "beonux-icons/v2/ssg-themes/opensource-symbolic.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 439
+  },
+  {
+    "name": "opensource-touch-180.png",
+    "path": "beonux-icons/v2/ssg-themes/opensource-touch-180.png",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "png",
+    "size": 4615
+  },
+  {
+    "name": "opensource.svg",
+    "path": "beonux-icons/v2/ssg-themes/opensource.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 526
+  },
+  {
+    "name": "payments-dark.svg",
+    "path": "beonux-icons/v2/ssg-themes/payments-dark.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 434
+  },
+  {
+    "name": "payments-favicon.svg",
+    "path": "beonux-icons/v2/ssg-themes/payments-favicon.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 643
+  },
+  {
+    "name": "payments-icon.svg",
+    "path": "beonux-icons/v2/ssg-themes/payments-icon.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 528
+  },
+  {
+    "name": "payments-light.svg",
+    "path": "beonux-icons/v2/ssg-themes/payments-light.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 434
+  },
+  {
+    "name": "payments-symbolic.svg",
+    "path": "beonux-icons/v2/ssg-themes/payments-symbolic.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 439
+  },
+  {
+    "name": "payments-touch-180.png",
+    "path": "beonux-icons/v2/ssg-themes/payments-touch-180.png",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "png",
+    "size": 4160
+  },
+  {
+    "name": "payments.svg",
+    "path": "beonux-icons/v2/ssg-themes/payments.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 526
+  },
+  {
+    "name": "planner-dark.svg",
+    "path": "beonux-icons/v2/ssg-themes/planner-dark.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 407
+  },
+  {
+    "name": "planner-favicon.svg",
+    "path": "beonux-icons/v2/ssg-themes/planner-favicon.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 590
+  },
+  {
+    "name": "planner-icon.svg",
+    "path": "beonux-icons/v2/ssg-themes/planner-icon.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 501
+  },
+  {
+    "name": "planner-light.svg",
+    "path": "beonux-icons/v2/ssg-themes/planner-light.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 407
+  },
+  {
+    "name": "planner-symbolic.svg",
+    "path": "beonux-icons/v2/ssg-themes/planner-symbolic.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 412
+  },
+  {
+    "name": "planner-touch-180.png",
+    "path": "beonux-icons/v2/ssg-themes/planner-touch-180.png",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "png",
+    "size": 3233
+  },
+  {
+    "name": "planner.svg",
+    "path": "beonux-icons/v2/ssg-themes/planner.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 499
+  },
+  {
+    "name": "platform-dark.svg",
+    "path": "beonux-icons/v2/ssg-themes/platform-dark.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 652
+  },
+  {
+    "name": "platform-favicon.svg",
+    "path": "beonux-icons/v2/ssg-themes/platform-favicon.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 1225
+  },
+  {
+    "name": "platform-icon.svg",
+    "path": "beonux-icons/v2/ssg-themes/platform-icon.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 746
+  },
+  {
+    "name": "platform-light.svg",
+    "path": "beonux-icons/v2/ssg-themes/platform-light.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 652
+  },
+  {
+    "name": "platform-symbolic.svg",
+    "path": "beonux-icons/v2/ssg-themes/platform-symbolic.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 657
+  },
+  {
+    "name": "platform-touch-180.png",
+    "path": "beonux-icons/v2/ssg-themes/platform-touch-180.png",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "png",
+    "size": 6230
+  },
+  {
+    "name": "platform.svg",
+    "path": "beonux-icons/v2/ssg-themes/platform.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 744
+  },
+  {
+    "name": "portfolio-dark.svg",
+    "path": "beonux-icons/v2/ssg-themes/portfolio-dark.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 678
+  },
+  {
+    "name": "portfolio-favicon.svg",
+    "path": "beonux-icons/v2/ssg-themes/portfolio-favicon.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 1049
+  },
+  {
+    "name": "portfolio-icon.svg",
+    "path": "beonux-icons/v2/ssg-themes/portfolio-icon.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 772
+  },
+  {
+    "name": "portfolio-light.svg",
+    "path": "beonux-icons/v2/ssg-themes/portfolio-light.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 678
+  },
+  {
+    "name": "portfolio-symbolic.svg",
+    "path": "beonux-icons/v2/ssg-themes/portfolio-symbolic.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 683
+  },
+  {
+    "name": "portfolio-touch-180.png",
+    "path": "beonux-icons/v2/ssg-themes/portfolio-touch-180.png",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "png",
+    "size": 5510
+  },
+  {
+    "name": "portfolio.svg",
+    "path": "beonux-icons/v2/ssg-themes/portfolio.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 770
+  },
+  {
+    "name": "product-dark.svg",
+    "path": "beonux-icons/v2/ssg-themes/product-dark.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 477
+  },
+  {
+    "name": "product-favicon.svg",
+    "path": "beonux-icons/v2/ssg-themes/product-favicon.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 737
+  },
+  {
+    "name": "product-icon.svg",
+    "path": "beonux-icons/v2/ssg-themes/product-icon.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 571
+  },
+  {
+    "name": "product-light.svg",
+    "path": "beonux-icons/v2/ssg-themes/product-light.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 477
+  },
+  {
+    "name": "product-symbolic.svg",
+    "path": "beonux-icons/v2/ssg-themes/product-symbolic.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 482
+  },
+  {
+    "name": "product-touch-180.png",
+    "path": "beonux-icons/v2/ssg-themes/product-touch-180.png",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "png",
+    "size": 5324
+  },
+  {
+    "name": "product.svg",
+    "path": "beonux-icons/v2/ssg-themes/product.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 569
+  },
+  {
+    "name": "research-dark.svg",
+    "path": "beonux-icons/v2/ssg-themes/research-dark.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 405
+  },
+  {
+    "name": "research-favicon.svg",
+    "path": "beonux-icons/v2/ssg-themes/research-favicon.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 433
+  },
+  {
+    "name": "research-icon.svg",
+    "path": "beonux-icons/v2/ssg-themes/research-icon.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 499
+  },
+  {
+    "name": "research-light.svg",
+    "path": "beonux-icons/v2/ssg-themes/research-light.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 405
+  },
+  {
+    "name": "research-symbolic.svg",
+    "path": "beonux-icons/v2/ssg-themes/research-symbolic.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 410
+  },
+  {
+    "name": "research-touch-180.png",
+    "path": "beonux-icons/v2/ssg-themes/research-touch-180.png",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "png",
+    "size": 4532
+  },
+  {
+    "name": "research.svg",
+    "path": "beonux-icons/v2/ssg-themes/research.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 497
+  },
+  {
+    "name": "saas-dark.svg",
+    "path": "beonux-icons/v2/ssg-themes/saas-dark.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 372
+  },
+  {
+    "name": "saas-favicon.svg",
+    "path": "beonux-icons/v2/ssg-themes/saas-favicon.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 628
+  },
+  {
+    "name": "saas-icon.svg",
+    "path": "beonux-icons/v2/ssg-themes/saas-icon.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 466
+  },
+  {
+    "name": "saas-light.svg",
+    "path": "beonux-icons/v2/ssg-themes/saas-light.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 372
+  },
+  {
+    "name": "saas-symbolic.svg",
+    "path": "beonux-icons/v2/ssg-themes/saas-symbolic.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 377
+  },
+  {
+    "name": "saas-touch-180.png",
+    "path": "beonux-icons/v2/ssg-themes/saas-touch-180.png",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "png",
+    "size": 5626
+  },
+  {
+    "name": "saas.svg",
+    "path": "beonux-icons/v2/ssg-themes/saas.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 464
+  },
+  {
+    "name": "science-dark.svg",
+    "path": "beonux-icons/v2/ssg-themes/science-dark.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 536
+  },
+  {
+    "name": "science-favicon.svg",
+    "path": "beonux-icons/v2/ssg-themes/science-favicon.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 641
+  },
+  {
+    "name": "science-icon.svg",
+    "path": "beonux-icons/v2/ssg-themes/science-icon.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 635
+  },
+  {
+    "name": "science-light.svg",
+    "path": "beonux-icons/v2/ssg-themes/science-light.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 536
+  },
+  {
+    "name": "science-symbolic.svg",
+    "path": "beonux-icons/v2/ssg-themes/science-symbolic.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 546
+  },
+  {
+    "name": "science-touch-180.png",
+    "path": "beonux-icons/v2/ssg-themes/science-touch-180.png",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "png",
+    "size": 8311
+  },
+  {
+    "name": "science.svg",
+    "path": "beonux-icons/v2/ssg-themes/science.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 633
+  },
+  {
+    "name": "security-dark.svg",
+    "path": "beonux-icons/v2/ssg-themes/security-dark.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 337
+  },
+  {
+    "name": "security-favicon.svg",
+    "path": "beonux-icons/v2/ssg-themes/security-favicon.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 451
+  },
+  {
+    "name": "security-icon.svg",
+    "path": "beonux-icons/v2/ssg-themes/security-icon.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 431
+  },
+  {
+    "name": "security-light.svg",
+    "path": "beonux-icons/v2/ssg-themes/security-light.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 337
+  },
+  {
+    "name": "security-symbolic.svg",
+    "path": "beonux-icons/v2/ssg-themes/security-symbolic.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 342
+  },
+  {
+    "name": "security-touch-180.png",
+    "path": "beonux-icons/v2/ssg-themes/security-touch-180.png",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "png",
+    "size": 5044
+  },
+  {
+    "name": "security.svg",
+    "path": "beonux-icons/v2/ssg-themes/security.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 429
+  },
+  {
+    "name": "specification-dark.svg",
+    "path": "beonux-icons/v2/ssg-themes/specification-dark.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 507
+  },
+  {
+    "name": "specification-favicon.svg",
+    "path": "beonux-icons/v2/ssg-themes/specification-favicon.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 637
+  },
+  {
+    "name": "specification-icon.svg",
+    "path": "beonux-icons/v2/ssg-themes/specification-icon.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 601
+  },
+  {
+    "name": "specification-light.svg",
+    "path": "beonux-icons/v2/ssg-themes/specification-light.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 507
+  },
+  {
+    "name": "specification-symbolic.svg",
+    "path": "beonux-icons/v2/ssg-themes/specification-symbolic.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 512
+  },
+  {
+    "name": "specification-touch-180.png",
+    "path": "beonux-icons/v2/ssg-themes/specification-touch-180.png",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "png",
+    "size": 3521
+  },
+  {
+    "name": "specification.svg",
+    "path": "beonux-icons/v2/ssg-themes/specification.svg",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "svg",
+    "size": 599
   },
   {
     "name": "favicon.ico",

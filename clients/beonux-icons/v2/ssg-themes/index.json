@@ -1,0 +1,572 @@
+[
+  {
+    "keyword": "academic",
+    "name": "ssg-academic",
+    "title": "Academic",
+    "hue": "lime",
+    "inks": {
+      "light": "#458102",
+      "dark": "#86C23F"
+    },
+    "meaning": "a mortarboard over an open book",
+    "files": [
+      "academic-dark.svg",
+      "academic-favicon.svg",
+      "academic-icon.svg",
+      "academic-light.svg",
+      "academic-symbolic.svg",
+      "academic.svg"
+    ]
+  },
+  {
+    "keyword": "accounting",
+    "name": "ssg-accounting",
+    "title": "Accounting",
+    "hue": "green",
+    "inks": {
+      "light": "#007146",
+      "dark": "#1CA971"
+    },
+    "meaning": "a column of figures with a double-ruled total",
+    "files": [
+      "accounting-dark.svg",
+      "accounting-favicon.svg",
+      "accounting-icon.svg",
+      "accounting-light.svg",
+      "accounting-symbolic.svg",
+      "accounting.svg"
+    ]
+  },
+  {
+    "keyword": "advisor",
+    "name": "ssg-advisor",
+    "title": "Advisor",
+    "hue": "neutral-dark",
+    "inks": {
+      "light": "#12151C",
+      "dark": "#7C8391"
+    },
+    "meaning": "a signpost pointing two ways",
+    "files": [
+      "advisor-dark.svg",
+      "advisor-favicon.svg",
+      "advisor-icon.svg",
+      "advisor-light.svg",
+      "advisor-symbolic.svg",
+      "advisor.svg"
+    ]
+  },
+  {
+    "keyword": "ai",
+    "name": "ssg-ai",
+    "title": "AI",
+    "hue": "violet",
+    "inks": {
+      "light": "#4C37C0",
+      "dark": "#806EF7"
+    },
+    "meaning": "a processor die with a sparkle",
+    "files": [
+      "ai-dark.svg",
+      "ai-favicon.svg",
+      "ai-icon.svg",
+      "ai-light.svg",
+      "ai-symbolic.svg",
+      "ai.svg"
+    ]
+  },
+  {
+    "keyword": "app",
+    "name": "ssg-app",
+    "title": "App",
+    "hue": "coral",
+    "inks": {
+      "light": "#C23A22",
+      "dark": "#F2694B"
+    },
+    "meaning": "a phone with a grid of apps",
+    "files": [
+      "app-dark.svg",
+      "app-favicon.svg",
+      "app-icon.svg",
+      "app-light.svg",
+      "app-symbolic.svg",
+      "app.svg"
+    ]
+  },
+  {
+    "keyword": "audio",
+    "name": "ssg-audio",
+    "title": "Audio",
+    "hue": "purple",
+    "inks": {
+      "light": "#7632B0",
+      "dark": "#B266E6"
+    },
+    "meaning": "a sound waveform",
+    "files": [
+      "audio-dark.svg",
+      "audio-favicon.svg",
+      "audio-icon.svg",
+      "audio-light.svg",
+      "audio-symbolic.svg",
+      "audio.svg"
+    ]
+  },
+  {
+    "keyword": "banking",
+    "name": "ssg-banking",
+    "title": "Banking",
+    "hue": "blue",
+    "inks": {
+      "light": "#1A5CC2",
+      "dark": "#3A8DF5"
+    },
+    "meaning": "a bank: pediment, four columns, two steps",
+    "files": [
+      "banking-dark.svg",
+      "banking-favicon.svg",
+      "banking-icon.svg",
+      "banking-light.svg",
+      "banking-symbolic.svg",
+      "banking.svg"
+    ]
+  },
+  {
+    "keyword": "blog",
+    "name": "ssg-blog",
+    "title": "Blog",
+    "hue": "magenta",
+    "inks": {
+      "light": "#962A5A",
+      "dark": "#D2558C"
+    },
+    "meaning": "a quill over the line it writes",
+    "files": [
+      "blog-dark.svg",
+      "blog-favicon.svg",
+      "blog-icon.svg",
+      "blog-light.svg",
+      "blog-symbolic.svg",
+      "blog.svg"
+    ]
+  },
+  {
+    "keyword": "cli",
+    "name": "ssg-cli",
+    "title": "CLI",
+    "hue": "teal",
+    "inks": {
+      "light": "#006D7A",
+      "dark": "#00A2B1"
+    },
+    "meaning": "a terminal window with a prompt and a cursor",
+    "files": [
+      "cli-dark.svg",
+      "cli-favicon.svg",
+      "cli-icon.svg",
+      "cli-light.svg",
+      "cli-symbolic.svg",
+      "cli.svg"
+    ]
+  },
+  {
+    "keyword": "club",
+    "name": "ssg-club",
+    "title": "Club",
+    "hue": "coral",
+    "inks": {
+      "light": "#C23A22",
+      "dark": "#F2694B"
+    },
+    "meaning": "a club roundel with a star",
+    "files": [
+      "club-dark.svg",
+      "club-favicon.svg",
+      "club-icon.svg",
+      "club-light.svg",
+      "club-symbolic.svg",
+      "club.svg"
+    ]
+  },
+  {
+    "keyword": "consulting",
+    "name": "ssg-consulting",
+    "title": "Consulting",
+    "hue": "blue",
+    "inks": {
+      "light": "#1A5CC2",
+      "dark": "#3A8DF5"
+    },
+    "meaning": "an expert with a speech bubble",
+    "files": [
+      "consulting-dark.svg",
+      "consulting-favicon.svg",
+      "consulting-icon.svg",
+      "consulting-light.svg",
+      "consulting-symbolic.svg",
+      "consulting.svg"
+    ]
+  },
+  {
+    "keyword": "dashboard",
+    "name": "ssg-dashboard",
+    "title": "Dashboard",
+    "hue": "neutral-dark",
+    "inks": {
+      "light": "#12151C",
+      "dark": "#7C8391"
+    },
+    "meaning": "a console of panels: sidebar, trend and bars",
+    "files": [
+      "dashboard-dark.svg",
+      "dashboard-favicon.svg",
+      "dashboard-icon.svg",
+      "dashboard-light.svg",
+      "dashboard-symbolic.svg",
+      "dashboard.svg"
+    ]
+  },
+  {
+    "keyword": "data",
+    "name": "ssg-data",
+    "title": "Data",
+    "hue": "teal",
+    "inks": {
+      "light": "#006D7A",
+      "dark": "#00A2B1"
+    },
+    "meaning": "a scatter of points on axes",
+    "files": [
+      "data-dark.svg",
+      "data-favicon.svg",
+      "data-icon.svg",
+      "data-light.svg",
+      "data-symbolic.svg",
+      "data.svg"
+    ]
+  },
+  {
+    "keyword": "docs",
+    "name": "ssg-docs",
+    "title": "Docs",
+    "hue": "blue",
+    "inks": {
+      "light": "#1A5CC2",
+      "dark": "#3A8DF5"
+    },
+    "meaning": "an open manual with a search lens",
+    "files": [
+      "docs-dark.svg",
+      "docs-favicon.svg",
+      "docs-icon.svg",
+      "docs-light.svg",
+      "docs-symbolic.svg",
+      "docs.svg"
+    ]
+  },
+  {
+    "keyword": "ecommerce",
+    "name": "ssg-ecommerce",
+    "title": "Ecommerce",
+    "hue": "coral",
+    "inks": {
+      "light": "#C23A22",
+      "dark": "#F2694B"
+    },
+    "meaning": "a shopfront with an awning",
+    "files": [
+      "ecommerce-dark.svg",
+      "ecommerce-favicon.svg",
+      "ecommerce-icon.svg",
+      "ecommerce-light.svg",
+      "ecommerce-symbolic.svg",
+      "ecommerce.svg"
+    ]
+  },
+  {
+    "keyword": "font",
+    "name": "ssg-font",
+    "title": "Font",
+    "hue": "magenta",
+    "inks": {
+      "light": "#962A5A",
+      "dark": "#D2558C"
+    },
+    "meaning": "an em square with its guides and a text cursor",
+    "files": [
+      "font-dark.svg",
+      "font-favicon.svg",
+      "font-icon.svg",
+      "font-light.svg",
+      "font-symbolic.svg",
+      "font.svg"
+    ]
+  },
+  {
+    "keyword": "generator",
+    "name": "ssg-generator",
+    "title": "Generator",
+    "hue": "amber",
+    "inks": {
+      "light": "#A56300",
+      "dark": "#F5B23A"
+    },
+    "meaning": "a stack of pages struck by a bolt",
+    "files": [
+      "generator-dark.svg",
+      "generator-favicon.svg",
+      "generator-icon.svg",
+      "generator-light.svg",
+      "generator-symbolic.svg",
+      "generator.svg"
+    ]
+  },
+  {
+    "keyword": "ide",
+    "name": "ssg-ide",
+    "title": "IDE",
+    "hue": "violet",
+    "inks": {
+      "light": "#4C37C0",
+      "dark": "#806EF7"
+    },
+    "meaning": "an editor window with a gutter and indented code",
+    "files": [
+      "ide-dark.svg",
+      "ide-favicon.svg",
+      "ide-icon.svg",
+      "ide-light.svg",
+      "ide-symbolic.svg",
+      "ide.svg"
+    ]
+  },
+  {
+    "keyword": "investment",
+    "name": "ssg-investment",
+    "title": "Investment",
+    "hue": "green",
+    "inks": {
+      "light": "#007146",
+      "dark": "#1CA971"
+    },
+    "meaning": "three rising candlesticks",
+    "files": [
+      "investment-dark.svg",
+      "investment-favicon.svg",
+      "investment-icon.svg",
+      "investment-light.svg",
+      "investment-symbolic.svg",
+      "investment.svg"
+    ]
+  },
+  {
+    "keyword": "opensource",
+    "name": "ssg-opensource",
+    "title": "Opensource",
+    "hue": "violet",
+    "inks": {
+      "light": "#4C37C0",
+      "dark": "#806EF7"
+    },
+    "meaning": "code brackets round a heart",
+    "files": [
+      "opensource-dark.svg",
+      "opensource-favicon.svg",
+      "opensource-icon.svg",
+      "opensource-light.svg",
+      "opensource-symbolic.svg",
+      "opensource.svg"
+    ]
+  },
+  {
+    "keyword": "payments",
+    "name": "ssg-payments",
+    "title": "Payments",
+    "hue": "amber",
+    "inks": {
+      "light": "#A56300",
+      "dark": "#F5B23A"
+    },
+    "meaning": "a card with contactless waves",
+    "files": [
+      "payments-dark.svg",
+      "payments-favicon.svg",
+      "payments-icon.svg",
+      "payments-light.svg",
+      "payments-symbolic.svg",
+      "payments.svg"
+    ]
+  },
+  {
+    "keyword": "planner",
+    "name": "ssg-planner",
+    "title": "Planner",
+    "hue": "blue",
+    "inks": {
+      "light": "#1A5CC2",
+      "dark": "#3A8DF5"
+    },
+    "meaning": "a calendar with a day ticked off",
+    "files": [
+      "planner-dark.svg",
+      "planner-favicon.svg",
+      "planner-icon.svg",
+      "planner-light.svg",
+      "planner-symbolic.svg",
+      "planner.svg"
+    ]
+  },
+  {
+    "keyword": "platform",
+    "name": "ssg-platform",
+    "title": "Platform",
+    "hue": "neutral-mid",
+    "inks": {
+      "light": "#434C5A",
+      "dark": "#778292"
+    },
+    "meaning": "a hub with four services plugged in",
+    "files": [
+      "platform-dark.svg",
+      "platform-favicon.svg",
+      "platform-icon.svg",
+      "platform-light.svg",
+      "platform-symbolic.svg",
+      "platform.svg"
+    ]
+  },
+  {
+    "keyword": "portfolio",
+    "name": "ssg-portfolio",
+    "title": "Portfolio",
+    "hue": "gold",
+    "inks": {
+      "light": "#946A0C",
+      "dark": "#C89721"
+    },
+    "meaning": "a gallery wall with a starred frame",
+    "files": [
+      "portfolio-dark.svg",
+      "portfolio-favicon.svg",
+      "portfolio-icon.svg",
+      "portfolio-light.svg",
+      "portfolio-symbolic.svg",
+      "portfolio.svg"
+    ]
+  },
+  {
+    "keyword": "product",
+    "name": "ssg-product",
+    "title": "Product",
+    "hue": "coral",
+    "inks": {
+      "light": "#C23A22",
+      "dark": "#F2694B"
+    },
+    "meaning": "a rocket at launch",
+    "files": [
+      "product-dark.svg",
+      "product-favicon.svg",
+      "product-icon.svg",
+      "product-light.svg",
+      "product-symbolic.svg",
+      "product.svg"
+    ]
+  },
+  {
+    "keyword": "research",
+    "name": "ssg-research",
+    "title": "Research",
+    "hue": "lime",
+    "inks": {
+      "light": "#458102",
+      "dark": "#86C23F"
+    },
+    "meaning": "a microscope",
+    "files": [
+      "research-dark.svg",
+      "research-favicon.svg",
+      "research-icon.svg",
+      "research-light.svg",
+      "research-symbolic.svg",
+      "research.svg"
+    ]
+  },
+  {
+    "keyword": "saas",
+    "name": "ssg-saas",
+    "title": "SaaS",
+    "hue": "teal",
+    "inks": {
+      "light": "#006D7A",
+      "dark": "#00A2B1"
+    },
+    "meaning": "a cloud with a renewal loop",
+    "files": [
+      "saas-dark.svg",
+      "saas-favicon.svg",
+      "saas-icon.svg",
+      "saas-light.svg",
+      "saas-symbolic.svg",
+      "saas.svg"
+    ]
+  },
+  {
+    "keyword": "science",
+    "name": "ssg-science",
+    "title": "Science",
+    "hue": "lime",
+    "inks": {
+      "light": "#458102",
+      "dark": "#86C23F"
+    },
+    "meaning": "an atom",
+    "files": [
+      "science-dark.svg",
+      "science-favicon.svg",
+      "science-icon.svg",
+      "science-light.svg",
+      "science-symbolic.svg",
+      "science.svg"
+    ]
+  },
+  {
+    "keyword": "security",
+    "name": "ssg-security",
+    "title": "Security",
+    "hue": "red",
+    "inks": {
+      "light": "#A81F33",
+      "dark": "#E94354"
+    },
+    "meaning": "a shield and a check",
+    "files": [
+      "security-dark.svg",
+      "security-favicon.svg",
+      "security-icon.svg",
+      "security-light.svg",
+      "security-symbolic.svg",
+      "security.svg"
+    ]
+  },
+  {
+    "keyword": "specification",
+    "name": "ssg-specification",
+    "title": "Specification",
+    "hue": "violet",
+    "inks": {
+      "light": "#4C37C0",
+      "dark": "#806EF7"
+    },
+    "meaning": "a sheet with its dimension lines",
+    "files": [
+      "specification-dark.svg",
+      "specification-favicon.svg",
+      "specification-icon.svg",
+      "specification-light.svg",
+      "specification-symbolic.svg",
+      "specification.svg"
+    ]
+  }
+]
