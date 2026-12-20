@@ -1,0 +1,1559 @@
+[
+  {
+    "code": "ad",
+    "name": "Andorra",
+    "file": "ad.svg",
+    "kind": "country"
+  },
+  {
+    "code": "ae",
+    "name": "United Arab Emirates",
+    "file": "ae.svg",
+    "kind": "country"
+  },
+  {
+    "code": "af",
+    "name": "Afghanistan",
+    "file": "af.svg",
+    "kind": "country"
+  },
+  {
+    "code": "ag",
+    "name": "Antigua and Barbuda",
+    "file": "ag.svg",
+    "kind": "country"
+  },
+  {
+    "code": "ai",
+    "name": "Anguilla",
+    "file": "ai.svg",
+    "kind": "country"
+  },
+  {
+    "code": "al",
+    "name": "Albania",
+    "file": "al.svg",
+    "kind": "country"
+  },
+  {
+    "code": "am",
+    "name": "Armenia",
+    "file": "am.svg",
+    "kind": "country"
+  },
+  {
+    "code": "ao",
+    "name": "Angola",
+    "file": "ao.svg",
+    "kind": "country"
+  },
+  {
+    "code": "aq",
+    "name": "Antarctica",
+    "file": "aq.svg",
+    "kind": "country"
+  },
+  {
+    "code": "ar",
+    "name": "Argentina",
+    "file": "ar.svg",
+    "kind": "country"
+  },
+  {
+    "code": "as",
+    "name": "American Samoa",
+    "file": "as.svg",
+    "kind": "country"
+  },
+  {
+    "code": "at",
+    "name": "Austria",
+    "file": "at.svg",
+    "kind": "country"
+  },
+  {
+    "code": "au",
+    "name": "Australia",
+    "file": "au.svg",
+    "kind": "country"
+  },
+  {
+    "code": "aw",
+    "name": "Aruba",
+    "file": "aw.svg",
+    "kind": "country"
+  },
+  {
+    "code": "ax",
+    "name": "Åland Islands",
+    "file": "ax.svg",
+    "kind": "country"
+  },
+  {
+    "code": "az",
+    "name": "Azerbaijan",
+    "file": "az.svg",
+    "kind": "country"
+  },
+  {
+    "code": "ba",
+    "name": "Bosnia and Herzegovina",
+    "file": "ba.svg",
+    "kind": "country"
+  },
+  {
+    "code": "bb",
+    "name": "Barbados",
+    "file": "bb.svg",
+    "kind": "country"
+  },
+  {
+    "code": "bd",
+    "name": "Bangladesh",
+    "file": "bd.svg",
+    "kind": "country"
+  },
+  {
+    "code": "be",
+    "name": "Belgium",
+    "file": "be.svg",
+    "kind": "country"
+  },
+  {
+    "code": "bf",
+    "name": "Burkina Faso",
+    "file": "bf.svg",
+    "kind": "country"
+  },
+  {
+    "code": "bg",
+    "name": "Bulgaria",
+    "file": "bg.svg",
+    "kind": "country"
+  },
+  {
+    "code": "bh",
+    "name": "Bahrain",
+    "file": "bh.svg",
+    "kind": "country"
+  },
+  {
+    "code": "bi",
+    "name": "Burundi",
+    "file": "bi.svg",
+    "kind": "country"
+  },
+  {
+    "code": "bj",
+    "name": "Benin",
+    "file": "bj.svg",
+    "kind": "country"
+  },
+  {
+    "code": "bl",
+    "name": "Saint Barthélemy",
+    "file": "bl.svg",
+    "kind": "country",
+    "same_as": "fr"
+  },
+  {
+    "code": "bm",
+    "name": "Bermuda",
+    "file": "bm.svg",
+    "kind": "country"
+  },
+  {
+    "code": "bn",
+    "name": "Brunei",
+    "file": "bn.svg",
+    "kind": "country"
+  },
+  {
+    "code": "bo",
+    "name": "Bolivia",
+    "file": "bo.svg",
+    "kind": "country"
+  },
+  {
+    "code": "bq",
+    "name": "Caribbean Netherlands",
+    "file": "bq.svg",
+    "kind": "country",
+    "same_as": "nl"
+  },
+  {
+    "code": "br",
+    "name": "Brazil",
+    "file": "br.svg",
+    "kind": "country"
+  },
+  {
+    "code": "bs",
+    "name": "Bahamas",
+    "file": "bs.svg",
+    "kind": "country"
+  },
+  {
+    "code": "bt",
+    "name": "Bhutan",
+    "file": "bt.svg",
+    "kind": "country"
+  },
+  {
+    "code": "bv",
+    "name": "Bouvet Island",
+    "file": "bv.svg",
+    "kind": "country",
+    "same_as": "no"
+  },
+  {
+    "code": "bw",
+    "name": "Botswana",
+    "file": "bw.svg",
+    "kind": "country"
+  },
+  {
+    "code": "by",
+    "name": "Belarus",
+    "file": "by.svg",
+    "kind": "country"
+  },
+  {
+    "code": "bz",
+    "name": "Belize",
+    "file": "bz.svg",
+    "kind": "country"
+  },
+  {
+    "code": "ca",
+    "name": "Canada",
+    "file": "ca.svg",
+    "kind": "country"
+  },
+  {
+    "code": "cc",
+    "name": "Cocos (Keeling) Islands",
+    "file": "cc.svg",
+    "kind": "country"
+  },
+  {
+    "code": "cd",
+    "name": "DR Congo",
+    "file": "cd.svg",
+    "kind": "country"
+  },
+  {
+    "code": "cf",
+    "name": "Central African Republic",
+    "file": "cf.svg",
+    "kind": "country"
+  },
+  {
+    "code": "cg",
+    "name": "Congo",
+    "file": "cg.svg",
+    "kind": "country"
+  },
+  {
+    "code": "ch",
+    "name": "Switzerland",
+    "file": "ch.svg",
+    "kind": "country"
+  },
+  {
+    "code": "ci",
+    "name": "Côte d'Ivoire",
+    "file": "ci.svg",
+    "kind": "country"
+  },
+  {
+    "code": "ck",
+    "name": "Cook Islands",
+    "file": "ck.svg",
+    "kind": "country"
+  },
+  {
+    "code": "cl",
+    "name": "Chile",
+    "file": "cl.svg",
+    "kind": "country"
+  },
+  {
+    "code": "cm",
+    "name": "Cameroon",
+    "file": "cm.svg",
+    "kind": "country"
+  },
+  {
+    "code": "cn",
+    "name": "China",
+    "file": "cn.svg",
+    "kind": "country"
+  },
+  {
+    "code": "co",
+    "name": "Colombia",
+    "file": "co.svg",
+    "kind": "country"
+  },
+  {
+    "code": "cr",
+    "name": "Costa Rica",
+    "file": "cr.svg",
+    "kind": "country"
+  },
+  {
+    "code": "cu",
+    "name": "Cuba",
+    "file": "cu.svg",
+    "kind": "country"
+  },
+  {
+    "code": "cv",
+    "name": "Cabo Verde",
+    "file": "cv.svg",
+    "kind": "country"
+  },
+  {
+    "code": "cw",
+    "name": "Curaçao",
+    "file": "cw.svg",
+    "kind": "country"
+  },
+  {
+    "code": "cx",
+    "name": "Christmas Island",
+    "file": "cx.svg",
+    "kind": "country"
+  },
+  {
+    "code": "cy",
+    "name": "Cyprus",
+    "file": "cy.svg",
+    "kind": "country"
+  },
+  {
+    "code": "cz",
+    "name": "Czechia",
+    "file": "cz.svg",
+    "kind": "country"
+  },
+  {
+    "code": "de",
+    "name": "Germany",
+    "file": "de.svg",
+    "kind": "country"
+  },
+  {
+    "code": "dj",
+    "name": "Djibouti",
+    "file": "dj.svg",
+    "kind": "country"
+  },
+  {
+    "code": "dk",
+    "name": "Denmark",
+    "file": "dk.svg",
+    "kind": "country"
+  },
+  {
+    "code": "dm",
+    "name": "Dominica",
+    "file": "dm.svg",
+    "kind": "country"
+  },
+  {
+    "code": "do",
+    "name": "Dominican Republic",
+    "file": "do.svg",
+    "kind": "country"
+  },
+  {
+    "code": "dz",
+    "name": "Algeria",
+    "file": "dz.svg",
+    "kind": "country"
+  },
+  {
+    "code": "ec",
+    "name": "Ecuador",
+    "file": "ec.svg",
+    "kind": "country"
+  },
+  {
+    "code": "ee",
+    "name": "Estonia",
+    "file": "ee.svg",
+    "kind": "country"
+  },
+  {
+    "code": "eg",
+    "name": "Egypt",
+    "file": "eg.svg",
+    "kind": "country"
+  },
+  {
+    "code": "eh",
+    "name": "Western Sahara",
+    "file": "eh.svg",
+    "kind": "country"
+  },
+  {
+    "code": "er",
+    "name": "Eritrea",
+    "file": "er.svg",
+    "kind": "country"
+  },
+  {
+    "code": "es",
+    "name": "Spain",
+    "file": "es.svg",
+    "kind": "country"
+  },
+  {
+    "code": "es-ct",
+    "name": "Catalonia",
+    "file": "es-ct.svg",
+    "kind": "other"
+  },
+  {
+    "code": "es-ga",
+    "name": "Galicia",
+    "file": "es-ga.svg",
+    "kind": "other"
+  },
+  {
+    "code": "es-pv",
+    "name": "Basque Country",
+    "file": "es-pv.svg",
+    "kind": "other"
+  },
+  {
+    "code": "et",
+    "name": "Ethiopia",
+    "file": "et.svg",
+    "kind": "country"
+  },
+  {
+    "code": "eu",
+    "name": "European Union",
+    "file": "eu.svg",
+    "kind": "other"
+  },
+  {
+    "code": "fi",
+    "name": "Finland",
+    "file": "fi.svg",
+    "kind": "country"
+  },
+  {
+    "code": "fj",
+    "name": "Fiji",
+    "file": "fj.svg",
+    "kind": "country"
+  },
+  {
+    "code": "fk",
+    "name": "Falkland Islands",
+    "file": "fk.svg",
+    "kind": "country"
+  },
+  {
+    "code": "fm",
+    "name": "Micronesia",
+    "file": "fm.svg",
+    "kind": "country"
+  },
+  {
+    "code": "fo",
+    "name": "Faroe Islands",
+    "file": "fo.svg",
+    "kind": "country"
+  },
+  {
+    "code": "fr",
+    "name": "France",
+    "file": "fr.svg",
+    "kind": "country"
+  },
+  {
+    "code": "ga",
+    "name": "Gabon",
+    "file": "ga.svg",
+    "kind": "country"
+  },
+  {
+    "code": "gb",
+    "name": "United Kingdom",
+    "file": "gb.svg",
+    "kind": "country"
+  },
+  {
+    "code": "gb-eng",
+    "name": "England",
+    "file": "gb-eng.svg",
+    "kind": "other"
+  },
+  {
+    "code": "gb-sct",
+    "name": "Scotland",
+    "file": "gb-sct.svg",
+    "kind": "other"
+  },
+  {
+    "code": "gb-wls",
+    "name": "Wales",
+    "file": "gb-wls.svg",
+    "kind": "other"
+  },
+  {
+    "code": "gd",
+    "name": "Grenada",
+    "file": "gd.svg",
+    "kind": "country"
+  },
+  {
+    "code": "ge",
+    "name": "Georgia",
+    "file": "ge.svg",
+    "kind": "country"
+  },
+  {
+    "code": "gf",
+    "name": "French Guiana",
+    "file": "gf.svg",
+    "kind": "country",
+    "same_as": "fr"
+  },
+  {
+    "code": "gg",
+    "name": "Guernsey",
+    "file": "gg.svg",
+    "kind": "country"
+  },
+  {
+    "code": "gh",
+    "name": "Ghana",
+    "file": "gh.svg",
+    "kind": "country"
+  },
+  {
+    "code": "gi",
+    "name": "Gibraltar",
+    "file": "gi.svg",
+    "kind": "country"
+  },
+  {
+    "code": "gl",
+    "name": "Greenland",
+    "file": "gl.svg",
+    "kind": "country"
+  },
+  {
+    "code": "gm",
+    "name": "Gambia",
+    "file": "gm.svg",
+    "kind": "country"
+  },
+  {
+    "code": "gn",
+    "name": "Guinea",
+    "file": "gn.svg",
+    "kind": "country"
+  },
+  {
+    "code": "gp",
+    "name": "Guadeloupe",
+    "file": "gp.svg",
+    "kind": "country",
+    "same_as": "fr"
+  },
+  {
+    "code": "gq",
+    "name": "Equatorial Guinea",
+    "file": "gq.svg",
+    "kind": "country"
+  },
+  {
+    "code": "gr",
+    "name": "Greece",
+    "file": "gr.svg",
+    "kind": "country"
+  },
+  {
+    "code": "gs",
+    "name": "South Georgia and the South Sandwich Islands",
+    "file": "gs.svg",
+    "kind": "country"
+  },
+  {
+    "code": "gt",
+    "name": "Guatemala",
+    "file": "gt.svg",
+    "kind": "country"
+  },
+  {
+    "code": "gu",
+    "name": "Guam",
+    "file": "gu.svg",
+    "kind": "country"
+  },
+  {
+    "code": "gw",
+    "name": "Guinea-Bissau",
+    "file": "gw.svg",
+    "kind": "country"
+  },
+  {
+    "code": "gy",
+    "name": "Guyana",
+    "file": "gy.svg",
+    "kind": "country"
+  },
+  {
+    "code": "hk",
+    "name": "Hong Kong",
+    "file": "hk.svg",
+    "kind": "country"
+  },
+  {
+    "code": "hm",
+    "name": "Heard Island and McDonald Islands",
+    "file": "hm.svg",
+    "kind": "country",
+    "same_as": "au"
+  },
+  {
+    "code": "hn",
+    "name": "Honduras",
+    "file": "hn.svg",
+    "kind": "country"
+  },
+  {
+    "code": "hr",
+    "name": "Croatia",
+    "file": "hr.svg",
+    "kind": "country"
+  },
+  {
+    "code": "ht",
+    "name": "Haiti",
+    "file": "ht.svg",
+    "kind": "country"
+  },
+  {
+    "code": "hu",
+    "name": "Hungary",
+    "file": "hu.svg",
+    "kind": "country"
+  },
+  {
+    "code": "id",
+    "name": "Indonesia",
+    "file": "id.svg",
+    "kind": "country"
+  },
+  {
+    "code": "ie",
+    "name": "Ireland",
+    "file": "ie.svg",
+    "kind": "country"
+  },
+  {
+    "code": "il",
+    "name": "Israel",
+    "file": "il.svg",
+    "kind": "country"
+  },
+  {
+    "code": "im",
+    "name": "Isle of Man",
+    "file": "im.svg",
+    "kind": "country"
+  },
+  {
+    "code": "in",
+    "name": "India",
+    "file": "in.svg",
+    "kind": "country"
+  },
+  {
+    "code": "io",
+    "name": "British Indian Ocean Territory",
+    "file": "io.svg",
+    "kind": "country"
+  },
+  {
+    "code": "iq",
+    "name": "Iraq",
+    "file": "iq.svg",
+    "kind": "country"
+  },
+  {
+    "code": "ir",
+    "name": "Iran",
+    "file": "ir.svg",
+    "kind": "country"
+  },
+  {
+    "code": "is",
+    "name": "Iceland",
+    "file": "is.svg",
+    "kind": "country"
+  },
+  {
+    "code": "it",
+    "name": "Italy",
+    "file": "it.svg",
+    "kind": "country"
+  },
+  {
+    "code": "je",
+    "name": "Jersey",
+    "file": "je.svg",
+    "kind": "country"
+  },
+  {
+    "code": "jm",
+    "name": "Jamaica",
+    "file": "jm.svg",
+    "kind": "country"
+  },
+  {
+    "code": "jo",
+    "name": "Jordan",
+    "file": "jo.svg",
+    "kind": "country"
+  },
+  {
+    "code": "jp",
+    "name": "Japan",
+    "file": "jp.svg",
+    "kind": "country"
+  },
+  {
+    "code": "ke",
+    "name": "Kenya",
+    "file": "ke.svg",
+    "kind": "country"
+  },
+  {
+    "code": "kg",
+    "name": "Kyrgyzstan",
+    "file": "kg.svg",
+    "kind": "country"
+  },
+  {
+    "code": "kh",
+    "name": "Cambodia",
+    "file": "kh.svg",
+    "kind": "country"
+  },
+  {
+    "code": "ki",
+    "name": "Kiribati",
+    "file": "ki.svg",
+    "kind": "country"
+  },
+  {
+    "code": "km",
+    "name": "Comoros",
+    "file": "km.svg",
+    "kind": "country"
+  },
+  {
+    "code": "kn",
+    "name": "Saint Kitts and Nevis",
+    "file": "kn.svg",
+    "kind": "country"
+  },
+  {
+    "code": "kp",
+    "name": "North Korea",
+    "file": "kp.svg",
+    "kind": "country"
+  },
+  {
+    "code": "kr",
+    "name": "South Korea",
+    "file": "kr.svg",
+    "kind": "country"
+  },
+  {
+    "code": "kw",
+    "name": "Kuwait",
+    "file": "kw.svg",
+    "kind": "country"
+  },
+  {
+    "code": "ky",
+    "name": "Cayman Islands",
+    "file": "ky.svg",
+    "kind": "country"
+  },
+  {
+    "code": "kz",
+    "name": "Kazakhstan",
+    "file": "kz.svg",
+    "kind": "country"
+  },
+  {
+    "code": "la",
+    "name": "Laos",
+    "file": "la.svg",
+    "kind": "country"
+  },
+  {
+    "code": "lb",
+    "name": "Lebanon",
+    "file": "lb.svg",
+    "kind": "country"
+  },
+  {
+    "code": "lc",
+    "name": "Saint Lucia",
+    "file": "lc.svg",
+    "kind": "country"
+  },
+  {
+    "code": "li",
+    "name": "Liechtenstein",
+    "file": "li.svg",
+    "kind": "country"
+  },
+  {
+    "code": "lk",
+    "name": "Sri Lanka",
+    "file": "lk.svg",
+    "kind": "country"
+  },
+  {
+    "code": "lr",
+    "name": "Liberia",
+    "file": "lr.svg",
+    "kind": "country"
+  },
+  {
+    "code": "ls",
+    "name": "Lesotho",
+    "file": "ls.svg",
+    "kind": "country"
+  },
+  {
+    "code": "lt",
+    "name": "Lithuania",
+    "file": "lt.svg",
+    "kind": "country"
+  },
+  {
+    "code": "lu",
+    "name": "Luxembourg",
+    "file": "lu.svg",
+    "kind": "country"
+  },
+  {
+    "code": "lv",
+    "name": "Latvia",
+    "file": "lv.svg",
+    "kind": "country"
+  },
+  {
+    "code": "ly",
+    "name": "Libya",
+    "file": "ly.svg",
+    "kind": "country"
+  },
+  {
+    "code": "ma",
+    "name": "Morocco",
+    "file": "ma.svg",
+    "kind": "country"
+  },
+  {
+    "code": "mc",
+    "name": "Monaco",
+    "file": "mc.svg",
+    "kind": "country"
+  },
+  {
+    "code": "md",
+    "name": "Moldova",
+    "file": "md.svg",
+    "kind": "country"
+  },
+  {
+    "code": "me",
+    "name": "Montenegro",
+    "file": "me.svg",
+    "kind": "country"
+  },
+  {
+    "code": "mf",
+    "name": "Saint Martin",
+    "file": "mf.svg",
+    "kind": "country",
+    "same_as": "fr"
+  },
+  {
+    "code": "mg",
+    "name": "Madagascar",
+    "file": "mg.svg",
+    "kind": "country"
+  },
+  {
+    "code": "mh",
+    "name": "Marshall Islands",
+    "file": "mh.svg",
+    "kind": "country"
+  },
+  {
+    "code": "mk",
+    "name": "North Macedonia",
+    "file": "mk.svg",
+    "kind": "country"
+  },
+  {
+    "code": "ml",
+    "name": "Mali",
+    "file": "ml.svg",
+    "kind": "country"
+  },
+  {
+    "code": "mm",
+    "name": "Myanmar",
+    "file": "mm.svg",
+    "kind": "country"
+  },
+  {
+    "code": "mn",
+    "name": "Mongolia",
+    "file": "mn.svg",
+    "kind": "country"
+  },
+  {
+    "code": "mo",
+    "name": "Macao",
+    "file": "mo.svg",
+    "kind": "country"
+  },
+  {
+    "code": "mp",
+    "name": "Northern Mariana Islands",
+    "file": "mp.svg",
+    "kind": "country"
+  },
+  {
+    "code": "mq",
+    "name": "Martinique",
+    "file": "mq.svg",
+    "kind": "country",
+    "same_as": "fr"
+  },
+  {
+    "code": "mr",
+    "name": "Mauritania",
+    "file": "mr.svg",
+    "kind": "country"
+  },
+  {
+    "code": "ms",
+    "name": "Montserrat",
+    "file": "ms.svg",
+    "kind": "country"
+  },
+  {
+    "code": "mt",
+    "name": "Malta",
+    "file": "mt.svg",
+    "kind": "country"
+  },
+  {
+    "code": "mu",
+    "name": "Mauritius",
+    "file": "mu.svg",
+    "kind": "country"
+  },
+  {
+    "code": "mv",
+    "name": "Maldives",
+    "file": "mv.svg",
+    "kind": "country"
+  },
+  {
+    "code": "mw",
+    "name": "Malawi",
+    "file": "mw.svg",
+    "kind": "country"
+  },
+  {
+    "code": "mx",
+    "name": "Mexico",
+    "file": "mx.svg",
+    "kind": "country"
+  },
+  {
+    "code": "my",
+    "name": "Malaysia",
+    "file": "my.svg",
+    "kind": "country"
+  },
+  {
+    "code": "mz",
+    "name": "Mozambique",
+    "file": "mz.svg",
+    "kind": "country"
+  },
+  {
+    "code": "na",
+    "name": "Namibia",
+    "file": "na.svg",
+    "kind": "country"
+  },
+  {
+    "code": "nc",
+    "name": "New Caledonia",
+    "file": "nc.svg",
+    "kind": "country",
+    "same_as": "fr"
+  },
+  {
+    "code": "ne",
+    "name": "Niger",
+    "file": "ne.svg",
+    "kind": "country"
+  },
+  {
+    "code": "nf",
+    "name": "Norfolk Island",
+    "file": "nf.svg",
+    "kind": "country"
+  },
+  {
+    "code": "ng",
+    "name": "Nigeria",
+    "file": "ng.svg",
+    "kind": "country"
+  },
+  {
+    "code": "ni",
+    "name": "Nicaragua",
+    "file": "ni.svg",
+    "kind": "country"
+  },
+  {
+    "code": "nl",
+    "name": "Netherlands",
+    "file": "nl.svg",
+    "kind": "country"
+  },
+  {
+    "code": "no",
+    "name": "Norway",
+    "file": "no.svg",
+    "kind": "country"
+  },
+  {
+    "code": "np",
+    "name": "Nepal",
+    "file": "np.svg",
+    "kind": "country"
+  },
+  {
+    "code": "nr",
+    "name": "Nauru",
+    "file": "nr.svg",
+    "kind": "country"
+  },
+  {
+    "code": "nu",
+    "name": "Niue",
+    "file": "nu.svg",
+    "kind": "country"
+  },
+  {
+    "code": "nz",
+    "name": "New Zealand",
+    "file": "nz.svg",
+    "kind": "country"
+  },
+  {
+    "code": "om",
+    "name": "Oman",
+    "file": "om.svg",
+    "kind": "country"
+  },
+  {
+    "code": "pa",
+    "name": "Panama",
+    "file": "pa.svg",
+    "kind": "country"
+  },
+  {
+    "code": "pe",
+    "name": "Peru",
+    "file": "pe.svg",
+    "kind": "country"
+  },
+  {
+    "code": "pf",
+    "name": "French Polynesia",
+    "file": "pf.svg",
+    "kind": "country"
+  },
+  {
+    "code": "pg",
+    "name": "Papua New Guinea",
+    "file": "pg.svg",
+    "kind": "country"
+  },
+  {
+    "code": "ph",
+    "name": "Philippines",
+    "file": "ph.svg",
+    "kind": "country"
+  },
+  {
+    "code": "pk",
+    "name": "Pakistan",
+    "file": "pk.svg",
+    "kind": "country"
+  },
+  {
+    "code": "pl",
+    "name": "Poland",
+    "file": "pl.svg",
+    "kind": "country"
+  },
+  {
+    "code": "pm",
+    "name": "Saint Pierre and Miquelon",
+    "file": "pm.svg",
+    "kind": "country",
+    "same_as": "fr"
+  },
+  {
+    "code": "pn",
+    "name": "Pitcairn Islands",
+    "file": "pn.svg",
+    "kind": "country"
+  },
+  {
+    "code": "pr",
+    "name": "Puerto Rico",
+    "file": "pr.svg",
+    "kind": "country"
+  },
+  {
+    "code": "ps",
+    "name": "Palestine",
+    "file": "ps.svg",
+    "kind": "country"
+  },
+  {
+    "code": "pt",
+    "name": "Portugal",
+    "file": "pt.svg",
+    "kind": "country"
+  },
+  {
+    "code": "pw",
+    "name": "Palau",
+    "file": "pw.svg",
+    "kind": "country"
+  },
+  {
+    "code": "py",
+    "name": "Paraguay",
+    "file": "py.svg",
+    "kind": "country"
+  },
+  {
+    "code": "qa",
+    "name": "Qatar",
+    "file": "qa.svg",
+    "kind": "country"
+  },
+  {
+    "code": "re",
+    "name": "Réunion",
+    "file": "re.svg",
+    "kind": "country",
+    "same_as": "fr"
+  },
+  {
+    "code": "ro",
+    "name": "Romania",
+    "file": "ro.svg",
+    "kind": "country"
+  },
+  {
+    "code": "rs",
+    "name": "Serbia",
+    "file": "rs.svg",
+    "kind": "country"
+  },
+  {
+    "code": "ru",
+    "name": "Russia",
+    "file": "ru.svg",
+    "kind": "country"
+  },
+  {
+    "code": "rw",
+    "name": "Rwanda",
+    "file": "rw.svg",
+    "kind": "country"
+  },
+  {
+    "code": "sa",
+    "name": "Saudi Arabia",
+    "file": "sa.svg",
+    "kind": "country"
+  },
+  {
+    "code": "sb",
+    "name": "Solomon Islands",
+    "file": "sb.svg",
+    "kind": "country"
+  },
+  {
+    "code": "sc",
+    "name": "Seychelles",
+    "file": "sc.svg",
+    "kind": "country"
+  },
+  {
+    "code": "sd",
+    "name": "Sudan",
+    "file": "sd.svg",
+    "kind": "country"
+  },
+  {
+    "code": "se",
+    "name": "Sweden",
+    "file": "se.svg",
+    "kind": "country"
+  },
+  {
+    "code": "sg",
+    "name": "Singapore",
+    "file": "sg.svg",
+    "kind": "country"
+  },
+  {
+    "code": "sh",
+    "name": "Saint Helena, Ascension and Tristan da Cunha",
+    "file": "sh.svg",
+    "kind": "country"
+  },
+  {
+    "code": "si",
+    "name": "Slovenia",
+    "file": "si.svg",
+    "kind": "country"
+  },
+  {
+    "code": "sj",
+    "name": "Svalbard and Jan Mayen",
+    "file": "sj.svg",
+    "kind": "country",
+    "same_as": "no"
+  },
+  {
+    "code": "sk",
+    "name": "Slovakia",
+    "file": "sk.svg",
+    "kind": "country"
+  },
+  {
+    "code": "sl",
+    "name": "Sierra Leone",
+    "file": "sl.svg",
+    "kind": "country"
+  },
+  {
+    "code": "sm",
+    "name": "San Marino",
+    "file": "sm.svg",
+    "kind": "country"
+  },
+  {
+    "code": "sn",
+    "name": "Senegal",
+    "file": "sn.svg",
+    "kind": "country"
+  },
+  {
+    "code": "so",
+    "name": "Somalia",
+    "file": "so.svg",
+    "kind": "country"
+  },
+  {
+    "code": "sr",
+    "name": "Suriname",
+    "file": "sr.svg",
+    "kind": "country"
+  },
+  {
+    "code": "ss",
+    "name": "South Sudan",
+    "file": "ss.svg",
+    "kind": "country"
+  },
+  {
+    "code": "st",
+    "name": "São Tomé and Príncipe",
+    "file": "st.svg",
+    "kind": "country"
+  },
+  {
+    "code": "sv",
+    "name": "El Salvador",
+    "file": "sv.svg",
+    "kind": "country"
+  },
+  {
+    "code": "sx",
+    "name": "Sint Maarten",
+    "file": "sx.svg",
+    "kind": "country"
+  },
+  {
+    "code": "sy",
+    "name": "Syria",
+    "file": "sy.svg",
+    "kind": "country"
+  },
+  {
+    "code": "sz",
+    "name": "Eswatini",
+    "file": "sz.svg",
+    "kind": "country"
+  },
+  {
+    "code": "tc",
+    "name": "Turks and Caicos Islands",
+    "file": "tc.svg",
+    "kind": "country"
+  },
+  {
+    "code": "td",
+    "name": "Chad",
+    "file": "td.svg",
+    "kind": "country"
+  },
+  {
+    "code": "tf",
+    "name": "French Southern Territories",
+    "file": "tf.svg",
+    "kind": "country"
+  },
+  {
+    "code": "tg",
+    "name": "Togo",
+    "file": "tg.svg",
+    "kind": "country"
+  },
+  {
+    "code": "th",
+    "name": "Thailand",
+    "file": "th.svg",
+    "kind": "country"
+  },
+  {
+    "code": "tj",
+    "name": "Tajikistan",
+    "file": "tj.svg",
+    "kind": "country"
+  },
+  {
+    "code": "tk",
+    "name": "Tokelau",
+    "file": "tk.svg",
+    "kind": "country"
+  },
+  {
+    "code": "tl",
+    "name": "Timor-Leste",
+    "file": "tl.svg",
+    "kind": "country"
+  },
+  {
+    "code": "tm",
+    "name": "Turkmenistan",
+    "file": "tm.svg",
+    "kind": "country"
+  },
+  {
+    "code": "tn",
+    "name": "Tunisia",
+    "file": "tn.svg",
+    "kind": "country"
+  },
+  {
+    "code": "to",
+    "name": "Tonga",
+    "file": "to.svg",
+    "kind": "country"
+  },
+  {
+    "code": "tr",
+    "name": "Türkiye",
+    "file": "tr.svg",
+    "kind": "country"
+  },
+  {
+    "code": "tt",
+    "name": "Trinidad and Tobago",
+    "file": "tt.svg",
+    "kind": "country"
+  },
+  {
+    "code": "tv",
+    "name": "Tuvalu",
+    "file": "tv.svg",
+    "kind": "country"
+  },
+  {
+    "code": "tw",
+    "name": "Taiwan",
+    "file": "tw.svg",
+    "kind": "country"
+  },
+  {
+    "code": "tz",
+    "name": "Tanzania",
+    "file": "tz.svg",
+    "kind": "country"
+  },
+  {
+    "code": "ua",
+    "name": "Ukraine",
+    "file": "ua.svg",
+    "kind": "country"
+  },
+  {
+    "code": "ug",
+    "name": "Uganda",
+    "file": "ug.svg",
+    "kind": "country"
+  },
+  {
+    "code": "um",
+    "name": "United States Minor Outlying Islands",
+    "file": "um.svg",
+    "kind": "country",
+    "same_as": "us"
+  },
+  {
+    "code": "un",
+    "name": "United Nations",
+    "file": "un.svg",
+    "kind": "other"
+  },
+  {
+    "code": "us",
+    "name": "United States",
+    "file": "us.svg",
+    "kind": "country"
+  },
+  {
+    "code": "uy",
+    "name": "Uruguay",
+    "file": "uy.svg",
+    "kind": "country"
+  },
+  {
+    "code": "uz",
+    "name": "Uzbekistan",
+    "file": "uz.svg",
+    "kind": "country"
+  },
+  {
+    "code": "va",
+    "name": "Vatican City",
+    "file": "va.svg",
+    "kind": "country"
+  },
+  {
+    "code": "vc",
+    "name": "Saint Vincent and the Grenadines",
+    "file": "vc.svg",
+    "kind": "country"
+  },
+  {
+    "code": "ve",
+    "name": "Venezuela",
+    "file": "ve.svg",
+    "kind": "country"
+  },
+  {
+    "code": "vg",
+    "name": "British Virgin Islands",
+    "file": "vg.svg",
+    "kind": "country"
+  },
+  {
+    "code": "vi",
+    "name": "United States Virgin Islands",
+    "file": "vi.svg",
+    "kind": "country"
+  },
+  {
+    "code": "vn",
+    "name": "Vietnam",
+    "file": "vn.svg",
+    "kind": "country"
+  },
+  {
+    "code": "vu",
+    "name": "Vanuatu",
+    "file": "vu.svg",
+    "kind": "country"
+  },
+  {
+    "code": "wf",
+    "name": "Wallis and Futuna",
+    "file": "wf.svg",
+    "kind": "country",
+    "same_as": "fr"
+  },
+  {
+    "code": "ws",
+    "name": "Samoa",
+    "file": "ws.svg",
+    "kind": "country"
+  },
+  {
+    "code": "ye",
+    "name": "Yemen",
+    "file": "ye.svg",
+    "kind": "country"
+  },
+  {
+    "code": "yt",
+    "name": "Mayotte",
+    "file": "yt.svg",
+    "kind": "country",
+    "same_as": "fr"
+  },
+  {
+    "code": "za",
+    "name": "South Africa",
+    "file": "za.svg",
+    "kind": "country"
+  },
+  {
+    "code": "zm",
+    "name": "Zambia",
+    "file": "zm.svg",
+    "kind": "country"
+  },
+  {
+    "code": "zw",
+    "name": "Zimbabwe",
+    "file": "zw.svg",
+    "kind": "country"
+  }
+]

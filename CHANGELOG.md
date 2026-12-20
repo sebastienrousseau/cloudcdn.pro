@@ -13,6 +13,18 @@ into the *sprints* used during development.
 
 ## [Unreleased]
 
+## [0.0.39] - 2026-12-20
+
+### Added
+
+- **beonux theme marks, second edition**: the 30 redrawn SSG theme marks (six SVGs each: `<theme>.svg`, `-light`, `-dark`, `-symbolic`, `-icon` and `-favicon`) with `index.json`, and a 180x180 `<theme>-touch-180.png` home-screen icon per theme, under `clients/beonux-icons/v2/ssg-themes/` (210 files plus the index), exported by `make web` from beonux-icons main at `45066f54` (PR #8). They go to a new `v2` folder because SVG and PNG are served `immutable` for a year: the `v1` marks keep serving the sites that use them, unchanged. Every SVG passes beonux's inert-SVG check. No existing file is replaced.
+- **beonux round flags**: 242 flags drawn as circles on the golden ratio plus 16 aliases (258 SVGs with `index.json`) under `clients/beonux-icons/v1/flags/`, for language and region selectors, exported by `make web` from beonux-icons main at `45066f54` (PR #9). Every SVG passes beonux's inert-SVG check. No existing file is replaced.
+
+### Changed
+
+- `package.json` and `package-lock.json` now carry the release version, so `release:preflight` can verify the tag. The iterations prepared as v0.0.39 to v0.0.51 since v0.0.38 were never tagged; their changes ship in this release.
+- `manifest.json` and `cloudcdn-paths.d.ts` regenerated (6998 assets).
+
 ### Added
 
 - **beonux web icon set**: the 37 SSG theme marks (six SVGs each: `<theme>.svg`, `-light`, `-dark`, `-symbolic`, `-icon` and `-favicon`, 222 files) under `clients/beonux-icons/v1/ssg-themes/` and the 55 web glyphs under `clients/beonux-icons/v1/glyphs/`, each folder with an `index.json`, exported by `make web` from beonux-icons main at `fd48db6f`. Every SVG passes beonux's inert-SVG check (`make web-check`). `manifest.json` and `cloudcdn-paths.d.ts` regenerated. No existing file is replaced.
