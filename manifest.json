@@ -5824,12 +5824,28 @@
     "size": 29856
   },
   {
+    "name": "review-cover-0.0.2.avif",
+    "path": "beonux-icons/v1/images/review-cover-0.0.2.avif",
+    "project": "beonux-icons",
+    "category": "images",
+    "format": "avif",
+    "size": 52918
+  },
+  {
     "name": "review-cover-0.0.2.png",
     "path": "beonux-icons/v1/images/review-cover-0.0.2.png",
     "project": "beonux-icons",
     "category": "images",
     "format": "png",
     "size": 479714
+  },
+  {
+    "name": "review-cover-0.0.2.webp",
+    "path": "beonux-icons/v1/images/review-cover-0.0.2.webp",
+    "project": "beonux-icons",
+    "category": "images",
+    "format": "webp",
+    "size": 64946
   },
   {
     "name": "beonux-icons.svg",
@@ -9774,6 +9790,54 @@
     "category": "ssg-themes",
     "format": "svg",
     "size": 599
+  },
+  {
+    "name": "appearance-0.0.1.webp",
+    "path": "beonux-shell/v1/images/appearance-0.0.1.webp",
+    "project": "beonux-shell",
+    "category": "images",
+    "format": "webp",
+    "size": 1181482
+  },
+  {
+    "name": "control-0.0.1.webp",
+    "path": "beonux-shell/v1/images/control-0.0.1.webp",
+    "project": "beonux-shell",
+    "category": "images",
+    "format": "webp",
+    "size": 5408716
+  },
+  {
+    "name": "desktop-0.0.1.webp",
+    "path": "beonux-shell/v1/images/desktop-0.0.1.webp",
+    "project": "beonux-shell",
+    "category": "images",
+    "format": "webp",
+    "size": 6348508
+  },
+  {
+    "name": "launcher-0.0.1.webp",
+    "path": "beonux-shell/v1/images/launcher-0.0.1.webp",
+    "project": "beonux-shell",
+    "category": "images",
+    "format": "webp",
+    "size": 3487770
+  },
+  {
+    "name": "light-0.0.1.webp",
+    "path": "beonux-shell/v1/images/light-0.0.1.webp",
+    "project": "beonux-shell",
+    "category": "images",
+    "format": "webp",
+    "size": 2379496
+  },
+  {
+    "name": "porcelain-0.0.1.webp",
+    "path": "beonux-shell/v1/images/porcelain-0.0.1.webp",
+    "project": "beonux-shell",
+    "category": "images",
+    "format": "webp",
+    "size": 530404
   },
   {
     "name": "favicon.ico",

@@ -736,7 +736,9 @@ export type CdnPath =
   | "beonux-icons/v1/images/guide-symbol-sizes-0.0.1.avif"
   | "beonux-icons/v1/images/guide-symbol-sizes-0.0.1.png"
   | "beonux-icons/v1/images/guide-symbol-sizes-0.0.1.webp"
+  | "beonux-icons/v1/images/review-cover-0.0.2.avif"
   | "beonux-icons/v1/images/review-cover-0.0.2.png"
+  | "beonux-icons/v1/images/review-cover-0.0.2.webp"
   | "beonux-icons/v1/logos/beonux-icons.svg"
   | "beonux-icons/v1/ssg-themes/academic-dark.svg"
   | "beonux-icons/v1/ssg-themes/academic-favicon.svg"
@@ -1230,6 +1232,12 @@ export type CdnPath =
   | "beonux-icons/v2/ssg-themes/specification-touch-180.png"
   | "beonux-icons/v2/ssg-themes/specification-touch-180.webp"
   | "beonux-icons/v2/ssg-themes/specification.svg"
+  | "beonux-shell/v1/images/appearance-0.0.1.webp"
+  | "beonux-shell/v1/images/control-0.0.1.webp"
+  | "beonux-shell/v1/images/desktop-0.0.1.webp"
+  | "beonux-shell/v1/images/launcher-0.0.1.webp"
+  | "beonux-shell/v1/images/light-0.0.1.webp"
+  | "beonux-shell/v1/images/porcelain-0.0.1.webp"
   | "beonux/favicon.ico"
   | "beonux/v1/banners/banner-beonux.svg"
   | "beonux/v1/favicon.ico"
@@ -7069,7 +7077,7 @@ export type CdnPath =
   | "xtasks/v1/titles/title-xtasks.svg";
 
 /** All project namespaces */
-export type CdnProject = "acmt001" | "agtmls" | "akande" | "alienstudio" | "askiso" | "audioanalyser" | "audiotextpro" | "audiowave" | "bankingonai" | "bankingoncloudnative" | "bankingonquantum" | "bankstatementparser" | "beonux" | "beonux-icons" | "camt053" | "cloudcdn" | "cmn" | "common" | "config" | "corral" | "crypto-service" | "cs50x" | "dotfiles" | "dtt" | "euxis" | "frontmatter-gen" | "hsh" | "html-generator" | "http-handle" | "iceunit" | "inclusio" | "jspassgen" | "kaishi" | "kyberlib" | "l90s" | "langweave" | "libmake" | "libyml" | "llamadev" | "maccfg" | "makiniri" | "mdx-gen" | "metadata-gen" | "mini-functions" | "nalufx" | "neferankh" | "noyalib" | "nucleusflow" | "open-sans" | "oxml" | "pacs008" | "pain001" | "pain001-fast" | "pain001-loader-mt101" | "pain001-loader-xlsx" | "pain001-lsp" | "pain001-mcp" | "pain001-mockbank" | "pain001-plugin-template" | "pain001-sdk-cpp" | "pain001-sdk-dotnet" | "pain001-sdk-go" | "pain001-sdk-java" | "pain001-sdk-rust" | "pain001-web" | "password-generator-pro" | "pipelines" | "pm2md" | "publications" | "pythondev" | "qrc" | "raidhos" | "rlg" | "rousseau" | "routefinder" | "rssgen" | "rustdev" | "sebastienrousseau" | "serde_yml" | "shokunin" | "sinewavegenerator" | "sitemap-gen" | "skeletonic" | "standards" | "static-site-generator" | "staticdatagen" | "staticrux" | "staticweaver" | "stocks" | "stratos" | "talkwave" | "tunnelward" | "uon" | "vrd" | "whitecollarboxingtraining" | "wiserone" | "xtasks";
+export type CdnProject = "acmt001" | "agtmls" | "akande" | "alienstudio" | "askiso" | "audioanalyser" | "audiotextpro" | "audiowave" | "bankingonai" | "bankingoncloudnative" | "bankingonquantum" | "bankstatementparser" | "beonux" | "beonux-icons" | "beonux-shell" | "camt053" | "cloudcdn" | "cmn" | "common" | "config" | "corral" | "crypto-service" | "cs50x" | "dotfiles" | "dtt" | "euxis" | "frontmatter-gen" | "hsh" | "html-generator" | "http-handle" | "iceunit" | "inclusio" | "jspassgen" | "kaishi" | "kyberlib" | "l90s" | "langweave" | "libmake" | "libyml" | "llamadev" | "maccfg" | "makiniri" | "mdx-gen" | "metadata-gen" | "mini-functions" | "nalufx" | "neferankh" | "noyalib" | "nucleusflow" | "open-sans" | "oxml" | "pacs008" | "pain001" | "pain001-fast" | "pain001-loader-mt101" | "pain001-loader-xlsx" | "pain001-lsp" | "pain001-mcp" | "pain001-mockbank" | "pain001-plugin-template" | "pain001-sdk-cpp" | "pain001-sdk-dotnet" | "pain001-sdk-go" | "pain001-sdk-java" | "pain001-sdk-rust" | "pain001-web" | "password-generator-pro" | "pipelines" | "pm2md" | "publications" | "pythondev" | "qrc" | "raidhos" | "rlg" | "rousseau" | "routefinder" | "rssgen" | "rustdev" | "sebastienrousseau" | "serde_yml" | "shokunin" | "sinewavegenerator" | "sitemap-gen" | "skeletonic" | "standards" | "static-site-generator" | "staticdatagen" | "staticrux" | "staticweaver" | "stocks" | "stratos" | "talkwave" | "tunnelward" | "uon" | "vrd" | "whitecollarboxingtraining" | "wiserone" | "xtasks";
 
 /** All available formats */
 export type CdnFormat = "avif" | "ico" | "png" | "svg" | "webp";
