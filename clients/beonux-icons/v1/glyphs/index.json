@@ -1,0 +1,332 @@
+[
+  {
+    "name": "menu",
+    "title": "Menu",
+    "source": "actions/open-menu",
+    "file": "menu.svg"
+  },
+  {
+    "name": "search",
+    "title": "Search",
+    "source": "status/search",
+    "file": "search.svg"
+  },
+  {
+    "name": "close",
+    "title": "Close",
+    "source": "actions/window-close",
+    "file": "close.svg"
+  },
+  {
+    "name": "arrow-up",
+    "title": "Arrow up",
+    "source": "actions/go-up",
+    "file": "arrow-up.svg"
+  },
+  {
+    "name": "arrow-down",
+    "title": "Arrow down",
+    "source": "actions/go-down",
+    "file": "arrow-down.svg"
+  },
+  {
+    "name": "arrow-left",
+    "title": "Arrow left",
+    "source": "actions/go-previous",
+    "file": "arrow-left.svg"
+  },
+  {
+    "name": "arrow-right",
+    "title": "Arrow right",
+    "source": "actions/go-next",
+    "file": "arrow-right.svg"
+  },
+  {
+    "name": "chevron-up",
+    "title": "Chevron up",
+    "source": "actions/pan-up",
+    "file": "chevron-up.svg"
+  },
+  {
+    "name": "chevron-down",
+    "title": "Chevron down",
+    "source": "actions/pan-down",
+    "file": "chevron-down.svg"
+  },
+  {
+    "name": "chevron-left",
+    "title": "Chevron left",
+    "source": "actions/pan-start",
+    "file": "chevron-left.svg"
+  },
+  {
+    "name": "chevron-right",
+    "title": "Chevron right",
+    "source": "actions/pan-end",
+    "file": "chevron-right.svg"
+  },
+  {
+    "name": "external-link",
+    "title": "External link",
+    "source": "actions/external-link",
+    "file": "external-link.svg"
+  },
+  {
+    "name": "checkbox",
+    "title": "Checkbox",
+    "source": "actions/checkbox",
+    "file": "checkbox.svg"
+  },
+  {
+    "name": "checkbox-checked",
+    "title": "Checkbox checked",
+    "source": "actions/checkbox-checked",
+    "file": "checkbox-checked.svg"
+  },
+  {
+    "name": "checkbox-mixed",
+    "title": "Checkbox mixed",
+    "source": "actions/checkbox-mixed",
+    "file": "checkbox-mixed.svg"
+  },
+  {
+    "name": "radio",
+    "title": "Radio",
+    "source": "actions/radio",
+    "file": "radio.svg"
+  },
+  {
+    "name": "radio-checked",
+    "title": "Radio checked",
+    "source": "actions/radio-checked",
+    "file": "radio-checked.svg"
+  },
+  {
+    "name": "radio-mixed",
+    "title": "Radio mixed",
+    "source": "actions/radio-mixed",
+    "file": "radio-mixed.svg"
+  },
+  {
+    "name": "theme",
+    "title": "Theme",
+    "source": "status/appearance",
+    "file": "theme.svg"
+  },
+  {
+    "name": "light-mode",
+    "title": "Light mode",
+    "source": "status/weather-clear",
+    "file": "light-mode.svg"
+  },
+  {
+    "name": "dark-mode",
+    "title": "Dark mode",
+    "source": "status/weather-clear-night",
+    "file": "dark-mode.svg"
+  },
+  {
+    "name": "language",
+    "title": "Language",
+    "source": "actions/language",
+    "file": "language.svg"
+  },
+  {
+    "name": "copy",
+    "title": "Copy",
+    "source": "actions/edit-copy",
+    "file": "copy.svg"
+  },
+  {
+    "name": "share",
+    "title": "Share",
+    "source": "actions/share",
+    "file": "share.svg"
+  },
+  {
+    "name": "send-to",
+    "title": "Send to",
+    "source": "actions/document-send",
+    "file": "send-to.svg"
+  },
+  {
+    "name": "download",
+    "title": "Download",
+    "source": "actions/document-save",
+    "file": "download.svg"
+  },
+  {
+    "name": "upload",
+    "title": "Upload",
+    "source": "actions/upload",
+    "file": "upload.svg"
+  },
+  {
+    "name": "export",
+    "title": "Export",
+    "source": "actions/document-export",
+    "file": "export.svg"
+  },
+  {
+    "name": "import",
+    "title": "Import",
+    "source": "actions/document-import",
+    "file": "import.svg"
+  },
+  {
+    "name": "heart",
+    "title": "Heart",
+    "source": "actions/heart",
+    "file": "heart.svg"
+  },
+  {
+    "name": "star",
+    "title": "Star",
+    "source": "status/starred",
+    "file": "star.svg"
+  },
+  {
+    "name": "flag",
+    "title": "Flag",
+    "source": "actions/flag",
+    "file": "flag.svg"
+  },
+  {
+    "name": "completed",
+    "title": "Completed",
+    "source": "status/process-completed",
+    "file": "completed.svg"
+  },
+  {
+    "name": "user",
+    "title": "User",
+    "source": "apps/preferences-desktop-user",
+    "file": "user.svg"
+  },
+  {
+    "name": "mail",
+    "title": "Mail",
+    "source": "apps/internet-mail",
+    "file": "mail.svg"
+  },
+  {
+    "name": "chat",
+    "title": "Chat",
+    "source": "actions/chat",
+    "file": "chat.svg"
+  },
+  {
+    "name": "rss",
+    "title": "Feed",
+    "source": "mimetypes/internet-feed",
+    "file": "rss.svg"
+  },
+  {
+    "name": "calendar",
+    "title": "Calendar",
+    "source": "apps/calendar",
+    "file": "calendar.svg"
+  },
+  {
+    "name": "clock",
+    "title": "Clock",
+    "source": "apps/clock",
+    "file": "clock.svg"
+  },
+  {
+    "name": "map-marker",
+    "title": "Location",
+    "source": "actions/mark-location",
+    "file": "map-marker.svg"
+  },
+  {
+    "name": "lock",
+    "title": "Lock",
+    "source": "status/lock",
+    "file": "lock.svg"
+  },
+  {
+    "name": "key",
+    "title": "Key",
+    "source": "apps/gnupg",
+    "file": "key.svg"
+  },
+  {
+    "name": "cart",
+    "title": "Cart",
+    "source": "actions/cart",
+    "file": "cart.svg"
+  },
+  {
+    "name": "payment-card",
+    "title": "Payment card",
+    "source": "actions/payment-card",
+    "file": "payment-card.svg"
+  },
+  {
+    "name": "chart-bar",
+    "title": "Bar chart",
+    "source": "actions/chart-bar",
+    "file": "chart-bar.svg"
+  },
+  {
+    "name": "chart-line",
+    "title": "Line chart",
+    "source": "actions/chart-line",
+    "file": "chart-line.svg"
+  },
+  {
+    "name": "cloud",
+    "title": "Cloud",
+    "source": "actions/cloud",
+    "file": "cloud.svg"
+  },
+  {
+    "name": "code",
+    "title": "Code",
+    "source": "actions/code",
+    "file": "code.svg"
+  },
+  {
+    "name": "terminal",
+    "title": "Terminal",
+    "source": "apps/kitty",
+    "file": "terminal.svg"
+  },
+  {
+    "name": "agent",
+    "title": "Agent",
+    "source": "status/agent",
+    "file": "agent.svg"
+  },
+  {
+    "name": "branch",
+    "title": "Branch",
+    "source": "actions/branch",
+    "file": "branch.svg"
+  },
+  {
+    "name": "commit",
+    "title": "Commit",
+    "source": "actions/commit",
+    "file": "commit.svg"
+  },
+  {
+    "name": "merge",
+    "title": "Merge",
+    "source": "actions/merge",
+    "file": "merge.svg"
+  },
+  {
+    "name": "pull-request",
+    "title": "Pull request",
+    "source": "actions/pull-request",
+    "file": "pull-request.svg"
+  },
+  {
+    "name": "fork",
+    "title": "Fork",
+    "source": "actions/fork",
+    "file": "fork.svg"
+  }
+]

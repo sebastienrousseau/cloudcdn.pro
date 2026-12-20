@@ -108,3 +108,43 @@ bd4be39a71e7bdc95a70f4a2a9a33bfe6ce826c80811f770dead41f1f00b9ca6  cycling-peloto
 25cf907bc3f107b29fb6ceabd96ad4e4e2fb2aa0b0c981c3ef8b393287b4e32f  cycling-road-320.webp
 49a97fd9e59bc3d3d0c9a14ce435edb683bd3001efafa8ad6069f4c421ffedfe  cycling-road-640.webp
 ```
+
+## beonux-fold-light
+
+- Files: `beonux-fold-light.webp` (3840x2160) and its responsive variants
+  `beonux-fold-light-{320,640,1200,1920}.webp`.
+- Origin: the beonux Fold wallpaper (light), an original drawing from the
+  beonux Design System, shipped in the beonux repository at
+  `mkosi.extra/usr/share/beonux/wallpapers/`.
+- Rights: the maintainer's own asset, distributed under this
+  repository's licence (Apache-2.0 OR MIT).
+- Recorded: 2026-12-20.
+- SHA-256:
+
+```text
+4991090a77ad43e54ae8e3461c54bba5c82a2c9b1b754349356634852b67c88a  beonux-fold-light.webp
+3fe4213e6b8ba1704bd4dc344f08787bcc6a7a5da57c067e5dcfb05408e83017  beonux-fold-light-320.webp
+85230648bf63bebc78dae46f57cfeee536fcf1361c2f8cad34965863f42ca865  beonux-fold-light-640.webp
+ebdc40ae4cd75678ea3aabebd316c4a311bf1683247be05b8c4ed2332000ddca  beonux-fold-light-1200.webp
+ea681c7e844e158e2c8789890010b2f607479fe8eb5435031312faf82d656f1d  beonux-fold-light-1920.webp
+```
+
+## beonux-fold-dark
+
+- Files: `beonux-fold-dark.webp` (3840x2160) and its responsive variants
+  `beonux-fold-dark-{320,640,1200,1920}.webp`.
+- Origin: the beonux Fold wallpaper (dark), an original drawing from the
+  beonux Design System, shipped in the beonux repository at
+  `mkosi.extra/usr/share/beonux/wallpapers/`.
+- Rights: the maintainer's own asset, distributed under this
+  repository's licence (Apache-2.0 OR MIT).
+- Recorded: 2026-12-20.
+- SHA-256:
+
+```text
+14e1a1fe111a2d6ae9d813c68288821856b74989a2ec2f046889b208fe2497a3  beonux-fold-dark.webp
+ffb7b6a2b35b3abac03102bd4564e591ea05c95fb7b922d44e640b80d198948b  beonux-fold-dark-320.webp
+30e74f715eabb41efef5d15bfe6e9969b3e4d546c7a756baa87467ec1b59ee40  beonux-fold-dark-640.webp
+ccd4310696b0a129582b9e7e35757a3743c1957855d0dac3b5eea7bf8f31bda2  beonux-fold-dark-1200.webp
+71401235f2d63028ca5c65b484207d6cea26888f0f59b8ff44a40f1d69d24639  beonux-fold-dark-1920.webp
+```
