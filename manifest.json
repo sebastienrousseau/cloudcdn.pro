@@ -7656,12 +7656,28 @@
     "size": 483
   },
   {
+    "name": "academic-touch-180.avif",
+    "path": "beonux-icons/v2/ssg-themes/academic-touch-180.avif",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "avif",
+    "size": 3956
+  },
+  {
     "name": "academic-touch-180.png",
     "path": "beonux-icons/v2/ssg-themes/academic-touch-180.png",
     "project": "beonux-icons",
     "category": "ssg-themes",
     "format": "png",
     "size": 5531
+  },
+  {
+    "name": "academic-touch-180.webp",
+    "path": "beonux-icons/v2/ssg-themes/academic-touch-180.webp",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "webp",
+    "size": 3972
   },
   {
     "name": "academic.svg",
@@ -7712,12 +7728,28 @@
     "size": 391
   },
   {
+    "name": "accounting-touch-180.avif",
+    "path": "beonux-icons/v2/ssg-themes/accounting-touch-180.avif",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "avif",
+    "size": 1604
+  },
+  {
     "name": "accounting-touch-180.png",
     "path": "beonux-icons/v2/ssg-themes/accounting-touch-180.png",
     "project": "beonux-icons",
     "category": "ssg-themes",
     "format": "png",
     "size": 2100
+  },
+  {
+    "name": "accounting-touch-180.webp",
+    "path": "beonux-icons/v2/ssg-themes/accounting-touch-180.webp",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "webp",
+    "size": 1390
   },
   {
     "name": "accounting.svg",
@@ -7768,12 +7800,28 @@
     "size": 368
   },
   {
+    "name": "advisor-touch-180.avif",
+    "path": "beonux-icons/v2/ssg-themes/advisor-touch-180.avif",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "avif",
+    "size": 1498
+  },
+  {
     "name": "advisor-touch-180.png",
     "path": "beonux-icons/v2/ssg-themes/advisor-touch-180.png",
     "project": "beonux-icons",
     "category": "ssg-themes",
     "format": "png",
     "size": 2348
+  },
+  {
+    "name": "advisor-touch-180.webp",
+    "path": "beonux-icons/v2/ssg-themes/advisor-touch-180.webp",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "webp",
+    "size": 1012
   },
   {
     "name": "advisor.svg",
@@ -7824,12 +7872,28 @@
     "size": 580
   },
   {
+    "name": "ai-touch-180.avif",
+    "path": "beonux-icons/v2/ssg-themes/ai-touch-180.avif",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "avif",
+    "size": 3117
+  },
+  {
     "name": "ai-touch-180.png",
     "path": "beonux-icons/v2/ssg-themes/ai-touch-180.png",
     "project": "beonux-icons",
     "category": "ssg-themes",
     "format": "png",
     "size": 5767
+  },
+  {
+    "name": "ai-touch-180.webp",
+    "path": "beonux-icons/v2/ssg-themes/ai-touch-180.webp",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "webp",
+    "size": 3238
   },
   {
     "name": "ai.svg",
@@ -7880,12 +7944,28 @@
     "size": 651
   },
   {
+    "name": "app-touch-180.avif",
+    "path": "beonux-icons/v2/ssg-themes/app-touch-180.avif",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "avif",
+    "size": 2286
+  },
+  {
     "name": "app-touch-180.png",
     "path": "beonux-icons/v2/ssg-themes/app-touch-180.png",
     "project": "beonux-icons",
     "category": "ssg-themes",
     "format": "png",
     "size": 3296
+  },
+  {
+    "name": "app-touch-180.webp",
+    "path": "beonux-icons/v2/ssg-themes/app-touch-180.webp",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "webp",
+    "size": 2342
   },
   {
     "name": "app.svg",
@@ -7936,12 +8016,28 @@
     "size": 354
   },
   {
+    "name": "audio-touch-180.avif",
+    "path": "beonux-icons/v2/ssg-themes/audio-touch-180.avif",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "avif",
+    "size": 1346
+  },
+  {
     "name": "audio-touch-180.png",
     "path": "beonux-icons/v2/ssg-themes/audio-touch-180.png",
     "project": "beonux-icons",
     "category": "ssg-themes",
     "format": "png",
     "size": 1915
+  },
+  {
+    "name": "audio-touch-180.webp",
+    "path": "beonux-icons/v2/ssg-themes/audio-touch-180.webp",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "webp",
+    "size": 1196
   },
   {
     "name": "audio.svg",
@@ -7992,12 +8088,28 @@
     "size": 469
   },
   {
+    "name": "banking-touch-180.avif",
+    "path": "beonux-icons/v2/ssg-themes/banking-touch-180.avif",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "avif",
+    "size": 2603
+  },
+  {
     "name": "banking-touch-180.png",
     "path": "beonux-icons/v2/ssg-themes/banking-touch-180.png",
     "project": "beonux-icons",
     "category": "ssg-themes",
     "format": "png",
     "size": 2988
+  },
+  {
+    "name": "banking-touch-180.webp",
+    "path": "beonux-icons/v2/ssg-themes/banking-touch-180.webp",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "webp",
+    "size": 2538
   },
   {
     "name": "banking.svg",
@@ -8048,12 +8160,28 @@
     "size": 361
   },
   {
+    "name": "blog-touch-180.avif",
+    "path": "beonux-icons/v2/ssg-themes/blog-touch-180.avif",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "avif",
+    "size": 2741
+  },
+  {
     "name": "blog-touch-180.png",
     "path": "beonux-icons/v2/ssg-themes/blog-touch-180.png",
     "project": "beonux-icons",
     "category": "ssg-themes",
     "format": "png",
     "size": 4914
+  },
+  {
+    "name": "blog-touch-180.webp",
+    "path": "beonux-icons/v2/ssg-themes/blog-touch-180.webp",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "webp",
+    "size": 2800
   },
   {
     "name": "blog.svg",
@@ -8104,12 +8232,28 @@
     "size": 404
   },
   {
+    "name": "cli-touch-180.avif",
+    "path": "beonux-icons/v2/ssg-themes/cli-touch-180.avif",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "avif",
+    "size": 1970
+  },
+  {
     "name": "cli-touch-180.png",
     "path": "beonux-icons/v2/ssg-themes/cli-touch-180.png",
     "project": "beonux-icons",
     "category": "ssg-themes",
     "format": "png",
     "size": 3220
+  },
+  {
+    "name": "cli-touch-180.webp",
+    "path": "beonux-icons/v2/ssg-themes/cli-touch-180.webp",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "webp",
+    "size": 2080
   },
   {
     "name": "cli.svg",
@@ -8160,12 +8304,28 @@
     "size": 453
   },
   {
+    "name": "club-touch-180.avif",
+    "path": "beonux-icons/v2/ssg-themes/club-touch-180.avif",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "avif",
+    "size": 4710
+  },
+  {
     "name": "club-touch-180.png",
     "path": "beonux-icons/v2/ssg-themes/club-touch-180.png",
     "project": "beonux-icons",
     "category": "ssg-themes",
     "format": "png",
     "size": 10801
+  },
+  {
+    "name": "club-touch-180.webp",
+    "path": "beonux-icons/v2/ssg-themes/club-touch-180.webp",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "webp",
+    "size": 6576
   },
   {
     "name": "club.svg",
@@ -8216,12 +8376,28 @@
     "size": 633
   },
   {
+    "name": "consulting-touch-180.avif",
+    "path": "beonux-icons/v2/ssg-themes/consulting-touch-180.avif",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "avif",
+    "size": 3059
+  },
+  {
     "name": "consulting-touch-180.png",
     "path": "beonux-icons/v2/ssg-themes/consulting-touch-180.png",
     "project": "beonux-icons",
     "category": "ssg-themes",
     "format": "png",
     "size": 5677
+  },
+  {
+    "name": "consulting-touch-180.webp",
+    "path": "beonux-icons/v2/ssg-themes/consulting-touch-180.webp",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "webp",
+    "size": 3624
   },
   {
     "name": "consulting.svg",
@@ -8272,12 +8448,28 @@
     "size": 469
   },
   {
+    "name": "dashboard-touch-180.avif",
+    "path": "beonux-icons/v2/ssg-themes/dashboard-touch-180.avif",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "avif",
+    "size": 2258
+  },
+  {
     "name": "dashboard-touch-180.png",
     "path": "beonux-icons/v2/ssg-themes/dashboard-touch-180.png",
     "project": "beonux-icons",
     "category": "ssg-themes",
     "format": "png",
     "size": 4080
+  },
+  {
+    "name": "dashboard-touch-180.webp",
+    "path": "beonux-icons/v2/ssg-themes/dashboard-touch-180.webp",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "webp",
+    "size": 1910
   },
   {
     "name": "dashboard.svg",
@@ -8328,12 +8520,28 @@
     "size": 614
   },
   {
+    "name": "data-touch-180.avif",
+    "path": "beonux-icons/v2/ssg-themes/data-touch-180.avif",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "avif",
+    "size": 1661
+  },
+  {
     "name": "data-touch-180.png",
     "path": "beonux-icons/v2/ssg-themes/data-touch-180.png",
     "project": "beonux-icons",
     "category": "ssg-themes",
     "format": "png",
     "size": 3053
+  },
+  {
+    "name": "data-touch-180.webp",
+    "path": "beonux-icons/v2/ssg-themes/data-touch-180.webp",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "webp",
+    "size": 1766
   },
   {
     "name": "data.svg",
@@ -8384,12 +8592,28 @@
     "size": 484
   },
   {
+    "name": "docs-touch-180.avif",
+    "path": "beonux-icons/v2/ssg-themes/docs-touch-180.avif",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "avif",
+    "size": 3121
+  },
+  {
     "name": "docs-touch-180.png",
     "path": "beonux-icons/v2/ssg-themes/docs-touch-180.png",
     "project": "beonux-icons",
     "category": "ssg-themes",
     "format": "png",
     "size": 5865
+  },
+  {
+    "name": "docs-touch-180.webp",
+    "path": "beonux-icons/v2/ssg-themes/docs-touch-180.webp",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "webp",
+    "size": 3792
   },
   {
     "name": "docs.svg",
@@ -8440,12 +8664,28 @@
     "size": 410
   },
   {
+    "name": "ecommerce-touch-180.avif",
+    "path": "beonux-icons/v2/ssg-themes/ecommerce-touch-180.avif",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "avif",
+    "size": 2274
+  },
+  {
     "name": "ecommerce-touch-180.png",
     "path": "beonux-icons/v2/ssg-themes/ecommerce-touch-180.png",
     "project": "beonux-icons",
     "category": "ssg-themes",
     "format": "png",
     "size": 3641
+  },
+  {
+    "name": "ecommerce-touch-180.webp",
+    "path": "beonux-icons/v2/ssg-themes/ecommerce-touch-180.webp",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "webp",
+    "size": 2502
   },
   {
     "name": "ecommerce.svg",
@@ -8496,12 +8736,28 @@
     "size": 472
   },
   {
+    "name": "font-touch-180.avif",
+    "path": "beonux-icons/v2/ssg-themes/font-touch-180.avif",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "avif",
+    "size": 2106
+  },
+  {
     "name": "font-touch-180.png",
     "path": "beonux-icons/v2/ssg-themes/font-touch-180.png",
     "project": "beonux-icons",
     "category": "ssg-themes",
     "format": "png",
     "size": 3642
+  },
+  {
+    "name": "font-touch-180.webp",
+    "path": "beonux-icons/v2/ssg-themes/font-touch-180.webp",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "webp",
+    "size": 2190
   },
   {
     "name": "font.svg",
@@ -8552,12 +8808,28 @@
     "size": 448
   },
   {
+    "name": "generator-touch-180.avif",
+    "path": "beonux-icons/v2/ssg-themes/generator-touch-180.avif",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "avif",
+    "size": 2328
+  },
+  {
     "name": "generator-touch-180.png",
     "path": "beonux-icons/v2/ssg-themes/generator-touch-180.png",
     "project": "beonux-icons",
     "category": "ssg-themes",
     "format": "png",
     "size": 3795
+  },
+  {
+    "name": "generator-touch-180.webp",
+    "path": "beonux-icons/v2/ssg-themes/generator-touch-180.webp",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "webp",
+    "size": 2768
   },
   {
     "name": "generator.svg",
@@ -8608,12 +8880,28 @@
     "size": 414
   },
   {
+    "name": "ide-touch-180.avif",
+    "path": "beonux-icons/v2/ssg-themes/ide-touch-180.avif",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "avif",
+    "size": 1870
+  },
+  {
     "name": "ide-touch-180.png",
     "path": "beonux-icons/v2/ssg-themes/ide-touch-180.png",
     "project": "beonux-icons",
     "category": "ssg-themes",
     "format": "png",
     "size": 3066
+  },
+  {
+    "name": "ide-touch-180.webp",
+    "path": "beonux-icons/v2/ssg-themes/ide-touch-180.webp",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "webp",
+    "size": 1728
   },
   {
     "name": "ide.svg",
@@ -8664,12 +8952,28 @@
     "size": 711
   },
   {
+    "name": "investment-touch-180.avif",
+    "path": "beonux-icons/v2/ssg-themes/investment-touch-180.avif",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "avif",
+    "size": 1726
+  },
+  {
     "name": "investment-touch-180.png",
     "path": "beonux-icons/v2/ssg-themes/investment-touch-180.png",
     "project": "beonux-icons",
     "category": "ssg-themes",
     "format": "png",
     "size": 2200
+  },
+  {
+    "name": "investment-touch-180.webp",
+    "path": "beonux-icons/v2/ssg-themes/investment-touch-180.webp",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "webp",
+    "size": 1458
   },
   {
     "name": "investment.svg",
@@ -8720,12 +9024,28 @@
     "size": 439
   },
   {
+    "name": "opensource-touch-180.avif",
+    "path": "beonux-icons/v2/ssg-themes/opensource-touch-180.avif",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "avif",
+    "size": 3083
+  },
+  {
     "name": "opensource-touch-180.png",
     "path": "beonux-icons/v2/ssg-themes/opensource-touch-180.png",
     "project": "beonux-icons",
     "category": "ssg-themes",
     "format": "png",
     "size": 4615
+  },
+  {
+    "name": "opensource-touch-180.webp",
+    "path": "beonux-icons/v2/ssg-themes/opensource-touch-180.webp",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "webp",
+    "size": 2724
   },
   {
     "name": "opensource.svg",
@@ -8776,12 +9096,28 @@
     "size": 439
   },
   {
+    "name": "payments-touch-180.avif",
+    "path": "beonux-icons/v2/ssg-themes/payments-touch-180.avif",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "avif",
+    "size": 2427
+  },
+  {
     "name": "payments-touch-180.png",
     "path": "beonux-icons/v2/ssg-themes/payments-touch-180.png",
     "project": "beonux-icons",
     "category": "ssg-themes",
     "format": "png",
     "size": 4160
+  },
+  {
+    "name": "payments-touch-180.webp",
+    "path": "beonux-icons/v2/ssg-themes/payments-touch-180.webp",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "webp",
+    "size": 2858
   },
   {
     "name": "payments.svg",
@@ -8832,12 +9168,28 @@
     "size": 412
   },
   {
+    "name": "planner-touch-180.avif",
+    "path": "beonux-icons/v2/ssg-themes/planner-touch-180.avif",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "avif",
+    "size": 2008
+  },
+  {
     "name": "planner-touch-180.png",
     "path": "beonux-icons/v2/ssg-themes/planner-touch-180.png",
     "project": "beonux-icons",
     "category": "ssg-themes",
     "format": "png",
     "size": 3233
+  },
+  {
+    "name": "planner-touch-180.webp",
+    "path": "beonux-icons/v2/ssg-themes/planner-touch-180.webp",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "webp",
+    "size": 2408
   },
   {
     "name": "planner.svg",
@@ -8888,12 +9240,28 @@
     "size": 657
   },
   {
+    "name": "platform-touch-180.avif",
+    "path": "beonux-icons/v2/ssg-themes/platform-touch-180.avif",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "avif",
+    "size": 3076
+  },
+  {
     "name": "platform-touch-180.png",
     "path": "beonux-icons/v2/ssg-themes/platform-touch-180.png",
     "project": "beonux-icons",
     "category": "ssg-themes",
     "format": "png",
     "size": 6230
+  },
+  {
+    "name": "platform-touch-180.webp",
+    "path": "beonux-icons/v2/ssg-themes/platform-touch-180.webp",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "webp",
+    "size": 3082
   },
   {
     "name": "platform.svg",
@@ -8944,12 +9312,28 @@
     "size": 683
   },
   {
+    "name": "portfolio-touch-180.avif",
+    "path": "beonux-icons/v2/ssg-themes/portfolio-touch-180.avif",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "avif",
+    "size": 2875
+  },
+  {
     "name": "portfolio-touch-180.png",
     "path": "beonux-icons/v2/ssg-themes/portfolio-touch-180.png",
     "project": "beonux-icons",
     "category": "ssg-themes",
     "format": "png",
     "size": 5510
+  },
+  {
+    "name": "portfolio-touch-180.webp",
+    "path": "beonux-icons/v2/ssg-themes/portfolio-touch-180.webp",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "webp",
+    "size": 3346
   },
   {
     "name": "portfolio.svg",
@@ -9000,12 +9384,28 @@
     "size": 482
   },
   {
+    "name": "product-touch-180.avif",
+    "path": "beonux-icons/v2/ssg-themes/product-touch-180.avif",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "avif",
+    "size": 2661
+  },
+  {
     "name": "product-touch-180.png",
     "path": "beonux-icons/v2/ssg-themes/product-touch-180.png",
     "project": "beonux-icons",
     "category": "ssg-themes",
     "format": "png",
     "size": 5324
+  },
+  {
+    "name": "product-touch-180.webp",
+    "path": "beonux-icons/v2/ssg-themes/product-touch-180.webp",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "webp",
+    "size": 3460
   },
   {
     "name": "product.svg",
@@ -9056,12 +9456,28 @@
     "size": 410
   },
   {
+    "name": "research-touch-180.avif",
+    "path": "beonux-icons/v2/ssg-themes/research-touch-180.avif",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "avif",
+    "size": 2722
+  },
+  {
     "name": "research-touch-180.png",
     "path": "beonux-icons/v2/ssg-themes/research-touch-180.png",
     "project": "beonux-icons",
     "category": "ssg-themes",
     "format": "png",
     "size": 4532
+  },
+  {
+    "name": "research-touch-180.webp",
+    "path": "beonux-icons/v2/ssg-themes/research-touch-180.webp",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "webp",
+    "size": 2814
   },
   {
     "name": "research.svg",
@@ -9112,12 +9528,28 @@
     "size": 377
   },
   {
+    "name": "saas-touch-180.avif",
+    "path": "beonux-icons/v2/ssg-themes/saas-touch-180.avif",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "avif",
+    "size": 3090
+  },
+  {
     "name": "saas-touch-180.png",
     "path": "beonux-icons/v2/ssg-themes/saas-touch-180.png",
     "project": "beonux-icons",
     "category": "ssg-themes",
     "format": "png",
     "size": 5626
+  },
+  {
+    "name": "saas-touch-180.webp",
+    "path": "beonux-icons/v2/ssg-themes/saas-touch-180.webp",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "webp",
+    "size": 3730
   },
   {
     "name": "saas.svg",
@@ -9168,12 +9600,28 @@
     "size": 546
   },
   {
+    "name": "science-touch-180.avif",
+    "path": "beonux-icons/v2/ssg-themes/science-touch-180.avif",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "avif",
+    "size": 4176
+  },
+  {
     "name": "science-touch-180.png",
     "path": "beonux-icons/v2/ssg-themes/science-touch-180.png",
     "project": "beonux-icons",
     "category": "ssg-themes",
     "format": "png",
     "size": 8311
+  },
+  {
+    "name": "science-touch-180.webp",
+    "path": "beonux-icons/v2/ssg-themes/science-touch-180.webp",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "webp",
+    "size": 4760
   },
   {
     "name": "science.svg",
@@ -9224,12 +9672,28 @@
     "size": 342
   },
   {
+    "name": "security-touch-180.avif",
+    "path": "beonux-icons/v2/ssg-themes/security-touch-180.avif",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "avif",
+    "size": 2756
+  },
+  {
     "name": "security-touch-180.png",
     "path": "beonux-icons/v2/ssg-themes/security-touch-180.png",
     "project": "beonux-icons",
     "category": "ssg-themes",
     "format": "png",
     "size": 5044
+  },
+  {
+    "name": "security-touch-180.webp",
+    "path": "beonux-icons/v2/ssg-themes/security-touch-180.webp",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "webp",
+    "size": 3062
   },
   {
     "name": "security.svg",
@@ -9280,12 +9744,28 @@
     "size": 512
   },
   {
+    "name": "specification-touch-180.avif",
+    "path": "beonux-icons/v2/ssg-themes/specification-touch-180.avif",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "avif",
+    "size": 2130
+  },
+  {
     "name": "specification-touch-180.png",
     "path": "beonux-icons/v2/ssg-themes/specification-touch-180.png",
     "project": "beonux-icons",
     "category": "ssg-themes",
     "format": "png",
     "size": 3521
+  },
+  {
+    "name": "specification-touch-180.webp",
+    "path": "beonux-icons/v2/ssg-themes/specification-touch-180.webp",
+    "project": "beonux-icons",
+    "category": "ssg-themes",
+    "format": "webp",
+    "size": 2048
   },
   {
     "name": "specification.svg",
