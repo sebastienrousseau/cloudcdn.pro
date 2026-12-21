@@ -35968,6 +35968,22 @@
     "size": 30348
   },
   {
+    "name": "office-v2-768.webp",
+    "path": "static-site-generator/v1/themes/advisor/office-v2-768.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 19644
+  },
+  {
+    "name": "office-v2-960.webp",
+    "path": "static-site-generator/v1/themes/advisor/office-v2-960.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 20134
+  },
+  {
     "name": "screenshot.119fe2b9.webp",
     "path": "static-site-generator/v1/themes/advisor/screenshot.119fe2b9.webp",
     "project": "static-site-generator",
@@ -36160,6 +36176,14 @@
     "size": 29458
   },
   {
+    "name": "architecture-v2-640.webp",
+    "path": "static-site-generator/v1/themes/blog/architecture-v2-640.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 14266
+  },
+  {
     "name": "architecture.webp",
     "path": "static-site-generator/v1/themes/blog/architecture.webp",
     "project": "static-site-generator",
@@ -36174,6 +36198,14 @@
     "category": "themes",
     "format": "webp",
     "size": 10730
+  },
+  {
+    "name": "card.8f3aa5ce.webp",
+    "path": "static-site-generator/v1/themes/blog/card.8f3aa5ce.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 10866
   },
   {
     "name": "city-320.webp",
@@ -36216,6 +36248,14 @@
     "size": 25762
   },
   {
+    "name": "city-v2-640.webp",
+    "path": "static-site-generator/v1/themes/blog/city-v2-640.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 9960
+  },
+  {
     "name": "city.webp",
     "path": "static-site-generator/v1/themes/blog/city.webp",
     "project": "static-site-generator",
@@ -36232,12 +36272,36 @@
     "size": 61792
   },
   {
+    "name": "screenshot.34e60d20.png",
+    "path": "static-site-generator/v1/themes/blog/screenshot.34e60d20.png",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "png",
+    "size": 330374
+  },
+  {
     "name": "screenshot.59ec1a4d.png",
     "path": "static-site-generator/v1/themes/blog/screenshot.59ec1a4d.png",
     "project": "static-site-generator",
     "category": "themes",
     "format": "png",
     "size": 343691
+  },
+  {
+    "name": "screenshot.e51103dc.webp",
+    "path": "static-site-generator/v1/themes/blog/screenshot.e51103dc.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 60130
+  },
+  {
+    "name": "tn.39b90d5f.webp",
+    "path": "static-site-generator/v1/themes/blog/tn.39b90d5f.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 23256
   },
   {
     "name": "tn.f6598115.webp",
@@ -36440,6 +36504,14 @@
     "size": 23534
   },
   {
+    "name": "card.35d3f9fb.webp",
+    "path": "static-site-generator/v1/themes/ecommerce/card.35d3f9fb.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 7154
+  },
+  {
     "name": "card.5b058d89.webp",
     "path": "static-site-generator/v1/themes/ecommerce/card.5b058d89.webp",
     "project": "static-site-generator",
@@ -36542,6 +36614,54 @@
     "category": "themes",
     "format": "webp",
     "size": 14778
+  },
+  {
+    "name": "desk-v2-480.webp",
+    "path": "static-site-generator/v1/themes/ecommerce/desk-v2-480.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 3484
+  },
+  {
+    "name": "desk-v2-640.webp",
+    "path": "static-site-generator/v1/themes/ecommerce/desk-v2-640.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 5038
+  },
+  {
+    "name": "desk-v2-768.webp",
+    "path": "static-site-generator/v1/themes/ecommerce/desk-v2-768.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 6450
+  },
+  {
+    "name": "desk-w1200.webp",
+    "path": "static-site-generator/v1/themes/ecommerce/desk-w1200.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 8806
+  },
+  {
+    "name": "desk-w768.webp",
+    "path": "static-site-generator/v1/themes/ecommerce/desk-w768.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 4766
+  },
+  {
+    "name": "desk-w960.webp",
+    "path": "static-site-generator/v1/themes/ecommerce/desk-w960.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 6488
   },
   {
     "name": "desk.webp",
@@ -36696,6 +36816,14 @@
     "size": 24068
   },
   {
+    "name": "screenshot.89692af1.webp",
+    "path": "static-site-generator/v1/themes/ecommerce/screenshot.89692af1.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 36566
+  },
+  {
     "name": "screenshot.8ce87bb7.png",
     "path": "static-site-generator/v1/themes/ecommerce/screenshot.8ce87bb7.png",
     "project": "static-site-generator",
@@ -36710,6 +36838,22 @@
     "category": "themes",
     "format": "webp",
     "size": 30630
+  },
+  {
+    "name": "screenshot.d7b13c48.png",
+    "path": "static-site-generator/v1/themes/ecommerce/screenshot.d7b13c48.png",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "png",
+    "size": 235696
+  },
+  {
+    "name": "tn.43e58359.webp",
+    "path": "static-site-generator/v1/themes/ecommerce/tn.43e58359.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 22346
   },
   {
     "name": "tn.4ce99b9a.webp",
@@ -36832,6 +36976,14 @@
     "size": 18116
   },
   {
+    "name": "card.1468aab1.webp",
+    "path": "static-site-generator/v1/themes/ide/card.1468aab1.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 10060
+  },
+  {
     "name": "card.83c73fbc.webp",
     "path": "static-site-generator/v1/themes/ide/card.83c73fbc.webp",
     "project": "static-site-generator",
@@ -36854,6 +37006,22 @@
     "category": "themes",
     "format": "png",
     "size": 141139
+  },
+  {
+    "name": "screenshot.94464c9d.webp",
+    "path": "static-site-generator/v1/themes/ide/screenshot.94464c9d.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 60536
+  },
+  {
+    "name": "screenshot.a13800b7.png",
+    "path": "static-site-generator/v1/themes/ide/screenshot.a13800b7.png",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "png",
+    "size": 141724
   },
   {
     "name": "tn.b1d6e7c2.webp",
@@ -36936,6 +37104,14 @@
     "size": 31086
   },
   {
+    "name": "card.337a2766.webp",
+    "path": "static-site-generator/v1/themes/investment/card.337a2766.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 14636
+  },
+  {
     "name": "card.8176597d.webp",
     "path": "static-site-generator/v1/themes/investment/card.8176597d.webp",
     "project": "static-site-generator",
@@ -36952,12 +37128,36 @@
     "size": 673006
   },
   {
+    "name": "screenshot.8b0192a9.webp",
+    "path": "static-site-generator/v1/themes/investment/screenshot.8b0192a9.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 84474
+  },
+  {
+    "name": "screenshot.a24f6dea.png",
+    "path": "static-site-generator/v1/themes/investment/screenshot.a24f6dea.png",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "png",
+    "size": 577449
+  },
+  {
     "name": "screenshot.c0771781.webp",
     "path": "static-site-generator/v1/themes/investment/screenshot.c0771781.webp",
     "project": "static-site-generator",
     "category": "themes",
     "format": "webp",
     "size": 98280
+  },
+  {
+    "name": "tn.003196dd.webp",
+    "path": "static-site-generator/v1/themes/investment/tn.003196dd.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 36134
   },
   {
     "name": "tn.02dd7dd5.webp",
@@ -37008,12 +37208,68 @@
     "size": 33042
   },
   {
+    "name": "usa-2661656-m1200.webp",
+    "path": "static-site-generator/v1/themes/investment/usa-2661656-m1200.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 34888
+  },
+  {
+    "name": "usa-2661656-m480.webp",
+    "path": "static-site-generator/v1/themes/investment/usa-2661656-m480.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 10014
+  },
+  {
+    "name": "usa-2661656-m640.webp",
+    "path": "static-site-generator/v1/themes/investment/usa-2661656-m640.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 15002
+  },
+  {
+    "name": "usa-2661656-m768.webp",
+    "path": "static-site-generator/v1/themes/investment/usa-2661656-m768.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 19370
+  },
+  {
+    "name": "usa-2661656-m960.webp",
+    "path": "static-site-generator/v1/themes/investment/usa-2661656-m960.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 25830
+  },
+  {
+    "name": "card.921bc9c3.webp",
+    "path": "static-site-generator/v1/themes/opensource/card.921bc9c3.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 7302
+  },
+  {
     "name": "card.b3562f35.webp",
     "path": "static-site-generator/v1/themes/opensource/card.b3562f35.webp",
     "project": "static-site-generator",
     "category": "themes",
     "format": "webp",
     "size": 7310
+  },
+  {
+    "name": "screenshot.0162d7d8.webp",
+    "path": "static-site-generator/v1/themes/opensource/screenshot.0162d7d8.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 40032
   },
   {
     "name": "screenshot.3ff28efe.png",
@@ -37032,6 +37288,14 @@
     "size": 40120
   },
   {
+    "name": "screenshot.f7da24d8.png",
+    "path": "static-site-generator/v1/themes/opensource/screenshot.f7da24d8.png",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "png",
+    "size": 113574
+  },
+  {
     "name": "tn.a70d6ab4.webp",
     "path": "static-site-generator/v1/themes/opensource/tn.a70d6ab4.webp",
     "project": "static-site-generator",
@@ -37046,6 +37310,30 @@
     "category": "themes",
     "format": "webp",
     "size": 13542
+  },
+  {
+    "name": "card.fc87dff2.webp",
+    "path": "static-site-generator/v1/themes/payments/card.fc87dff2.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 13852
+  },
+  {
+    "name": "screenshot.468e742d.png",
+    "path": "static-site-generator/v1/themes/payments/screenshot.468e742d.png",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "png",
+    "size": 288498
+  },
+  {
+    "name": "screenshot.7311b673.webp",
+    "path": "static-site-generator/v1/themes/payments/screenshot.7311b673.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 84172
   },
   {
     "name": "screenshot.d5eab608.png",
@@ -37070,6 +37358,14 @@
     "category": "themes",
     "format": "webp",
     "size": 26678
+  },
+  {
+    "name": "tn.fe8748f2.webp",
+    "path": "static-site-generator/v1/themes/payments/tn.fe8748f2.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 29450
   },
   {
     "name": "card.f2067435.webp",
@@ -37216,6 +37512,30 @@
     "size": 27584
   },
   {
+    "name": "afterglow-v2-480.webp",
+    "path": "static-site-generator/v1/themes/portfolio/afterglow-v2-480.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 6342
+  },
+  {
+    "name": "afterglow-v2-640.webp",
+    "path": "static-site-generator/v1/themes/portfolio/afterglow-v2-640.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 10012
+  },
+  {
+    "name": "card.5823027d.webp",
+    "path": "static-site-generator/v1/themes/portfolio/card.5823027d.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 8962
+  },
+  {
     "name": "card.b67bb70f.webp",
     "path": "static-site-generator/v1/themes/portfolio/card.b67bb70f.webp",
     "project": "static-site-generator",
@@ -37256,6 +37576,14 @@
     "size": 27562
   },
   {
+    "name": "hero-v2-640.webp",
+    "path": "static-site-generator/v1/themes/portfolio/hero-v2-640.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 7816
+  },
+  {
     "name": "screenshot.02058b39.png",
     "path": "static-site-generator/v1/themes/portfolio/screenshot.02058b39.png",
     "project": "static-site-generator",
@@ -37270,6 +37598,30 @@
     "category": "themes",
     "format": "webp",
     "size": 46680
+  },
+  {
+    "name": "screenshot.6e2935c6.webp",
+    "path": "static-site-generator/v1/themes/portfolio/screenshot.6e2935c6.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 46318
+  },
+  {
+    "name": "screenshot.7d3e59e9.png",
+    "path": "static-site-generator/v1/themes/portfolio/screenshot.7d3e59e9.png",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "png",
+    "size": 264515
+  },
+  {
+    "name": "tn.d8142c25.webp",
+    "path": "static-site-generator/v1/themes/portfolio/tn.d8142c25.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 30294
   },
   {
     "name": "tn.feec9b6f.webp",
@@ -37310,6 +37662,22 @@
     "category": "themes",
     "format": "webp",
     "size": 21824
+  },
+  {
+    "name": "uncommon-v2-640.webp",
+    "path": "static-site-generator/v1/themes/portfolio/uncommon-v2-640.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 5088
+  },
+  {
+    "name": "uncommon-v2-768.webp",
+    "path": "static-site-generator/v1/themes/portfolio/uncommon-v2-768.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 6876
   },
   {
     "name": "card.96646a9e.webp",
@@ -37360,6 +37728,14 @@
     "size": 27464
   },
   {
+    "name": "card.34b79d7b.webp",
+    "path": "static-site-generator/v1/themes/research/card.34b79d7b.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 10238
+  },
+  {
     "name": "card.9593a2c3.webp",
     "path": "static-site-generator/v1/themes/research/card.9593a2c3.webp",
     "project": "static-site-generator",
@@ -37376,6 +37752,22 @@
     "size": 327283
   },
   {
+    "name": "screenshot.8a7f7e8e.png",
+    "path": "static-site-generator/v1/themes/research/screenshot.8a7f7e8e.png",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "png",
+    "size": 310938
+  },
+  {
+    "name": "screenshot.b9d8a0ec.webp",
+    "path": "static-site-generator/v1/themes/research/screenshot.b9d8a0ec.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 62720
+  },
+  {
     "name": "screenshot.e53e2d9e.webp",
     "path": "static-site-generator/v1/themes/research/screenshot.e53e2d9e.webp",
     "project": "static-site-generator",
@@ -37390,6 +37782,14 @@
     "category": "themes",
     "format": "webp",
     "size": 34686
+  },
+  {
+    "name": "tn.670bcd09.webp",
+    "path": "static-site-generator/v1/themes/research/tn.670bcd09.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 34750
   },
   {
     "name": "card.a9af0352.webp",
@@ -37464,12 +37864,28 @@
     "size": 26028
   },
   {
+    "name": "card.3da2239b.webp",
+    "path": "static-site-generator/v1/themes/science/card.3da2239b.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 9932
+  },
+  {
     "name": "card.c476475c.webp",
     "path": "static-site-generator/v1/themes/science/card.c476475c.webp",
     "project": "static-site-generator",
     "category": "themes",
     "format": "webp",
     "size": 9904
+  },
+  {
+    "name": "screenshot.08b8bd17.png",
+    "path": "static-site-generator/v1/themes/science/screenshot.08b8bd17.png",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "png",
+    "size": 132198
   },
   {
     "name": "screenshot.c5293984.png",
@@ -37486,6 +37902,14 @@
     "category": "themes",
     "format": "webp",
     "size": 54002
+  },
+  {
+    "name": "screenshot.e60570e6.webp",
+    "path": "static-site-generator/v1/themes/science/screenshot.e60570e6.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 54154
   },
   {
     "name": "tn.410d9e18.webp",
