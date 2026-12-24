@@ -13,6 +13,21 @@ into the *sprints* used during development.
 
 ## [Unreleased]
 
+## [0.0.42] - 2026-12-21
+
+### Added
+
+- **SSG gallery photograph ladders**: 97 WebP files under `clients/static-site-generator/v1/themes/{advisor,blog,ecommerce,investment,portfolio,product,saas}/`, so the ssg-themes gallery serves every photograph from CloudCDN instead of from its own origin. They add the rungs `stocks/images/` does not publish (`-480`, `-768`, `-960` and the Investment theme's `m`-prefixed mobile crop) at the gallery's bits-per-pixel budget, which keeps each theme home page inside its Lighthouse transfer budget: the stock `-640` rungs are encoded at quality 80 and weigh two to three times as much for the same photograph. The Advisor, Blog, SaaS, Investment (`architecture`) and Product files are byte-identical to the copies the gallery shipped; the Ecommerce, Portfolio and Investment (`usa-2661656`) rungs are new, encoded from the `stocks/images/<name>-1200.webp` master by the gallery's `scripts/hero_images.py` at 0.05 bpp. Blog and Ecommerce also carry their 320, 640 and 1200 px stock rungs under the theme folder, byte-identical to `stocks/images/`, because their page templates build each URL from one base. No existing file is replaced.
+- **SSG gallery previews and favicon**: 120 theme previews (`themes/<theme>/{screenshot.png,screenshot.webp,tn.webp,card.webp}` for the 30 themes) and the gallery's social card and favicon (`gallery/screenshot.png`, `gallery/favicon.ico`), each named with the first eight hex digits of its SHA-256 (`screenshot.59ec1a4d.png`) because CloudCDN serves images as immutable; a new screenshot gets a new name. Exported by the gallery's `scripts/cdn_previews.py export`.
+- **Lighter SSG home-page renditions**: 20 WebP files that keep five ssg-themes home pages inside their 50 KB Lighthouse transfer budget, each under a new name so cached copies of the earlier rungs stay valid. Advisor `office-v2-{768,960}`, Blog `{city,architecture}-v2-640` and Portfolio `{hero,uncommon,afterglow}-v2-640`, `uncommon-v2-768` and `afterglow-v2-480` re-encode the same frames at a lower WebP quality (method 6), stopping at the least reduction that passes. Ecommerce adds `desk-w{768,960,1200}`, a 2.4:1 crop of the desk photograph for its shorter desktop hero, and `desk-v2-{480,640,768}`, the full frame re-encoded from the 1920 px master at the same quality. Investment adds `usa-2661656-m{480,640,768,960,1200}`, a 2:1 crop of the Charging Bull for narrow screens, encoded from the 1920 px master at the quality of the existing rungs. All are encoded from `stocks/images/` masters; no existing file is replaced.
+- **SSG gallery previews, refreshed**: new content-hashed previews for the Blog, Ecommerce, Investment, Portfolio and Research themes after the changes above, and the current previews of the IDE, Open Source, Payments and Science themes, which changed after the first export. Exported by the gallery's `scripts/cdn_previews.py export`.
+- **SSG gallery previews, final**: content-hashed previews for the themes whose screenshots changed after the accessibility, layout-shift and readability fixes in the gallery's v0.0.6 release, and a new gallery social card. Exported by the gallery's `scripts/cdn_previews.py export`; no existing file is replaced.
+- **Cycling hero video renditions**: `stocks/videos/cycling-road-{960,1280}.{webm,mp4}` (AV1 10-bit and H.264 High, 13.7 s, no audio), 569 KB and 586 KB at 960x540, 729 KB and 759 KB at 1280x720, re-encoded from `cycling-road-1920.mp4` with light denoising. The gallery's Club theme serves them up to 48em and 90em wide; the 1920x1080 files stay for wider screens. Provenance and SHA-256 are in `stocks/videos/CREDITS.md`.
+
+### Changed
+
+- `package.json` and `package-lock.json` carry 0.0.42; `manifest.json` and `cloudcdn-paths.d.ts` regenerated.
+
 ## [0.0.41] - 2026-12-20
 
 ### Added

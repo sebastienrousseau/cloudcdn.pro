@@ -1,6 +1,6 @@
 {
   "name": "cloudcdn.pro",
-  "version": "0.0.41",
+  "version": "0.0.42",
   "private": true,
   "type": "module",
   "scripts": {
@@ -47,22 +47,22 @@
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
     "@eslint/js": "10.0.1",
-    "@playwright/test": "1.65.2",
-    "@sebastienrousseau/skeletonic-stylus": "3.0.0",
+    "@playwright/test": "1.66.0",
+    "@sebastienrousseau/skeletonic-stylus": "3.0.1",
     "@tailwindcss/cli": "4.3.5",
     "@vitest/coverage-v8": "5.1.2",
     "cross-spawn": "7.1.2",
-    "eslint": "10.16.0",
+    "eslint": "10.17.0",
     "eslint-plugin-sonarjs": "4.2.3",
     "globals": "17.15.0",
     "happy-dom": "21.0.4",
     "husky": "9.1.7",
     "tailwindcss": "4.3.5",
     "vitest": "5.1.2",
-    "wrangler": "4.171.0"
+    "wrangler": "4.173.1"
   },
   "dependencies": {
-    "@simplewebauthn/server": "14.1.0",
+    "@simplewebauthn/server": "14.2.0",
     "sharp": "0.35.6"
   },
   "engines": {
