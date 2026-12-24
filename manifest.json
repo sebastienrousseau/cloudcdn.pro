@@ -35352,6 +35352,14 @@
     "size": 102184
   },
   {
+    "name": "screenshot.4aa8daa4.png",
+    "path": "static-site-generator/v1/gallery/screenshot.4aa8daa4.png",
+    "project": "static-site-generator",
+    "category": "gallery",
+    "format": "png",
+    "size": 116356
+  },
+  {
     "name": "github-static-site-generator.png",
     "path": "static-site-generator/v1/github/github-static-site-generator.png",
     "project": "static-site-generator",
@@ -35776,6 +35784,14 @@
     "size": 31442
   },
   {
+    "name": "card.4648d073.webp",
+    "path": "static-site-generator/v1/themes/academic/card.4648d073.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 14734
+  },
+  {
     "name": "card.70332135.webp",
     "path": "static-site-generator/v1/themes/academic/card.70332135.webp",
     "project": "static-site-generator",
@@ -35792,12 +35808,28 @@
     "size": 88142
   },
   {
+    "name": "screenshot.bbdba8a1.webp",
+    "path": "static-site-generator/v1/themes/academic/screenshot.bbdba8a1.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 82066
+  },
+  {
     "name": "screenshot.e391acde.png",
     "path": "static-site-generator/v1/themes/academic/screenshot.e391acde.png",
     "project": "static-site-generator",
     "category": "themes",
     "format": "png",
     "size": 413507
+  },
+  {
+    "name": "screenshot.f53f0ef7.png",
+    "path": "static-site-generator/v1/themes/academic/screenshot.f53f0ef7.png",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "png",
+    "size": 315074
   },
   {
     "name": "tn.2f73235c.webp",
@@ -36072,12 +36104,36 @@
     "size": 23574
   },
   {
+    "name": "card.2bc4b7f7.webp",
+    "path": "static-site-generator/v1/themes/audio/card.2bc4b7f7.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 8258
+  },
+  {
     "name": "card.af030a35.webp",
     "path": "static-site-generator/v1/themes/audio/card.af030a35.webp",
     "project": "static-site-generator",
     "category": "themes",
     "format": "webp",
     "size": 8180
+  },
+  {
+    "name": "screenshot.596e65c8.png",
+    "path": "static-site-generator/v1/themes/audio/screenshot.596e65c8.png",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "png",
+    "size": 258393
+  },
+  {
+    "name": "screenshot.c03ecafe.webp",
+    "path": "static-site-generator/v1/themes/audio/screenshot.c03ecafe.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 43744
   },
   {
     "name": "screenshot.f6726a8b.webp",
@@ -36102,6 +36158,14 @@
     "category": "themes",
     "format": "webp",
     "size": 15648
+  },
+  {
+    "name": "tn.d6608cb8.webp",
+    "path": "static-site-generator/v1/themes/audio/tn.d6608cb8.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 15916
   },
   {
     "name": "card.390276f3.webp",
@@ -36288,6 +36352,14 @@
     "size": 343691
   },
   {
+    "name": "screenshot.dd76e09f.png",
+    "path": "static-site-generator/v1/themes/blog/screenshot.dd76e09f.png",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "png",
+    "size": 330388
+  },
+  {
     "name": "screenshot.e51103dc.webp",
     "path": "static-site-generator/v1/themes/blog/screenshot.e51103dc.webp",
     "project": "static-site-generator",
@@ -36312,12 +36384,28 @@
     "size": 23154
   },
   {
+    "name": "card.7c9c5cba.webp",
+    "path": "static-site-generator/v1/themes/cli/card.7c9c5cba.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 10248
+  },
+  {
     "name": "card.ef979373.webp",
     "path": "static-site-generator/v1/themes/cli/card.ef979373.webp",
     "project": "static-site-generator",
     "category": "themes",
     "format": "webp",
     "size": 10206
+  },
+  {
+    "name": "screenshot.266be4f6.png",
+    "path": "static-site-generator/v1/themes/cli/screenshot.266be4f6.png",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "png",
+    "size": 222227
   },
   {
     "name": "screenshot.41ac4e5e.png",
@@ -36336,12 +36424,36 @@
     "size": 57360
   },
   {
+    "name": "screenshot.964c9eb2.webp",
+    "path": "static-site-generator/v1/themes/cli/screenshot.964c9eb2.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 57930
+  },
+  {
     "name": "tn.5a9f827c.webp",
     "path": "static-site-generator/v1/themes/cli/tn.5a9f827c.webp",
     "project": "static-site-generator",
     "category": "themes",
     "format": "webp",
     "size": 22384
+  },
+  {
+    "name": "tn.62fcc04f.webp",
+    "path": "static-site-generator/v1/themes/cli/tn.62fcc04f.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 22386
+  },
+  {
+    "name": "card.a90485e5.webp",
+    "path": "static-site-generator/v1/themes/club/card.a90485e5.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 14676
   },
   {
     "name": "card.f83ace30.webp",
@@ -36368,12 +36480,36 @@
     "size": 1141555
   },
   {
+    "name": "screenshot.b33f3cf3.webp",
+    "path": "static-site-generator/v1/themes/club/screenshot.b33f3cf3.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 84986
+  },
+  {
+    "name": "screenshot.f67000fa.png",
+    "path": "static-site-generator/v1/themes/club/screenshot.f67000fa.png",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "png",
+    "size": 1142376
+  },
+  {
     "name": "tn.54f38621.webp",
     "path": "static-site-generator/v1/themes/club/tn.54f38621.webp",
     "project": "static-site-generator",
     "category": "themes",
     "format": "webp",
     "size": 47838
+  },
+  {
+    "name": "tn.c6bc2eb7.webp",
+    "path": "static-site-generator/v1/themes/club/tn.c6bc2eb7.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 50154
   },
   {
     "name": "card.4c7d785b.webp",
@@ -36480,6 +36616,22 @@
     "size": 7870
   },
   {
+    "name": "card.9f2c287f.webp",
+    "path": "static-site-generator/v1/themes/docs/card.9f2c287f.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 7876
+  },
+  {
+    "name": "screenshot.1d8288e2.webp",
+    "path": "static-site-generator/v1/themes/docs/screenshot.1d8288e2.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 44390
+  },
+  {
     "name": "screenshot.2e9a69a8.png",
     "path": "static-site-generator/v1/themes/docs/screenshot.2e9a69a8.png",
     "project": "static-site-generator",
@@ -36494,6 +36646,22 @@
     "category": "themes",
     "format": "webp",
     "size": 38320
+  },
+  {
+    "name": "screenshot.cf9cd62d.png",
+    "path": "static-site-generator/v1/themes/docs/screenshot.cf9cd62d.png",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "png",
+    "size": 95153
+  },
+  {
+    "name": "tn.55af3bde.webp",
+    "path": "static-site-generator/v1/themes/docs/tn.55af3bde.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 26254
   },
   {
     "name": "tn.df25c02d.webp",
@@ -36944,6 +37112,14 @@
     "size": 18428
   },
   {
+    "name": "card.01723226.webp",
+    "path": "static-site-generator/v1/themes/generator/card.01723226.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 6968
+  },
+  {
     "name": "card.b2949656.webp",
     "path": "static-site-generator/v1/themes/generator/card.b2949656.webp",
     "project": "static-site-generator",
@@ -36960,6 +37136,22 @@
     "size": 95726
   },
   {
+    "name": "screenshot.15a17aef.png",
+    "path": "static-site-generator/v1/themes/generator/screenshot.15a17aef.png",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "png",
+    "size": 97001
+  },
+  {
+    "name": "screenshot.5bddd536.webp",
+    "path": "static-site-generator/v1/themes/generator/screenshot.5bddd536.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 41514
+  },
+  {
     "name": "screenshot.81814e8b.webp",
     "path": "static-site-generator/v1/themes/generator/screenshot.81814e8b.webp",
     "project": "static-site-generator",
@@ -36974,6 +37166,14 @@
     "category": "themes",
     "format": "webp",
     "size": 18116
+  },
+  {
+    "name": "tn.7bd78d95.webp",
+    "path": "static-site-generator/v1/themes/generator/tn.7bd78d95.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 21362
   },
   {
     "name": "card.1468aab1.webp",
@@ -37248,6 +37448,14 @@
     "size": 25830
   },
   {
+    "name": "card.75fc6489.webp",
+    "path": "static-site-generator/v1/themes/opensource/card.75fc6489.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 7308
+  },
+  {
     "name": "card.921bc9c3.webp",
     "path": "static-site-generator/v1/themes/opensource/card.921bc9c3.webp",
     "project": "static-site-generator",
@@ -37280,6 +37488,14 @@
     "size": 113914
   },
   {
+    "name": "screenshot.5ceddbad.webp",
+    "path": "static-site-generator/v1/themes/opensource/screenshot.5ceddbad.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 43924
+  },
+  {
     "name": "screenshot.964248ce.webp",
     "path": "static-site-generator/v1/themes/opensource/screenshot.964248ce.webp",
     "project": "static-site-generator",
@@ -37288,12 +37504,28 @@
     "size": 40120
   },
   {
+    "name": "screenshot.a138106a.png",
+    "path": "static-site-generator/v1/themes/opensource/screenshot.a138106a.png",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "png",
+    "size": 115749
+  },
+  {
     "name": "screenshot.f7da24d8.png",
     "path": "static-site-generator/v1/themes/opensource/screenshot.f7da24d8.png",
     "project": "static-site-generator",
     "category": "themes",
     "format": "png",
     "size": 113574
+  },
+  {
+    "name": "tn.0a6e7074.webp",
+    "path": "static-site-generator/v1/themes/opensource/tn.0a6e7074.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 24308
   },
   {
     "name": "tn.a70d6ab4.webp",
@@ -37350,6 +37582,14 @@
     "category": "themes",
     "format": "webp",
     "size": 75418
+  },
+  {
+    "name": "tn.972e3b9c.webp",
+    "path": "static-site-generator/v1/themes/payments/tn.972e3b9c.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 29440
   },
   {
     "name": "tn.a5d6d875.webp",
@@ -37680,6 +37920,14 @@
     "size": 6876
   },
   {
+    "name": "card.118413a7.webp",
+    "path": "static-site-generator/v1/themes/product/card.118413a7.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 9752
+  },
+  {
     "name": "card.96646a9e.webp",
     "path": "static-site-generator/v1/themes/product/card.96646a9e.webp",
     "project": "static-site-generator",
@@ -37712,12 +37960,36 @@
     "size": 55004
   },
   {
+    "name": "screenshot.3efdb78c.webp",
+    "path": "static-site-generator/v1/themes/product/screenshot.3efdb78c.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 58674
+  },
+  {
+    "name": "screenshot.4143b501.png",
+    "path": "static-site-generator/v1/themes/product/screenshot.4143b501.png",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "png",
+    "size": 181760
+  },
+  {
     "name": "screenshot.da61db22.png",
     "path": "static-site-generator/v1/themes/product/screenshot.da61db22.png",
     "project": "static-site-generator",
     "category": "themes",
     "format": "png",
     "size": 181553
+  },
+  {
+    "name": "tn.52144d51.webp",
+    "path": "static-site-generator/v1/themes/product/tn.52144d51.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 31102
   },
   {
     "name": "tn.90e0690a.webp",
@@ -37974,6 +38246,14 @@
     "category": "themes",
     "format": "webp",
     "size": 60222
+  },
+  {
+    "name": "screenshot.e9c2f78e.png",
+    "path": "static-site-generator/v1/themes/specification/screenshot.e9c2f78e.png",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "png",
+    "size": 133869
   },
   {
     "name": "tn.1d6e8a41.webp",
