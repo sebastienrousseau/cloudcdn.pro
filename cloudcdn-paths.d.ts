@@ -4566,6 +4566,7 @@ export type CdnPath =
   | "static-site-generator/v1/themes/cli/tn.62fcc04f.webp"
   | "static-site-generator/v1/themes/club/card.a90485e5.webp"
   | "static-site-generator/v1/themes/club/card.f83ace30.webp"
+  | "static-site-generator/v1/themes/club/cycling-road-p720.webp"
   | "static-site-generator/v1/themes/club/screenshot.3ae1a128.webp"
   | "static-site-generator/v1/themes/club/screenshot.a07e91f4.png"
   | "static-site-generator/v1/themes/club/screenshot.b33f3cf3.webp"

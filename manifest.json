@@ -36464,6 +36464,14 @@
     "size": 14900
   },
   {
+    "name": "cycling-road-p720.webp",
+    "path": "static-site-generator/v1/themes/club/cycling-road-p720.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 35858
+  },
+  {
     "name": "screenshot.3ae1a128.webp",
     "path": "static-site-generator/v1/themes/club/screenshot.3ae1a128.webp",
     "project": "static-site-generator",

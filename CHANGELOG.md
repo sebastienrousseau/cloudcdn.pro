@@ -19,6 +19,8 @@ into the *sprints* used during development.
 
 - **SSG gallery previews, refreshed**: 11 content-hashed previews under `clients/static-site-generator/v1/themes/{opensource,payments,specification}/` for the three ssg-themes designs that changed in the gallery's v0.0.6 release. Exported by the gallery's `scripts/cdn_previews.py export`; no existing file is replaced.
 
+- **Upright cycling still**: `clients/static-site-generator/v1/themes/club/cycling-road-p720.webp` (720x1080, 36 KB), a 2:3 crop of `stocks/images/cycling-road-1920.webp` for the Club theme's hero on portrait screens. It replaces a 55 KB wide frame there, of which a phone showed 30%.
+
 ### Security
 
 - `mcp/` requires `hono` 4.13.26 or later, which checks the `Host` header in its AWS Lambda adapters (GHSA-fchq-xxfc-3c5m, low severity).
