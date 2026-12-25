@@ -13,6 +13,16 @@ into the *sprints* used during development.
 
 ## [Unreleased]
 
+## [0.0.44] - 2026-12-25
+
+### Added
+
+- **Lighter Ecommerce and Portfolio rungs**: `ecommerce/chair-v2-320.webp` (4.5 KB to 2.7 KB), `ecommerce/vases-v2-320.webp` (3.0 KB to 1.8 KB) and `portfolio/hero-v3-640.webp` (7.8 KB to 7.0 KB) under `clients/static-site-generator/v1/themes/`, encoded again from the 1200 px masters. The old rungs put the two ssg-themes home pages over their 50 KB limit. No existing file is replaced.
+
+### Changed
+
+- `package.json` and `package-lock.json` carry 0.0.44; `manifest.json` and `cloudcdn-paths.d.ts` regenerated.
+
 ## [0.0.43] - 2026-12-25
 
 ### Added
