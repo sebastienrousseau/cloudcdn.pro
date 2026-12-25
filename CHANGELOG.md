@@ -13,6 +13,20 @@ into the *sprints* used during development.
 
 ## [Unreleased]
 
+## [0.0.43] - 2026-12-25
+
+### Added
+
+- **SSG gallery previews, refreshed**: 11 content-hashed previews under `clients/static-site-generator/v1/themes/{opensource,payments,specification}/` for the three ssg-themes designs that changed in the gallery's v0.0.6 release. Exported by the gallery's `scripts/cdn_previews.py export`; no existing file is replaced.
+
+### Security
+
+- `mcp/` requires `hono` 4.13.26 or later, which checks the `Host` header in its AWS Lambda adapters (GHSA-fchq-xxfc-3c5m, low severity).
+
+### Changed
+
+- `package.json` and `package-lock.json` carry 0.0.43; `manifest.json` and `cloudcdn-paths.d.ts` regenerated.
+
 ## [0.0.42] - 2026-12-21
 
 ### Added

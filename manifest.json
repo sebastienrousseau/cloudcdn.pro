@@ -37448,6 +37448,14 @@
     "size": 25830
   },
   {
+    "name": "card.32c2ec1e.webp",
+    "path": "static-site-generator/v1/themes/opensource/card.32c2ec1e.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 7302
+  },
+  {
     "name": "card.75fc6489.webp",
     "path": "static-site-generator/v1/themes/opensource/card.75fc6489.webp",
     "project": "static-site-generator",
@@ -37478,6 +37486,14 @@
     "category": "themes",
     "format": "webp",
     "size": 40032
+  },
+  {
+    "name": "screenshot.2476129e.webp",
+    "path": "static-site-generator/v1/themes/opensource/screenshot.2476129e.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 43978
   },
   {
     "name": "screenshot.3ff28efe.png",
@@ -37512,6 +37528,14 @@
     "size": 115749
   },
   {
+    "name": "screenshot.dbb9900a.png",
+    "path": "static-site-generator/v1/themes/opensource/screenshot.dbb9900a.png",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "png",
+    "size": 115161
+  },
+  {
     "name": "screenshot.f7da24d8.png",
     "path": "static-site-generator/v1/themes/opensource/screenshot.f7da24d8.png",
     "project": "static-site-generator",
@@ -37544,6 +37568,14 @@
     "size": 13542
   },
   {
+    "name": "card.8c53d1f2.webp",
+    "path": "static-site-generator/v1/themes/payments/card.8c53d1f2.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 14408
+  },
+  {
     "name": "card.fc87dff2.webp",
     "path": "static-site-generator/v1/themes/payments/card.fc87dff2.webp",
     "project": "static-site-generator",
@@ -37552,12 +37584,28 @@
     "size": 13852
   },
   {
+    "name": "screenshot.1cead47b.webp",
+    "path": "static-site-generator/v1/themes/payments/screenshot.1cead47b.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 91758
+  },
+  {
     "name": "screenshot.468e742d.png",
     "path": "static-site-generator/v1/themes/payments/screenshot.468e742d.png",
     "project": "static-site-generator",
     "category": "themes",
     "format": "png",
     "size": 288498
+  },
+  {
+    "name": "screenshot.674f6508.png",
+    "path": "static-site-generator/v1/themes/payments/screenshot.674f6508.png",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "png",
+    "size": 294954
   },
   {
     "name": "screenshot.7311b673.webp",
@@ -37582,6 +37630,14 @@
     "category": "themes",
     "format": "webp",
     "size": 75418
+  },
+  {
+    "name": "tn.4af5f413.webp",
+    "path": "static-site-generator/v1/themes/payments/tn.4af5f413.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 29238
   },
   {
     "name": "tn.972e3b9c.webp",
@@ -38232,6 +38288,14 @@
     "size": 10640
   },
   {
+    "name": "card.ab0e3435.webp",
+    "path": "static-site-generator/v1/themes/specification/card.ab0e3435.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 11146
+  },
+  {
     "name": "screenshot.0983a124.png",
     "path": "static-site-generator/v1/themes/specification/screenshot.0983a124.png",
     "project": "static-site-generator",
@@ -38240,12 +38304,28 @@
     "size": 133867
   },
   {
+    "name": "screenshot.72ac955b.webp",
+    "path": "static-site-generator/v1/themes/specification/screenshot.72ac955b.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 63604
+  },
+  {
     "name": "screenshot.799fa980.webp",
     "path": "static-site-generator/v1/themes/specification/screenshot.799fa980.webp",
     "project": "static-site-generator",
     "category": "themes",
     "format": "webp",
     "size": 60222
+  },
+  {
+    "name": "screenshot.a24ec5d3.png",
+    "path": "static-site-generator/v1/themes/specification/screenshot.a24ec5d3.png",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "png",
+    "size": 190983
   },
   {
     "name": "screenshot.e9c2f78e.png",
@@ -38262,6 +38342,14 @@
     "category": "themes",
     "format": "webp",
     "size": 33522
+  },
+  {
+    "name": "tn.93fffbea.webp",
+    "path": "static-site-generator/v1/themes/specification/tn.93fffbea.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 32890
   },
   {
     "name": "title-static-site-generator.svg",
