@@ -36744,6 +36744,14 @@
     "size": 22148
   },
   {
+    "name": "chair-v2-320.webp",
+    "path": "static-site-generator/v1/themes/ecommerce/chair-v2-320.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 2696
+  },
+  {
     "name": "chair.webp",
     "path": "static-site-generator/v1/themes/ecommerce/chair.webp",
     "project": "static-site-generator",
@@ -37078,6 +37086,14 @@
     "category": "themes",
     "format": "webp",
     "size": 13420
+  },
+  {
+    "name": "vases-v2-320.webp",
+    "path": "static-site-generator/v1/themes/ecommerce/vases-v2-320.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 1800
   },
   {
     "name": "vases.webp",
@@ -37886,6 +37902,14 @@
     "category": "themes",
     "format": "webp",
     "size": 7816
+  },
+  {
+    "name": "hero-v3-640.webp",
+    "path": "static-site-generator/v1/themes/portfolio/hero-v3-640.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 6954
   },
   {
     "name": "screenshot.02058b39.png",
