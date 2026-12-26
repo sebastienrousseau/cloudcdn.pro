@@ -12928,6 +12928,14 @@
     "size": 67386
   },
   {
+    "name": "draft.svg",
+    "path": "draft/v1/logos/draft.svg",
+    "project": "draft",
+    "category": "logos",
+    "format": "svg",
+    "size": 1688
+  },
+  {
     "name": "favicon.ico",
     "path": "dtt/favicon.ico",
     "project": "dtt",
