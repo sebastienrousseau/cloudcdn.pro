@@ -13,6 +13,13 @@ into the *sprints* used during development.
 
 ## [Unreleased]
 
+## [0.0.46] - 2026-12-26
+
+### Changed
+
+- **Contact address in `KEYS.asc`**: the five release signing keys now list `contact@sebastienrousseau.com` next to the GitHub noreply address. The keys are the same, and signatures still verify with `sebastienrousseau@users.noreply.github.com`.
+- `package.json` and `package-lock.json` carry 0.0.46.
+
 ## [0.0.45] - 2026-12-26
 
 ### Fixed
