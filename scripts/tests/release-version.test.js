@@ -32,50 +32,46 @@ describe('releaseState', () => {
   // Reproduces the stale reopen: v0.0.21-v0.0.24 were merged but never
   // tagged, so a tags-only lookup answered 0.0.21 and the bots reopened
   // "prepare v0.0.21" after it had shipped.
-  it('counts merged release branches when tags lag behind', () => {
+  it('counts the version merged to main when tags lag behind', () => {
     const state = releaseState({
       tags: ['v0.0.19', 'v0.0.20', 'v0.1.0'],
-      mergedBranches: ['feat/v0.0.21', 'feat/v0.0.24', 'feat/v0.0.22', 'feat/v0.0.23'],
+      packageVersion: '0.0.24',
       openBranches: [],
-      fallback: '0.0.1',
     });
     expect(state).toEqual({ current: '0.0.24', next: '0.0.25', open: null });
   });
 
-  it('ignores legacy and non-release branches', () => {
+  // Reproduces PR #309: bot branches up to feat/v0.0.52 were merged between
+  // releases without shipping those versions, so counting merged branch
+  // names answered 0.0.53 while main carried 0.0.43.
+  it('ignores the numbers of merged branches that never shipped', () => {
     const state = releaseState({
-      tags: ['v0.0.20'],
-      mergedBranches: ['feat/v0.1.1', 'feat/v2-followups', 'dependabot/npm/x', 'feat/v0.0.9'],
+      tags: ['v0.0.40', 'v0.0.41'],
+      packageVersion: '0.0.43',
+      mergedBranches: ['feat/v0.0.43', 'feat/v0.0.52', 'feat/v0.0.51'],
       openBranches: [],
-      fallback: '0.0.1',
     });
-    expect(state.current).toBe('0.0.20');
-    expect(state.next).toBe('0.0.21');
+    expect(state).toEqual({ current: '0.0.43', next: '0.0.44', open: null });
   });
 
-  it('prefers a newer tag over older merged branches', () => {
-    const state = releaseState({
-      tags: ['v0.0.30'],
-      mergedBranches: ['feat/v0.0.29'],
-      openBranches: [],
-      fallback: '0.0.1',
-    });
+  it('prefers a newer tag over an older package version', () => {
+    const state = releaseState({ tags: ['v0.0.30'], packageVersion: '0.0.29', openBranches: [] });
     expect(state.next).toBe('0.0.31');
   });
 
   it('reports an open release PR so bots do not open a second one', () => {
     const state = releaseState({
       tags: ['v0.0.20'],
-      mergedBranches: ['feat/v0.0.24'],
+      packageVersion: '0.0.24',
       openBranches: ['dependabot/npm/x', 'feat/v0.0.25'],
-      fallback: '0.0.1',
     });
     expect(state.open).toBe('feat/v0.0.25');
   });
 
-  it('falls back to package.json when nothing is known', () => {
-    expect(releaseState({ tags: [], mergedBranches: [], openBranches: [], fallback: '0.0.7' }))
+  it('uses the package version when no release is tagged', () => {
+    expect(releaseState({ tags: [], packageVersion: '0.0.7', openBranches: [] }))
       .toEqual({ current: '0.0.7', next: '0.0.8', open: null });
+    expect(releaseState({ tags: [], packageVersion: '0.1.0', openBranches: [] }).next).toBe('0.1.1');
   });
 });
 

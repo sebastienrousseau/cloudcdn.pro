@@ -13,6 +13,16 @@ into the *sprints* used during development.
 
 ## [Unreleased]
 
+## [0.0.45] - 2026-12-26
+
+### Fixed
+
+- **Bots number their pull requests correctly**: `scripts/release/next-version.mjs` takes the current version from the latest `v0.0.*` tag and the `package.json` version on `main`. It used to count merged branch names too, and bot branches up to `feat/v0.0.52` had merged without those versions shipping, so the image workflow opened "prepare v0.0.53" (#309) right after 0.0.43.
+
+### Changed
+
+- `package.json` and `package-lock.json` carry 0.0.45.
+
 ## [0.0.44] - 2026-12-25
 
 ### Added
