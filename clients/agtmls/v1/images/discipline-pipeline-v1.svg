@@ -1,0 +1,291 @@
+<!-- SPDX-FileCopyrightText: 2026 Sebastien Rousseau -->
+<!-- SPDX-License-Identifier: Apache-2.0 OR MIT -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 989" width="1600" height="989" role="img" aria-label="Engineering Discipline Skills Pipeline">
+  <defs>
+    <linearGradient id="heroBanner" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0B1220"/>
+      <stop offset="55%" stop-color="#172554"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+    <linearGradient id="canvasBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#F1F5F9"/>
+    </linearGradient>
+    <pattern id="dotGrid" width="21" height="21" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.15" fill="#CBD5E1" opacity="0.55"/>
+    </pattern>
+    <pattern id="heroGrid" width="34" height="34" patternUnits="userSpaceOnUse">
+      <path d="M 34 0 L 0 0 0 34" fill="none" stroke="#60A5FA" stroke-opacity="0.12" stroke-width="1"/>
+    </pattern>
+    <filter id="cardShadow" x="-6%" y="-8%" width="112%" height="122%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0F172A" flood-opacity="0.08"/>
+      <feDropShadow dx="0" dy="1" stdDeviation="2" flood-color="#0F172A" flood-opacity="0.04"/>
+    </filter>
+    <filter id="zoneShadow" x="-3%" y="-4%" width="106%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#0F172A" flood-opacity="0.05"/>
+    </filter>
+    <filter id="iconGlow" x="-12%" y="-12%" width="124%" height="130%">
+      <feDropShadow dx="0" dy="3" stdDeviation="3.5" flood-color="#0F172A" flood-opacity="0.18"/>
+    </filter>
+    <clipPath id="canvasClip">
+      <rect x="1" y="1" width="1598" height="987" rx="20"/>
+    </clipPath>
+    <linearGradient id="iconGrad_blue" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1A73E8"/><stop offset="100%" stop-color="#1E40AF"/></linearGradient>
+    <linearGradient id="zoneGrad_blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#E8F1FF"/><stop offset="100%" stop-color="#F5F9FF"/></linearGradient>
+    <marker id="arrow_blue" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 L 3.2 6 z" fill="#1A73E8"/></marker>
+    <linearGradient id="iconGrad_indigo" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#6366F1"/><stop offset="100%" stop-color="#3730A3"/></linearGradient>
+    <linearGradient id="zoneGrad_indigo" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#E8EAFF"/><stop offset="100%" stop-color="#F5F6FF"/></linearGradient>
+    <marker id="arrow_indigo" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 L 3.2 6 z" fill="#4F46E5"/></marker>
+    <linearGradient id="iconGrad_teal" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#14B8A6"/><stop offset="100%" stop-color="#0F766E"/></linearGradient>
+    <linearGradient id="zoneGrad_teal" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#DCFDF6"/><stop offset="100%" stop-color="#F2FEFB"/></linearGradient>
+    <marker id="arrow_teal" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 L 3.2 6 z" fill="#0D9488"/></marker>
+    <linearGradient id="iconGrad_emerald" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#22C55E"/><stop offset="100%" stop-color="#15803D"/></linearGradient>
+    <linearGradient id="zoneGrad_emerald" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#DCFCE7"/><stop offset="100%" stop-color="#F2FDF5"/></linearGradient>
+    <marker id="arrow_emerald" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 L 3.2 6 z" fill="#16A34A"/></marker>
+    <linearGradient id="iconGrad_coral" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#F97316"/><stop offset="100%" stop-color="#C2410C"/></linearGradient>
+    <linearGradient id="zoneGrad_coral" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFEDD5"/><stop offset="100%" stop-color="#FFF8F1"/></linearGradient>
+    <marker id="arrow_coral" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 L 3.2 6 z" fill="#EA580C"/></marker>
+    <linearGradient id="iconGrad_amber" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#F59E0B"/><stop offset="100%" stop-color="#B45309"/></linearGradient>
+    <linearGradient id="zoneGrad_amber" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FEF3C7"/><stop offset="100%" stop-color="#FFFBEB"/></linearGradient>
+    <marker id="arrow_amber" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 L 3.2 6 z" fill="#D97706"/></marker>
+    <linearGradient id="iconGrad_purple" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#8B5CF6"/><stop offset="100%" stop-color="#5B21B6"/></linearGradient>
+    <linearGradient id="zoneGrad_purple" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#EDE9FE"/><stop offset="100%" stop-color="#F7F5FF"/></linearGradient>
+    <marker id="arrow_purple" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 L 3.2 6 z" fill="#7C3AED"/></marker>
+    <linearGradient id="iconGrad_slate" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#475569"/><stop offset="100%" stop-color="#1E293B"/></linearGradient>
+    <linearGradient id="zoneGrad_slate" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#E2E8F0"/><stop offset="100%" stop-color="#F8FAFC"/></linearGradient>
+    <marker id="arrow_slate" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 L 3.2 6 z" fill="#334155"/></marker>
+  </defs>
+
+  <!-- Outer Rounded Canvas with Subtle Dot Matrix -->
+  <g clip-path="url(#canvasClip)">
+    <rect x="0" y="0" width="1600" height="989" fill="url(#canvasBg)"/>
+    <rect x="0" y="116" width="1600" height="873" fill="url(#dotGrid)"/>
+    <rect x="0" y="0" width="1600" height="116" fill="url(#heroBanner)"/>
+    <rect x="0" y="0" width="1600" height="116" fill="url(#heroGrid)"/>
+    <rect x="0" y="112" width="1600" height="4" fill="#38BDF8" opacity="0.85"/>
+  </g>
+  <rect x="1" y="1" width="1598" height="987" rx="20" fill="none" stroke="#94A3B8" stroke-width="1.6"/>
+
+  <!-- Hero Content (Symmetric 55px horizontal, 21px vertical rhythm) -->
+  <rect x="55" y="19" width="172" height="24" rx="12" fill="#38BDF8" fill-opacity="0.22" stroke="#7DD3FC" stroke-width="1"/>
+  <text x="141.2" y="34.8" text-anchor="middle" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="11" font-weight="700" letter-spacing="1.0" fill="#E0F2FE">DISCIPLINE PIPELINE</text>
+
+  <text x="55" y="73" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="27" font-weight="800" letter-spacing="-0.3" fill="#FFFFFF">Engineering Discipline Skills Pipeline</text>
+  <text x="55" y="97" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="13.8" font-weight="400" fill="#CBD5E1">Seven portable general skills (bundle: null) governing day-to-day software engineering in sequence across any language.</text>
+
+  <!-- Right Spec Pill (vertically centered in 112px hero body) -->
+  <rect x="1260" y="37" width="285" height="38" rx="10" fill="#FFFFFF" fill-opacity="0.12" stroke="#93C5FD" stroke-opacity="0.55" stroke-width="1.2"/>
+  <text x="1402.6" y="60.5" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#F8FAFC">7 General Skills  |  bundle: null</text>
+
+  <g>
+    <rect x="55.0" y="150.0" width="728.0" height="347.5" rx="16" fill="url(#zoneGrad_blue)" stroke="#93C5FD" stroke-width="1.8" filter="url(#zoneShadow)"/>
+    <rect x="55.0" y="164.0" width="8" height="319.5" rx="4" fill="url(#iconGrad_blue)"/>
+    <rect x="84.0" y="171.0" width="78.6" height="26" rx="8" fill="url(#iconGrad_blue)"/>
+    <text x="123.3" y="188.0" text-anchor="middle" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="11.2" font-weight="800" letter-spacing="0.7" fill="#FFFFFF">PHASE 1</text>
+    <text x="175.6" y="189.5" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="16.5" font-weight="700" fill="#0F172A">Plan &amp; Build</text>
+    <text x="762.0" y="188.5" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="500" fill="#1E3A8A" opacity="0.85">Before &amp; during coding</text>
+  </g>
+  <g>
+    <rect x="817.0" y="150.0" width="728.0" height="347.5" rx="16" fill="url(#zoneGrad_teal)" stroke="#5EEAD4" stroke-width="1.8" filter="url(#zoneShadow)"/>
+    <rect x="817.0" y="164.0" width="8" height="319.5" rx="4" fill="url(#iconGrad_teal)"/>
+    <rect x="846.0" y="171.0" width="78.6" height="26" rx="8" fill="url(#iconGrad_teal)"/>
+    <text x="885.3" y="188.0" text-anchor="middle" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="11.2" font-weight="800" letter-spacing="0.7" fill="#FFFFFF">PHASE 2</text>
+    <text x="937.6" y="189.5" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="16.5" font-weight="700" fill="#0F172A">Diagnose &amp; Verify</text>
+    <text x="1524.0" y="188.5" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="500" fill="#115E59" opacity="0.85">Root-cause &amp; proof</text>
+  </g>
+  <g>
+    <rect x="55.0" y="552.5" width="1490.0" height="347.5" rx="16" fill="url(#zoneGrad_purple)" stroke="#C4B5FD" stroke-width="1.8" filter="url(#zoneShadow)"/>
+    <rect x="55.0" y="566.5" width="8" height="319.5" rx="4" fill="url(#iconGrad_purple)"/>
+    <rect x="84.0" y="573.5" width="78.6" height="26" rx="8" fill="url(#iconGrad_purple)"/>
+    <text x="123.3" y="590.5" text-anchor="middle" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="11.2" font-weight="800" letter-spacing="0.7" fill="#FFFFFF">PHASE 3</text>
+    <text x="175.6" y="592.0" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="16.5" font-weight="700" fill="#0F172A">Polish, Review &amp; Handoff</text>
+    <text x="1524.0" y="591.0" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="500" fill="#4C1D95" opacity="0.85">Human-voice diffs, review rigor &amp; actionable handoff</text>
+  </g>
+  <g>
+    <rect x="84.0" y="218.0" width="322.0" height="258.5" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" filter="url(#cardShadow)"/>
+    <rect x="85.0" y="219.0" width="320.0" height="4.5" rx="2.2" fill="url(#iconGrad_blue)"/>
+      <g filter="url(#iconGlow)">
+    <rect x="105.0" y="243.0" width="52.0" height="52.0" rx="13.0" fill="url(#iconGrad_blue)"/>
+    <rect x="106.0" y="244.0" width="50.0" height="23.4" rx="11.4" fill="#FFFFFF" opacity="0.14"/>
+    <g transform="translate(114.9,252.9) scale(1.008)"><rect x="5.5" y="3.5" width="21" height="25" rx="3" fill="#BAE6FD" fill-opacity="0.28" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10.5" cy="10.5" r="1.5" fill="#FFFFFF"/><line x1="14.5" y1="10.5" x2="22" y2="10.5" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10.5" cy="16" r="1.5" fill="#FFFFFF"/><line x1="14.5" y1="16" x2="22" y2="16" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10.5" cy="21.5" r="1.5" fill="#FFFFFF"/><line x1="14.5" y1="21.5" x2="19.5" y2="21.5" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </g>
+    <circle cx="369.0" cy="260.0" r="16" fill="url(#iconGrad_blue)"/>
+    <text x="369.0" y="265.0" text-anchor="middle" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="13.5" font-weight="800" fill="#FFFFFF">01</text>
+    <text x="173.0" y="265.0" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="17" font-weight="700" fill="#0F172A">Decompose</text>
+    <text x="173.0" y="285.0" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="12" font-weight="600" fill="#1E3A8A">Step 1 of 7</text>
+
+    <rect x="105.0" y="311.0" width="113.6" height="26" rx="7" fill="#DBEAFE" stroke="#93C5FD" stroke-width="1"/>
+    <text x="161.8" y="328.0" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#1E3A8A">writing-plans</text>
+
+    <line x1="105.0" y1="353.0" x2="385.0" y2="353.0" stroke="#E2E8F0" stroke-width="1.2"/>
+
+    <text x="105.0" y="381.0" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="14.5" font-weight="700" fill="#0F172A">Observable steps only</text>
+    <text x="105.0" y="404.0" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="12.8" fill="#475569">Break down work before editing code.</text>
+    <rect x="105.0" y="431.5" width="53.0" height="24" rx="6" fill="#DBEAFE" stroke="#93C5FD" stroke-width="1"/><text x="131.5" y="447.3" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#1E3A8A">scope</text>
+  <rect x="166.0" y="431.5" width="81.0" height="24" rx="6" fill="#DBEAFE" stroke="#93C5FD" stroke-width="1"/><text x="206.5" y="447.3" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#1E3A8A">task list</text>
+  </g>
+  <g>
+    <rect x="440.0" y="218.0" width="322.0" height="258.5" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" filter="url(#cardShadow)"/>
+    <rect x="441.0" y="219.0" width="320.0" height="4.5" rx="2.2" fill="url(#iconGrad_indigo)"/>
+      <g filter="url(#iconGlow)">
+    <rect x="461.0" y="243.0" width="52.0" height="52.0" rx="13.0" fill="url(#iconGrad_indigo)"/>
+    <rect x="462.0" y="244.0" width="50.0" height="23.4" rx="11.4" fill="#FFFFFF" opacity="0.14"/>
+    <g transform="translate(470.9,252.9) scale(1.008)"><rect x="3.5" y="3.5" width="10.5" height="10.5" rx="2.5" fill="#C7D2FE" fill-opacity="0.32" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><rect x="18" y="3.5" width="10.5" height="10.5" rx="2.5" fill="#C7D2FE" fill-opacity="0.18" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><rect x="3.5" y="18" width="10.5" height="10.5" rx="2.5" fill="#C7D2FE" fill-opacity="0.18" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23.2" cy="23.2" r="5.5" fill="#C7D2FE" fill-opacity="0.35" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M20.6 23.2l1.8 1.9 3.6-3.7" fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </g>
+    <circle cx="725.0" cy="260.0" r="16" fill="url(#iconGrad_indigo)"/>
+    <text x="725.0" y="265.0" text-anchor="middle" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="13.5" font-weight="800" fill="#FFFFFF">02</text>
+    <text x="529.0" y="265.0" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="17" font-weight="700" fill="#0F172A">Build (TDD)</text>
+    <text x="529.0" y="285.0" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="12" font-weight="600" fill="#312E81">Step 2 of 7</text>
+
+    <rect x="461.0" y="311.0" width="185.6" height="26" rx="7" fill="#E0E7FF" stroke="#A5B4FC" stroke-width="1"/>
+    <text x="553.8" y="328.0" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#312E81">test-driven-development</text>
+
+    <line x1="461.0" y1="353.0" x2="741.0" y2="353.0" stroke="#E2E8F0" stroke-width="1.2"/>
+
+    <text x="461.0" y="381.0" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="14.5" font-weight="700" fill="#0F172A">Red test before green fix</text>
+    <text x="461.0" y="404.0" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="12.8" fill="#475569">Never trust a test not seen to fail.</text>
+    <rect x="461.0" y="431.5" width="102.0" height="24" rx="6" fill="#E0E7FF" stroke="#A5B4FC" stroke-width="1"/><text x="512.0" y="447.3" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#312E81">red -&gt; green</text>
+  <rect x="571.0" y="431.5" width="67.0" height="24" rx="6" fill="#E0E7FF" stroke="#A5B4FC" stroke-width="1"/><text x="604.5" y="447.3" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#312E81">minimal</text>
+  </g>
+  <g>
+    <rect x="846.0" y="218.0" width="322.0" height="258.5" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" filter="url(#cardShadow)"/>
+    <rect x="847.0" y="219.0" width="320.0" height="4.5" rx="2.2" fill="url(#iconGrad_coral)"/>
+      <g filter="url(#iconGlow)">
+    <rect x="867.0" y="243.0" width="52.0" height="52.0" rx="13.0" fill="url(#iconGrad_coral)"/>
+    <rect x="868.0" y="244.0" width="50.0" height="23.4" rx="11.4" fill="#FFFFFF" opacity="0.14"/>
+    <g transform="translate(876.9,252.9) scale(1.008)"><ellipse cx="16" cy="18.2" rx="6.8" ry="8.2" fill="#FED7AA" fill-opacity="0.34" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 10a4 4 0 0 1 8 0" fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 14.5h4.2M22.8 14.5H27M4.5 20.5h4.7M22.8 20.5h4.7M9.5 9.5L7 6.8M22.5 9.5L25 6.8" fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><line x1="16" y1="11.5" x2="16" y2="25.5" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </g>
+    <circle cx="1131.0" cy="260.0" r="16" fill="url(#iconGrad_coral)"/>
+    <text x="1131.0" y="265.0" text-anchor="middle" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="13.5" font-weight="800" fill="#FFFFFF">03</text>
+    <text x="935.0" y="265.0" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="17" font-weight="700" fill="#0F172A">Diagnose</text>
+    <text x="935.0" y="285.0" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="12" font-weight="600" fill="#7C2D12">Step 3 of 7</text>
+
+    <rect x="867.0" y="311.0" width="164.0" height="26" rx="7" fill="#FFEDD5" stroke="#FDBA74" stroke-width="1"/>
+    <text x="949.0" y="328.0" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#7C2D12">systematic-debugging</text>
+
+    <line x1="867.0" y1="353.0" x2="1147.0" y2="353.0" stroke="#E2E8F0" stroke-width="1.2"/>
+
+    <text x="867.0" y="381.0" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="14.5" font-weight="700" fill="#0F172A">No edit before explanation</text>
+    <text x="867.0" y="404.0" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="12.8" fill="#475569">Isolate root cause with minimal repro.</text>
+    <rect x="867.0" y="431.5" width="88.0" height="24" rx="6" fill="#FFEDD5" stroke="#FDBA74" stroke-width="1"/><text x="911.0" y="447.3" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#7C2D12">hypothesis</text>
+  <rect x="963.0" y="431.5" width="53.0" height="24" rx="6" fill="#FFEDD5" stroke="#FDBA74" stroke-width="1"/><text x="989.5" y="447.3" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#7C2D12">repro</text>
+  </g>
+  <g>
+    <rect x="1202.0" y="218.0" width="322.0" height="258.5" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" filter="url(#cardShadow)"/>
+    <rect x="1203.0" y="219.0" width="320.0" height="4.5" rx="2.2" fill="url(#iconGrad_emerald)"/>
+      <g filter="url(#iconGlow)">
+    <rect x="1223.0" y="243.0" width="52.0" height="52.0" rx="13.0" fill="url(#iconGrad_emerald)"/>
+    <rect x="1224.0" y="244.0" width="50.0" height="23.4" rx="11.4" fill="#FFFFFF" opacity="0.14"/>
+    <g transform="translate(1232.9,252.9) scale(1.008)"><path d="M16 3.5l10.5 4.2v7.6c0 6.8-4.4 11.4-10.5 13.7-6.1-2.3-10.5-6.9-10.5-13.7V7.7L16 3.5z" fill="#BBF7D0" fill-opacity="0.34" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M11.5 16.2l3.1 3.1 6-6.2" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </g>
+    <circle cx="1487.0" cy="260.0" r="16" fill="url(#iconGrad_emerald)"/>
+    <text x="1487.0" y="265.0" text-anchor="middle" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="13.5" font-weight="800" fill="#FFFFFF">04</text>
+    <text x="1291.0" y="265.0" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="17" font-weight="700" fill="#0F172A">Verify</text>
+    <text x="1291.0" y="285.0" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="12" font-weight="600" fill="#14532D">Step 4 of 7</text>
+
+    <rect x="1223.0" y="311.0" width="236.0" height="26" rx="7" fill="#DCFCE7" stroke="#86EFAC" stroke-width="1"/>
+    <text x="1341.0" y="328.0" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#14532D">verification-before-completion</text>
+
+    <line x1="1223.0" y1="353.0" x2="1503.0" y2="353.0" stroke="#E2E8F0" stroke-width="1.2"/>
+
+    <text x="1223.0" y="381.0" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="14.5" font-weight="700" fill="#0F172A">Fresh command proof</text>
+    <text x="1223.0" y="404.0" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="12.8" fill="#475569">Unobserved claims never ship.</text>
+    <rect x="1223.0" y="431.5" width="60.0" height="24" rx="6" fill="#DCFCE7" stroke="#86EFAC" stroke-width="1"/><text x="1253.0" y="447.3" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#14532D">exit 0</text>
+  <rect x="1291.0" y="431.5" width="88.0" height="24" rx="6" fill="#DCFCE7" stroke="#86EFAC" stroke-width="1"/><text x="1335.0" y="447.3" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#14532D">fresh logs</text>
+  </g>
+<line x1="408.0" y1="347.2" x2="436.0" y2="347.2" stroke="#1A73E8" stroke-width="2.8" marker-end="url(#arrow_blue)"/>
+<line x1="785.0" y1="347.2" x2="813.0" y2="347.2" stroke="#334155" stroke-width="2.8" marker-end="url(#arrow_slate)"/>
+<line x1="1170.0" y1="347.2" x2="1198.0" y2="347.2" stroke="#0D9488" stroke-width="2.8" marker-end="url(#arrow_teal)"/>
+  <g>
+    <rect x="84.0" y="620.5" width="457.3" height="258.5" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" filter="url(#cardShadow)"/>
+    <rect x="85.0" y="621.5" width="455.3" height="4.5" rx="2.2" fill="url(#iconGrad_purple)"/>
+      <g filter="url(#iconGlow)">
+    <rect x="105.0" y="645.5" width="52.0" height="52.0" rx="13.0" fill="url(#iconGrad_purple)"/>
+    <rect x="106.0" y="646.5" width="50.0" height="23.4" rx="11.4" fill="#FFFFFF" opacity="0.14"/>
+    <g transform="translate(114.9,655.4) scale(1.008)"><path d="M16 3.5l3.2 9.3 9.3 3.2-9.3 3.2L16 28.5l-3.2-9.3-9.3-3.2 9.3-3.2L16 3.5z" fill="#DDD6FE" fill-opacity="0.40" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24.5" cy="7.5" r="1.8" fill="#FFFFFF"/></g>
+  </g>
+    <circle cx="504.3" cy="662.5" r="16" fill="url(#iconGrad_purple)"/>
+    <text x="504.3" y="667.5" text-anchor="middle" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="13.5" font-weight="800" fill="#FFFFFF">05</text>
+    <text x="173.0" y="667.5" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="17" font-weight="700" fill="#0F172A">Polish Prose &amp; Diffs</text>
+    <text x="173.0" y="687.5" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="12" font-weight="600" fill="#4C1D95">Step 5 of 7</text>
+
+    <rect x="105.0" y="713.5" width="192.8" height="26" rx="7" fill="#EDE9FE" stroke="#C4B5FD" stroke-width="1"/>
+    <text x="201.4" y="730.5" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#4C1D95">anti-slop-pr-and-writing</text>
+
+    <line x1="105.0" y1="755.5" x2="520.3" y2="755.5" stroke="#E2E8F0" stroke-width="1.2"/>
+
+    <text x="105.0" y="783.5" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="14.5" font-weight="700" fill="#0F172A">Strip AI filler &amp; clichés</text>
+    <text x="105.0" y="806.5" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="12.8" fill="#475569">Dense human voice grounded in empirical diff facts.</text>
+    <rect x="105.0" y="834.0" width="95.0" height="24" rx="6" fill="#EDE9FE" stroke="#C4B5FD" stroke-width="1"/><text x="152.5" y="849.8" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#4C1D95">human voice</text>
+  <rect x="208.0" y="834.0" width="88.0" height="24" rx="6" fill="#EDE9FE" stroke="#C4B5FD" stroke-width="1"/><text x="252.0" y="849.8" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#4C1D95">diff-first</text>
+  <rect x="304.0" y="834.0" width="74.0" height="24" rx="6" fill="#EDE9FE" stroke="#C4B5FD" stroke-width="1"/><text x="341.0" y="849.8" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#4C1D95">0 filler</text>
+  </g>
+  <g>
+    <rect x="575.3" y="620.5" width="457.3" height="258.5" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" filter="url(#cardShadow)"/>
+    <rect x="576.3" y="621.5" width="455.3" height="4.5" rx="2.2" fill="url(#iconGrad_indigo)"/>
+      <g filter="url(#iconGlow)">
+    <rect x="596.3" y="645.5" width="52.0" height="52.0" rx="13.0" fill="url(#iconGrad_indigo)"/>
+    <rect x="597.3" y="646.5" width="50.0" height="23.4" rx="11.4" fill="#FFFFFF" opacity="0.14"/>
+    <g transform="translate(606.2,655.4) scale(1.008)"><path d="M3.2 16s4.8-8.5 12.8-8.5S28.8 16 28.8 16s-4.8 8.5-12.8 8.5S3.2 16 3.2 16z" fill="#C7D2FE" fill-opacity="0.30" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="16" r="4" fill="#FFFFFF"/><circle cx="16" cy="16" r="1.8" fill="#3730A3"/></g>
+  </g>
+    <circle cx="995.7" cy="662.5" r="16" fill="url(#iconGrad_indigo)"/>
+    <text x="995.7" y="667.5" text-anchor="middle" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="13.5" font-weight="800" fill="#FFFFFF">06</text>
+    <text x="664.3" y="667.5" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="17" font-weight="700" fill="#0F172A">Code Review Rigor</text>
+    <text x="664.3" y="687.5" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="12" font-weight="600" fill="#312E81">Step 6 of 7</text>
+
+    <rect x="596.3" y="713.5" width="171.2" height="26" rx="7" fill="#E0E7FF" stroke="#A5B4FC" stroke-width="1"/>
+    <text x="681.9" y="730.5" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#312E81">receiving-code-review</text>
+
+    <line x1="596.3" y1="755.5" x2="1011.7" y2="755.5" stroke="#E2E8F0" stroke-width="1.2"/>
+
+    <text x="596.3" y="783.5" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="14.5" font-weight="700" fill="#0F172A">Explicit technical decisions</text>
+    <text x="596.3" y="806.5" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="12.8" fill="#475569">Every review thread gets code changes or evidence.</text>
+    <rect x="596.3" y="834.0" width="123.0" height="24" rx="6" fill="#E0E7FF" stroke="#A5B4FC" stroke-width="1"/><text x="657.8" y="849.8" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#312E81">technical reply</text>
+  <rect x="727.3" y="834.0" width="109.0" height="24" rx="6" fill="#E0E7FF" stroke="#A5B4FC" stroke-width="1"/><text x="781.8" y="849.8" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#312E81">code or proof</text>
+  </g>
+  <g>
+    <rect x="1066.7" y="620.5" width="457.3" height="258.5" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" filter="url(#cardShadow)"/>
+    <rect x="1067.7" y="621.5" width="455.3" height="4.5" rx="2.2" fill="url(#iconGrad_slate)"/>
+      <g filter="url(#iconGlow)">
+    <rect x="1087.7" y="645.5" width="52.0" height="52.0" rx="13.0" fill="url(#iconGrad_slate)"/>
+    <rect x="1088.7" y="646.5" width="50.0" height="23.4" rx="11.4" fill="#FFFFFF" opacity="0.14"/>
+    <g transform="translate(1097.5,655.4) scale(1.008)"><path d="M27.8 4.5L14.5 17.8" fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M27.8 4.5l-8.2 23.2-4.6-10-10-4.6L27.8 4.5z" fill="#CBD5E1" fill-opacity="0.36" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </g>
+    <circle cx="1487.0" cy="662.5" r="16" fill="url(#iconGrad_slate)"/>
+    <text x="1487.0" y="667.5" text-anchor="middle" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="13.5" font-weight="800" fill="#FFFFFF">07</text>
+    <text x="1155.7" y="667.5" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="17" font-weight="700" fill="#0F172A">Session Handoff</text>
+    <text x="1155.7" y="687.5" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="12" font-weight="600" fill="#0F172A">Step 7 of 7</text>
+
+    <rect x="1087.7" y="713.5" width="70.4" height="26" rx="7" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1"/>
+    <text x="1122.9" y="730.5" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#0F172A">handoff</text>
+
+    <line x1="1087.7" y1="755.5" x2="1503.0" y2="755.5" stroke="#E2E8F0" stroke-width="1.2"/>
+
+    <text x="1087.7" y="783.5" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="14.5" font-weight="700" fill="#0F172A">Actionable continuity</text>
+    <text x="1087.7" y="806.5" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="12.8" fill="#475569">Document exact branch, fresh checks &amp; open items.</text>
+    <rect x="1087.7" y="834.0" width="102.0" height="24" rx="6" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1"/><text x="1138.7" y="849.8" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#0F172A">branch state</text>
+  <rect x="1197.7" y="834.0" width="116.0" height="24" rx="6" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1"/><text x="1255.7" y="849.8" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#0F172A">open decisions</text>
+  </g>
+<line x1="543.3" y1="749.8" x2="571.3" y2="749.8" stroke="#7C3AED" stroke-width="2.8" marker-end="url(#arrow_purple)"/>
+<line x1="1034.7" y1="749.8" x2="1062.7" y2="749.8" stroke="#4F46E5" stroke-width="2.8" marker-end="url(#arrow_indigo)"/>
+  <g>
+    <path d="M 1363.0 497.5 L 1363.0 513.0 Q 1363.0 525.0 1351.0 525.0 L 324.7 525.0 Q 312.7 525.0 312.7 537.0 L 312.7 549.5" fill="none" stroke="#16A34A" stroke-width="2.8" marker-end="url(#arrow_emerald)"/>
+    <rect x="691.8" y="511.0" width="292" height="28" rx="14" fill="#FFFFFF" stroke="#86EFAC" stroke-width="1.6" filter="url(#zoneShadow)"/>
+    <text x="837.8" y="529.5" text-anchor="middle" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="12.2" font-weight="700" fill="#14532D">verified diff ready for publication</text>
+  </g>
+<g clip-path="url(#canvasClip)"><rect x="0" y="934" width="1600" height="55" fill="#FFFFFF"/></g>
+  <line x1="1" y1="934" x2="1599" y2="934" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="55.0" y="954.5" width="14" height="14" rx="4" fill="url(#iconGrad_blue)"/>
+  <text x="77.0" y="966.0" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="12.8" font-weight="600" fill="#334155">Plan &amp; Decompose</text>
+  <rect x="219.4" y="954.5" width="14" height="14" rx="4" fill="url(#iconGrad_indigo)"/>
+  <text x="241.4" y="966.0" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="12.8" font-weight="600" fill="#334155">TDD &amp; Review</text>
+  <rect x="354.2" y="954.5" width="14" height="14" rx="4" fill="url(#iconGrad_coral)"/>
+  <text x="376.2" y="966.0" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="12.8" font-weight="600" fill="#334155">Diagnose</text>
+  <rect x="459.4" y="954.5" width="14" height="14" rx="4" fill="url(#iconGrad_emerald)"/>
+  <text x="481.4" y="966.0" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="12.8" font-weight="600" fill="#334155">Empirical Verify</text>
+  <rect x="623.8" y="954.5" width="14" height="14" rx="4" fill="url(#iconGrad_purple)"/>
+  <text x="645.8" y="966.0" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="12.8" font-weight="600" fill="#334155">Editorial Polish</text>
+  <rect x="788.2" y="954.5" width="14" height="14" rx="4" fill="url(#iconGrad_slate)"/>
+  <text x="810.2" y="966.0" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="12.8" font-weight="600" fill="#334155">Handoff</text>
+  <text x="1545" y="966.0" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="500" fill="#64748B">All 7 skills pass routing, behavioral &amp; security evals</text>
+</svg>
