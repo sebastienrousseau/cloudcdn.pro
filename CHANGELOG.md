@@ -13,6 +13,17 @@ into the *sprints* used during development.
 
 ## [Unreleased]
 
+## [0.0.47] - 2026-12-26
+
+### Added
+
+- **Pictures for the ssg-themes gallery**: 572 WebP files under `static-site-generator/v1/themes/`, one set for each of the thirty themes. They show the home page on a wide screen, in dark mode and on a phone, and each theme's main elements. File names carry a hash of the content.
+- **README demo for ssg-themes**: `static-site-generator/v1/images/demo-themes-0.0.8.webp`.
+
+### Changed
+
+- `package.json` and `package-lock.json` carry 0.0.47.
+
 ## [0.0.46] - 2026-12-26
 
 ### Changed

@@ -35392,6 +35392,14 @@
     "size": 11082
   },
   {
+    "name": "demo-themes-0.0.8.webp",
+    "path": "static-site-generator/v1/images/demo-themes-0.0.8.webp",
+    "project": "static-site-generator",
+    "category": "images",
+    "format": "webp",
+    "size": 230668
+  },
+  {
     "name": "screenshot.avif",
     "path": "static-site-generator/v1/images/screenshot.avif",
     "project": "static-site-generator",
@@ -35800,6 +35808,166 @@
     "size": 15402
   },
   {
+    "name": "element-1-1200.4f871f68.webp",
+    "path": "static-site-generator/v1/themes/academic/element-1-1200.4f871f68.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 39880
+  },
+  {
+    "name": "element-1-600.eaa64b5e.webp",
+    "path": "static-site-generator/v1/themes/academic/element-1-600.eaa64b5e.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 14586
+  },
+  {
+    "name": "element-2-1200.efd2590c.webp",
+    "path": "static-site-generator/v1/themes/academic/element-2-1200.efd2590c.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 44730
+  },
+  {
+    "name": "element-2-600.a615b223.webp",
+    "path": "static-site-generator/v1/themes/academic/element-2-600.a615b223.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 18752
+  },
+  {
+    "name": "element-3-1200.a1527bc6.webp",
+    "path": "static-site-generator/v1/themes/academic/element-3-1200.a1527bc6.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 52460
+  },
+  {
+    "name": "element-3-600.84d6f46b.webp",
+    "path": "static-site-generator/v1/themes/academic/element-3-600.84d6f46b.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 19972
+  },
+  {
+    "name": "element-4-1200.118e9110.webp",
+    "path": "static-site-generator/v1/themes/academic/element-4-1200.118e9110.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 51224
+  },
+  {
+    "name": "element-4-600.08367dd2.webp",
+    "path": "static-site-generator/v1/themes/academic/element-4-600.08367dd2.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 20684
+  },
+  {
+    "name": "element-5-1200.e2d97100.webp",
+    "path": "static-site-generator/v1/themes/academic/element-5-1200.e2d97100.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 25306
+  },
+  {
+    "name": "element-5-600.c8837af4.webp",
+    "path": "static-site-generator/v1/themes/academic/element-5-600.c8837af4.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 10602
+  },
+  {
+    "name": "phone-390.1565c77e.webp",
+    "path": "static-site-generator/v1/themes/academic/phone-390.1565c77e.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 31006
+  },
+  {
+    "name": "phone-780.137ec8fe.webp",
+    "path": "static-site-generator/v1/themes/academic/phone-780.137ec8fe.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 73062
+  },
+  {
+    "name": "phone-dark-390.b33c002d.webp",
+    "path": "static-site-generator/v1/themes/academic/phone-dark-390.b33c002d.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 31506
+  },
+  {
+    "name": "phone-dark-780.8c6c25c0.webp",
+    "path": "static-site-generator/v1/themes/academic/phone-dark-780.8c6c25c0.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 73112
+  },
+  {
+    "name": "screen-1440.589bd09e.webp",
+    "path": "static-site-generator/v1/themes/academic/screen-1440.589bd09e.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 44002
+  },
+  {
+    "name": "screen-2400.3937419f.webp",
+    "path": "static-site-generator/v1/themes/academic/screen-2400.3937419f.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 82322
+  },
+  {
+    "name": "screen-800.c502d751.webp",
+    "path": "static-site-generator/v1/themes/academic/screen-800.c502d751.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 20240
+  },
+  {
+    "name": "screen-dark-1440.e7b9068d.webp",
+    "path": "static-site-generator/v1/themes/academic/screen-dark-1440.e7b9068d.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 44934
+  },
+  {
+    "name": "screen-dark-2400.74b27338.webp",
+    "path": "static-site-generator/v1/themes/academic/screen-dark-2400.74b27338.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 84888
+  },
+  {
+    "name": "screen-dark-800.89c24d22.webp",
+    "path": "static-site-generator/v1/themes/academic/screen-dark-800.89c24d22.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 20838
+  },
+  {
     "name": "screenshot.06a0956f.webp",
     "path": "static-site-generator/v1/themes/academic/screenshot.06a0956f.webp",
     "project": "static-site-generator",
@@ -35846,6 +36014,150 @@
     "category": "themes",
     "format": "webp",
     "size": 8948
+  },
+  {
+    "name": "element-1-1200.41e3b44c.webp",
+    "path": "static-site-generator/v1/themes/accounting/element-1-1200.41e3b44c.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 61284
+  },
+  {
+    "name": "element-1-600.1824adfa.webp",
+    "path": "static-site-generator/v1/themes/accounting/element-1-600.1824adfa.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 22414
+  },
+  {
+    "name": "element-2-1200.03a3de83.webp",
+    "path": "static-site-generator/v1/themes/accounting/element-2-1200.03a3de83.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 73996
+  },
+  {
+    "name": "element-2-600.bbe0485a.webp",
+    "path": "static-site-generator/v1/themes/accounting/element-2-600.bbe0485a.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 25684
+  },
+  {
+    "name": "element-3-1200.7f69006a.webp",
+    "path": "static-site-generator/v1/themes/accounting/element-3-1200.7f69006a.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 49558
+  },
+  {
+    "name": "element-3-600.7b20ad0a.webp",
+    "path": "static-site-generator/v1/themes/accounting/element-3-600.7b20ad0a.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 16794
+  },
+  {
+    "name": "element-4-1200.7f17c7d0.webp",
+    "path": "static-site-generator/v1/themes/accounting/element-4-1200.7f17c7d0.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 43638
+  },
+  {
+    "name": "element-4-600.e63e2661.webp",
+    "path": "static-site-generator/v1/themes/accounting/element-4-600.e63e2661.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 16106
+  },
+  {
+    "name": "phone-390.78886f14.webp",
+    "path": "static-site-generator/v1/themes/accounting/phone-390.78886f14.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 34466
+  },
+  {
+    "name": "phone-780.f2cac1b1.webp",
+    "path": "static-site-generator/v1/themes/accounting/phone-780.f2cac1b1.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 77246
+  },
+  {
+    "name": "phone-dark-390.dd61eb8b.webp",
+    "path": "static-site-generator/v1/themes/accounting/phone-dark-390.dd61eb8b.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 34566
+  },
+  {
+    "name": "phone-dark-780.510f0cb0.webp",
+    "path": "static-site-generator/v1/themes/accounting/phone-dark-780.510f0cb0.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 75778
+  },
+  {
+    "name": "screen-1440.fb44b695.webp",
+    "path": "static-site-generator/v1/themes/accounting/screen-1440.fb44b695.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 41418
+  },
+  {
+    "name": "screen-2400.73d919d3.webp",
+    "path": "static-site-generator/v1/themes/accounting/screen-2400.73d919d3.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 79342
+  },
+  {
+    "name": "screen-800.694fa7b8.webp",
+    "path": "static-site-generator/v1/themes/accounting/screen-800.694fa7b8.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 18680
+  },
+  {
+    "name": "screen-dark-1440.3cf22ee8.webp",
+    "path": "static-site-generator/v1/themes/accounting/screen-dark-1440.3cf22ee8.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 41252
+  },
+  {
+    "name": "screen-dark-2400.bd3a30e8.webp",
+    "path": "static-site-generator/v1/themes/accounting/screen-dark-2400.bd3a30e8.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 78426
+  },
+  {
+    "name": "screen-dark-800.69f5261e.webp",
+    "path": "static-site-generator/v1/themes/accounting/screen-dark-800.69f5261e.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 18688
   },
   {
     "name": "screenshot.889e7f8c.webp",
@@ -35960,6 +36272,70 @@
     "size": 25724
   },
   {
+    "name": "element-1-1200.589a646f.webp",
+    "path": "static-site-generator/v1/themes/advisor/element-1-1200.589a646f.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 51896
+  },
+  {
+    "name": "element-1-600.afbdb67d.webp",
+    "path": "static-site-generator/v1/themes/advisor/element-1-600.afbdb67d.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 21630
+  },
+  {
+    "name": "element-2-1200.a7c96b2e.webp",
+    "path": "static-site-generator/v1/themes/advisor/element-2-1200.a7c96b2e.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 28884
+  },
+  {
+    "name": "element-2-600.f058d1dd.webp",
+    "path": "static-site-generator/v1/themes/advisor/element-2-600.f058d1dd.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 12408
+  },
+  {
+    "name": "element-3-1200.42e09d08.webp",
+    "path": "static-site-generator/v1/themes/advisor/element-3-1200.42e09d08.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 40354
+  },
+  {
+    "name": "element-3-600.95e9024d.webp",
+    "path": "static-site-generator/v1/themes/advisor/element-3-600.95e9024d.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 17316
+  },
+  {
+    "name": "element-4-1200.5d3f79e8.webp",
+    "path": "static-site-generator/v1/themes/advisor/element-4-1200.5d3f79e8.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 42512
+  },
+  {
+    "name": "element-4-600.8fe6dbaf.webp",
+    "path": "static-site-generator/v1/themes/advisor/element-4-600.8fe6dbaf.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 17830
+  },
+  {
     "name": "office-320.webp",
     "path": "static-site-generator/v1/themes/advisor/office-320.webp",
     "project": "static-site-generator",
@@ -36016,6 +36392,86 @@
     "size": 20134
   },
   {
+    "name": "phone-390.51be3ca3.webp",
+    "path": "static-site-generator/v1/themes/advisor/phone-390.51be3ca3.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 26694
+  },
+  {
+    "name": "phone-780.4cb9efc2.webp",
+    "path": "static-site-generator/v1/themes/advisor/phone-780.4cb9efc2.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 57174
+  },
+  {
+    "name": "phone-dark-390.dd2a1e63.webp",
+    "path": "static-site-generator/v1/themes/advisor/phone-dark-390.dd2a1e63.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 27196
+  },
+  {
+    "name": "phone-dark-780.0a959bba.webp",
+    "path": "static-site-generator/v1/themes/advisor/phone-dark-780.0a959bba.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 58200
+  },
+  {
+    "name": "screen-1440.8efeeac1.webp",
+    "path": "static-site-generator/v1/themes/advisor/screen-1440.8efeeac1.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 43850
+  },
+  {
+    "name": "screen-2400.048c977b.webp",
+    "path": "static-site-generator/v1/themes/advisor/screen-2400.048c977b.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 79722
+  },
+  {
+    "name": "screen-800.c6c2265d.webp",
+    "path": "static-site-generator/v1/themes/advisor/screen-800.c6c2265d.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 22786
+  },
+  {
+    "name": "screen-dark-1440.f6d821e1.webp",
+    "path": "static-site-generator/v1/themes/advisor/screen-dark-1440.f6d821e1.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 44230
+  },
+  {
+    "name": "screen-dark-2400.3095fb81.webp",
+    "path": "static-site-generator/v1/themes/advisor/screen-dark-2400.3095fb81.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 79390
+  },
+  {
+    "name": "screen-dark-800.d5088079.webp",
+    "path": "static-site-generator/v1/themes/advisor/screen-dark-800.d5088079.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 22796
+  },
+  {
     "name": "screenshot.119fe2b9.webp",
     "path": "static-site-generator/v1/themes/advisor/screenshot.119fe2b9.webp",
     "project": "static-site-generator",
@@ -36048,6 +36504,150 @@
     "size": 9006
   },
   {
+    "name": "element-1-1200.2f3a89da.webp",
+    "path": "static-site-generator/v1/themes/ai/element-1-1200.2f3a89da.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 43396
+  },
+  {
+    "name": "element-1-600.b32f201c.webp",
+    "path": "static-site-generator/v1/themes/ai/element-1-600.b32f201c.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 15320
+  },
+  {
+    "name": "element-2-1200.e1ab3380.webp",
+    "path": "static-site-generator/v1/themes/ai/element-2-1200.e1ab3380.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 53008
+  },
+  {
+    "name": "element-2-600.de302e65.webp",
+    "path": "static-site-generator/v1/themes/ai/element-2-600.de302e65.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 18514
+  },
+  {
+    "name": "element-3-1200.52af755c.webp",
+    "path": "static-site-generator/v1/themes/ai/element-3-1200.52af755c.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 46272
+  },
+  {
+    "name": "element-3-600.3e620c3a.webp",
+    "path": "static-site-generator/v1/themes/ai/element-3-600.3e620c3a.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 17184
+  },
+  {
+    "name": "element-4-1200.397e1846.webp",
+    "path": "static-site-generator/v1/themes/ai/element-4-1200.397e1846.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 64416
+  },
+  {
+    "name": "element-4-600.c0fcf2c0.webp",
+    "path": "static-site-generator/v1/themes/ai/element-4-600.c0fcf2c0.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 22812
+  },
+  {
+    "name": "phone-390.16ce0d57.webp",
+    "path": "static-site-generator/v1/themes/ai/phone-390.16ce0d57.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 26368
+  },
+  {
+    "name": "phone-780.0c4ca0ea.webp",
+    "path": "static-site-generator/v1/themes/ai/phone-780.0c4ca0ea.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 60592
+  },
+  {
+    "name": "phone-dark-390.4d7cf2e5.webp",
+    "path": "static-site-generator/v1/themes/ai/phone-dark-390.4d7cf2e5.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 26548
+  },
+  {
+    "name": "phone-dark-780.4e40549f.webp",
+    "path": "static-site-generator/v1/themes/ai/phone-dark-780.4e40549f.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 59406
+  },
+  {
+    "name": "screen-1440.26770ba4.webp",
+    "path": "static-site-generator/v1/themes/ai/screen-1440.26770ba4.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 39520
+  },
+  {
+    "name": "screen-2400.daf1338b.webp",
+    "path": "static-site-generator/v1/themes/ai/screen-2400.daf1338b.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 76702
+  },
+  {
+    "name": "screen-800.95432a23.webp",
+    "path": "static-site-generator/v1/themes/ai/screen-800.95432a23.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 18550
+  },
+  {
+    "name": "screen-dark-1440.e83952ed.webp",
+    "path": "static-site-generator/v1/themes/ai/screen-dark-1440.e83952ed.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 40278
+  },
+  {
+    "name": "screen-dark-2400.adc3ead7.webp",
+    "path": "static-site-generator/v1/themes/ai/screen-dark-2400.adc3ead7.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 76226
+  },
+  {
+    "name": "screen-dark-800.1ab7971b.webp",
+    "path": "static-site-generator/v1/themes/ai/screen-dark-800.1ab7971b.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 18786
+  },
+  {
     "name": "screenshot.0d4c677b.webp",
     "path": "static-site-generator/v1/themes/ai/screenshot.0d4c677b.webp",
     "project": "static-site-generator",
@@ -36078,6 +36678,166 @@
     "category": "themes",
     "format": "webp",
     "size": 6962
+  },
+  {
+    "name": "element-1-1200.29fb6ffd.webp",
+    "path": "static-site-generator/v1/themes/app/element-1-1200.29fb6ffd.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 37012
+  },
+  {
+    "name": "element-1-600.17d692db.webp",
+    "path": "static-site-generator/v1/themes/app/element-1-600.17d692db.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 15132
+  },
+  {
+    "name": "element-2-1200.8a747330.webp",
+    "path": "static-site-generator/v1/themes/app/element-2-1200.8a747330.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 40532
+  },
+  {
+    "name": "element-2-600.9097e2d9.webp",
+    "path": "static-site-generator/v1/themes/app/element-2-600.9097e2d9.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 15848
+  },
+  {
+    "name": "element-3-1200.a66dc96a.webp",
+    "path": "static-site-generator/v1/themes/app/element-3-1200.a66dc96a.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 30834
+  },
+  {
+    "name": "element-3-600.ac0ee9f4.webp",
+    "path": "static-site-generator/v1/themes/app/element-3-600.ac0ee9f4.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 12378
+  },
+  {
+    "name": "element-4-1200.b83c8da0.webp",
+    "path": "static-site-generator/v1/themes/app/element-4-1200.b83c8da0.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 31924
+  },
+  {
+    "name": "element-4-600.106b14a6.webp",
+    "path": "static-site-generator/v1/themes/app/element-4-600.106b14a6.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 12658
+  },
+  {
+    "name": "element-5-1200.4e5abecb.webp",
+    "path": "static-site-generator/v1/themes/app/element-5-1200.4e5abecb.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 38342
+  },
+  {
+    "name": "element-5-600.464b6514.webp",
+    "path": "static-site-generator/v1/themes/app/element-5-600.464b6514.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 15562
+  },
+  {
+    "name": "phone-390.a2119037.webp",
+    "path": "static-site-generator/v1/themes/app/phone-390.a2119037.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 22598
+  },
+  {
+    "name": "phone-780.8d7791cf.webp",
+    "path": "static-site-generator/v1/themes/app/phone-780.8d7791cf.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 47508
+  },
+  {
+    "name": "phone-dark-390.9533c2f8.webp",
+    "path": "static-site-generator/v1/themes/app/phone-dark-390.9533c2f8.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 22932
+  },
+  {
+    "name": "phone-dark-780.838e0789.webp",
+    "path": "static-site-generator/v1/themes/app/phone-dark-780.838e0789.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 48902
+  },
+  {
+    "name": "screen-1440.ecfd5a98.webp",
+    "path": "static-site-generator/v1/themes/app/screen-1440.ecfd5a98.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 36804
+  },
+  {
+    "name": "screen-2400.516985e3.webp",
+    "path": "static-site-generator/v1/themes/app/screen-2400.516985e3.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 67322
+  },
+  {
+    "name": "screen-800.6ebcd5ad.webp",
+    "path": "static-site-generator/v1/themes/app/screen-800.6ebcd5ad.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 17650
+  },
+  {
+    "name": "screen-dark-1440.9ca283e8.webp",
+    "path": "static-site-generator/v1/themes/app/screen-dark-1440.9ca283e8.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 37538
+  },
+  {
+    "name": "screen-dark-2400.bdb39c9d.webp",
+    "path": "static-site-generator/v1/themes/app/screen-dark-2400.bdb39c9d.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 69440
+  },
+  {
+    "name": "screen-dark-800.c1f6f87e.webp",
+    "path": "static-site-generator/v1/themes/app/screen-dark-800.c1f6f87e.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 18420
   },
   {
     "name": "screenshot.337d31a4.webp",
@@ -36118,6 +36878,166 @@
     "category": "themes",
     "format": "webp",
     "size": 8180
+  },
+  {
+    "name": "element-1-1200.7432b018.webp",
+    "path": "static-site-generator/v1/themes/audio/element-1-1200.7432b018.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 58248
+  },
+  {
+    "name": "element-1-600.e2efabaa.webp",
+    "path": "static-site-generator/v1/themes/audio/element-1-600.e2efabaa.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 22292
+  },
+  {
+    "name": "element-2-1200.83ad68d3.webp",
+    "path": "static-site-generator/v1/themes/audio/element-2-1200.83ad68d3.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 34592
+  },
+  {
+    "name": "element-2-600.c98f915c.webp",
+    "path": "static-site-generator/v1/themes/audio/element-2-600.c98f915c.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 14108
+  },
+  {
+    "name": "element-3-1200.a55833f5.webp",
+    "path": "static-site-generator/v1/themes/audio/element-3-1200.a55833f5.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 50984
+  },
+  {
+    "name": "element-3-600.d51c24a0.webp",
+    "path": "static-site-generator/v1/themes/audio/element-3-600.d51c24a0.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 21568
+  },
+  {
+    "name": "element-4-1200.cc47905d.webp",
+    "path": "static-site-generator/v1/themes/audio/element-4-1200.cc47905d.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 36210
+  },
+  {
+    "name": "element-4-600.cac096cd.webp",
+    "path": "static-site-generator/v1/themes/audio/element-4-600.cac096cd.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 13648
+  },
+  {
+    "name": "element-5-1200.b47435a5.webp",
+    "path": "static-site-generator/v1/themes/audio/element-5-1200.b47435a5.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 32072
+  },
+  {
+    "name": "element-5-600.57799696.webp",
+    "path": "static-site-generator/v1/themes/audio/element-5-600.57799696.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 12016
+  },
+  {
+    "name": "phone-390.f3d308bd.webp",
+    "path": "static-site-generator/v1/themes/audio/phone-390.f3d308bd.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 28396
+  },
+  {
+    "name": "phone-780.25049a5c.webp",
+    "path": "static-site-generator/v1/themes/audio/phone-780.25049a5c.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 62352
+  },
+  {
+    "name": "phone-dark-390.f3d308bd.webp",
+    "path": "static-site-generator/v1/themes/audio/phone-dark-390.f3d308bd.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 28396
+  },
+  {
+    "name": "phone-dark-780.25049a5c.webp",
+    "path": "static-site-generator/v1/themes/audio/phone-dark-780.25049a5c.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 62352
+  },
+  {
+    "name": "screen-1440.cf7be2c0.webp",
+    "path": "static-site-generator/v1/themes/audio/screen-1440.cf7be2c0.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 41416
+  },
+  {
+    "name": "screen-2400.79ae5a3d.webp",
+    "path": "static-site-generator/v1/themes/audio/screen-2400.79ae5a3d.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 75564
+  },
+  {
+    "name": "screen-800.feb3b56a.webp",
+    "path": "static-site-generator/v1/themes/audio/screen-800.feb3b56a.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 20080
+  },
+  {
+    "name": "screen-dark-1440.cf7be2c0.webp",
+    "path": "static-site-generator/v1/themes/audio/screen-dark-1440.cf7be2c0.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 41416
+  },
+  {
+    "name": "screen-dark-2400.79ae5a3d.webp",
+    "path": "static-site-generator/v1/themes/audio/screen-dark-2400.79ae5a3d.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 75564
+  },
+  {
+    "name": "screen-dark-800.feb3b56a.webp",
+    "path": "static-site-generator/v1/themes/audio/screen-dark-800.feb3b56a.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 20080
   },
   {
     "name": "screenshot.596e65c8.png",
@@ -36174,6 +37094,150 @@
     "category": "themes",
     "format": "webp",
     "size": 8560
+  },
+  {
+    "name": "element-1-1200.fd998388.webp",
+    "path": "static-site-generator/v1/themes/banking/element-1-1200.fd998388.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 49296
+  },
+  {
+    "name": "element-1-600.4d0c1ff9.webp",
+    "path": "static-site-generator/v1/themes/banking/element-1-600.4d0c1ff9.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 18018
+  },
+  {
+    "name": "element-2-1200.5afa04dc.webp",
+    "path": "static-site-generator/v1/themes/banking/element-2-1200.5afa04dc.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 29116
+  },
+  {
+    "name": "element-2-600.5c41d4ea.webp",
+    "path": "static-site-generator/v1/themes/banking/element-2-600.5c41d4ea.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 11114
+  },
+  {
+    "name": "element-3-1200.d2ad1a3b.webp",
+    "path": "static-site-generator/v1/themes/banking/element-3-1200.d2ad1a3b.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 39172
+  },
+  {
+    "name": "element-3-600.d81cf5af.webp",
+    "path": "static-site-generator/v1/themes/banking/element-3-600.d81cf5af.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 14752
+  },
+  {
+    "name": "element-4-1200.9f0dacce.webp",
+    "path": "static-site-generator/v1/themes/banking/element-4-1200.9f0dacce.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 31582
+  },
+  {
+    "name": "element-4-600.0a914f85.webp",
+    "path": "static-site-generator/v1/themes/banking/element-4-600.0a914f85.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 12232
+  },
+  {
+    "name": "phone-390.952eefcc.webp",
+    "path": "static-site-generator/v1/themes/banking/phone-390.952eefcc.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 27910
+  },
+  {
+    "name": "phone-780.fea05bfb.webp",
+    "path": "static-site-generator/v1/themes/banking/phone-780.fea05bfb.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 58208
+  },
+  {
+    "name": "phone-dark-390.a21b62d9.webp",
+    "path": "static-site-generator/v1/themes/banking/phone-dark-390.a21b62d9.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 29220
+  },
+  {
+    "name": "phone-dark-780.13633b37.webp",
+    "path": "static-site-generator/v1/themes/banking/phone-dark-780.13633b37.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 59426
+  },
+  {
+    "name": "screen-1440.7faad966.webp",
+    "path": "static-site-generator/v1/themes/banking/screen-1440.7faad966.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 43130
+  },
+  {
+    "name": "screen-2400.a3576fde.webp",
+    "path": "static-site-generator/v1/themes/banking/screen-2400.a3576fde.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 80402
+  },
+  {
+    "name": "screen-800.93807e06.webp",
+    "path": "static-site-generator/v1/themes/banking/screen-800.93807e06.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 20606
+  },
+  {
+    "name": "screen-dark-1440.66e90f19.webp",
+    "path": "static-site-generator/v1/themes/banking/screen-dark-1440.66e90f19.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 45096
+  },
+  {
+    "name": "screen-dark-2400.6934f0f8.webp",
+    "path": "static-site-generator/v1/themes/banking/screen-dark-2400.6934f0f8.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 84182
+  },
+  {
+    "name": "screen-dark-800.f56e4d75.webp",
+    "path": "static-site-generator/v1/themes/banking/screen-dark-800.f56e4d75.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 21254
   },
   {
     "name": "screenshot.78ac00dd.png",
@@ -36328,6 +37392,166 @@
     "size": 99488
   },
   {
+    "name": "element-1-1200.b67602aa.webp",
+    "path": "static-site-generator/v1/themes/blog/element-1-1200.b67602aa.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 64890
+  },
+  {
+    "name": "element-1-600.28d29dba.webp",
+    "path": "static-site-generator/v1/themes/blog/element-1-600.28d29dba.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 25670
+  },
+  {
+    "name": "element-2-1200.3881dccb.webp",
+    "path": "static-site-generator/v1/themes/blog/element-2-1200.3881dccb.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 36938
+  },
+  {
+    "name": "element-2-600.4206076a.webp",
+    "path": "static-site-generator/v1/themes/blog/element-2-600.4206076a.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 15416
+  },
+  {
+    "name": "element-3-1200.5658fab7.webp",
+    "path": "static-site-generator/v1/themes/blog/element-3-1200.5658fab7.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 50296
+  },
+  {
+    "name": "element-3-600.f596ea69.webp",
+    "path": "static-site-generator/v1/themes/blog/element-3-600.f596ea69.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 21938
+  },
+  {
+    "name": "element-4-1200.a5c353dd.webp",
+    "path": "static-site-generator/v1/themes/blog/element-4-1200.a5c353dd.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 47458
+  },
+  {
+    "name": "element-4-600.cebdd2a1.webp",
+    "path": "static-site-generator/v1/themes/blog/element-4-600.cebdd2a1.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 19262
+  },
+  {
+    "name": "element-5-1200.9c7f8632.webp",
+    "path": "static-site-generator/v1/themes/blog/element-5-1200.9c7f8632.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 42246
+  },
+  {
+    "name": "element-5-600.e2527025.webp",
+    "path": "static-site-generator/v1/themes/blog/element-5-600.e2527025.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 17528
+  },
+  {
+    "name": "phone-390.4481d9a0.webp",
+    "path": "static-site-generator/v1/themes/blog/phone-390.4481d9a0.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 30376
+  },
+  {
+    "name": "phone-780.50111c25.webp",
+    "path": "static-site-generator/v1/themes/blog/phone-780.50111c25.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 66596
+  },
+  {
+    "name": "phone-dark-390.1e3cf277.webp",
+    "path": "static-site-generator/v1/themes/blog/phone-dark-390.1e3cf277.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 30282
+  },
+  {
+    "name": "phone-dark-780.565f4e64.webp",
+    "path": "static-site-generator/v1/themes/blog/phone-dark-780.565f4e64.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 65178
+  },
+  {
+    "name": "screen-1440.58234139.webp",
+    "path": "static-site-generator/v1/themes/blog/screen-1440.58234139.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 60876
+  },
+  {
+    "name": "screen-2400.a464637c.webp",
+    "path": "static-site-generator/v1/themes/blog/screen-2400.a464637c.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 114374
+  },
+  {
+    "name": "screen-800.5e6690a7.webp",
+    "path": "static-site-generator/v1/themes/blog/screen-800.5e6690a7.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 26810
+  },
+  {
+    "name": "screen-dark-1440.14e5e4f9.webp",
+    "path": "static-site-generator/v1/themes/blog/screen-dark-1440.14e5e4f9.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 60792
+  },
+  {
+    "name": "screen-dark-2400.0c8eb785.webp",
+    "path": "static-site-generator/v1/themes/blog/screen-dark-2400.0c8eb785.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 114370
+  },
+  {
+    "name": "screen-dark-800.9b406815.webp",
+    "path": "static-site-generator/v1/themes/blog/screen-dark-800.9b406815.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 26712
+  },
+  {
     "name": "screenshot.1e670443.webp",
     "path": "static-site-generator/v1/themes/blog/screenshot.1e670443.webp",
     "project": "static-site-generator",
@@ -36398,6 +37622,166 @@
     "category": "themes",
     "format": "webp",
     "size": 10206
+  },
+  {
+    "name": "element-1-1200.fed5792e.webp",
+    "path": "static-site-generator/v1/themes/cli/element-1-1200.fed5792e.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 55420
+  },
+  {
+    "name": "element-1-600.4787e9ab.webp",
+    "path": "static-site-generator/v1/themes/cli/element-1-600.4787e9ab.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 22660
+  },
+  {
+    "name": "element-2-1200.8b6f9b5e.webp",
+    "path": "static-site-generator/v1/themes/cli/element-2-1200.8b6f9b5e.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 46982
+  },
+  {
+    "name": "element-2-600.aa419d76.webp",
+    "path": "static-site-generator/v1/themes/cli/element-2-600.aa419d76.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 17958
+  },
+  {
+    "name": "element-3-1200.627e5c08.webp",
+    "path": "static-site-generator/v1/themes/cli/element-3-1200.627e5c08.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 34336
+  },
+  {
+    "name": "element-3-600.441e1b80.webp",
+    "path": "static-site-generator/v1/themes/cli/element-3-600.441e1b80.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 13566
+  },
+  {
+    "name": "element-4-1200.66a80f7c.webp",
+    "path": "static-site-generator/v1/themes/cli/element-4-1200.66a80f7c.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 34374
+  },
+  {
+    "name": "element-4-600.84137b45.webp",
+    "path": "static-site-generator/v1/themes/cli/element-4-600.84137b45.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 14048
+  },
+  {
+    "name": "element-5-1200.5833ed7f.webp",
+    "path": "static-site-generator/v1/themes/cli/element-5-1200.5833ed7f.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 43416
+  },
+  {
+    "name": "element-5-600.6624d1e1.webp",
+    "path": "static-site-generator/v1/themes/cli/element-5-600.6624d1e1.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 17416
+  },
+  {
+    "name": "phone-390.537d3c5e.webp",
+    "path": "static-site-generator/v1/themes/cli/phone-390.537d3c5e.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 25032
+  },
+  {
+    "name": "phone-780.9b7fab9c.webp",
+    "path": "static-site-generator/v1/themes/cli/phone-780.9b7fab9c.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 50270
+  },
+  {
+    "name": "phone-dark-390.09899811.webp",
+    "path": "static-site-generator/v1/themes/cli/phone-dark-390.09899811.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 23758
+  },
+  {
+    "name": "phone-dark-780.e45bf5af.webp",
+    "path": "static-site-generator/v1/themes/cli/phone-dark-780.e45bf5af.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 47076
+  },
+  {
+    "name": "screen-1440.626db314.webp",
+    "path": "static-site-generator/v1/themes/cli/screen-1440.626db314.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 52240
+  },
+  {
+    "name": "screen-2400.19b39fb7.webp",
+    "path": "static-site-generator/v1/themes/cli/screen-2400.19b39fb7.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 95798
+  },
+  {
+    "name": "screen-800.90bb6a70.webp",
+    "path": "static-site-generator/v1/themes/cli/screen-800.90bb6a70.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 24778
+  },
+  {
+    "name": "screen-dark-1440.539cff41.webp",
+    "path": "static-site-generator/v1/themes/cli/screen-dark-1440.539cff41.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 50128
+  },
+  {
+    "name": "screen-dark-2400.7c241b75.webp",
+    "path": "static-site-generator/v1/themes/cli/screen-dark-2400.7c241b75.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 91340
+  },
+  {
+    "name": "screen-dark-800.bde5aff6.webp",
+    "path": "static-site-generator/v1/themes/cli/screen-dark-800.bde5aff6.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 23496
   },
   {
     "name": "screenshot.266be4f6.png",
@@ -36472,6 +37856,166 @@
     "size": 35858
   },
   {
+    "name": "element-1-1200.14dd2008.webp",
+    "path": "static-site-generator/v1/themes/club/element-1-1200.14dd2008.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 77548
+  },
+  {
+    "name": "element-1-600.9e10ee93.webp",
+    "path": "static-site-generator/v1/themes/club/element-1-600.9e10ee93.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 28490
+  },
+  {
+    "name": "element-2-1200.695363a1.webp",
+    "path": "static-site-generator/v1/themes/club/element-2-1200.695363a1.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 63956
+  },
+  {
+    "name": "element-2-600.5e555527.webp",
+    "path": "static-site-generator/v1/themes/club/element-2-600.5e555527.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 24518
+  },
+  {
+    "name": "element-3-1200.34b01c17.webp",
+    "path": "static-site-generator/v1/themes/club/element-3-1200.34b01c17.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 53910
+  },
+  {
+    "name": "element-3-600.e1a9b4fc.webp",
+    "path": "static-site-generator/v1/themes/club/element-3-600.e1a9b4fc.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 20922
+  },
+  {
+    "name": "element-4-1200.064aa8c8.webp",
+    "path": "static-site-generator/v1/themes/club/element-4-1200.064aa8c8.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 55870
+  },
+  {
+    "name": "element-4-600.9053a8bc.webp",
+    "path": "static-site-generator/v1/themes/club/element-4-600.9053a8bc.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 20850
+  },
+  {
+    "name": "element-5-1200.e66a9ab9.webp",
+    "path": "static-site-generator/v1/themes/club/element-5-1200.e66a9ab9.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 54946
+  },
+  {
+    "name": "element-5-600.596fe592.webp",
+    "path": "static-site-generator/v1/themes/club/element-5-600.596fe592.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 20596
+  },
+  {
+    "name": "phone-390.a2245c15.webp",
+    "path": "static-site-generator/v1/themes/club/phone-390.a2245c15.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 39338
+  },
+  {
+    "name": "phone-780.dedf37d8.webp",
+    "path": "static-site-generator/v1/themes/club/phone-780.dedf37d8.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 88006
+  },
+  {
+    "name": "phone-dark-390.1afed58f.webp",
+    "path": "static-site-generator/v1/themes/club/phone-dark-390.1afed58f.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 39368
+  },
+  {
+    "name": "phone-dark-780.4492a8cd.webp",
+    "path": "static-site-generator/v1/themes/club/phone-dark-780.4492a8cd.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 87124
+  },
+  {
+    "name": "screen-1440.7603b685.webp",
+    "path": "static-site-generator/v1/themes/club/screen-1440.7603b685.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 69374
+  },
+  {
+    "name": "screen-2400.720a2174.webp",
+    "path": "static-site-generator/v1/themes/club/screen-2400.720a2174.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 125906
+  },
+  {
+    "name": "screen-800.44eba5d2.webp",
+    "path": "static-site-generator/v1/themes/club/screen-800.44eba5d2.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 34816
+  },
+  {
+    "name": "screen-dark-1440.bd360ccd.webp",
+    "path": "static-site-generator/v1/themes/club/screen-dark-1440.bd360ccd.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 69114
+  },
+  {
+    "name": "screen-dark-2400.1e45d0cf.webp",
+    "path": "static-site-generator/v1/themes/club/screen-dark-2400.1e45d0cf.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 125978
+  },
+  {
+    "name": "screen-dark-800.bb60e5b0.webp",
+    "path": "static-site-generator/v1/themes/club/screen-dark-800.bb60e5b0.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 34904
+  },
+  {
     "name": "screenshot.3ae1a128.webp",
     "path": "static-site-generator/v1/themes/club/screenshot.3ae1a128.webp",
     "project": "static-site-generator",
@@ -36528,6 +38072,150 @@
     "size": 8242
   },
   {
+    "name": "element-1-1200.47f592e6.webp",
+    "path": "static-site-generator/v1/themes/consulting/element-1-1200.47f592e6.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 42024
+  },
+  {
+    "name": "element-1-600.cc6d76a1.webp",
+    "path": "static-site-generator/v1/themes/consulting/element-1-600.cc6d76a1.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 16322
+  },
+  {
+    "name": "element-2-1200.585ca75e.webp",
+    "path": "static-site-generator/v1/themes/consulting/element-2-1200.585ca75e.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 47876
+  },
+  {
+    "name": "element-2-600.67c15842.webp",
+    "path": "static-site-generator/v1/themes/consulting/element-2-600.67c15842.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 18736
+  },
+  {
+    "name": "element-3-1200.8c53e2e2.webp",
+    "path": "static-site-generator/v1/themes/consulting/element-3-1200.8c53e2e2.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 38528
+  },
+  {
+    "name": "element-3-600.a7fb8729.webp",
+    "path": "static-site-generator/v1/themes/consulting/element-3-600.a7fb8729.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 15234
+  },
+  {
+    "name": "element-4-1200.08c44e8a.webp",
+    "path": "static-site-generator/v1/themes/consulting/element-4-1200.08c44e8a.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 29328
+  },
+  {
+    "name": "element-4-600.74b8cdc9.webp",
+    "path": "static-site-generator/v1/themes/consulting/element-4-600.74b8cdc9.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 11764
+  },
+  {
+    "name": "phone-390.ef4492b5.webp",
+    "path": "static-site-generator/v1/themes/consulting/phone-390.ef4492b5.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 24234
+  },
+  {
+    "name": "phone-780.b41da068.webp",
+    "path": "static-site-generator/v1/themes/consulting/phone-780.b41da068.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 50522
+  },
+  {
+    "name": "phone-dark-390.48b00058.webp",
+    "path": "static-site-generator/v1/themes/consulting/phone-dark-390.48b00058.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 25430
+  },
+  {
+    "name": "phone-dark-780.b8dda319.webp",
+    "path": "static-site-generator/v1/themes/consulting/phone-dark-780.b8dda319.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 54030
+  },
+  {
+    "name": "screen-1440.73c7ac1d.webp",
+    "path": "static-site-generator/v1/themes/consulting/screen-1440.73c7ac1d.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 39026
+  },
+  {
+    "name": "screen-2400.defbe43c.webp",
+    "path": "static-site-generator/v1/themes/consulting/screen-2400.defbe43c.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 68382
+  },
+  {
+    "name": "screen-800.5ff7eea0.webp",
+    "path": "static-site-generator/v1/themes/consulting/screen-800.5ff7eea0.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 18862
+  },
+  {
+    "name": "screen-dark-1440.91aef0dd.webp",
+    "path": "static-site-generator/v1/themes/consulting/screen-dark-1440.91aef0dd.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 40980
+  },
+  {
+    "name": "screen-dark-2400.73c75d1c.webp",
+    "path": "static-site-generator/v1/themes/consulting/screen-dark-2400.73c75d1c.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 72538
+  },
+  {
+    "name": "screen-dark-800.41bf2472.webp",
+    "path": "static-site-generator/v1/themes/consulting/screen-dark-800.41bf2472.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 20148
+  },
+  {
     "name": "screenshot.856069c2.webp",
     "path": "static-site-generator/v1/themes/consulting/screenshot.856069c2.webp",
     "project": "static-site-generator",
@@ -36560,6 +38248,166 @@
     "size": 13220
   },
   {
+    "name": "element-1-1200.1e32a10b.webp",
+    "path": "static-site-generator/v1/themes/dashboard/element-1-1200.1e32a10b.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 57538
+  },
+  {
+    "name": "element-1-600.de296300.webp",
+    "path": "static-site-generator/v1/themes/dashboard/element-1-600.de296300.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 23132
+  },
+  {
+    "name": "element-2-1200.b858ad07.webp",
+    "path": "static-site-generator/v1/themes/dashboard/element-2-1200.b858ad07.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 48326
+  },
+  {
+    "name": "element-2-600.aadb8ddc.webp",
+    "path": "static-site-generator/v1/themes/dashboard/element-2-600.aadb8ddc.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 19642
+  },
+  {
+    "name": "element-3-1200.24ca348c.webp",
+    "path": "static-site-generator/v1/themes/dashboard/element-3-1200.24ca348c.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 58620
+  },
+  {
+    "name": "element-3-600.5d871e1a.webp",
+    "path": "static-site-generator/v1/themes/dashboard/element-3-600.5d871e1a.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 22740
+  },
+  {
+    "name": "element-4-1200.1e0b8141.webp",
+    "path": "static-site-generator/v1/themes/dashboard/element-4-1200.1e0b8141.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 61392
+  },
+  {
+    "name": "element-4-600.a73bf864.webp",
+    "path": "static-site-generator/v1/themes/dashboard/element-4-600.a73bf864.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 25240
+  },
+  {
+    "name": "element-5-1200.8c6a36c9.webp",
+    "path": "static-site-generator/v1/themes/dashboard/element-5-1200.8c6a36c9.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 41824
+  },
+  {
+    "name": "element-5-600.3bc6787a.webp",
+    "path": "static-site-generator/v1/themes/dashboard/element-5-600.3bc6787a.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 16188
+  },
+  {
+    "name": "phone-390.70df9eaa.webp",
+    "path": "static-site-generator/v1/themes/dashboard/phone-390.70df9eaa.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 22234
+  },
+  {
+    "name": "phone-780.0f25618c.webp",
+    "path": "static-site-generator/v1/themes/dashboard/phone-780.0f25618c.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 48512
+  },
+  {
+    "name": "phone-dark-390.0a3eba0b.webp",
+    "path": "static-site-generator/v1/themes/dashboard/phone-dark-390.0a3eba0b.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 22014
+  },
+  {
+    "name": "phone-dark-780.e3c8fe7d.webp",
+    "path": "static-site-generator/v1/themes/dashboard/phone-dark-780.e3c8fe7d.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 47282
+  },
+  {
+    "name": "screen-1440.3b92909b.webp",
+    "path": "static-site-generator/v1/themes/dashboard/screen-1440.3b92909b.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 70084
+  },
+  {
+    "name": "screen-2400.4bd4c12c.webp",
+    "path": "static-site-generator/v1/themes/dashboard/screen-2400.4bd4c12c.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 129362
+  },
+  {
+    "name": "screen-800.8d3e3f08.webp",
+    "path": "static-site-generator/v1/themes/dashboard/screen-800.8d3e3f08.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 32802
+  },
+  {
+    "name": "screen-dark-1440.dcf955f9.webp",
+    "path": "static-site-generator/v1/themes/dashboard/screen-dark-1440.dcf955f9.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 69858
+  },
+  {
+    "name": "screen-dark-2400.f825f0b5.webp",
+    "path": "static-site-generator/v1/themes/dashboard/screen-dark-2400.f825f0b5.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 128458
+  },
+  {
+    "name": "screen-dark-800.4d1f5a9d.webp",
+    "path": "static-site-generator/v1/themes/dashboard/screen-dark-800.4d1f5a9d.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 33108
+  },
+  {
     "name": "screenshot.40fd806d.png",
     "path": "static-site-generator/v1/themes/dashboard/screenshot.40fd806d.png",
     "project": "static-site-generator",
@@ -36590,6 +38438,150 @@
     "category": "themes",
     "format": "webp",
     "size": 10642
+  },
+  {
+    "name": "element-1-1200.d068c509.webp",
+    "path": "static-site-generator/v1/themes/data/element-1-1200.d068c509.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 50302
+  },
+  {
+    "name": "element-1-600.d6a6e3f2.webp",
+    "path": "static-site-generator/v1/themes/data/element-1-600.d6a6e3f2.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 19996
+  },
+  {
+    "name": "element-2-1200.16f33da6.webp",
+    "path": "static-site-generator/v1/themes/data/element-2-1200.16f33da6.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 58278
+  },
+  {
+    "name": "element-2-600.567ed6d6.webp",
+    "path": "static-site-generator/v1/themes/data/element-2-600.567ed6d6.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 21154
+  },
+  {
+    "name": "element-3-1200.81bd56e0.webp",
+    "path": "static-site-generator/v1/themes/data/element-3-1200.81bd56e0.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 45828
+  },
+  {
+    "name": "element-3-600.4f3394dc.webp",
+    "path": "static-site-generator/v1/themes/data/element-3-600.4f3394dc.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 16968
+  },
+  {
+    "name": "element-4-1200.08536587.webp",
+    "path": "static-site-generator/v1/themes/data/element-4-1200.08536587.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 43684
+  },
+  {
+    "name": "element-4-600.2bfce678.webp",
+    "path": "static-site-generator/v1/themes/data/element-4-600.2bfce678.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 15042
+  },
+  {
+    "name": "phone-390.1703fa6b.webp",
+    "path": "static-site-generator/v1/themes/data/phone-390.1703fa6b.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 26778
+  },
+  {
+    "name": "phone-780.e0cc2a49.webp",
+    "path": "static-site-generator/v1/themes/data/phone-780.e0cc2a49.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 59076
+  },
+  {
+    "name": "phone-dark-390.b745062c.webp",
+    "path": "static-site-generator/v1/themes/data/phone-dark-390.b745062c.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 26170
+  },
+  {
+    "name": "phone-dark-780.cc9883b0.webp",
+    "path": "static-site-generator/v1/themes/data/phone-dark-780.cc9883b0.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 57836
+  },
+  {
+    "name": "screen-1440.35b696d0.webp",
+    "path": "static-site-generator/v1/themes/data/screen-1440.35b696d0.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 43574
+  },
+  {
+    "name": "screen-2400.9ca1855f.webp",
+    "path": "static-site-generator/v1/themes/data/screen-2400.9ca1855f.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 79352
+  },
+  {
+    "name": "screen-800.afd2b2c4.webp",
+    "path": "static-site-generator/v1/themes/data/screen-800.afd2b2c4.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 20878
+  },
+  {
+    "name": "screen-dark-1440.16b118ed.webp",
+    "path": "static-site-generator/v1/themes/data/screen-dark-1440.16b118ed.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 44690
+  },
+  {
+    "name": "screen-dark-2400.2f135b7b.webp",
+    "path": "static-site-generator/v1/themes/data/screen-dark-2400.2f135b7b.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 79676
+  },
+  {
+    "name": "screen-dark-800.53112c51.webp",
+    "path": "static-site-generator/v1/themes/data/screen-dark-800.53112c51.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 21380
   },
   {
     "name": "screenshot.343b2323.webp",
@@ -36630,6 +38622,166 @@
     "category": "themes",
     "format": "webp",
     "size": 7876
+  },
+  {
+    "name": "element-1-1200.92bbf264.webp",
+    "path": "static-site-generator/v1/themes/docs/element-1-1200.92bbf264.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 49090
+  },
+  {
+    "name": "element-1-600.2c04cf08.webp",
+    "path": "static-site-generator/v1/themes/docs/element-1-600.2c04cf08.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 17038
+  },
+  {
+    "name": "element-2-1200.2bd99c6e.webp",
+    "path": "static-site-generator/v1/themes/docs/element-2-1200.2bd99c6e.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 63134
+  },
+  {
+    "name": "element-2-600.7ab153d8.webp",
+    "path": "static-site-generator/v1/themes/docs/element-2-600.7ab153d8.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 21764
+  },
+  {
+    "name": "element-3-1200.493b7d53.webp",
+    "path": "static-site-generator/v1/themes/docs/element-3-1200.493b7d53.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 55634
+  },
+  {
+    "name": "element-3-600.83e32d1c.webp",
+    "path": "static-site-generator/v1/themes/docs/element-3-600.83e32d1c.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 19440
+  },
+  {
+    "name": "element-4-1200.06d56de3.webp",
+    "path": "static-site-generator/v1/themes/docs/element-4-1200.06d56de3.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 50856
+  },
+  {
+    "name": "element-4-600.8612f0a3.webp",
+    "path": "static-site-generator/v1/themes/docs/element-4-600.8612f0a3.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 17990
+  },
+  {
+    "name": "element-5-1200.e7c390af.webp",
+    "path": "static-site-generator/v1/themes/docs/element-5-1200.e7c390af.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 63112
+  },
+  {
+    "name": "element-5-600.347f9a9e.webp",
+    "path": "static-site-generator/v1/themes/docs/element-5-600.347f9a9e.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 21638
+  },
+  {
+    "name": "phone-390.7f8190a1.webp",
+    "path": "static-site-generator/v1/themes/docs/phone-390.7f8190a1.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 28824
+  },
+  {
+    "name": "phone-780.a67cc62a.webp",
+    "path": "static-site-generator/v1/themes/docs/phone-780.a67cc62a.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 68484
+  },
+  {
+    "name": "phone-dark-390.d72f8071.webp",
+    "path": "static-site-generator/v1/themes/docs/phone-dark-390.d72f8071.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 29616
+  },
+  {
+    "name": "phone-dark-780.0e6278b3.webp",
+    "path": "static-site-generator/v1/themes/docs/phone-dark-780.0e6278b3.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 68678
+  },
+  {
+    "name": "screen-1440.601f9cdb.webp",
+    "path": "static-site-generator/v1/themes/docs/screen-1440.601f9cdb.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 38228
+  },
+  {
+    "name": "screen-2400.fcbd9d26.webp",
+    "path": "static-site-generator/v1/themes/docs/screen-2400.fcbd9d26.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 73932
+  },
+  {
+    "name": "screen-800.e7b43192.webp",
+    "path": "static-site-generator/v1/themes/docs/screen-800.e7b43192.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 16526
+  },
+  {
+    "name": "screen-dark-1440.498cd42c.webp",
+    "path": "static-site-generator/v1/themes/docs/screen-dark-1440.498cd42c.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 39214
+  },
+  {
+    "name": "screen-dark-2400.e7f7fc57.webp",
+    "path": "static-site-generator/v1/themes/docs/screen-dark-2400.e7f7fc57.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 74956
+  },
+  {
+    "name": "screen-dark-800.9d0874d5.webp",
+    "path": "static-site-generator/v1/themes/docs/screen-dark-800.9d0874d5.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 16996
   },
   {
     "name": "screenshot.1d8288e2.webp",
@@ -36856,6 +39008,86 @@
     "size": 19990
   },
   {
+    "name": "element-1-1200.4120ecc9.webp",
+    "path": "static-site-generator/v1/themes/ecommerce/element-1-1200.4120ecc9.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 33428
+  },
+  {
+    "name": "element-1-600.a9094725.webp",
+    "path": "static-site-generator/v1/themes/ecommerce/element-1-600.a9094725.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 14524
+  },
+  {
+    "name": "element-2-1200.0d23a7cd.webp",
+    "path": "static-site-generator/v1/themes/ecommerce/element-2-1200.0d23a7cd.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 26600
+  },
+  {
+    "name": "element-2-600.2cb4b4c2.webp",
+    "path": "static-site-generator/v1/themes/ecommerce/element-2-600.2cb4b4c2.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 10748
+  },
+  {
+    "name": "element-3-1200.7d225659.webp",
+    "path": "static-site-generator/v1/themes/ecommerce/element-3-1200.7d225659.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 35592
+  },
+  {
+    "name": "element-3-600.405a95a3.webp",
+    "path": "static-site-generator/v1/themes/ecommerce/element-3-600.405a95a3.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 14988
+  },
+  {
+    "name": "element-4-1200.a8a648c1.webp",
+    "path": "static-site-generator/v1/themes/ecommerce/element-4-1200.a8a648c1.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 39796
+  },
+  {
+    "name": "element-4-600.87bfbad9.webp",
+    "path": "static-site-generator/v1/themes/ecommerce/element-4-600.87bfbad9.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 17240
+  },
+  {
+    "name": "element-5-1200.d122831a.webp",
+    "path": "static-site-generator/v1/themes/ecommerce/element-5-1200.d122831a.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 50044
+  },
+  {
+    "name": "element-5-600.ec6fd0be.webp",
+    "path": "static-site-generator/v1/themes/ecommerce/element-5-600.ec6fd0be.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 20152
+  },
+  {
     "name": "floor-lamp-320.webp",
     "path": "static-site-generator/v1/themes/ecommerce/floor-lamp-320.webp",
     "project": "static-site-generator",
@@ -36952,6 +39184,38 @@
     "size": 17354
   },
   {
+    "name": "phone-390.26317a9d.webp",
+    "path": "static-site-generator/v1/themes/ecommerce/phone-390.26317a9d.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 22616
+  },
+  {
+    "name": "phone-780.99c274d5.webp",
+    "path": "static-site-generator/v1/themes/ecommerce/phone-780.99c274d5.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 47014
+  },
+  {
+    "name": "phone-dark-390.313b8211.webp",
+    "path": "static-site-generator/v1/themes/ecommerce/phone-dark-390.313b8211.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 23394
+  },
+  {
+    "name": "phone-dark-780.f97d2e63.webp",
+    "path": "static-site-generator/v1/themes/ecommerce/phone-dark-780.f97d2e63.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 47630
+  },
+  {
     "name": "planters-320.webp",
     "path": "static-site-generator/v1/themes/ecommerce/planters-320.webp",
     "project": "static-site-generator",
@@ -36998,6 +39262,54 @@
     "category": "themes",
     "format": "webp",
     "size": 24068
+  },
+  {
+    "name": "screen-1440.027562c9.webp",
+    "path": "static-site-generator/v1/themes/ecommerce/screen-1440.027562c9.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 29282
+  },
+  {
+    "name": "screen-2400.682eb6a3.webp",
+    "path": "static-site-generator/v1/themes/ecommerce/screen-2400.682eb6a3.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 52520
+  },
+  {
+    "name": "screen-800.a55fcd4b.webp",
+    "path": "static-site-generator/v1/themes/ecommerce/screen-800.a55fcd4b.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 14774
+  },
+  {
+    "name": "screen-dark-1440.814fc0cf.webp",
+    "path": "static-site-generator/v1/themes/ecommerce/screen-dark-1440.814fc0cf.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 30102
+  },
+  {
+    "name": "screen-dark-2400.8a39ad86.webp",
+    "path": "static-site-generator/v1/themes/ecommerce/screen-dark-2400.8a39ad86.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 54140
+  },
+  {
+    "name": "screen-dark-800.51a73022.webp",
+    "path": "static-site-generator/v1/themes/ecommerce/screen-dark-800.51a73022.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 15164
   },
   {
     "name": "screenshot.89692af1.webp",
@@ -37112,6 +39424,134 @@
     "size": 6092
   },
   {
+    "name": "element-1-1200.bffcee58.webp",
+    "path": "static-site-generator/v1/themes/font/element-1-1200.bffcee58.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 49656
+  },
+  {
+    "name": "element-1-600.ad3d115d.webp",
+    "path": "static-site-generator/v1/themes/font/element-1-600.ad3d115d.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 21772
+  },
+  {
+    "name": "element-2-1200.17142676.webp",
+    "path": "static-site-generator/v1/themes/font/element-2-1200.17142676.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 47400
+  },
+  {
+    "name": "element-2-600.791bb130.webp",
+    "path": "static-site-generator/v1/themes/font/element-2-600.791bb130.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 17080
+  },
+  {
+    "name": "element-3-1200.15d87ae0.webp",
+    "path": "static-site-generator/v1/themes/font/element-3-1200.15d87ae0.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 42438
+  },
+  {
+    "name": "element-3-600.a093c533.webp",
+    "path": "static-site-generator/v1/themes/font/element-3-600.a093c533.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 18656
+  },
+  {
+    "name": "phone-390.2275fc2c.webp",
+    "path": "static-site-generator/v1/themes/font/phone-390.2275fc2c.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 22436
+  },
+  {
+    "name": "phone-780.eb7c103b.webp",
+    "path": "static-site-generator/v1/themes/font/phone-780.eb7c103b.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 51316
+  },
+  {
+    "name": "phone-dark-390.0a6551e3.webp",
+    "path": "static-site-generator/v1/themes/font/phone-dark-390.0a6551e3.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 22166
+  },
+  {
+    "name": "phone-dark-780.08605b8c.webp",
+    "path": "static-site-generator/v1/themes/font/phone-dark-780.08605b8c.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 50034
+  },
+  {
+    "name": "screen-1440.7deea29e.webp",
+    "path": "static-site-generator/v1/themes/font/screen-1440.7deea29e.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 26782
+  },
+  {
+    "name": "screen-2400.5361a664.webp",
+    "path": "static-site-generator/v1/themes/font/screen-2400.5361a664.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 49500
+  },
+  {
+    "name": "screen-800.5044efc0.webp",
+    "path": "static-site-generator/v1/themes/font/screen-800.5044efc0.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 12480
+  },
+  {
+    "name": "screen-dark-1440.b05ca712.webp",
+    "path": "static-site-generator/v1/themes/font/screen-dark-1440.b05ca712.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 24882
+  },
+  {
+    "name": "screen-dark-2400.340f7cac.webp",
+    "path": "static-site-generator/v1/themes/font/screen-dark-2400.340f7cac.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 46306
+  },
+  {
+    "name": "screen-dark-800.91c60625.webp",
+    "path": "static-site-generator/v1/themes/font/screen-dark-800.91c60625.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 11262
+  },
+  {
     "name": "screenshot.008f57ae.png",
     "path": "static-site-generator/v1/themes/font/screenshot.008f57ae.png",
     "project": "static-site-generator",
@@ -37150,6 +39590,150 @@
     "category": "themes",
     "format": "webp",
     "size": 6700
+  },
+  {
+    "name": "element-1-1200.40d8863c.webp",
+    "path": "static-site-generator/v1/themes/generator/element-1-1200.40d8863c.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 47514
+  },
+  {
+    "name": "element-1-600.150f675d.webp",
+    "path": "static-site-generator/v1/themes/generator/element-1-600.150f675d.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 17516
+  },
+  {
+    "name": "element-2-1200.931cd58e.webp",
+    "path": "static-site-generator/v1/themes/generator/element-2-1200.931cd58e.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 48406
+  },
+  {
+    "name": "element-2-600.9df849c6.webp",
+    "path": "static-site-generator/v1/themes/generator/element-2-600.9df849c6.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 17464
+  },
+  {
+    "name": "element-3-1200.6aecbd62.webp",
+    "path": "static-site-generator/v1/themes/generator/element-3-1200.6aecbd62.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 52502
+  },
+  {
+    "name": "element-3-600.3205e4ad.webp",
+    "path": "static-site-generator/v1/themes/generator/element-3-600.3205e4ad.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 18196
+  },
+  {
+    "name": "element-4-1200.8d3aef36.webp",
+    "path": "static-site-generator/v1/themes/generator/element-4-1200.8d3aef36.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 28300
+  },
+  {
+    "name": "element-4-600.e73bed3c.webp",
+    "path": "static-site-generator/v1/themes/generator/element-4-600.e73bed3c.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 11204
+  },
+  {
+    "name": "phone-390.9a94f413.webp",
+    "path": "static-site-generator/v1/themes/generator/phone-390.9a94f413.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 23864
+  },
+  {
+    "name": "phone-780.194957fe.webp",
+    "path": "static-site-generator/v1/themes/generator/phone-780.194957fe.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 55212
+  },
+  {
+    "name": "phone-dark-390.4be00d88.webp",
+    "path": "static-site-generator/v1/themes/generator/phone-dark-390.4be00d88.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 24660
+  },
+  {
+    "name": "phone-dark-780.39f7c9ce.webp",
+    "path": "static-site-generator/v1/themes/generator/phone-dark-780.39f7c9ce.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 57868
+  },
+  {
+    "name": "screen-1440.0a70e5ed.webp",
+    "path": "static-site-generator/v1/themes/generator/screen-1440.0a70e5ed.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 34076
+  },
+  {
+    "name": "screen-2400.04544ce4.webp",
+    "path": "static-site-generator/v1/themes/generator/screen-2400.04544ce4.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 65480
+  },
+  {
+    "name": "screen-800.0fd6dd85.webp",
+    "path": "static-site-generator/v1/themes/generator/screen-800.0fd6dd85.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 16012
+  },
+  {
+    "name": "screen-dark-1440.5a854e6d.webp",
+    "path": "static-site-generator/v1/themes/generator/screen-dark-1440.5a854e6d.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 35116
+  },
+  {
+    "name": "screen-dark-2400.e8019178.webp",
+    "path": "static-site-generator/v1/themes/generator/screen-dark-2400.e8019178.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 67168
+  },
+  {
+    "name": "screen-dark-800.1c8b1ae2.webp",
+    "path": "static-site-generator/v1/themes/generator/screen-dark-800.1c8b1ae2.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 16462
   },
   {
     "name": "screenshot.0f8b072d.png",
@@ -37214,6 +39798,166 @@
     "category": "themes",
     "format": "webp",
     "size": 10020
+  },
+  {
+    "name": "element-1-1200.4443c1e9.webp",
+    "path": "static-site-generator/v1/themes/ide/element-1-1200.4443c1e9.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 57050
+  },
+  {
+    "name": "element-1-600.fafb30f4.webp",
+    "path": "static-site-generator/v1/themes/ide/element-1-600.fafb30f4.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 23244
+  },
+  {
+    "name": "element-2-1200.8b8b30b5.webp",
+    "path": "static-site-generator/v1/themes/ide/element-2-1200.8b8b30b5.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 43664
+  },
+  {
+    "name": "element-2-600.eefdc43c.webp",
+    "path": "static-site-generator/v1/themes/ide/element-2-600.eefdc43c.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 17996
+  },
+  {
+    "name": "element-3-1200.af8acef4.webp",
+    "path": "static-site-generator/v1/themes/ide/element-3-1200.af8acef4.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 38168
+  },
+  {
+    "name": "element-3-600.05ef2ed1.webp",
+    "path": "static-site-generator/v1/themes/ide/element-3-600.05ef2ed1.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 15618
+  },
+  {
+    "name": "element-4-1200.4ed5b075.webp",
+    "path": "static-site-generator/v1/themes/ide/element-4-1200.4ed5b075.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 39852
+  },
+  {
+    "name": "element-4-600.8c7ef1d6.webp",
+    "path": "static-site-generator/v1/themes/ide/element-4-600.8c7ef1d6.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 15312
+  },
+  {
+    "name": "element-5-1200.5daef780.webp",
+    "path": "static-site-generator/v1/themes/ide/element-5-1200.5daef780.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 34022
+  },
+  {
+    "name": "element-5-600.1043908f.webp",
+    "path": "static-site-generator/v1/themes/ide/element-5-600.1043908f.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 12594
+  },
+  {
+    "name": "phone-390.592b09c9.webp",
+    "path": "static-site-generator/v1/themes/ide/phone-390.592b09c9.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 28678
+  },
+  {
+    "name": "phone-780.f94bbc78.webp",
+    "path": "static-site-generator/v1/themes/ide/phone-780.f94bbc78.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 63576
+  },
+  {
+    "name": "phone-dark-390.73849788.webp",
+    "path": "static-site-generator/v1/themes/ide/phone-dark-390.73849788.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 28360
+  },
+  {
+    "name": "phone-dark-780.ec4dadf2.webp",
+    "path": "static-site-generator/v1/themes/ide/phone-dark-780.ec4dadf2.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 61368
+  },
+  {
+    "name": "screen-1440.e88b9a6c.webp",
+    "path": "static-site-generator/v1/themes/ide/screen-1440.e88b9a6c.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 55800
+  },
+  {
+    "name": "screen-2400.af263e25.webp",
+    "path": "static-site-generator/v1/themes/ide/screen-2400.af263e25.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 104780
+  },
+  {
+    "name": "screen-800.e05a2d77.webp",
+    "path": "static-site-generator/v1/themes/ide/screen-800.e05a2d77.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 25006
+  },
+  {
+    "name": "screen-dark-1440.c175ca56.webp",
+    "path": "static-site-generator/v1/themes/ide/screen-dark-1440.c175ca56.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 55720
+  },
+  {
+    "name": "screen-dark-2400.2abb53b0.webp",
+    "path": "static-site-generator/v1/themes/ide/screen-dark-2400.2abb53b0.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 103154
+  },
+  {
+    "name": "screen-dark-800.b3873ff3.webp",
+    "path": "static-site-generator/v1/themes/ide/screen-dark-800.b3873ff3.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 25154
   },
   {
     "name": "screenshot.3ee4023d.webp",
@@ -37342,6 +40086,150 @@
     "category": "themes",
     "format": "webp",
     "size": 15268
+  },
+  {
+    "name": "element-1-1200.10e1482b.webp",
+    "path": "static-site-generator/v1/themes/investment/element-1-1200.10e1482b.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 40340
+  },
+  {
+    "name": "element-1-600.3fb95f5f.webp",
+    "path": "static-site-generator/v1/themes/investment/element-1-600.3fb95f5f.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 15812
+  },
+  {
+    "name": "element-2-1200.e720217f.webp",
+    "path": "static-site-generator/v1/themes/investment/element-2-1200.e720217f.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 64928
+  },
+  {
+    "name": "element-2-600.9e514301.webp",
+    "path": "static-site-generator/v1/themes/investment/element-2-600.9e514301.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 24978
+  },
+  {
+    "name": "element-3-1200.07103ee5.webp",
+    "path": "static-site-generator/v1/themes/investment/element-3-1200.07103ee5.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 41170
+  },
+  {
+    "name": "element-3-600.9d3e14f2.webp",
+    "path": "static-site-generator/v1/themes/investment/element-3-600.9d3e14f2.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 15778
+  },
+  {
+    "name": "element-4-1200.6f95d96e.webp",
+    "path": "static-site-generator/v1/themes/investment/element-4-1200.6f95d96e.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 38404
+  },
+  {
+    "name": "element-4-600.a32ae7c1.webp",
+    "path": "static-site-generator/v1/themes/investment/element-4-600.a32ae7c1.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 15062
+  },
+  {
+    "name": "phone-390.5bf0710f.webp",
+    "path": "static-site-generator/v1/themes/investment/phone-390.5bf0710f.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 36436
+  },
+  {
+    "name": "phone-780.47311646.webp",
+    "path": "static-site-generator/v1/themes/investment/phone-780.47311646.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 76516
+  },
+  {
+    "name": "phone-dark-390.659cd646.webp",
+    "path": "static-site-generator/v1/themes/investment/phone-dark-390.659cd646.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 38236
+  },
+  {
+    "name": "phone-dark-780.40c32b05.webp",
+    "path": "static-site-generator/v1/themes/investment/phone-dark-780.40c32b05.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 79408
+  },
+  {
+    "name": "screen-1440.19b9aeb5.webp",
+    "path": "static-site-generator/v1/themes/investment/screen-1440.19b9aeb5.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 87268
+  },
+  {
+    "name": "screen-2400.88a928c0.webp",
+    "path": "static-site-generator/v1/themes/investment/screen-2400.88a928c0.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 161258
+  },
+  {
+    "name": "screen-800.c4219f80.webp",
+    "path": "static-site-generator/v1/themes/investment/screen-800.c4219f80.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 40060
+  },
+  {
+    "name": "screen-dark-1440.91d55fca.webp",
+    "path": "static-site-generator/v1/themes/investment/screen-dark-1440.91d55fca.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 91242
+  },
+  {
+    "name": "screen-dark-2400.206fd672.webp",
+    "path": "static-site-generator/v1/themes/investment/screen-dark-2400.206fd672.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 166228
+  },
+  {
+    "name": "screen-dark-800.21c884c8.webp",
+    "path": "static-site-generator/v1/themes/investment/screen-dark-800.21c884c8.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 41336
   },
   {
     "name": "screenshot.3f78e726.png",
@@ -37504,6 +40392,166 @@
     "size": 7310
   },
   {
+    "name": "element-1-1200.a7425bd2.webp",
+    "path": "static-site-generator/v1/themes/opensource/element-1-1200.a7425bd2.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 51986
+  },
+  {
+    "name": "element-1-600.9c6937f1.webp",
+    "path": "static-site-generator/v1/themes/opensource/element-1-600.9c6937f1.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 19610
+  },
+  {
+    "name": "element-2-1200.453de56a.webp",
+    "path": "static-site-generator/v1/themes/opensource/element-2-1200.453de56a.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 53128
+  },
+  {
+    "name": "element-2-600.2bfab35d.webp",
+    "path": "static-site-generator/v1/themes/opensource/element-2-600.2bfab35d.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 19450
+  },
+  {
+    "name": "element-3-1200.bb88bbbe.webp",
+    "path": "static-site-generator/v1/themes/opensource/element-3-1200.bb88bbbe.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 47370
+  },
+  {
+    "name": "element-3-600.95155013.webp",
+    "path": "static-site-generator/v1/themes/opensource/element-3-600.95155013.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 16818
+  },
+  {
+    "name": "element-4-1200.26b6c096.webp",
+    "path": "static-site-generator/v1/themes/opensource/element-4-1200.26b6c096.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 32844
+  },
+  {
+    "name": "element-4-600.ee48beb6.webp",
+    "path": "static-site-generator/v1/themes/opensource/element-4-600.ee48beb6.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 11952
+  },
+  {
+    "name": "element-5-1200.3d5eaede.webp",
+    "path": "static-site-generator/v1/themes/opensource/element-5-1200.3d5eaede.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 41332
+  },
+  {
+    "name": "element-5-600.258f4aa8.webp",
+    "path": "static-site-generator/v1/themes/opensource/element-5-600.258f4aa8.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 15594
+  },
+  {
+    "name": "phone-390.61554313.webp",
+    "path": "static-site-generator/v1/themes/opensource/phone-390.61554313.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 28392
+  },
+  {
+    "name": "phone-780.ed5c2a0e.webp",
+    "path": "static-site-generator/v1/themes/opensource/phone-780.ed5c2a0e.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 61582
+  },
+  {
+    "name": "phone-dark-390.61554313.webp",
+    "path": "static-site-generator/v1/themes/opensource/phone-dark-390.61554313.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 28392
+  },
+  {
+    "name": "phone-dark-780.ed5c2a0e.webp",
+    "path": "static-site-generator/v1/themes/opensource/phone-dark-780.ed5c2a0e.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 61582
+  },
+  {
+    "name": "screen-1440.a7469360.webp",
+    "path": "static-site-generator/v1/themes/opensource/screen-1440.a7469360.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 41508
+  },
+  {
+    "name": "screen-2400.849fd131.webp",
+    "path": "static-site-generator/v1/themes/opensource/screen-2400.849fd131.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 76916
+  },
+  {
+    "name": "screen-800.16f73e7f.webp",
+    "path": "static-site-generator/v1/themes/opensource/screen-800.16f73e7f.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 18658
+  },
+  {
+    "name": "screen-dark-1440.f8d5f257.webp",
+    "path": "static-site-generator/v1/themes/opensource/screen-dark-1440.f8d5f257.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 41516
+  },
+  {
+    "name": "screen-dark-2400.813f124e.webp",
+    "path": "static-site-generator/v1/themes/opensource/screen-dark-2400.813f124e.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 76928
+  },
+  {
+    "name": "screen-dark-800.46946c67.webp",
+    "path": "static-site-generator/v1/themes/opensource/screen-dark-800.46946c67.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 18662
+  },
+  {
     "name": "screenshot.0162d7d8.webp",
     "path": "static-site-generator/v1/themes/opensource/screenshot.0162d7d8.webp",
     "project": "static-site-generator",
@@ -37608,6 +40656,166 @@
     "size": 13852
   },
   {
+    "name": "element-1-1200.a22a8dcb.webp",
+    "path": "static-site-generator/v1/themes/payments/element-1-1200.a22a8dcb.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 65512
+  },
+  {
+    "name": "element-1-600.08bfca9a.webp",
+    "path": "static-site-generator/v1/themes/payments/element-1-600.08bfca9a.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 23112
+  },
+  {
+    "name": "element-2-1200.1cf27d46.webp",
+    "path": "static-site-generator/v1/themes/payments/element-2-1200.1cf27d46.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 56862
+  },
+  {
+    "name": "element-2-600.2fda4b4d.webp",
+    "path": "static-site-generator/v1/themes/payments/element-2-600.2fda4b4d.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 20570
+  },
+  {
+    "name": "element-3-1200.5dddee09.webp",
+    "path": "static-site-generator/v1/themes/payments/element-3-1200.5dddee09.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 55390
+  },
+  {
+    "name": "element-3-600.cfed9fa6.webp",
+    "path": "static-site-generator/v1/themes/payments/element-3-600.cfed9fa6.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 19296
+  },
+  {
+    "name": "element-4-1200.a7482870.webp",
+    "path": "static-site-generator/v1/themes/payments/element-4-1200.a7482870.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 60058
+  },
+  {
+    "name": "element-4-600.ee12846b.webp",
+    "path": "static-site-generator/v1/themes/payments/element-4-600.ee12846b.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 22322
+  },
+  {
+    "name": "element-5-1200.6039fdfb.webp",
+    "path": "static-site-generator/v1/themes/payments/element-5-1200.6039fdfb.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 54220
+  },
+  {
+    "name": "element-5-600.03b53012.webp",
+    "path": "static-site-generator/v1/themes/payments/element-5-600.03b53012.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 20742
+  },
+  {
+    "name": "phone-390.223a0671.webp",
+    "path": "static-site-generator/v1/themes/payments/phone-390.223a0671.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 34398
+  },
+  {
+    "name": "phone-780.e8af93a0.webp",
+    "path": "static-site-generator/v1/themes/payments/phone-780.e8af93a0.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 78172
+  },
+  {
+    "name": "phone-dark-390.00db25e0.webp",
+    "path": "static-site-generator/v1/themes/payments/phone-dark-390.00db25e0.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 34844
+  },
+  {
+    "name": "phone-dark-780.9d6da8b2.webp",
+    "path": "static-site-generator/v1/themes/payments/phone-dark-780.9d6da8b2.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 78628
+  },
+  {
+    "name": "screen-1440.ac4fd026.webp",
+    "path": "static-site-generator/v1/themes/payments/screen-1440.ac4fd026.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 80524
+  },
+  {
+    "name": "screen-2400.048045c8.webp",
+    "path": "static-site-generator/v1/themes/payments/screen-2400.048045c8.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 153458
+  },
+  {
+    "name": "screen-800.c6cc0c3c.webp",
+    "path": "static-site-generator/v1/themes/payments/screen-800.c6cc0c3c.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 35074
+  },
+  {
+    "name": "screen-dark-1440.6501c3a6.webp",
+    "path": "static-site-generator/v1/themes/payments/screen-dark-1440.6501c3a6.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 81306
+  },
+  {
+    "name": "screen-dark-2400.64ba884b.webp",
+    "path": "static-site-generator/v1/themes/payments/screen-dark-2400.64ba884b.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 153184
+  },
+  {
+    "name": "screen-dark-800.83af11c0.webp",
+    "path": "static-site-generator/v1/themes/payments/screen-dark-800.83af11c0.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 34786
+  },
+  {
     "name": "screenshot.1cead47b.webp",
     "path": "static-site-generator/v1/themes/payments/screenshot.1cead47b.webp",
     "project": "static-site-generator",
@@ -37696,6 +40904,150 @@
     "size": 6444
   },
   {
+    "name": "element-1-1200.4d43b68e.webp",
+    "path": "static-site-generator/v1/themes/planner/element-1-1200.4d43b68e.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 18638
+  },
+  {
+    "name": "element-1-600.c59eafeb.webp",
+    "path": "static-site-generator/v1/themes/planner/element-1-600.c59eafeb.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 8546
+  },
+  {
+    "name": "element-2-1200.4b73632a.webp",
+    "path": "static-site-generator/v1/themes/planner/element-2-1200.4b73632a.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 31758
+  },
+  {
+    "name": "element-2-600.6affaeed.webp",
+    "path": "static-site-generator/v1/themes/planner/element-2-600.6affaeed.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 12140
+  },
+  {
+    "name": "element-3-1200.6146a23e.webp",
+    "path": "static-site-generator/v1/themes/planner/element-3-1200.6146a23e.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 36314
+  },
+  {
+    "name": "element-3-600.341d5ec5.webp",
+    "path": "static-site-generator/v1/themes/planner/element-3-600.341d5ec5.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 12484
+  },
+  {
+    "name": "element-4-1200.2e0b0b4c.webp",
+    "path": "static-site-generator/v1/themes/planner/element-4-1200.2e0b0b4c.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 41926
+  },
+  {
+    "name": "element-4-600.cc79a3ce.webp",
+    "path": "static-site-generator/v1/themes/planner/element-4-600.cc79a3ce.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 16952
+  },
+  {
+    "name": "phone-390.5b995b6f.webp",
+    "path": "static-site-generator/v1/themes/planner/phone-390.5b995b6f.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 22334
+  },
+  {
+    "name": "phone-780.c32e3e57.webp",
+    "path": "static-site-generator/v1/themes/planner/phone-780.c32e3e57.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 49876
+  },
+  {
+    "name": "phone-dark-390.b4dea3e1.webp",
+    "path": "static-site-generator/v1/themes/planner/phone-dark-390.b4dea3e1.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 22872
+  },
+  {
+    "name": "phone-dark-780.16fb1fa6.webp",
+    "path": "static-site-generator/v1/themes/planner/phone-dark-780.16fb1fa6.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 49968
+  },
+  {
+    "name": "screen-1440.16883c5b.webp",
+    "path": "static-site-generator/v1/themes/planner/screen-1440.16883c5b.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 29390
+  },
+  {
+    "name": "screen-2400.3ce9bf4b.webp",
+    "path": "static-site-generator/v1/themes/planner/screen-2400.3ce9bf4b.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 55582
+  },
+  {
+    "name": "screen-800.335c46a0.webp",
+    "path": "static-site-generator/v1/themes/planner/screen-800.335c46a0.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 13756
+  },
+  {
+    "name": "screen-dark-1440.b10ed450.webp",
+    "path": "static-site-generator/v1/themes/planner/screen-dark-1440.b10ed450.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 30206
+  },
+  {
+    "name": "screen-dark-2400.935ca0a5.webp",
+    "path": "static-site-generator/v1/themes/planner/screen-dark-2400.935ca0a5.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 55672
+  },
+  {
+    "name": "screen-dark-800.8bd2d221.webp",
+    "path": "static-site-generator/v1/themes/planner/screen-dark-800.8bd2d221.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 14142
+  },
+  {
     "name": "screenshot.28112cd6.webp",
     "path": "static-site-generator/v1/themes/planner/screenshot.28112cd6.webp",
     "project": "static-site-generator",
@@ -37726,6 +41078,86 @@
     "category": "themes",
     "format": "webp",
     "size": 10940
+  },
+  {
+    "name": "element-1-1200.5b14bb49.webp",
+    "path": "static-site-generator/v1/themes/platform/element-1-1200.5b14bb49.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 51130
+  },
+  {
+    "name": "element-1-600.50ea3dfc.webp",
+    "path": "static-site-generator/v1/themes/platform/element-1-600.50ea3dfc.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 19822
+  },
+  {
+    "name": "element-2-1200.99dba849.webp",
+    "path": "static-site-generator/v1/themes/platform/element-2-1200.99dba849.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 49982
+  },
+  {
+    "name": "element-2-600.456ff0fd.webp",
+    "path": "static-site-generator/v1/themes/platform/element-2-600.456ff0fd.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 19510
+  },
+  {
+    "name": "element-3-1200.c6645353.webp",
+    "path": "static-site-generator/v1/themes/platform/element-3-1200.c6645353.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 44660
+  },
+  {
+    "name": "element-3-600.9131e582.webp",
+    "path": "static-site-generator/v1/themes/platform/element-3-600.9131e582.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 17838
+  },
+  {
+    "name": "element-4-1200.95847a7b.webp",
+    "path": "static-site-generator/v1/themes/platform/element-4-1200.95847a7b.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 39778
+  },
+  {
+    "name": "element-4-600.89c88245.webp",
+    "path": "static-site-generator/v1/themes/platform/element-4-600.89c88245.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 17398
+  },
+  {
+    "name": "element-5-1200.1446e0b9.webp",
+    "path": "static-site-generator/v1/themes/platform/element-5-1200.1446e0b9.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 29582
+  },
+  {
+    "name": "element-5-600.10ff1970.webp",
+    "path": "static-site-generator/v1/themes/platform/element-5-600.10ff1970.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 12404
   },
   {
     "name": "graph-320.webp",
@@ -37774,6 +41206,86 @@
     "category": "themes",
     "format": "webp",
     "size": 22592
+  },
+  {
+    "name": "phone-390.5f7896b2.webp",
+    "path": "static-site-generator/v1/themes/platform/phone-390.5f7896b2.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 27146
+  },
+  {
+    "name": "phone-780.751f81d9.webp",
+    "path": "static-site-generator/v1/themes/platform/phone-780.751f81d9.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 57862
+  },
+  {
+    "name": "phone-dark-390.c94bde98.webp",
+    "path": "static-site-generator/v1/themes/platform/phone-dark-390.c94bde98.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 25780
+  },
+  {
+    "name": "phone-dark-780.7ca177a7.webp",
+    "path": "static-site-generator/v1/themes/platform/phone-dark-780.7ca177a7.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 51436
+  },
+  {
+    "name": "screen-1440.dc317248.webp",
+    "path": "static-site-generator/v1/themes/platform/screen-1440.dc317248.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 42166
+  },
+  {
+    "name": "screen-2400.388aa0be.webp",
+    "path": "static-site-generator/v1/themes/platform/screen-2400.388aa0be.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 75428
+  },
+  {
+    "name": "screen-800.640499ae.webp",
+    "path": "static-site-generator/v1/themes/platform/screen-800.640499ae.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 20812
+  },
+  {
+    "name": "screen-dark-1440.7c945d8d.webp",
+    "path": "static-site-generator/v1/themes/platform/screen-dark-1440.7c945d8d.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 40326
+  },
+  {
+    "name": "screen-dark-2400.4c0c5c60.webp",
+    "path": "static-site-generator/v1/themes/platform/screen-dark-2400.4c0c5c60.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 71226
+  },
+  {
+    "name": "screen-dark-800.81420c45.webp",
+    "path": "static-site-generator/v1/themes/platform/screen-dark-800.81420c45.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 20658
   },
   {
     "name": "screenshot.04bd5b97.png",
@@ -37864,6 +41376,86 @@
     "size": 9106
   },
   {
+    "name": "element-1-1200.c61b5c00.webp",
+    "path": "static-site-generator/v1/themes/portfolio/element-1-1200.c61b5c00.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 55862
+  },
+  {
+    "name": "element-1-600.d4c9ba1a.webp",
+    "path": "static-site-generator/v1/themes/portfolio/element-1-600.d4c9ba1a.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 20894
+  },
+  {
+    "name": "element-2-1200.cf95282f.webp",
+    "path": "static-site-generator/v1/themes/portfolio/element-2-1200.cf95282f.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 50246
+  },
+  {
+    "name": "element-2-600.e67e1c07.webp",
+    "path": "static-site-generator/v1/themes/portfolio/element-2-600.e67e1c07.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 18592
+  },
+  {
+    "name": "element-3-1200.6e06b4e5.webp",
+    "path": "static-site-generator/v1/themes/portfolio/element-3-1200.6e06b4e5.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 37974
+  },
+  {
+    "name": "element-3-600.2321d572.webp",
+    "path": "static-site-generator/v1/themes/portfolio/element-3-600.2321d572.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 16620
+  },
+  {
+    "name": "element-4-1200.13873474.webp",
+    "path": "static-site-generator/v1/themes/portfolio/element-4-1200.13873474.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 35238
+  },
+  {
+    "name": "element-4-600.4b5c40e6.webp",
+    "path": "static-site-generator/v1/themes/portfolio/element-4-600.4b5c40e6.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 13868
+  },
+  {
+    "name": "element-5-1200.0f2e2319.webp",
+    "path": "static-site-generator/v1/themes/portfolio/element-5-1200.0f2e2319.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 70652
+  },
+  {
+    "name": "element-5-600.fdc24944.webp",
+    "path": "static-site-generator/v1/themes/portfolio/element-5-600.fdc24944.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 26084
+  },
+  {
     "name": "hero-480.webp",
     "path": "static-site-generator/v1/themes/portfolio/hero-480.webp",
     "project": "static-site-generator",
@@ -37910,6 +41502,86 @@
     "category": "themes",
     "format": "webp",
     "size": 6954
+  },
+  {
+    "name": "phone-390.d0d245ad.webp",
+    "path": "static-site-generator/v1/themes/portfolio/phone-390.d0d245ad.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 28994
+  },
+  {
+    "name": "phone-780.9cd4b7b1.webp",
+    "path": "static-site-generator/v1/themes/portfolio/phone-780.9cd4b7b1.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 60660
+  },
+  {
+    "name": "phone-dark-390.5607c151.webp",
+    "path": "static-site-generator/v1/themes/portfolio/phone-dark-390.5607c151.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 29656
+  },
+  {
+    "name": "phone-dark-780.57c009e7.webp",
+    "path": "static-site-generator/v1/themes/portfolio/phone-dark-780.57c009e7.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 61984
+  },
+  {
+    "name": "screen-1440.037b407b.webp",
+    "path": "static-site-generator/v1/themes/portfolio/screen-1440.037b407b.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 46006
+  },
+  {
+    "name": "screen-2400.27703ef6.webp",
+    "path": "static-site-generator/v1/themes/portfolio/screen-2400.27703ef6.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 89702
+  },
+  {
+    "name": "screen-800.88a1c033.webp",
+    "path": "static-site-generator/v1/themes/portfolio/screen-800.88a1c033.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 22828
+  },
+  {
+    "name": "screen-dark-1440.c50fba1e.webp",
+    "path": "static-site-generator/v1/themes/portfolio/screen-dark-1440.c50fba1e.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 47358
+  },
+  {
+    "name": "screen-dark-2400.d2cd71d0.webp",
+    "path": "static-site-generator/v1/themes/portfolio/screen-dark-2400.d2cd71d0.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 91238
+  },
+  {
+    "name": "screen-dark-800.de398a23.webp",
+    "path": "static-site-generator/v1/themes/portfolio/screen-dark-800.de398a23.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 23182
   },
   {
     "name": "screenshot.02058b39.png",
@@ -38024,6 +41696,86 @@
     "size": 9900
   },
   {
+    "name": "element-1-1200.06405904.webp",
+    "path": "static-site-generator/v1/themes/product/element-1-1200.06405904.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 56238
+  },
+  {
+    "name": "element-1-600.2532aa04.webp",
+    "path": "static-site-generator/v1/themes/product/element-1-600.2532aa04.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 22166
+  },
+  {
+    "name": "element-2-1200.d1caa82f.webp",
+    "path": "static-site-generator/v1/themes/product/element-2-1200.d1caa82f.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 42186
+  },
+  {
+    "name": "element-2-600.3775a639.webp",
+    "path": "static-site-generator/v1/themes/product/element-2-600.3775a639.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 16946
+  },
+  {
+    "name": "element-3-1200.a1ef5199.webp",
+    "path": "static-site-generator/v1/themes/product/element-3-1200.a1ef5199.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 58628
+  },
+  {
+    "name": "element-3-600.2f77234e.webp",
+    "path": "static-site-generator/v1/themes/product/element-3-600.2f77234e.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 21698
+  },
+  {
+    "name": "element-4-1200.6b804bd1.webp",
+    "path": "static-site-generator/v1/themes/product/element-4-1200.6b804bd1.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 69398
+  },
+  {
+    "name": "element-4-600.a99de7b0.webp",
+    "path": "static-site-generator/v1/themes/product/element-4-600.a99de7b0.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 25562
+  },
+  {
+    "name": "element-5-1200.2b10ad7f.webp",
+    "path": "static-site-generator/v1/themes/product/element-5-1200.2b10ad7f.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 53108
+  },
+  {
+    "name": "element-5-600.0d211f80.webp",
+    "path": "static-site-generator/v1/themes/product/element-5-600.0d211f80.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 20040
+  },
+  {
     "name": "motion-640.webp",
     "path": "static-site-generator/v1/themes/product/motion-640.webp",
     "project": "static-site-generator",
@@ -38038,6 +41790,86 @@
     "category": "themes",
     "format": "webp",
     "size": 15634
+  },
+  {
+    "name": "phone-390.3fde9d98.webp",
+    "path": "static-site-generator/v1/themes/product/phone-390.3fde9d98.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 31158
+  },
+  {
+    "name": "phone-780.705014b9.webp",
+    "path": "static-site-generator/v1/themes/product/phone-780.705014b9.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 73014
+  },
+  {
+    "name": "phone-dark-390.cbc121b0.webp",
+    "path": "static-site-generator/v1/themes/product/phone-dark-390.cbc121b0.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 27176
+  },
+  {
+    "name": "phone-dark-780.840f84e6.webp",
+    "path": "static-site-generator/v1/themes/product/phone-dark-780.840f84e6.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 63978
+  },
+  {
+    "name": "screen-1440.b9856117.webp",
+    "path": "static-site-generator/v1/themes/product/screen-1440.b9856117.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 52320
+  },
+  {
+    "name": "screen-2400.6f36bf24.webp",
+    "path": "static-site-generator/v1/themes/product/screen-2400.6f36bf24.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 98068
+  },
+  {
+    "name": "screen-800.a40efed5.webp",
+    "path": "static-site-generator/v1/themes/product/screen-800.a40efed5.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 24218
+  },
+  {
+    "name": "screen-dark-1440.e0a8d5be.webp",
+    "path": "static-site-generator/v1/themes/product/screen-dark-1440.e0a8d5be.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 45000
+  },
+  {
+    "name": "screen-dark-2400.ed4c9c9a.webp",
+    "path": "static-site-generator/v1/themes/product/screen-dark-2400.ed4c9c9a.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 82374
+  },
+  {
+    "name": "screen-dark-800.16679e24.webp",
+    "path": "static-site-generator/v1/themes/product/screen-dark-800.16679e24.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 20486
   },
   {
     "name": "screenshot.2b46d19f.webp",
@@ -38104,6 +41936,150 @@
     "size": 10246
   },
   {
+    "name": "element-1-1200.ff3892b5.webp",
+    "path": "static-site-generator/v1/themes/research/element-1-1200.ff3892b5.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 52618
+  },
+  {
+    "name": "element-1-600.2fc34db6.webp",
+    "path": "static-site-generator/v1/themes/research/element-1-600.2fc34db6.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 18856
+  },
+  {
+    "name": "element-2-1200.5401e7af.webp",
+    "path": "static-site-generator/v1/themes/research/element-2-1200.5401e7af.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 61354
+  },
+  {
+    "name": "element-2-600.5b649ca4.webp",
+    "path": "static-site-generator/v1/themes/research/element-2-600.5b649ca4.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 22622
+  },
+  {
+    "name": "element-3-1200.dfe3b55d.webp",
+    "path": "static-site-generator/v1/themes/research/element-3-1200.dfe3b55d.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 42226
+  },
+  {
+    "name": "element-3-600.fc861e2d.webp",
+    "path": "static-site-generator/v1/themes/research/element-3-600.fc861e2d.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 15682
+  },
+  {
+    "name": "element-4-1200.a92b4199.webp",
+    "path": "static-site-generator/v1/themes/research/element-4-1200.a92b4199.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 38972
+  },
+  {
+    "name": "element-4-600.57b3a23a.webp",
+    "path": "static-site-generator/v1/themes/research/element-4-600.57b3a23a.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 14678
+  },
+  {
+    "name": "phone-390.360acbce.webp",
+    "path": "static-site-generator/v1/themes/research/phone-390.360acbce.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 36562
+  },
+  {
+    "name": "phone-780.92126020.webp",
+    "path": "static-site-generator/v1/themes/research/phone-780.92126020.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 79776
+  },
+  {
+    "name": "phone-dark-390.229c5616.webp",
+    "path": "static-site-generator/v1/themes/research/phone-dark-390.229c5616.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 35348
+  },
+  {
+    "name": "phone-dark-780.51d67ea4.webp",
+    "path": "static-site-generator/v1/themes/research/phone-dark-780.51d67ea4.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 72934
+  },
+  {
+    "name": "screen-1440.f4719411.webp",
+    "path": "static-site-generator/v1/themes/research/screen-1440.f4719411.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 59612
+  },
+  {
+    "name": "screen-2400.53bd703e.webp",
+    "path": "static-site-generator/v1/themes/research/screen-2400.53bd703e.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 109736
+  },
+  {
+    "name": "screen-800.675dcd94.webp",
+    "path": "static-site-generator/v1/themes/research/screen-800.675dcd94.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 26500
+  },
+  {
+    "name": "screen-dark-1440.0f0bf96d.webp",
+    "path": "static-site-generator/v1/themes/research/screen-dark-1440.0f0bf96d.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 59136
+  },
+  {
+    "name": "screen-dark-2400.f544dd10.webp",
+    "path": "static-site-generator/v1/themes/research/screen-dark-2400.f544dd10.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 105362
+  },
+  {
+    "name": "screen-dark-800.f37c0744.webp",
+    "path": "static-site-generator/v1/themes/research/screen-dark-800.f37c0744.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 27144
+  },
+  {
     "name": "screenshot.79bcf4dd.png",
     "path": "static-site-generator/v1/themes/research/screenshot.79bcf4dd.png",
     "project": "static-site-generator",
@@ -38160,6 +42136,70 @@
     "size": 8770
   },
   {
+    "name": "element-1-1200.d9f94417.webp",
+    "path": "static-site-generator/v1/themes/saas/element-1-1200.d9f94417.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 37586
+  },
+  {
+    "name": "element-1-600.8249a209.webp",
+    "path": "static-site-generator/v1/themes/saas/element-1-600.8249a209.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 14354
+  },
+  {
+    "name": "element-2-1200.c6a76da7.webp",
+    "path": "static-site-generator/v1/themes/saas/element-2-1200.c6a76da7.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 61064
+  },
+  {
+    "name": "element-2-600.2bc36405.webp",
+    "path": "static-site-generator/v1/themes/saas/element-2-600.2bc36405.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 21834
+  },
+  {
+    "name": "element-3-1200.42fcb0e4.webp",
+    "path": "static-site-generator/v1/themes/saas/element-3-1200.42fcb0e4.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 37236
+  },
+  {
+    "name": "element-3-600.5bc55bef.webp",
+    "path": "static-site-generator/v1/themes/saas/element-3-600.5bc55bef.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 14990
+  },
+  {
+    "name": "element-4-1200.9dbdfef7.webp",
+    "path": "static-site-generator/v1/themes/saas/element-4-1200.9dbdfef7.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 38792
+  },
+  {
+    "name": "element-4-600.7de0ebd9.webp",
+    "path": "static-site-generator/v1/themes/saas/element-4-600.7de0ebd9.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 16560
+  },
+  {
     "name": "momentum-320.webp",
     "path": "static-site-generator/v1/themes/saas/momentum-320.webp",
     "project": "static-site-generator",
@@ -38200,6 +42240,86 @@
     "size": 26838
   },
   {
+    "name": "phone-390.d138e1b3.webp",
+    "path": "static-site-generator/v1/themes/saas/phone-390.d138e1b3.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 33364
+  },
+  {
+    "name": "phone-780.d4723941.webp",
+    "path": "static-site-generator/v1/themes/saas/phone-780.d4723941.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 73378
+  },
+  {
+    "name": "phone-dark-390.e59e420f.webp",
+    "path": "static-site-generator/v1/themes/saas/phone-dark-390.e59e420f.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 33940
+  },
+  {
+    "name": "phone-dark-780.c59e92d7.webp",
+    "path": "static-site-generator/v1/themes/saas/phone-dark-780.c59e92d7.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 74294
+  },
+  {
+    "name": "screen-1440.04839f23.webp",
+    "path": "static-site-generator/v1/themes/saas/screen-1440.04839f23.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 47442
+  },
+  {
+    "name": "screen-2400.0a363615.webp",
+    "path": "static-site-generator/v1/themes/saas/screen-2400.0a363615.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 90436
+  },
+  {
+    "name": "screen-800.52878bfe.webp",
+    "path": "static-site-generator/v1/themes/saas/screen-800.52878bfe.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 22868
+  },
+  {
+    "name": "screen-dark-1440.7df09dfd.webp",
+    "path": "static-site-generator/v1/themes/saas/screen-dark-1440.7df09dfd.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 49102
+  },
+  {
+    "name": "screen-dark-2400.2bcebe47.webp",
+    "path": "static-site-generator/v1/themes/saas/screen-dark-2400.2bcebe47.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 92460
+  },
+  {
+    "name": "screen-dark-800.75623b64.webp",
+    "path": "static-site-generator/v1/themes/saas/screen-dark-800.75623b64.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 23610
+  },
+  {
     "name": "screenshot.aaa04991.png",
     "path": "static-site-generator/v1/themes/saas/screenshot.aaa04991.png",
     "project": "static-site-generator",
@@ -38238,6 +42358,166 @@
     "category": "themes",
     "format": "webp",
     "size": 9904
+  },
+  {
+    "name": "element-1-1200.7009aa5f.webp",
+    "path": "static-site-generator/v1/themes/science/element-1-1200.7009aa5f.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 39224
+  },
+  {
+    "name": "element-1-600.930fe68d.webp",
+    "path": "static-site-generator/v1/themes/science/element-1-600.930fe68d.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 16216
+  },
+  {
+    "name": "element-2-1200.86367125.webp",
+    "path": "static-site-generator/v1/themes/science/element-2-1200.86367125.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 35332
+  },
+  {
+    "name": "element-2-600.8d5f6178.webp",
+    "path": "static-site-generator/v1/themes/science/element-2-600.8d5f6178.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 14152
+  },
+  {
+    "name": "element-3-1200.52bc367d.webp",
+    "path": "static-site-generator/v1/themes/science/element-3-1200.52bc367d.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 44174
+  },
+  {
+    "name": "element-3-600.3ea4fa7f.webp",
+    "path": "static-site-generator/v1/themes/science/element-3-600.3ea4fa7f.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 18310
+  },
+  {
+    "name": "element-4-1200.8a243a85.webp",
+    "path": "static-site-generator/v1/themes/science/element-4-1200.8a243a85.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 43416
+  },
+  {
+    "name": "element-4-600.ff7d924b.webp",
+    "path": "static-site-generator/v1/themes/science/element-4-600.ff7d924b.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 16234
+  },
+  {
+    "name": "element-5-1200.bf9fd80d.webp",
+    "path": "static-site-generator/v1/themes/science/element-5-1200.bf9fd80d.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 42998
+  },
+  {
+    "name": "element-5-600.60237416.webp",
+    "path": "static-site-generator/v1/themes/science/element-5-600.60237416.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 18082
+  },
+  {
+    "name": "phone-390.71702caf.webp",
+    "path": "static-site-generator/v1/themes/science/phone-390.71702caf.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 24562
+  },
+  {
+    "name": "phone-780.cd393bb4.webp",
+    "path": "static-site-generator/v1/themes/science/phone-780.cd393bb4.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 52660
+  },
+  {
+    "name": "phone-dark-390.cd0bebbd.webp",
+    "path": "static-site-generator/v1/themes/science/phone-dark-390.cd0bebbd.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 24334
+  },
+  {
+    "name": "phone-dark-780.16748671.webp",
+    "path": "static-site-generator/v1/themes/science/phone-dark-780.16748671.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 50198
+  },
+  {
+    "name": "screen-1440.6bebb6f1.webp",
+    "path": "static-site-generator/v1/themes/science/screen-1440.6bebb6f1.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 48270
+  },
+  {
+    "name": "screen-2400.de8a64b0.webp",
+    "path": "static-site-generator/v1/themes/science/screen-2400.de8a64b0.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 88570
+  },
+  {
+    "name": "screen-800.399cee98.webp",
+    "path": "static-site-generator/v1/themes/science/screen-800.399cee98.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 23136
+  },
+  {
+    "name": "screen-dark-1440.650f0c75.webp",
+    "path": "static-site-generator/v1/themes/science/screen-dark-1440.650f0c75.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 47970
+  },
+  {
+    "name": "screen-dark-2400.8763480f.webp",
+    "path": "static-site-generator/v1/themes/science/screen-dark-2400.8763480f.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 86922
+  },
+  {
+    "name": "screen-dark-800.9c2b31bc.webp",
+    "path": "static-site-generator/v1/themes/science/screen-dark-800.9c2b31bc.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 23304
   },
   {
     "name": "screenshot.08b8bd17.png",
@@ -38288,6 +42568,150 @@
     "size": 7454
   },
   {
+    "name": "element-1-1200.b0fcc41d.webp",
+    "path": "static-site-generator/v1/themes/security/element-1-1200.b0fcc41d.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 44092
+  },
+  {
+    "name": "element-1-600.8ad0bb0f.webp",
+    "path": "static-site-generator/v1/themes/security/element-1-600.8ad0bb0f.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 16806
+  },
+  {
+    "name": "element-2-1200.4b2464dd.webp",
+    "path": "static-site-generator/v1/themes/security/element-2-1200.4b2464dd.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 45724
+  },
+  {
+    "name": "element-2-600.d5c6e064.webp",
+    "path": "static-site-generator/v1/themes/security/element-2-600.d5c6e064.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 17372
+  },
+  {
+    "name": "element-3-1200.84472308.webp",
+    "path": "static-site-generator/v1/themes/security/element-3-1200.84472308.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 37170
+  },
+  {
+    "name": "element-3-600.55988fc9.webp",
+    "path": "static-site-generator/v1/themes/security/element-3-600.55988fc9.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 14614
+  },
+  {
+    "name": "element-4-1200.0e802088.webp",
+    "path": "static-site-generator/v1/themes/security/element-4-1200.0e802088.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 34608
+  },
+  {
+    "name": "element-4-600.a36bb40d.webp",
+    "path": "static-site-generator/v1/themes/security/element-4-600.a36bb40d.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 14018
+  },
+  {
+    "name": "phone-390.6480d696.webp",
+    "path": "static-site-generator/v1/themes/security/phone-390.6480d696.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 22550
+  },
+  {
+    "name": "phone-780.7389b9ca.webp",
+    "path": "static-site-generator/v1/themes/security/phone-780.7389b9ca.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 50446
+  },
+  {
+    "name": "phone-dark-390.28d51860.webp",
+    "path": "static-site-generator/v1/themes/security/phone-dark-390.28d51860.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 23748
+  },
+  {
+    "name": "phone-dark-780.b8287296.webp",
+    "path": "static-site-generator/v1/themes/security/phone-dark-780.b8287296.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 50850
+  },
+  {
+    "name": "screen-1440.87ffe39c.webp",
+    "path": "static-site-generator/v1/themes/security/screen-1440.87ffe39c.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 33744
+  },
+  {
+    "name": "screen-2400.d9f61d89.webp",
+    "path": "static-site-generator/v1/themes/security/screen-2400.d9f61d89.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 58042
+  },
+  {
+    "name": "screen-800.bd6598da.webp",
+    "path": "static-site-generator/v1/themes/security/screen-800.bd6598da.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 17390
+  },
+  {
+    "name": "screen-dark-1440.644023da.webp",
+    "path": "static-site-generator/v1/themes/security/screen-dark-1440.644023da.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 35642
+  },
+  {
+    "name": "screen-dark-2400.60c55f46.webp",
+    "path": "static-site-generator/v1/themes/security/screen-dark-2400.60c55f46.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 62186
+  },
+  {
+    "name": "screen-dark-800.0539cebe.webp",
+    "path": "static-site-generator/v1/themes/security/screen-dark-800.0539cebe.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 18844
+  },
+  {
     "name": "screenshot.2694b4af.png",
     "path": "static-site-generator/v1/themes/security/screenshot.2694b4af.png",
     "project": "static-site-generator",
@@ -38326,6 +42750,166 @@
     "category": "themes",
     "format": "webp",
     "size": 11146
+  },
+  {
+    "name": "element-1-1200.2a7287e7.webp",
+    "path": "static-site-generator/v1/themes/specification/element-1-1200.2a7287e7.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 46150
+  },
+  {
+    "name": "element-1-600.de12c24c.webp",
+    "path": "static-site-generator/v1/themes/specification/element-1-600.de12c24c.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 18170
+  },
+  {
+    "name": "element-2-1200.d087ae05.webp",
+    "path": "static-site-generator/v1/themes/specification/element-2-1200.d087ae05.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 43826
+  },
+  {
+    "name": "element-2-600.2e143f3d.webp",
+    "path": "static-site-generator/v1/themes/specification/element-2-600.2e143f3d.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 17320
+  },
+  {
+    "name": "element-3-1200.12074cff.webp",
+    "path": "static-site-generator/v1/themes/specification/element-3-1200.12074cff.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 53526
+  },
+  {
+    "name": "element-3-600.3f50e8dc.webp",
+    "path": "static-site-generator/v1/themes/specification/element-3-600.3f50e8dc.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 20878
+  },
+  {
+    "name": "element-4-1200.4e7d1d5a.webp",
+    "path": "static-site-generator/v1/themes/specification/element-4-1200.4e7d1d5a.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 36238
+  },
+  {
+    "name": "element-4-600.55f8133c.webp",
+    "path": "static-site-generator/v1/themes/specification/element-4-600.55f8133c.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 14086
+  },
+  {
+    "name": "element-5-1200.994be4b5.webp",
+    "path": "static-site-generator/v1/themes/specification/element-5-1200.994be4b5.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 44650
+  },
+  {
+    "name": "element-5-600.6d6673d2.webp",
+    "path": "static-site-generator/v1/themes/specification/element-5-600.6d6673d2.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 16288
+  },
+  {
+    "name": "phone-390.55707e52.webp",
+    "path": "static-site-generator/v1/themes/specification/phone-390.55707e52.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 32006
+  },
+  {
+    "name": "phone-780.ae5d6052.webp",
+    "path": "static-site-generator/v1/themes/specification/phone-780.ae5d6052.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 72446
+  },
+  {
+    "name": "phone-dark-390.d69f5cb1.webp",
+    "path": "static-site-generator/v1/themes/specification/phone-dark-390.d69f5cb1.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 33854
+  },
+  {
+    "name": "phone-dark-780.91ccad62.webp",
+    "path": "static-site-generator/v1/themes/specification/phone-dark-780.91ccad62.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 74300
+  },
+  {
+    "name": "screen-1440.ad2bc1b8.webp",
+    "path": "static-site-generator/v1/themes/specification/screen-1440.ad2bc1b8.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 58058
+  },
+  {
+    "name": "screen-2400.c49854e8.webp",
+    "path": "static-site-generator/v1/themes/specification/screen-2400.c49854e8.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 109588
+  },
+  {
+    "name": "screen-800.4996b32f.webp",
+    "path": "static-site-generator/v1/themes/specification/screen-800.4996b32f.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 26302
+  },
+  {
+    "name": "screen-dark-1440.30fe9303.webp",
+    "path": "static-site-generator/v1/themes/specification/screen-dark-1440.30fe9303.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 60764
+  },
+  {
+    "name": "screen-dark-2400.11cdacff.webp",
+    "path": "static-site-generator/v1/themes/specification/screen-dark-2400.11cdacff.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 113450
+  },
+  {
+    "name": "screen-dark-800.75db1ee7.webp",
+    "path": "static-site-generator/v1/themes/specification/screen-dark-800.75db1ee7.webp",
+    "project": "static-site-generator",
+    "category": "themes",
+    "format": "webp",
+    "size": 28002
   },
   {
     "name": "screenshot.0983a124.png",
