@@ -65,8 +65,8 @@ jobs:
         if: steps.diff.outputs.changed == 'true'
         id: release
         env:
-          # next-version.mjs reads merged and open release PRs, so an
-          # untagged merged release is never targeted again.
+          # next-version.mjs reads the open release PRs, so a bot never
+          # opens a second one.
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail

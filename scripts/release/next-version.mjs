@@ -4,9 +4,11 @@
 
 // Resolves the repository release iteration for the bot workflows.
 // The current version is the highest of the latest v0.0.* tag and the
-// newest merged feat/v0.0.* release branch, so an untagged merged
-// release is never targeted again. --open prints the open release
-// branch (empty when none): a bot must not open a second release PR.
+// package.json version on main, so an untagged merged release is never
+// targeted again. Merged branch names do not count: a bot branch can
+// merge without its version ever shipping. --open prints the open
+// release branch (empty when none): a bot must not open a second
+// release PR.
 
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
@@ -44,14 +46,13 @@ export function openReleaseBranch(openBranches) {
   return openBranches.map((name) => name.trim()).find((name) => BRANCH.test(name)) || null;
 }
 
-export function releaseState({ tags, mergedBranches, openBranches, fallback }) {
-  const patch = Math.max(highestPatch(tags, TAG), highestPatch(mergedBranches, BRANCH));
-  const current = patch ? `0.0.${patch}` : fallback;
+export function releaseState({ tags, packageVersion, openBranches }) {
+  const current = latestReleasedVersion([...tags, `v${packageVersion}`], packageVersion);
   return { current, next: nextVersion(current), open: openReleaseBranch(openBranches) };
 }
 
-function prBranches(state) {
-  const args = ['pr', 'list', '--base', 'main', '--state', state, '--limit', '1000',
+function openPrBranches() {
+  const args = ['pr', 'list', '--base', 'main', '--state', 'open', '--limit', '1000',
     '--json', 'headRefName', '--jq', '.[].headRefName'];
   if (process.env.GITHUB_REPOSITORY) args.push('--repo', process.env.GITHUB_REPOSITORY);
   return execFileSync('gh', args, { encoding: 'utf8' }).split('\n').filter(Boolean);
@@ -61,9 +62,8 @@ function prBranches(state) {
 if (process.argv[1]?.endsWith('next-version.mjs')) {
   const state = releaseState({
     tags: execFileSync('git', ['tag', '-l', 'v0.0.*'], { encoding: 'utf8' }).split('\n'),
-    mergedBranches: prBranches('merged'),
-    openBranches: prBranches('open'),
-    fallback: JSON.parse(readFileSync('package.json', 'utf8')).version,
+    packageVersion: JSON.parse(readFileSync('package.json', 'utf8')).version,
+    openBranches: openPrBranches(),
   });
   if (process.argv.includes('--current')) console.log(state.current);
   else if (process.argv.includes('--open')) console.log(state.open || '');
