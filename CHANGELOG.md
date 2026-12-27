@@ -13,6 +13,11 @@ into the *sprints* used during development.
 
 ## [Unreleased]
 
+### Added
+
+- **Profile drawings at `/live/<set>/<name>.svg`**: the banners and cards on the GitHub and Gitea profile pages of `sebastienrousseau` and `beonux`. The route reads them from their repositories, tries again when GitHub's file server fails, then uses a second source, then the last copy that worked. `live` is now a reserved name.
+- **Smaller beonux-shell pictures**: `demo-1200-0.0.1.webp` and `desktop-1600-0.0.1.webp`. GitHub's image proxy refuses the full-size files.
+
 ## [0.0.47] - 2026-12-26
 
 ### Added
