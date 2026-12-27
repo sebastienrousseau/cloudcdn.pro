@@ -77,6 +77,13 @@ describe('GET /live/<set>/<name>.svg', () => {
     expect(upstream).not.toHaveBeenCalled();
   });
 
+  it('refuses a crafted name quickly', () => {
+    const start = performance.now();
+    expect(route.sources(['beonux', `${'0'.repeat(79)}!`])).toBeNull();
+    expect(route.sources(['beonux', `${'0-'.repeat(39)}!`])).toBeNull();
+    expect(performance.now() - start).toBeLessThan(100);
+  });
+
   it('tries again after a 503', async () => {
     upstream.mockResolvedValueOnce(down()).mockResolvedValueOnce(ok());
     expect((await get('beonux/hero-dark.svg')).status).toBe(200);

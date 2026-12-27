@@ -21,7 +21,9 @@ const SETS = new Map([
   ["sebastienrousseau-data", ["sebastienrousseau/sebastienrousseau", "profile-data"]],
   ["beonux", ["beonux/.github", "main"]],
 ]);
-const NAME = /^[a-z0-9]+(?:-?\.?[a-z0-9]+)*\.svg$/;
+// Words joined by "-", "." or "-.". Every join is required, so a name can
+// be read only one way and a crafted one cannot make the match slow.
+const NAME = /^[a-z0-9]+(?:(?:-\.?|\.)[a-z0-9]+)*\.svg$/;
 const MAX_NAME = 80;
 const MAX_BYTES = 2 * 1024 * 1024;
 const TIMEOUT_MS = 4_000;
