@@ -47,7 +47,7 @@
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
     "@eslint/js": "10.0.1",
-    "@playwright/test": "1.66.0",
+    "@playwright/test": "1.66.1",
     "@sebastienrousseau/skeletonic-stylus": "3.0.1",
     "@tailwindcss/cli": "4.3.5",
     "@vitest/coverage-v8": "5.1.2",
@@ -59,10 +59,10 @@
     "husky": "9.1.7",
     "tailwindcss": "4.3.5",
     "vitest": "5.1.2",
-    "wrangler": "4.173.1"
+    "wrangler": "4.176.0"
   },
   "dependencies": {
-    "@simplewebauthn/server": "14.2.0",
+    "@simplewebauthn/server": "14.2.1",
     "sharp": "0.35.6"
   },
   "engines": {
