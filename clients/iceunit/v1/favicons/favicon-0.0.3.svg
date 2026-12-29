@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-labelledby="t">
+  <title id="t">iceunit</title>
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#131926"/>
+      <stop offset="1" stop-color="#0B0E14"/>
+    </linearGradient>
+    <linearGradient id="ice" x1="12" y1="9" x2="52" y2="55" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#BAE6FD"/>
+      <stop offset="0.52" stop-color="#38BDF8"/>
+      <stop offset="1" stop-color="#818CF8"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#tile)"/>
+  <g transform="translate(10, 10) scale(0.01222222)">
+    <path fill="url(#ice)" d="m3600 1092h-916.88l-208.12 208.01v-479.59l-675-675-675 675v1241l-170.44-170.55h-954.56v954.56l608.29 608.29h318.15l-701.44-701.21v-556.88l900 900v358.88h225v-2540.9l393.75-393.75v2934.7h112.5v-2934.7l393.75 393.75v2540.9h225v-245.36l1125-1162.6zm-3295.5 1024.2h556.88l263.59 263.47v556.88zm2471.6-799.2h519.3l-820.46 858.04v-556.88zm-301.16 1574v-556.88l900-937.57v556.88z"/>
+  </g>
+</svg>

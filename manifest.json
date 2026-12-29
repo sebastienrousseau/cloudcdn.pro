@@ -14248,12 +14248,28 @@
     "size": 335
   },
   {
+    "name": "favicon-0.0.3.svg",
+    "path": "iceunit/v1/favicons/favicon-0.0.3.svg",
+    "project": "iceunit",
+    "category": "favicons",
+    "format": "svg",
+    "size": 1159
+  },
+  {
     "name": "favicon.svg",
     "path": "iceunit/v1/favicons/favicon.svg",
     "project": "iceunit",
     "category": "favicons",
     "format": "svg",
     "size": 248
+  },
+  {
+    "name": "banner-0.0.3.svg",
+    "path": "iceunit/v1/images/banner-0.0.3.svg",
+    "project": "iceunit",
+    "category": "images",
+    "format": "svg",
+    "size": 4985
   },
   {
     "name": "banner.svg",
@@ -14270,6 +14286,30 @@
     "category": "images",
     "format": "svg",
     "size": 1837
+  },
+  {
+    "name": "og-image-0.0.3.avif",
+    "path": "iceunit/v1/images/og-image-0.0.3.avif",
+    "project": "iceunit",
+    "category": "images",
+    "format": "avif",
+    "size": 15201
+  },
+  {
+    "name": "og-image-0.0.3.png",
+    "path": "iceunit/v1/images/og-image-0.0.3.png",
+    "project": "iceunit",
+    "category": "images",
+    "format": "png",
+    "size": 270692
+  },
+  {
+    "name": "og-image-0.0.3.webp",
+    "path": "iceunit/v1/images/og-image-0.0.3.webp",
+    "project": "iceunit",
+    "category": "images",
+    "format": "webp",
+    "size": 20038
   },
   {
     "name": "og-image.avif",
@@ -14294,6 +14334,38 @@
     "category": "images",
     "format": "webp",
     "size": 12604
+  },
+  {
+    "name": "iceunit-0.0.3.avif",
+    "path": "iceunit/v1/logos/iceunit-0.0.3.avif",
+    "project": "iceunit",
+    "category": "logos",
+    "format": "avif",
+    "size": 5349
+  },
+  {
+    "name": "iceunit-0.0.3.png",
+    "path": "iceunit/v1/logos/iceunit-0.0.3.png",
+    "project": "iceunit",
+    "category": "logos",
+    "format": "png",
+    "size": 55292
+  },
+  {
+    "name": "iceunit-0.0.3.svg",
+    "path": "iceunit/v1/logos/iceunit-0.0.3.svg",
+    "project": "iceunit",
+    "category": "logos",
+    "format": "svg",
+    "size": 1551
+  },
+  {
+    "name": "iceunit-0.0.3.webp",
+    "path": "iceunit/v1/logos/iceunit-0.0.3.webp",
+    "project": "iceunit",
+    "category": "logos",
+    "format": "webp",
+    "size": 8748
   },
   {
     "name": "iceunit.avif",
