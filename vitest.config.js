@@ -89,6 +89,7 @@ export default defineConfig({
         'functions/api/_analytics_sql.js',
         'functions/api/insights/_insights.js',
         'functions/problems/\\[slug\\].js',
+        'functions/live/\\[\\[path\\]\\].js',
         'functions/api/assets/process.js',
         'functions/api/usage_meter_do.js',
         'scripts/migrate-legacy-tokens-to-d1.mjs',

@@ -1,0 +1,251 @@
+<!-- SPDX-FileCopyrightText: 2026 Sebastien Rousseau -->
+<!-- SPDX-License-Identifier: Apache-2.0 OR MIT -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 989" width="1600" height="989" role="img" aria-label="AgtMLS Eight-Repository Lockstep Ecosystem">
+  <defs>
+    <linearGradient id="heroBanner" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0B1220"/>
+      <stop offset="55%" stop-color="#172554"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+    <linearGradient id="canvasBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#F1F5F9"/>
+    </linearGradient>
+    <pattern id="dotGrid" width="21" height="21" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.15" fill="#CBD5E1" opacity="0.55"/>
+    </pattern>
+    <pattern id="heroGrid" width="34" height="34" patternUnits="userSpaceOnUse">
+      <path d="M 34 0 L 0 0 0 34" fill="none" stroke="#60A5FA" stroke-opacity="0.12" stroke-width="1"/>
+    </pattern>
+    <filter id="cardShadow" x="-6%" y="-8%" width="112%" height="122%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0F172A" flood-opacity="0.08"/>
+      <feDropShadow dx="0" dy="1" stdDeviation="2" flood-color="#0F172A" flood-opacity="0.04"/>
+    </filter>
+    <filter id="zoneShadow" x="-3%" y="-4%" width="106%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#0F172A" flood-opacity="0.05"/>
+    </filter>
+    <filter id="iconGlow" x="-12%" y="-12%" width="124%" height="130%">
+      <feDropShadow dx="0" dy="3" stdDeviation="3.5" flood-color="#0F172A" flood-opacity="0.18"/>
+    </filter>
+    <clipPath id="canvasClip">
+      <rect x="1" y="1" width="1598" height="987" rx="20"/>
+    </clipPath>
+    <linearGradient id="iconGrad_blue" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1A73E8"/><stop offset="100%" stop-color="#1E40AF"/></linearGradient>
+    <linearGradient id="zoneGrad_blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#E8F1FF"/><stop offset="100%" stop-color="#F5F9FF"/></linearGradient>
+    <marker id="arrow_blue" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 L 3.2 6 z" fill="#1A73E8"/></marker>
+    <linearGradient id="iconGrad_indigo" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#6366F1"/><stop offset="100%" stop-color="#3730A3"/></linearGradient>
+    <linearGradient id="zoneGrad_indigo" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#E8EAFF"/><stop offset="100%" stop-color="#F5F6FF"/></linearGradient>
+    <marker id="arrow_indigo" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 L 3.2 6 z" fill="#4F46E5"/></marker>
+    <linearGradient id="iconGrad_teal" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#14B8A6"/><stop offset="100%" stop-color="#0F766E"/></linearGradient>
+    <linearGradient id="zoneGrad_teal" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#DCFDF6"/><stop offset="100%" stop-color="#F2FEFB"/></linearGradient>
+    <marker id="arrow_teal" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 L 3.2 6 z" fill="#0D9488"/></marker>
+    <linearGradient id="iconGrad_emerald" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#22C55E"/><stop offset="100%" stop-color="#15803D"/></linearGradient>
+    <linearGradient id="zoneGrad_emerald" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#DCFCE7"/><stop offset="100%" stop-color="#F2FDF5"/></linearGradient>
+    <marker id="arrow_emerald" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 L 3.2 6 z" fill="#16A34A"/></marker>
+    <linearGradient id="iconGrad_coral" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#F97316"/><stop offset="100%" stop-color="#C2410C"/></linearGradient>
+    <linearGradient id="zoneGrad_coral" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFEDD5"/><stop offset="100%" stop-color="#FFF8F1"/></linearGradient>
+    <marker id="arrow_coral" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 L 3.2 6 z" fill="#EA580C"/></marker>
+    <linearGradient id="iconGrad_amber" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#F59E0B"/><stop offset="100%" stop-color="#B45309"/></linearGradient>
+    <linearGradient id="zoneGrad_amber" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FEF3C7"/><stop offset="100%" stop-color="#FFFBEB"/></linearGradient>
+    <marker id="arrow_amber" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 L 3.2 6 z" fill="#D97706"/></marker>
+    <linearGradient id="iconGrad_purple" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#8B5CF6"/><stop offset="100%" stop-color="#5B21B6"/></linearGradient>
+    <linearGradient id="zoneGrad_purple" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#EDE9FE"/><stop offset="100%" stop-color="#F7F5FF"/></linearGradient>
+    <marker id="arrow_purple" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 L 3.2 6 z" fill="#7C3AED"/></marker>
+    <linearGradient id="iconGrad_slate" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#475569"/><stop offset="100%" stop-color="#1E293B"/></linearGradient>
+    <linearGradient id="zoneGrad_slate" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#E2E8F0"/><stop offset="100%" stop-color="#F8FAFC"/></linearGradient>
+    <marker id="arrow_slate" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 L 3.2 6 z" fill="#334155"/></marker>
+  </defs>
+
+  <!-- Outer Rounded Canvas with Subtle Dot Matrix -->
+  <g clip-path="url(#canvasClip)">
+    <rect x="0" y="0" width="1600" height="989" fill="url(#canvasBg)"/>
+    <rect x="0" y="116" width="1600" height="873" fill="url(#dotGrid)"/>
+    <rect x="0" y="0" width="1600" height="116" fill="url(#heroBanner)"/>
+    <rect x="0" y="0" width="1600" height="116" fill="url(#heroGrid)"/>
+    <rect x="0" y="112" width="1600" height="4" fill="#38BDF8" opacity="0.85"/>
+  </g>
+  <rect x="1" y="1" width="1598" height="987" rx="20" fill="none" stroke="#94A3B8" stroke-width="1.6"/>
+
+  <!-- Hero Content (Symmetric 55px horizontal, 21px vertical rhythm) -->
+  <rect x="55" y="19" width="195" height="24" rx="12" fill="#38BDF8" fill-opacity="0.22" stroke="#7DD3FC" stroke-width="1"/>
+  <text x="152.6" y="34.8" text-anchor="middle" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="11" font-weight="700" letter-spacing="1.0" fill="#E0F2FE">ECOSYSTEM ARCHITECTURE</text>
+
+  <text x="55" y="73" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="27" font-weight="800" letter-spacing="-0.3" fill="#FFFFFF">AgtMLS Eight-Repository Lockstep Ecosystem</text>
+  <text x="55" y="97" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="13.8" font-weight="400" fill="#CBD5E1">One normative specification feeding dual reference engines (Python &amp; Rust) and five developer, CI, protocol and browser surfaces.</text>
+
+  <!-- Right Spec Pill (vertically centered in 112px hero body) -->
+  <rect x="1275" y="37" width="270" height="38" rx="10" fill="#FFFFFF" fill-opacity="0.12" stroke="#93C5FD" stroke-opacity="0.55" stroke-width="1.2"/>
+  <text x="1410.2" y="60.5" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#F8FAFC">8 Repositories  |  Lockstep D18</text>
+
+  <g>
+    <rect x="305.5" y="137.0" width="989.0" height="203.0" rx="16" fill="url(#zoneGrad_blue)" stroke="#93C5FD" stroke-width="1.8" filter="url(#zoneShadow)"/>
+    <rect x="305.5" y="151.0" width="8" height="175.0" rx="4" fill="url(#iconGrad_blue)"/>
+    <rect x="334.5" y="158.0" width="70.8" height="26" rx="8" fill="url(#iconGrad_blue)"/>
+    <text x="369.9" y="175.0" text-anchor="middle" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="11.2" font-weight="800" letter-spacing="0.7" fill="#FFFFFF">TIER 1</text>
+    <text x="418.3" y="176.5" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="16.5" font-weight="700" fill="#0F172A">Normative Specification &amp; Conformance</text>
+    <text x="1273.5" y="175.5" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="500" fill="#1E3A8A" opacity="0.85">Single source of truth</text>
+  </g>
+<rect x="334.5" y="205.0" width="939.0" height="114.0" rx="13" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" filter="url(#cardShadow)"/>
+  <rect x="335.5" y="206.0" width="937.0" height="4" rx="2" fill="url(#iconGrad_blue)"/>
+    <g filter="url(#iconGlow)">
+    <rect x="355.5" y="236.5" width="55.0" height="55.0" rx="13.8" fill="url(#iconGrad_blue)"/>
+    <rect x="356.5" y="237.5" width="53.0" height="24.8" rx="12.1" fill="#FFFFFF" opacity="0.14"/>
+    <g transform="translate(365.9,246.9) scale(1.066)"><path d="M5 6.5A3.5 3.5 0 0 1 8.5 3H26v23H8.5A3.5 3.5 0 0 0 5 29.5V6.5z" fill="#BAE6FD" fill-opacity="0.28" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 9.5h11M10 14.5h11M10 19.5h7" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 26a3 3 0 0 1 3-3h18" fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </g>
+  <text x="431.5" y="238.5" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="16.5" font-weight="700" fill="#0F172A">agtmls-spec</text>
+  <text x="431.5" y="262.5" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="13.2" font-weight="400" fill="#475569">Normative digest/lockfile specs, 57 TOML security rules (AGT-*), JSON schemas &amp; L1-L5 corpus</text>
+  <rect x="1131.7" y="222.5" width="120.8" height="24" rx="12" fill="#DBEAFE" stroke="#93C5FD" stroke-width="1"/><text x="1192.1" y="238.3" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.8" font-weight="700" fill="#1E3A8A">NORMATIVE SPEC</text>
+  <rect x="431.5" y="279.5" width="88.0" height="24" rx="6" fill="#DBEAFE" stroke="#93C5FD" stroke-width="1"/><text x="475.5" y="295.3" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#1E3A8A">TOML Rules</text>
+  <rect x="527.5" y="279.5" width="102.0" height="24" rx="6" fill="#DBEAFE" stroke="#93C5FD" stroke-width="1"/><text x="578.5" y="295.3" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#1E3A8A">JSON Schemas</text>
+  <rect x="637.5" y="279.5" width="172.0" height="24" rx="6" fill="#DBEAFE" stroke="#93C5FD" stroke-width="1"/><text x="723.5" y="295.3" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#1E3A8A">96 Conformance Vectors</text>
+  <rect x="817.5" y="279.5" width="88.0" height="24" rx="6" fill="#DBEAFE" stroke="#93C5FD" stroke-width="1"/><text x="861.5" y="295.3" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#1E3A8A">Spec L1-L5</text>
+  <g>
+    <rect x="55.0" y="388.0" width="1490.0" height="203.0" rx="16" fill="url(#zoneGrad_teal)" stroke="#5EEAD4" stroke-width="1.8" filter="url(#zoneShadow)"/>
+    <rect x="55.0" y="402.0" width="8" height="175.0" rx="4" fill="url(#iconGrad_teal)"/>
+    <rect x="84.0" y="409.0" width="70.8" height="26" rx="8" fill="url(#iconGrad_teal)"/>
+    <text x="119.4" y="426.0" text-anchor="middle" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="11.2" font-weight="800" letter-spacing="0.7" fill="#FFFFFF">TIER 2</text>
+    <text x="167.8" y="427.5" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="16.5" font-weight="700" fill="#0F172A">Reference &amp; Polyglot Verification Engines</text>
+    <text x="1524.0" y="426.5" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="500" fill="#115E59" opacity="0.85">96/96 differential conformance verified on every PR</text>
+  </g>
+<rect x="84.0" y="456.0" width="709.5" height="114.0" rx="13" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" filter="url(#cardShadow)"/>
+  <rect x="85.0" y="457.0" width="707.5" height="4" rx="2" fill="url(#iconGrad_teal)"/>
+    <g filter="url(#iconGlow)">
+    <rect x="105.0" y="487.5" width="55.0" height="55.0" rx="13.8" fill="url(#iconGrad_teal)"/>
+    <rect x="106.0" y="488.5" width="53.0" height="24.8" rx="12.1" fill="#FFFFFF" opacity="0.14"/>
+    <g transform="translate(115.5,497.9) scale(1.066)"><rect x="3.5" y="5" width="25" height="22" rx="3.5" fill="#99F6E4" fill-opacity="0.26" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><line x1="3.5" y1="10.5" x2="28.5" y2="10.5" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7.2" cy="7.8" r="1" fill="#FFFFFF"/><circle cx="10.5" cy="7.8" r="1" fill="#FFFFFF"/><polyline points="8.5,16 13,19.5 8.5,23" fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><line x1="15.5" y1="23" x2="22.5" y2="23" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </g>
+  <text x="181.0" y="489.5" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="16.5" font-weight="700" fill="#0F172A">agtmls (Lead Registry &amp; CLI)</text>
+  <text x="181.0" y="513.5" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="13.2" font-weight="400" fill="#475569">Content-addressed registry, 33 skills, generators, fleet, MCP &amp; signed releases</text>
+  <rect x="709.3" y="473.5" width="63.2" height="24" rx="12" fill="#CCFBF1" stroke="#5EEAD4" stroke-width="1"/><text x="740.9" y="489.3" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.8" font-weight="700" fill="#115E59">PYTHON</text>
+  <rect x="181.0" y="530.5" width="102.0" height="24" rx="6" fill="#CCFBF1" stroke="#5EEAD4" stroke-width="1"/><text x="232.0" y="546.3" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#115E59">Python 3.10+</text>
+  <rect x="291.0" y="530.5" width="95.0" height="24" rx="6" fill="#CCFBF1" stroke="#5EEAD4" stroke-width="1"/><text x="338.5" y="546.3" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#115E59">Stdlib Only</text>
+  <rect x="394.0" y="530.5" width="137.0" height="24" rx="6" fill="#CCFBF1" stroke="#5EEAD4" stroke-width="1"/><text x="462.5" y="546.3" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#115E59">PyPI / mise / Nix</text>
+<rect x="814.5" y="456.0" width="709.5" height="114.0" rx="13" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" filter="url(#cardShadow)"/>
+  <rect x="815.5" y="457.0" width="707.5" height="4" rx="2" fill="url(#iconGrad_coral)"/>
+    <g filter="url(#iconGlow)">
+    <rect x="835.5" y="487.5" width="55.0" height="55.0" rx="13.8" fill="url(#iconGrad_coral)"/>
+    <rect x="836.5" y="488.5" width="53.0" height="24.8" rx="12.1" fill="#FFFFFF" opacity="0.14"/>
+    <g transform="translate(846.0,497.9) scale(1.066)"><rect x="8" y="8" width="16" height="16" rx="3" fill="#FED7AA" fill-opacity="0.34" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><rect x="12.5" y="12.5" width="7" height="7" rx="1.2" fill="#FFFFFF"/><path d="M12 3.5V8M20 3.5V8M12 24v4.5M20 24v4.5M3.5 12H8M3.5 20H8M24 12h4.5M24 20h4.5" fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </g>
+  <text x="911.5" y="489.5" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="16.5" font-weight="700" fill="#0F172A">agtmls-core (Embeddable Engine)</text>
+  <text x="911.5" y="513.5" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="13.2" font-weight="400" fill="#475569">High-speed Rust digest, rule evaluator, drift checks, index signatures &amp; attestations</text>
+  <rect x="1454.2" y="473.5" width="48.8" height="24" rx="12" fill="#FFEDD5" stroke="#FDBA74" stroke-width="1"/><text x="1478.6" y="489.3" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.8" font-weight="700" fill="#7C2D12">RUST</text>
+  <rect x="911.5" y="530.5" width="88.0" height="24" rx="6" fill="#FFEDD5" stroke="#FDBA74" stroke-width="1"/><text x="955.5" y="546.3" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#7C2D12">Rust Crate</text>
+  <rect x="1007.5" y="530.5" width="109.0" height="24" rx="6" fill="#FFEDD5" stroke="#FDBA74" stroke-width="1"/><text x="1062.0" y="546.3" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#7C2D12">Spec Level L5</text>
+  <rect x="1124.5" y="530.5" width="144.0" height="24" rx="6" fill="#FFEDD5" stroke="#FDBA74" stroke-width="1"/><text x="1196.5" y="546.3" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#7C2D12">96/96 Differential</text>
+  <g>
+    <path d="M 800.0 340.0 L 800.0 364.0 L 448.8 364.0 Q 438.8 364.0 438.8 374.0 L 438.8 385.0" fill="none" stroke="#1A73E8" stroke-width="2.8" marker-end="url(#arrow_blue)"/>
+    <path d="M 800.0 364.0 L 1159.2 364.0 Q 1169.2 364.0 1169.2 374.0 L 1169.2 385.0" fill="none" stroke="#1A73E8" stroke-width="2.8" marker-end="url(#arrow_blue)"/>
+    <rect x="662.0" y="351.0" width="276" height="26" rx="13" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.6" filter="url(#zoneShadow)"/>
+    <text x="800.0" y="368.2" text-anchor="middle" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="12" font-weight="700" fill="#1E3A8A">rules, schemas &amp; L1-L5 vectors</text>
+  </g>
+  <g>
+    <rect x="55.0" y="639.0" width="1490.0" height="274.0" rx="16" fill="url(#zoneGrad_purple)" stroke="#C4B5FD" stroke-width="1.8" stroke-dasharray="8 5" filter="url(#zoneShadow)"/>
+    <rect x="55.0" y="653.0" width="8" height="246.0" rx="4" fill="url(#iconGrad_purple)"/>
+    <rect x="84.0" y="660.0" width="70.8" height="26" rx="8" fill="url(#iconGrad_purple)"/>
+    <text x="119.4" y="677.0" text-anchor="middle" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="11.2" font-weight="800" letter-spacing="0.7" fill="#FFFFFF">TIER 3</text>
+    <text x="167.8" y="678.5" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="16.5" font-weight="700" fill="#0F172A">Developer, CI, Editor, Protocol &amp; Governance Surfaces</text>
+    <text x="1524.0" y="677.5" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="500" fill="#4C1D95" opacity="0.85">Built on agtmls-core &amp; agtmls-spec</text>
+  </g>
+<line x1="1169.2" y1="591.0" x2="1169.2" y2="615.0" stroke="#EA580C" stroke-width="2.8"/>
+<line x1="438.8" y1="591.0" x2="438.8" y2="615.0" stroke="#0D9488" stroke-width="2.4" stroke-dasharray="6 5"/>
+<line x1="219.6" y1="615.0" x2="1388.4" y2="615.0" stroke="#334155" stroke-width="2.6"/>
+<line x1="219.6" y1="615.0" x2="219.6" y2="636.0" stroke="#7C3AED" stroke-width="2.5" marker-end="url(#arrow_purple)"/>
+  <g>
+    <rect x="84.0" y="707.0" width="271.2" height="185.0" rx="13" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" filter="url(#cardShadow)"/>
+    <rect x="85.0" y="708.0" width="269.2" height="4" rx="2" fill="url(#iconGrad_purple)"/>
+      <g filter="url(#iconGlow)">
+    <rect x="105.0" y="730.0" width="44.0" height="44.0" rx="11.0" fill="url(#iconGrad_purple)"/>
+    <rect x="106.0" y="731.0" width="42.0" height="19.8" rx="9.7" fill="#FFFFFF" opacity="0.14"/>
+    <g transform="translate(113.4,738.4) scale(0.853)"><circle cx="16" cy="16" r="12" fill="#DDD6FE" fill-opacity="0.28" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="16" cy="16" rx="5.5" ry="12" fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><line x1="4" y1="16" x2="28" y2="16" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 10h19M6.5 22h19" fill="none" stroke="#FFFFFF" stroke-width="1.5" opacity="0.75"/></g>
+  </g>
+    <rect x="288.2" y="740.0" width="46.0" height="24" rx="12" fill="#EDE9FE" stroke="#C4B5FD" stroke-width="1"/>
+    <text x="311.2" y="755.8" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" font-weight="700" fill="#4C1D95">WASM</text>
+    <text x="105.0" y="798.0" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="15.8" font-weight="700" fill="#0F172A">agtmls-wasm</text>
+    <text x="105.0" y="818.0" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="12.4" font-weight="600" fill="#334155">Browser &amp; Node analyzer</text>
+    <text x="105.0" y="836.0" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="11.6" fill="#64748B">Compiled Rust-to-WASM core</text>
+    <rect x="105.0" y="847.0" width="88.0" height="24" rx="6" fill="#EDE9FE" stroke="#C4B5FD" stroke-width="1"/><text x="149.0" y="862.8" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#4C1D95">WASM / npm</text>
+  <rect x="201.0" y="847.0" width="95.0" height="24" rx="6" fill="#EDE9FE" stroke="#C4B5FD" stroke-width="1"/><text x="248.5" y="862.8" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#4C1D95">Zero-server</text>
+  </g>
+<line x1="511.8" y1="615.0" x2="511.8" y2="636.0" stroke="#1A73E8" stroke-width="2.5" marker-end="url(#arrow_blue)"/>
+  <g>
+    <rect x="376.2" y="707.0" width="271.2" height="185.0" rx="13" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" filter="url(#cardShadow)"/>
+    <rect x="377.2" y="708.0" width="269.2" height="4" rx="2" fill="url(#iconGrad_blue)"/>
+      <g filter="url(#iconGlow)">
+    <rect x="397.2" y="730.0" width="44.0" height="44.0" rx="11.0" fill="url(#iconGrad_blue)"/>
+    <rect x="398.2" y="731.0" width="42.0" height="19.8" rx="9.7" fill="#FFFFFF" opacity="0.14"/>
+    <g transform="translate(405.6,738.4) scale(0.853)"><circle cx="8" cy="8.5" r="3.6" fill="#BAE6FD" fill-opacity="0.38" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="8.5" r="3.6" fill="#BAE6FD" fill-opacity="0.38" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="24" r="3.8" fill="#BAE6FD" fill-opacity="0.50" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M11.6 8.5h8.8M9.8 11.8l4.5 8.8M22.2 11.8l-4.5 8.8" fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </g>
+    <rect x="573.4" y="740.0" width="53.0" height="24" rx="12" fill="#DBEAFE" stroke="#93C5FD" stroke-width="1"/>
+    <text x="599.9" y="755.8" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" font-weight="700" fill="#1E3A8A">CI/CD</text>
+    <text x="397.2" y="798.0" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="15.8" font-weight="700" fill="#0F172A">agtmls-action</text>
+    <text x="397.2" y="818.0" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="12.4" font-weight="600" fill="#334155">PR audit + SARIF upload</text>
+    <text x="397.2" y="836.0" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="11.6" fill="#64748B">Sticky comments &amp; code scan</text>
+    <rect x="397.2" y="847.0" width="109.0" height="24" rx="6" fill="#DBEAFE" stroke="#93C5FD" stroke-width="1"/><text x="451.7" y="862.8" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#1E3A8A">GitHub Action</text>
+  <rect x="514.2" y="847.0" width="53.0" height="24" rx="6" fill="#DBEAFE" stroke="#93C5FD" stroke-width="1"/><text x="540.7" y="862.8" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#1E3A8A">SARIF</text>
+  </g>
+<line x1="804.0" y1="615.0" x2="804.0" y2="636.0" stroke="#4F46E5" stroke-width="2.5" marker-end="url(#arrow_indigo)"/>
+  <g>
+    <rect x="668.4" y="707.0" width="271.2" height="185.0" rx="13" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" filter="url(#cardShadow)"/>
+    <rect x="669.4" y="708.0" width="269.2" height="4" rx="2" fill="url(#iconGrad_indigo)"/>
+      <g filter="url(#iconGlow)">
+    <rect x="689.4" y="730.0" width="44.0" height="44.0" rx="11.0" fill="url(#iconGrad_indigo)"/>
+    <rect x="690.4" y="731.0" width="42.0" height="19.8" rx="9.7" fill="#FFFFFF" opacity="0.14"/>
+    <g transform="translate(697.8,738.4) scale(0.853)"><path d="M21.5 5l5.5 5.5-15 15H6.5V20l15-15z" fill="#C7D2FE" fill-opacity="0.36" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><line x1="17.5" y1="9" x2="23" y2="14.5" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><line x1="6.5" y1="28.5" x2="25.5" y2="28.5" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </g>
+    <rect x="858.6" y="740.0" width="60.0" height="24" rx="12" fill="#E0E7FF" stroke="#A5B4FC" stroke-width="1"/>
+    <text x="888.6" y="755.8" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" font-weight="700" fill="#312E81">EDITOR</text>
+    <text x="689.4" y="798.0" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="15.8" font-weight="700" fill="#0F172A">agtmls-lsp</text>
+    <text x="689.4" y="818.0" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="12.4" font-weight="600" fill="#334155">Live editor diagnostics</text>
+    <text x="689.4" y="836.0" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="11.6" fill="#64748B">Frontmatter &amp; quick-fixes</text>
+    <rect x="689.4" y="847.0" width="88.0" height="24" rx="6" fill="#E0E7FF" stroke="#A5B4FC" stroke-width="1"/><text x="733.4" y="862.8" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#312E81">LSP / Rust</text>
+  <rect x="785.4" y="847.0" width="67.0" height="24" rx="6" fill="#E0E7FF" stroke="#A5B4FC" stroke-width="1"/><text x="818.9" y="862.8" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#312E81">Actions</text>
+  </g>
+<line x1="1096.2" y1="615.0" x2="1096.2" y2="636.0" stroke="#0D9488" stroke-width="2.5" marker-end="url(#arrow_teal)"/>
+  <g>
+    <rect x="960.6" y="707.0" width="271.2" height="185.0" rx="13" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" filter="url(#cardShadow)"/>
+    <rect x="961.6" y="708.0" width="269.2" height="4" rx="2" fill="url(#iconGrad_teal)"/>
+      <g filter="url(#iconGlow)">
+    <rect x="981.6" y="730.0" width="44.0" height="44.0" rx="11.0" fill="url(#iconGrad_teal)"/>
+    <rect x="982.6" y="731.0" width="42.0" height="19.8" rx="9.7" fill="#FFFFFF" opacity="0.14"/>
+    <g transform="translate(990.0,738.4) scale(0.853)"><path d="M11.5 4v6M20.5 4v6" fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.5 10h17v4.8a8.5 8.5 0 0 1-17 0V10z" fill="#99F6E4" fill-opacity="0.36" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 23.3V28.5" fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="16.5" r="2" fill="#FFFFFF"/></g>
+  </g>
+    <rect x="1136.8" y="740.0" width="74.0" height="24" rx="12" fill="#CCFBF1" stroke="#5EEAD4" stroke-width="1"/>
+    <text x="1173.8" y="755.8" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" font-weight="700" fill="#115E59">PROTOCOL</text>
+    <text x="981.6" y="798.0" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="15.8" font-weight="700" fill="#0F172A">agtmls-mcp</text>
+    <text x="981.6" y="818.0" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="12.4" font-weight="600" fill="#334155">Stdio MCP tool server</text>
+    <text x="981.6" y="836.0" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="11.6" fill="#64748B">Agent registry tools &amp; URIs</text>
+    <rect x="981.6" y="847.0" width="88.0" height="24" rx="6" fill="#CCFBF1" stroke="#5EEAD4" stroke-width="1"/><text x="1025.6" y="862.8" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#115E59">MCP / Rust</text>
+  <rect x="1077.6" y="847.0" width="74.0" height="24" rx="6" fill="#CCFBF1" stroke="#5EEAD4" stroke-width="1"/><text x="1114.6" y="862.8" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#115E59">skill://</text>
+  </g>
+<line x1="1388.4" y1="615.0" x2="1388.4" y2="636.0" stroke="#D97706" stroke-width="2.5" marker-end="url(#arrow_amber)"/>
+  <g>
+    <rect x="1252.8" y="707.0" width="271.2" height="185.0" rx="13" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" filter="url(#cardShadow)"/>
+    <rect x="1253.8" y="708.0" width="269.2" height="4" rx="2" fill="url(#iconGrad_amber)"/>
+      <g filter="url(#iconGlow)">
+    <rect x="1273.8" y="730.0" width="44.0" height="44.0" rx="11.0" fill="url(#iconGrad_amber)"/>
+    <rect x="1274.8" y="731.0" width="42.0" height="19.8" rx="9.7" fill="#FFFFFF" opacity="0.14"/>
+    <g transform="translate(1282.2,738.4) scale(0.853)"><circle cx="16" cy="12" r="7.5" fill="#FDE68A" fill-opacity="0.38" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><polyline points="11.5,18.6 9.8,28.5 16,25 22.2,28.5 20.5,18.6" fill="#FDE68A" fill-opacity="0.22" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 12l2.2 2.2 4.1-4.2" fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </g>
+    <rect x="1443.0" y="740.0" width="60.0" height="24" rx="12" fill="#FEF3C7" stroke="#FCD34D" stroke-width="1"/>
+    <text x="1473.0" y="755.8" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" font-weight="700" fill="#78350F">RUBRIC</text>
+    <text x="1273.8" y="798.0" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="15.8" font-weight="700" fill="#0F172A">agtmls-scorecard</text>
+    <text x="1273.8" y="818.0" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="12.4" font-weight="600" fill="#334155">Rubric quality CI gate</text>
+    <text x="1273.8" y="836.0" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="11.6" fill="#64748B">Automated repo scoring</text>
+    <rect x="1273.8" y="847.0" width="46.0" height="24" rx="6" fill="#FEF3C7" stroke="#FCD34D" stroke-width="1"/><text x="1296.8" y="862.8" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#78350F">Rust</text>
+  <rect x="1327.8" y="847.0" width="102.0" height="24" rx="6" fill="#FEF3C7" stroke="#FCD34D" stroke-width="1"/><text x="1378.8" y="862.8" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#78350F">SCORECARD.md</text>
+  </g>
+<g clip-path="url(#canvasClip)"><rect x="0" y="934" width="1600" height="55" fill="#FFFFFF"/></g>
+  <line x1="1" y1="934" x2="1599" y2="934" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="55.0" y="954.5" width="14" height="14" rx="4" fill="url(#iconGrad_blue)"/>
+  <text x="77.0" y="966.0" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="12.8" font-weight="600" fill="#334155">Normative Spec</text>
+  <rect x="204.6" y="954.5" width="14" height="14" rx="4" fill="url(#iconGrad_teal)"/>
+  <text x="226.6" y="966.0" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="12.8" font-weight="600" fill="#334155">Python CLI</text>
+  <rect x="324.6" y="954.5" width="14" height="14" rx="4" fill="url(#iconGrad_coral)"/>
+  <text x="346.6" y="966.0" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="12.8" font-weight="600" fill="#334155">Rust Core L5</text>
+  <rect x="459.4" y="954.5" width="14" height="14" rx="4" fill="url(#iconGrad_purple)"/>
+  <text x="481.4" y="966.0" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="12.8" font-weight="600" fill="#334155">WASM &amp; CI</text>
+  <rect x="572.0" y="954.5" width="14" height="14" rx="4" fill="url(#iconGrad_amber)"/>
+  <text x="594.0" y="966.0" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="12.8" font-weight="600" fill="#334155">Rubric Gate</text>
+  <text x="1545" y="966.0" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="500" fill="#64748B">All 8 repositories release in lockstep (Decision D18) with OpenSSF Scorecard</text>
+</svg>

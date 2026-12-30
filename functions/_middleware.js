@@ -32,7 +32,7 @@ const PAGES_DEV_HOST = "cloudcdn-pro.pages.dev";
 const ASSET_EXT = new Set(["webp", "avif", "jxl", "png", "svg", "ico", "mp4"]);
 
 // Prefixes that have their own Functions middleware — must use context.next()
-const FUNCTIONS_PREFIXES = ["/dashboard/", "/dist/"];
+const FUNCTIONS_PREFIXES = ["/dashboard/", "/dist/", "/live/"];
 // Prefixes served from /cdn/ root (language-agnostic)
 const SHARED_PREFIXES = ["/shared/"];
 // Prefixes served from /cdn/en/ (English by default, with locale fallback)

@@ -1,0 +1,294 @@
+<!-- SPDX-FileCopyrightText: 2026 Sebastien Rousseau -->
+<!-- SPDX-License-Identifier: Apache-2.0 OR MIT -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1534" width="1600" height="1534" role="img" aria-label="AgtMLS Five-Layer Architecture">
+  <defs>
+    <linearGradient id="heroBanner" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0B1220"/>
+      <stop offset="55%" stop-color="#172554"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+    <linearGradient id="canvasBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#F1F5F9"/>
+    </linearGradient>
+    <pattern id="dotGrid" width="21" height="21" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.15" fill="#CBD5E1" opacity="0.55"/>
+    </pattern>
+    <pattern id="heroGrid" width="34" height="34" patternUnits="userSpaceOnUse">
+      <path d="M 34 0 L 0 0 0 34" fill="none" stroke="#60A5FA" stroke-opacity="0.12" stroke-width="1"/>
+    </pattern>
+    <filter id="cardShadow" x="-6%" y="-8%" width="112%" height="122%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0F172A" flood-opacity="0.08"/>
+      <feDropShadow dx="0" dy="1" stdDeviation="2" flood-color="#0F172A" flood-opacity="0.04"/>
+    </filter>
+    <filter id="zoneShadow" x="-3%" y="-4%" width="106%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#0F172A" flood-opacity="0.05"/>
+    </filter>
+    <filter id="iconGlow" x="-12%" y="-12%" width="124%" height="130%">
+      <feDropShadow dx="0" dy="3" stdDeviation="3.5" flood-color="#0F172A" flood-opacity="0.18"/>
+    </filter>
+    <clipPath id="canvasClip">
+      <rect x="1" y="1" width="1598" height="1532" rx="20"/>
+    </clipPath>
+    <linearGradient id="iconGrad_blue" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1A73E8"/><stop offset="100%" stop-color="#1E40AF"/></linearGradient>
+    <linearGradient id="zoneGrad_blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#E8F1FF"/><stop offset="100%" stop-color="#F5F9FF"/></linearGradient>
+    <marker id="arrow_blue" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 L 3.2 6 z" fill="#1A73E8"/></marker>
+    <linearGradient id="iconGrad_indigo" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#6366F1"/><stop offset="100%" stop-color="#3730A3"/></linearGradient>
+    <linearGradient id="zoneGrad_indigo" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#E8EAFF"/><stop offset="100%" stop-color="#F5F6FF"/></linearGradient>
+    <marker id="arrow_indigo" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 L 3.2 6 z" fill="#4F46E5"/></marker>
+    <linearGradient id="iconGrad_teal" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#14B8A6"/><stop offset="100%" stop-color="#0F766E"/></linearGradient>
+    <linearGradient id="zoneGrad_teal" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#DCFDF6"/><stop offset="100%" stop-color="#F2FEFB"/></linearGradient>
+    <marker id="arrow_teal" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 L 3.2 6 z" fill="#0D9488"/></marker>
+    <linearGradient id="iconGrad_emerald" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#22C55E"/><stop offset="100%" stop-color="#15803D"/></linearGradient>
+    <linearGradient id="zoneGrad_emerald" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#DCFCE7"/><stop offset="100%" stop-color="#F2FDF5"/></linearGradient>
+    <marker id="arrow_emerald" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 L 3.2 6 z" fill="#16A34A"/></marker>
+    <linearGradient id="iconGrad_coral" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#F97316"/><stop offset="100%" stop-color="#C2410C"/></linearGradient>
+    <linearGradient id="zoneGrad_coral" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFEDD5"/><stop offset="100%" stop-color="#FFF8F1"/></linearGradient>
+    <marker id="arrow_coral" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 L 3.2 6 z" fill="#EA580C"/></marker>
+    <linearGradient id="iconGrad_amber" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#F59E0B"/><stop offset="100%" stop-color="#B45309"/></linearGradient>
+    <linearGradient id="zoneGrad_amber" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FEF3C7"/><stop offset="100%" stop-color="#FFFBEB"/></linearGradient>
+    <marker id="arrow_amber" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 L 3.2 6 z" fill="#D97706"/></marker>
+    <linearGradient id="iconGrad_purple" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#8B5CF6"/><stop offset="100%" stop-color="#5B21B6"/></linearGradient>
+    <linearGradient id="zoneGrad_purple" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#EDE9FE"/><stop offset="100%" stop-color="#F7F5FF"/></linearGradient>
+    <marker id="arrow_purple" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 L 3.2 6 z" fill="#7C3AED"/></marker>
+    <linearGradient id="iconGrad_slate" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#475569"/><stop offset="100%" stop-color="#1E293B"/></linearGradient>
+    <linearGradient id="zoneGrad_slate" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#E2E8F0"/><stop offset="100%" stop-color="#F8FAFC"/></linearGradient>
+    <marker id="arrow_slate" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 1 1.5 L 11 6 L 1 10.5 L 3.2 6 z" fill="#334155"/></marker>
+  </defs>
+
+  <!-- Outer Rounded Canvas with Subtle Dot Matrix -->
+  <g clip-path="url(#canvasClip)">
+    <rect x="0" y="0" width="1600" height="1534" fill="url(#canvasBg)"/>
+    <rect x="0" y="116" width="1600" height="1418" fill="url(#dotGrid)"/>
+    <rect x="0" y="0" width="1600" height="116" fill="url(#heroBanner)"/>
+    <rect x="0" y="0" width="1600" height="116" fill="url(#heroGrid)"/>
+    <rect x="0" y="112" width="1600" height="4" fill="#38BDF8" opacity="0.85"/>
+  </g>
+  <rect x="1" y="1" width="1598" height="1532" rx="20" fill="none" stroke="#94A3B8" stroke-width="1.6"/>
+
+  <!-- Hero Content (Symmetric 55px horizontal, 21px vertical rhythm) -->
+  <rect x="55" y="19" width="180" height="24" rx="12" fill="#38BDF8" fill-opacity="0.22" stroke="#7DD3FC" stroke-width="1"/>
+  <text x="145.0" y="34.8" text-anchor="middle" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="11" font-weight="700" letter-spacing="1.0" fill="#E0F2FE">LAYERED ARCHITECTURE</text>
+
+  <text x="55" y="73" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="27" font-weight="800" letter-spacing="-0.3" fill="#FFFFFF">AgtMLS Five-Layer Architecture</text>
+  <text x="55" y="97" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="13.8" font-weight="400" fill="#CBD5E1">Strict downward dependency invariant: lower layers never import upper layers; every derived artifact is content-addressed.</text>
+
+  <!-- Right Spec Pill (vertically centered in 112px hero body) -->
+  <rect x="1321" y="37" width="224" height="38" rx="10" fill="#FFFFFF" fill-opacity="0.12" stroke="#93C5FD" stroke-opacity="0.55" stroke-width="1.2"/>
+  <text x="1433.0" y="60.5" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#F8FAFC">Python Stdlib  |  Spec L5</text>
+
+  <g>
+    <rect x="55.0" y="150.0" width="55.0" height="1295.0" rx="14" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.6" filter="url(#zoneShadow)"/>
+    <line x1="82.5" y1="171.0" x2="82.5" y2="574.5" stroke="#1A73E8" stroke-width="2.6" stroke-dasharray="6 5"/>
+    <line x1="82.5" y1="1020.5" x2="82.5" y2="1424.0" stroke="#1A73E8" stroke-width="2.6" stroke-dasharray="6 5" marker-end="url(#arrow_blue)"/>
+    <rect x="66.0" y="587.5" width="33" height="420.0" rx="16.5" fill="url(#iconGrad_blue)" filter="url(#iconGlow)"/>
+    <text x="86.5" y="797.5" text-anchor="middle" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="11.5" font-weight="800" letter-spacing="1.4" fill="#FFFFFF" transform="rotate(-90 82.5 797.5)">TRUST &amp; DERIVATION FLOW (STRICTLY DOWNWARD)</text>
+  </g>
+  <g>
+    <rect x="131.0" y="150.0" width="1414.0" height="215.0" rx="16" fill="url(#zoneGrad_blue)" stroke="#93C5FD" stroke-width="1.8" filter="url(#zoneShadow)"/>
+    <rect x="131.0" y="164.0" width="8" height="187.0" rx="4" fill="url(#iconGrad_blue)"/>
+    <rect x="160.0" y="171.0" width="78.6" height="26" rx="8" fill="url(#iconGrad_blue)"/>
+    <text x="199.3" y="188.0" text-anchor="middle" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="11.2" font-weight="800" letter-spacing="0.7" fill="#FFFFFF">LAYER 1</text>
+    <text x="251.6" y="189.5" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="16.5" font-weight="700" fill="#0F172A">Specification &amp; Conformance</text>
+    <text x="1524.0" y="188.5" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="500" fill="#1E3A8A" opacity="0.85">github.com/sebastienrousseau/agtmls-spec</text>
+  </g>
+<rect x="160.0" y="218.0" width="671.5" height="126.0" rx="13" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" filter="url(#cardShadow)"/>
+  <rect x="161.0" y="219.0" width="669.5" height="4" rx="2" fill="url(#iconGrad_blue)"/>
+    <g filter="url(#iconGlow)">
+    <rect x="181.0" y="255.5" width="55.0" height="55.0" rx="13.8" fill="url(#iconGrad_blue)"/>
+    <rect x="182.0" y="256.5" width="53.0" height="24.8" rx="12.1" fill="#FFFFFF" opacity="0.14"/>
+    <g transform="translate(191.4,265.9) scale(1.066)"><path d="M5 6.5A3.5 3.5 0 0 1 8.5 3H26v23H8.5A3.5 3.5 0 0 0 5 29.5V6.5z" fill="#BAE6FD" fill-opacity="0.28" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 9.5h11M10 14.5h11M10 19.5h7" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 26a3 3 0 0 1 3-3h18" fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </g>
+  <text x="257.0" y="257.5" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="16.5" font-weight="700" fill="#0F172A">Normative Spec &amp; Rules as Data</text>
+  <text x="257.0" y="281.5" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="13.2" font-weight="400" fill="#475569">Digest algorithm, lockfile taxonomy, 57 TOML security rules</text>
+  <rect x="725.7" y="241.5" width="84.8" height="24" rx="12" fill="#DBEAFE" stroke="#93C5FD" stroke-width="1"/><text x="768.1" y="257.3" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.8" font-weight="700" fill="#1E3A8A">NORMATIVE</text>
+  <rect x="257.0" y="298.5" width="88.0" height="24" rx="6" fill="#DBEAFE" stroke="#93C5FD" stroke-width="1"/><text x="301.0" y="314.3" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#1E3A8A">AGT-*.toml</text>
+  <rect x="353.0" y="298.5" width="102.0" height="24" rx="6" fill="#DBEAFE" stroke="#93C5FD" stroke-width="1"/><text x="404.0" y="314.3" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#1E3A8A">JSON Schemas</text>
+  <rect x="463.0" y="298.5" width="88.0" height="24" rx="6" fill="#DBEAFE" stroke="#93C5FD" stroke-width="1"/><text x="507.0" y="314.3" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#1E3A8A">rules.json</text>
+<rect x="852.5" y="218.0" width="671.5" height="126.0" rx="13" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" filter="url(#cardShadow)"/>
+  <rect x="853.5" y="219.0" width="669.5" height="4" rx="2" fill="url(#iconGrad_blue)"/>
+    <g filter="url(#iconGlow)">
+    <rect x="873.5" y="255.5" width="55.0" height="55.0" rx="13.8" fill="url(#iconGrad_blue)"/>
+    <rect x="874.5" y="256.5" width="53.0" height="24.8" rx="12.1" fill="#FFFFFF" opacity="0.14"/>
+    <g transform="translate(884.0,265.9) scale(1.066)"><rect x="3.5" y="3.5" width="10.5" height="10.5" rx="2.5" fill="#BAE6FD" fill-opacity="0.32" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><rect x="18" y="3.5" width="10.5" height="10.5" rx="2.5" fill="#BAE6FD" fill-opacity="0.18" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><rect x="3.5" y="18" width="10.5" height="10.5" rx="2.5" fill="#BAE6FD" fill-opacity="0.18" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23.2" cy="23.2" r="5.5" fill="#BAE6FD" fill-opacity="0.35" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M20.6 23.2l1.8 1.9 3.6-3.7" fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </g>
+  <text x="949.5" y="257.5" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="16.5" font-weight="700" fill="#0F172A">Conformance Corpus (L1 to L5)</text>
+  <text x="949.5" y="281.5" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="13.2" font-weight="400" fill="#475569">96 differential test vectors verified across Python &amp; Rust</text>
+  <rect x="1425.4" y="241.5" width="77.6" height="24" rx="12" fill="#DBEAFE" stroke="#93C5FD" stroke-width="1"/><text x="1464.2" y="257.3" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.8" font-weight="700" fill="#1E3A8A">96 CASES</text>
+  <rect x="949.5" y="298.5" width="109.0" height="24" rx="6" fill="#DBEAFE" stroke="#93C5FD" stroke-width="1"/><text x="1004.0" y="314.3" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#1E3A8A">L1-L5 Vectors</text>
+  <rect x="1066.5" y="298.5" width="67.0" height="24" rx="6" fill="#DBEAFE" stroke="#93C5FD" stroke-width="1"/><text x="1100.0" y="314.3" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#1E3A8A">0 Drift</text>
+  <rect x="1141.5" y="298.5" width="102.0" height="24" rx="6" fill="#DBEAFE" stroke="#93C5FD" stroke-width="1"/><text x="1192.5" y="314.3" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#1E3A8A">Cross-Engine</text>
+  <g>
+    <line x1="838.0" y1="365.0" x2="838.0" y2="417.0" stroke="#1A73E8" stroke-width="2.6" marker-end="url(#arrow_blue)"/>
+    <rect x="704.0" y="380.0" width="268.0" height="25" rx="12.5" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.5" filter="url(#zoneShadow)"/>
+    <text x="838.0" y="396.7" text-anchor="middle" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="11.8" font-weight="700" fill="#1E3A8A">sync-spec-rules.py (pinned commit)</text>
+  </g>
+  <g>
+    <rect x="131.0" y="420.0" width="1414.0" height="215.0" rx="16" fill="url(#zoneGrad_indigo)" stroke="#A5B4FC" stroke-width="1.8" filter="url(#zoneShadow)"/>
+    <rect x="131.0" y="434.0" width="8" height="187.0" rx="4" fill="url(#iconGrad_indigo)"/>
+    <rect x="160.0" y="441.0" width="78.6" height="26" rx="8" fill="url(#iconGrad_indigo)"/>
+    <text x="199.3" y="458.0" text-anchor="middle" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="11.2" font-weight="800" letter-spacing="0.7" fill="#FFFFFF">LAYER 2</text>
+    <text x="251.6" y="459.5" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="16.5" font-weight="700" fill="#0F172A">Authored Registry Content</text>
+    <text x="1524.0" y="458.5" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="500" fill="#312E81" opacity="0.85">skills/  packs/  system-prompts/  commands/  agents/</text>
+  </g>
+<rect x="160.0" y="488.0" width="671.5" height="126.0" rx="13" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" filter="url(#cardShadow)"/>
+  <rect x="161.0" y="489.0" width="669.5" height="4" rx="2" fill="url(#iconGrad_indigo)"/>
+    <g filter="url(#iconGlow)">
+    <rect x="181.0" y="525.5" width="55.0" height="55.0" rx="13.8" fill="url(#iconGrad_indigo)"/>
+    <rect x="182.0" y="526.5" width="53.0" height="24.8" rx="12.1" fill="#FFFFFF" opacity="0.14"/>
+    <g transform="translate(191.4,536.0) scale(1.066)"><polygon points="16,3.5 28.5,10 16,16.5 3.5,10" fill="#C7D2FE" fill-opacity="0.38" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><polyline points="3.5,16 16,22.5 28.5,16" fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><polyline points="3.5,22 16,28.5 28.5,22" fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </g>
+  <text x="257.0" y="527.5" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="16.5" font-weight="700" fill="#0F172A">Flat Skills Tree &amp; Opt-In Packs</text>
+  <text x="257.0" y="551.5" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="13.2" font-weight="400" fill="#475569">33 portable Agent Skills + isolated packs/noyalib bundle</text>
+  <rect x="725.7" y="511.5" width="84.8" height="24" rx="12" fill="#E0E7FF" stroke="#A5B4FC" stroke-width="1"/><text x="768.1" y="527.3" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.8" font-weight="700" fill="#312E81">33 SKILLS</text>
+  <rect x="257.0" y="568.5" width="116.0" height="24" rx="6" fill="#E0E7FF" stroke="#A5B4FC" stroke-width="1"/><text x="315.0" y="584.3" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#312E81">skills/&lt;name&gt;/</text>
+  <rect x="381.0" y="568.5" width="109.0" height="24" rx="6" fill="#E0E7FF" stroke="#A5B4FC" stroke-width="1"/><text x="435.5" y="584.3" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#312E81">packs/noyalib</text>
+  <rect x="498.0" y="568.5" width="109.0" height="24" rx="6" fill="#E0E7FF" stroke="#A5B4FC" stroke-width="1"/><text x="552.5" y="584.3" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#312E81">metadata.json</text>
+<rect x="852.5" y="488.0" width="671.5" height="126.0" rx="13" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" filter="url(#cardShadow)"/>
+  <rect x="853.5" y="489.0" width="669.5" height="4" rx="2" fill="url(#iconGrad_indigo)"/>
+    <g filter="url(#iconGlow)">
+    <rect x="873.5" y="525.5" width="55.0" height="55.0" rx="13.8" fill="url(#iconGrad_indigo)"/>
+    <rect x="874.5" y="526.5" width="53.0" height="24.8" rx="12.1" fill="#FFFFFF" opacity="0.14"/>
+    <g transform="translate(884.0,536.0) scale(1.066)"><path d="M7 3.5h11.5L25 10v18.5a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-23a2 2 0 0 1 2-2z" fill="#C7D2FE" fill-opacity="0.26" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><polyline points="18.5,3.5 18.5,10 25,10" fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.5 17.5L9.5 20.5l3 3M18.5 17.5l3 3-3 3M16.5 16.5l-2 8" fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </g>
+  <text x="949.5" y="527.5" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="16.5" font-weight="700" fill="#0F172A">System Prompts, Commands &amp; Agents</text>
+  <text x="949.5" y="551.5" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="13.2" font-weight="400" fill="#475569">10 language prompts, 4 slash commands, 4 specialist subagents</text>
+  <rect x="1425.4" y="511.5" width="77.6" height="24" rx="12" fill="#E0E7FF" stroke="#A5B4FC" stroke-width="1"/><text x="1464.2" y="527.3" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.8" font-weight="700" fill="#312E81">AUTHORED</text>
+  <rect x="949.5" y="568.5" width="88.0" height="24" rx="6" fill="#E0E7FF" stroke="#A5B4FC" stroke-width="1"/><text x="993.5" y="584.3" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#312E81">10 Prompts</text>
+  <rect x="1045.5" y="568.5" width="88.0" height="24" rx="6" fill="#E0E7FF" stroke="#A5B4FC" stroke-width="1"/><text x="1089.5" y="584.3" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#312E81">4 Commands</text>
+  <rect x="1141.5" y="568.5" width="74.0" height="24" rx="6" fill="#E0E7FF" stroke="#A5B4FC" stroke-width="1"/><text x="1178.5" y="584.3" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#312E81">4 Agents</text>
+  <g>
+    <line x1="838.0" y1="635.0" x2="838.0" y2="687.0" stroke="#4F46E5" stroke-width="2.6" marker-end="url(#arrow_indigo)"/>
+    <rect x="651.5" y="650.0" width="373.0" height="25" rx="12.5" fill="#FFFFFF" stroke="#A5B4FC" stroke-width="1.5" filter="url(#zoneShadow)"/>
+    <text x="838.0" y="666.7" text-anchor="middle" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="11.8" font-weight="700" fill="#312E81">deterministic SHA-256 manifest + frontmatter sync</text>
+  </g>
+  <g>
+    <rect x="131.0" y="690.0" width="1414.0" height="215.0" rx="16" fill="url(#zoneGrad_teal)" stroke="#5EEAD4" stroke-width="1.8" filter="url(#zoneShadow)"/>
+    <rect x="131.0" y="704.0" width="8" height="187.0" rx="4" fill="url(#iconGrad_teal)"/>
+    <rect x="160.0" y="711.0" width="78.6" height="26" rx="8" fill="url(#iconGrad_teal)"/>
+    <text x="199.3" y="728.0" text-anchor="middle" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="11.2" font-weight="800" letter-spacing="0.7" fill="#FFFFFF">LAYER 3</text>
+    <text x="251.6" y="729.5" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="16.5" font-weight="700" fill="#0F172A">Verification &amp; Security Core (Python Stdlib)</text>
+    <text x="1524.0" y="728.5" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="500" fill="#115E59" opacity="0.85">scripts/_lib/  (0 runtime dependencies, 100% branch coverage)</text>
+  </g>
+<rect x="160.0" y="758.0" width="671.5" height="126.0" rx="13" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" filter="url(#cardShadow)"/>
+  <rect x="161.0" y="759.0" width="669.5" height="4" rx="2" fill="url(#iconGrad_teal)"/>
+    <g filter="url(#iconGlow)">
+    <rect x="181.0" y="795.5" width="55.0" height="55.0" rx="13.8" fill="url(#iconGrad_teal)"/>
+    <rect x="182.0" y="796.5" width="53.0" height="24.8" rx="12.1" fill="#FFFFFF" opacity="0.14"/>
+    <g transform="translate(191.4,806.0) scale(1.066)"><rect x="6" y="14" width="20" height="14.5" rx="3.5" fill="#99F6E4" fill-opacity="0.34" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.5 14V9.8a5.5 5.5 0 0 1 11 0V14" fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="20.5" r="2.2" fill="#FFFFFF"/><line x1="16" y1="22.7" x2="16" y2="25.2" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </g>
+  <text x="257.0" y="797.5" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="16.5" font-weight="700" fill="#0F172A">Content Addressing &amp; Atomic State</text>
+  <text x="257.0" y="821.5" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="13.2" font-weight="400" fill="#475569">Per-skill SHA-256 digests, lockfiles, crash-safe tx &amp; snapshots</text>
+  <rect x="718.5" y="781.5" width="92.0" height="24" rx="12" fill="#CCFBF1" stroke="#5EEAD4" stroke-width="1"/><text x="764.5" y="797.3" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.8" font-weight="700" fill="#115E59">STRUCTURAL</text>
+  <rect x="257.0" y="838.5" width="81.0" height="24" rx="6" fill="#CCFBF1" stroke="#5EEAD4" stroke-width="1"/><text x="297.5" y="854.3" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#115E59">digest.py</text>
+  <rect x="346.0" y="838.5" width="95.0" height="24" rx="6" fill="#CCFBF1" stroke="#5EEAD4" stroke-width="1"/><text x="393.5" y="854.3" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#115E59">lockfile.py</text>
+  <rect x="449.0" y="838.5" width="53.0" height="24" rx="6" fill="#CCFBF1" stroke="#5EEAD4" stroke-width="1"/><text x="475.5" y="854.3" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#115E59">tx.py</text>
+  <rect x="510.0" y="838.5" width="95.0" height="24" rx="6" fill="#CCFBF1" stroke="#5EEAD4" stroke-width="1"/><text x="557.5" y="854.3" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#115E59">snapshot.py</text>
+<rect x="852.5" y="758.0" width="671.5" height="126.0" rx="13" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" filter="url(#cardShadow)"/>
+  <rect x="853.5" y="759.0" width="669.5" height="4" rx="2" fill="url(#iconGrad_coral)"/>
+    <g filter="url(#iconGlow)">
+    <rect x="873.5" y="795.5" width="55.0" height="55.0" rx="13.8" fill="url(#iconGrad_coral)"/>
+    <rect x="874.5" y="796.5" width="53.0" height="24.8" rx="12.1" fill="#FFFFFF" opacity="0.14"/>
+    <g transform="translate(884.0,806.0) scale(1.066)"><path d="M16 3.5l10.5 4.2v7.6c0 6.8-4.4 11.4-10.5 13.7-6.1-2.3-10.5-6.9-10.5-13.7V7.7L16 3.5z" fill="#FED7AA" fill-opacity="0.34" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M11.5 16.2l3.1 3.1 6-6.2" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </g>
+  <text x="949.5" y="797.5" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="16.5" font-weight="700" fill="#0F172A">Static Security &amp; Governance Engine</text>
+  <text x="949.5" y="821.5" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="13.2" font-weight="400" fill="#475569">57-rule triage, binary skip, instruction drift &amp; local policy</text>
+  <rect x="1418.2" y="781.5" width="84.8" height="24" rx="12" fill="#FFEDD5" stroke="#FDBA74" stroke-width="1"/><text x="1460.6" y="797.3" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.8" font-weight="700" fill="#7C2D12">HEURISTIC</text>
+  <rect x="949.5" y="838.5" width="95.0" height="24" rx="6" fill="#FFEDD5" stroke="#FDBA74" stroke-width="1"/><text x="997.0" y="854.3" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#7C2D12">analyzer.py</text>
+  <rect x="1052.5" y="838.5" width="74.0" height="24" rx="6" fill="#FFEDD5" stroke="#FDBA74" stroke-width="1"/><text x="1089.5" y="854.3" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#7C2D12">drift.py</text>
+  <rect x="1134.5" y="838.5" width="116.0" height="24" rx="6" fill="#FFEDD5" stroke="#FDBA74" stroke-width="1"/><text x="1192.5" y="854.3" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#7C2D12">policy_file.py</text>
+  <g>
+    <line x1="838.0" y1="905.0" x2="838.0" y2="957.0" stroke="#0D9488" stroke-width="2.6" marker-end="url(#arrow_teal)"/>
+    <rect x="658.5" y="920.0" width="359.0" height="25" rx="12.5" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.5" filter="url(#zoneShadow)"/>
+    <text x="838.0" y="936.7" text-anchor="middle" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="11.8" font-weight="700" fill="#115E59">verified install / audit / SARIF / policy gates</text>
+  </g>
+  <g>
+    <rect x="131.0" y="960.0" width="1414.0" height="215.0" rx="16" fill="url(#zoneGrad_purple)" stroke="#C4B5FD" stroke-width="1.8" filter="url(#zoneShadow)"/>
+    <rect x="131.0" y="974.0" width="8" height="187.0" rx="4" fill="url(#iconGrad_purple)"/>
+    <rect x="160.0" y="981.0" width="78.6" height="26" rx="8" fill="url(#iconGrad_purple)"/>
+    <text x="199.3" y="998.0" text-anchor="middle" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="11.2" font-weight="800" letter-spacing="0.7" fill="#FFFFFF">LAYER 4</text>
+    <text x="251.6" y="999.5" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="16.5" font-weight="700" fill="#0F172A">CLI, Protocol &amp; Supply-Chain Surfaces</text>
+    <text x="1524.0" y="998.5" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="500" fill="#4C1D95" opacity="0.85">src/agtmls/  scripts/agtmls.py  pkg/  SBOM.*.json</text>
+  </g>
+<rect x="160.0" y="1028.0" width="671.5" height="126.0" rx="13" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" filter="url(#cardShadow)"/>
+  <rect x="161.0" y="1029.0" width="669.5" height="4" rx="2" fill="url(#iconGrad_purple)"/>
+    <g filter="url(#iconGlow)">
+    <rect x="181.0" y="1065.5" width="55.0" height="55.0" rx="13.8" fill="url(#iconGrad_purple)"/>
+    <rect x="182.0" y="1066.5" width="53.0" height="24.8" rx="12.1" fill="#FFFFFF" opacity="0.14"/>
+    <g transform="translate(191.4,1076.0) scale(1.066)"><rect x="3.5" y="5" width="25" height="22" rx="3.5" fill="#DDD6FE" fill-opacity="0.26" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><line x1="3.5" y1="10.5" x2="28.5" y2="10.5" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7.2" cy="7.8" r="1" fill="#FFFFFF"/><circle cx="10.5" cy="7.8" r="1" fill="#FFFFFF"/><polyline points="8.5,16 13,19.5 8.5,23" fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><line x1="15.5" y1="23" x2="22.5" y2="23" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </g>
+  <text x="257.0" y="1067.5" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="16.5" font-weight="700" fill="#0F172A">Stdlib CLI, Fleet &amp; Doctor</text>
+  <text x="257.0" y="1091.5" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="13.2" font-weight="400" fill="#475569">Zero-dep CLI: install, verify, audit, fleet, restore, export</text>
+  <rect x="711.3" y="1051.5" width="99.2" height="24" rx="12" fill="#EDE9FE" stroke="#C4B5FD" stroke-width="1"/><text x="760.9" y="1067.3" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.8" font-weight="700" fill="#4C1D95">CLI SURFACE</text>
+  <rect x="257.0" y="1108.5" width="88.0" height="24" rx="6" fill="#EDE9FE" stroke="#C4B5FD" stroke-width="1"/><text x="301.0" y="1124.3" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#4C1D95">agtmls CLI</text>
+  <rect x="353.0" y="1108.5" width="95.0" height="24" rx="6" fill="#EDE9FE" stroke="#C4B5FD" stroke-width="1"/><text x="400.5" y="1124.3" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#4C1D95">fleet SARIF</text>
+  <rect x="456.0" y="1108.5" width="88.0" height="24" rx="6" fill="#EDE9FE" stroke="#C4B5FD" stroke-width="1"/><text x="500.0" y="1124.3" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#4C1D95">13 Exports</text>
+<rect x="852.5" y="1028.0" width="671.5" height="126.0" rx="13" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" filter="url(#cardShadow)"/>
+  <rect x="853.5" y="1029.0" width="669.5" height="4" rx="2" fill="url(#iconGrad_purple)"/>
+    <g filter="url(#iconGlow)">
+    <rect x="873.5" y="1065.5" width="55.0" height="55.0" rx="13.8" fill="url(#iconGrad_purple)"/>
+    <rect x="874.5" y="1066.5" width="53.0" height="24.8" rx="12.1" fill="#FFFFFF" opacity="0.14"/>
+    <g transform="translate(884.0,1076.0) scale(1.066)"><path d="M16 3.5l11.5 6.2v12.6L16 28.5 4.5 22.3V9.7L16 3.5z" fill="#DDD6FE" fill-opacity="0.30" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><polyline points="4.5,9.7 16,16 27.5,9.7" fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><line x1="16" y1="16" x2="16" y2="28.5" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="9.5" r="2" fill="#FFFFFF"/></g>
+  </g>
+  <text x="949.5" y="1067.5" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="16.5" font-weight="700" fill="#0F172A">MCP Server &amp; Supply-Chain Evidence</text>
+  <text x="949.5" y="1091.5" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="13.2" font-weight="400" fill="#475569">SEP-2640 skill:// stdio MCP, CycloneDX 1.7, Sigstore, OCI 1.1</text>
+  <rect x="1396.6" y="1051.5" width="106.4" height="24" rx="12" fill="#EDE9FE" stroke="#C4B5FD" stroke-width="1"/><text x="1449.8" y="1067.3" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.8" font-weight="700" fill="#4C1D95">SUPPLY CHAIN</text>
+  <rect x="949.5" y="1108.5" width="81.0" height="24" rx="6" fill="#EDE9FE" stroke="#C4B5FD" stroke-width="1"/><text x="990.0" y="1124.3" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#4C1D95">serve-mcp</text>
+  <rect x="1038.5" y="1108.5" width="109.0" height="24" rx="6" fill="#EDE9FE" stroke="#C4B5FD" stroke-width="1"/><text x="1093.0" y="1124.3" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#4C1D95">CycloneDX 1.7</text>
+  <rect x="1155.5" y="1108.5" width="102.0" height="24" rx="6" fill="#EDE9FE" stroke="#C4B5FD" stroke-width="1"/><text x="1206.5" y="1124.3" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#4C1D95">Homebrew/Nix</text>
+  <g>
+    <line x1="838.0" y1="1175.0" x2="838.0" y2="1227.0" stroke="#7C3AED" stroke-width="2.6" marker-end="url(#arrow_purple)"/>
+    <rect x="616.5" y="1190.0" width="443.0" height="25" rx="12.5" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="1.5" filter="url(#zoneShadow)"/>
+    <text x="838.0" y="1206.7" text-anchor="middle" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="11.8" font-weight="700" fill="#4C1D95">native workspaces, 7 plugins, 13 exports, polyglot bindings</text>
+  </g>
+  <g>
+    <rect x="131.0" y="1230.0" width="1414.0" height="215.0" rx="16" fill="url(#zoneGrad_slate)" stroke="#94A3B8" stroke-width="1.8" stroke-dasharray="8 5" filter="url(#zoneShadow)"/>
+    <rect x="131.0" y="1244.0" width="8" height="187.0" rx="4" fill="url(#iconGrad_slate)"/>
+    <rect x="160.0" y="1251.0" width="78.6" height="26" rx="8" fill="url(#iconGrad_slate)"/>
+    <text x="199.3" y="1268.0" text-anchor="middle" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="11.2" font-weight="800" letter-spacing="0.7" fill="#FFFFFF">LAYER 5</text>
+    <text x="251.6" y="1269.5" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="16.5" font-weight="700" fill="#0F172A">Agent Runtimes &amp; Polyglot Family Engines</text>
+    <text x="1524.0" y="1268.5" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="500" fill="#0F172A" opacity="0.85">External consumers &amp; lockstep family repositories</text>
+  </g>
+<rect x="160.0" y="1298.0" width="671.5" height="126.0" rx="13" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" filter="url(#cardShadow)"/>
+  <rect x="161.0" y="1299.0" width="669.5" height="4" rx="2" fill="url(#iconGrad_slate)"/>
+    <g filter="url(#iconGlow)">
+    <rect x="181.0" y="1335.5" width="55.0" height="55.0" rx="13.8" fill="url(#iconGrad_slate)"/>
+    <rect x="182.0" y="1336.5" width="53.0" height="24.8" rx="12.1" fill="#FFFFFF" opacity="0.14"/>
+    <g transform="translate(191.4,1346.0) scale(1.066)"><rect x="8" y="8" width="16" height="16" rx="3" fill="#CBD5E1" fill-opacity="0.34" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><rect x="12.5" y="12.5" width="7" height="7" rx="1.2" fill="#FFFFFF"/><path d="M12 3.5V8M20 3.5V8M12 24v4.5M20 24v4.5M3.5 12H8M3.5 20H8M24 12h4.5M24 20h4.5" fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </g>
+  <text x="257.0" y="1337.5" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="16.5" font-weight="700" fill="#0F172A">Native &amp; Plugin Agent Runtimes</text>
+  <text x="257.0" y="1361.5" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="13.2" font-weight="400" fill="#475569">Claude Code, OpenAI Codex, Antigravity, Aider, Cursor, Gemini</text>
+  <rect x="725.7" y="1321.5" width="84.8" height="24" rx="12" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1"/><text x="768.1" y="1337.3" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.8" font-weight="700" fill="#0F172A">CONSUMERS</text>
+  <rect x="257.0" y="1378.5" width="74.0" height="24" rx="6" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1"/><text x="294.0" y="1394.3" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#0F172A">4 Native</text>
+  <rect x="339.0" y="1378.5" width="81.0" height="24" rx="6" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1"/><text x="379.5" y="1394.3" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#0F172A">7 Plugins</text>
+  <rect x="428.0" y="1378.5" width="88.0" height="24" rx="6" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1"/><text x="472.0" y="1394.3" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#0F172A">13 Targets</text>
+<rect x="852.5" y="1298.0" width="671.5" height="126.0" rx="13" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" filter="url(#cardShadow)"/>
+  <rect x="853.5" y="1299.0" width="669.5" height="4" rx="2" fill="url(#iconGrad_amber)"/>
+    <g filter="url(#iconGlow)">
+    <rect x="873.5" y="1335.5" width="55.0" height="55.0" rx="13.8" fill="url(#iconGrad_amber)"/>
+    <rect x="874.5" y="1336.5" width="53.0" height="24.8" rx="12.1" fill="#FFFFFF" opacity="0.14"/>
+    <g transform="translate(884.0,1346.0) scale(1.066)"><circle cx="16" cy="16" r="12" fill="#FDE68A" fill-opacity="0.28" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="16" cy="16" rx="5.5" ry="12" fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><line x1="4" y1="16" x2="28" y2="16" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 10h19M6.5 22h19" fill="none" stroke="#FFFFFF" stroke-width="1.5" opacity="0.75"/></g>
+  </g>
+  <text x="949.5" y="1337.5" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="16.5" font-weight="700" fill="#0F172A">AgtMLS Polyglot Family (Rust / WASM / CI)</text>
+  <text x="949.5" y="1361.5" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="13.2" font-weight="400" fill="#475569">agtmls-core (Rust), agtmls-wasm, action, lsp, mcp, scorecard</text>
+  <rect x="1432.6" y="1321.5" width="70.4" height="24" rx="12" fill="#FEF3C7" stroke="#FCD34D" stroke-width="1"/><text x="1467.8" y="1337.3" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.8" font-weight="700" fill="#78350F">8 REPOS</text>
+  <rect x="949.5" y="1378.5" width="67.0" height="24" rx="6" fill="#FEF3C7" stroke="#FCD34D" stroke-width="1"/><text x="983.0" y="1394.3" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#78350F">Rust L5</text>
+  <rect x="1024.5" y="1378.5" width="46.0" height="24" rx="6" fill="#FEF3C7" stroke="#FCD34D" stroke-width="1"/><text x="1047.5" y="1394.3" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#78350F">WASM</text>
+  <rect x="1078.5" y="1378.5" width="60.0" height="24" rx="6" fill="#FEF3C7" stroke="#FCD34D" stroke-width="1"/><text x="1108.5" y="1394.3" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#78350F">Action</text>
+  <rect x="1146.5" y="1378.5" width="67.0" height="24" rx="6" fill="#FEF3C7" stroke="#FCD34D" stroke-width="1"/><text x="1180.0" y="1394.3" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#78350F">LSP/MCP</text>
+<g clip-path="url(#canvasClip)"><rect x="0" y="1479" width="1600" height="55" fill="#FFFFFF"/></g>
+  <line x1="1" y1="1479" x2="1599" y2="1479" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="55.0" y="1499.5" width="14" height="14" rx="4" fill="url(#iconGrad_blue)"/>
+  <text x="77.0" y="1511.0" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="12.8" font-weight="600" fill="#334155">Normative Spec</text>
+  <rect x="204.6" y="1499.5" width="14" height="14" rx="4" fill="url(#iconGrad_indigo)"/>
+  <text x="226.6" y="1511.0" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="12.8" font-weight="600" fill="#334155">Authored Registry</text>
+  <rect x="376.4" y="1499.5" width="14" height="14" rx="4" fill="url(#iconGrad_teal)"/>
+  <text x="398.4" y="1511.0" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="12.8" font-weight="600" fill="#334155">Structural Integrity</text>
+  <rect x="570.4" y="1499.5" width="14" height="14" rx="4" fill="url(#iconGrad_coral)"/>
+  <text x="592.4" y="1511.0" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="12.8" font-weight="600" fill="#334155">Security Triage</text>
+  <rect x="727.4" y="1499.5" width="14" height="14" rx="4" fill="url(#iconGrad_purple)"/>
+  <text x="749.4" y="1511.0" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="12.8" font-weight="600" fill="#334155">Delivery &amp; Evidence</text>
+  <rect x="914.0" y="1499.5" width="14" height="14" rx="4" fill="url(#iconGrad_slate)"/>
+  <text x="936.0" y="1511.0" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="12.8" font-weight="600" fill="#334155">Runtimes &amp; Family</text>
+  <text x="1545" y="1511.0" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="500" fill="#64748B">AgtMLS  |  Dual-Licensed Apache-2.0 OR MIT</text>
+</svg>
