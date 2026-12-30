@@ -2408,6 +2408,7 @@ export type CdnPath =
   | "oxml/v1/og/home.avif"
   | "oxml/v1/og/home.png"
   | "oxml/v1/og/home.webp"
+  | "oxmllib.github.io/v1/images/demo-0.0.22.png"
   | "pacs008/favicon.ico"
   | "pacs008/v1/favicon.ico"
   | "pacs008/v1/github/github-pacs008.avif"
@@ -4200,6 +4201,11 @@ export type CdnPath =
   | "publications/v1/icons/512x512.png"
   | "publications/v1/logos/publications.png"
   | "publications/v1/logos/publications.svg"
+  | "pumkinraidapp/v1/images/phantom-0.0.9.png"
+  | "pumkinraidapp/v1/images/pumpkin1-0.0.9.png"
+  | "pumkinraidapp/v1/images/pumpkin2-0.0.9.png"
+  | "pumkinraidapp/v1/images/pumpkin3-0.0.9.png"
+  | "pumkinraidapp/v1/logos/pumkinraidapp.svg"
   | "pythondev/favicon.ico"
   | "pythondev/v1/banners/banner-pythondev.svg"
   | "pythondev/v1/favicon.ico"
@@ -7949,6 +7955,9 @@ export type CdnPath =
   | "stratos/v1/logos/stratos.svg"
   | "stratos/v1/logos/stratos.webp"
   | "stratos/v1/titles/title-stratos.svg"
+  | "swiftcore/v1/logos/swiftcore.svg"
+  | "swiftcoregames/v1/logos/swiftcoregames.svg"
+  | "swiftcorewave/v1/logos/swiftcorewave.svg"
   | "talkwave/favicon.ico"
   | "talkwave/v1/banners/banner-talkwave.svg"
   | "talkwave/v1/favicon.ico"
@@ -8092,7 +8101,7 @@ export type CdnPath =
   | "xtasks/v1/titles/title-xtasks.svg";
 
 /** All project namespaces */
-export type CdnProject = "acmt001" | "agtmls" | "akande" | "alienstudio" | "askiso" | "audioanalyser" | "audiotextpro" | "audiowave" | "bankingonai" | "bankingoncloudnative" | "bankingonquantum" | "bankstatementparser" | "beonux" | "beonux-icons" | "beonux-shell" | "camt053" | "cloudcdn" | "cmn" | "common" | "config" | "corral" | "crypto-service" | "cs50x" | "dotfiles" | "draft" | "dtt" | "euxis" | "frontmatter-gen" | "hsh" | "html-generator" | "http-handle" | "iceunit" | "inclusio" | "jspassgen" | "kaishi" | "kyberlib" | "l90s" | "langweave" | "libmake" | "libyml" | "llamadev" | "maccfg" | "makiniri" | "mdx-gen" | "metadata-gen" | "mini-functions" | "nalufx" | "neferankh" | "noyalib" | "nucleusflow" | "open-sans" | "oxml" | "pacs008" | "pain001" | "pain001-fast" | "pain001-loader-mt101" | "pain001-loader-xlsx" | "pain001-lsp" | "pain001-mcp" | "pain001-mockbank" | "pain001-plugin-template" | "pain001-sdk-cpp" | "pain001-sdk-dotnet" | "pain001-sdk-go" | "pain001-sdk-java" | "pain001-sdk-rust" | "pain001-web" | "password-generator-pro" | "pipelines" | "pm2md" | "publications" | "pythondev" | "qrc" | "raidhos" | "rlg" | "rousseau" | "routefinder" | "rssgen" | "rustdev" | "sebastienrousseau" | "serde_yml" | "shokunin" | "sinewavegenerator" | "sitemap-gen" | "skeletonic" | "standards" | "static-site-generator" | "staticdatagen" | "staticrux" | "staticweaver" | "stocks" | "stratos" | "talkwave" | "tunnelward" | "uon" | "vrd" | "whitecollarboxingtraining" | "wiserone" | "xtasks";
+export type CdnProject = "acmt001" | "agtmls" | "akande" | "alienstudio" | "askiso" | "audioanalyser" | "audiotextpro" | "audiowave" | "bankingonai" | "bankingoncloudnative" | "bankingonquantum" | "bankstatementparser" | "beonux" | "beonux-icons" | "beonux-shell" | "camt053" | "cloudcdn" | "cmn" | "common" | "config" | "corral" | "crypto-service" | "cs50x" | "dotfiles" | "draft" | "dtt" | "euxis" | "frontmatter-gen" | "hsh" | "html-generator" | "http-handle" | "iceunit" | "inclusio" | "jspassgen" | "kaishi" | "kyberlib" | "l90s" | "langweave" | "libmake" | "libyml" | "llamadev" | "maccfg" | "makiniri" | "mdx-gen" | "metadata-gen" | "mini-functions" | "nalufx" | "neferankh" | "noyalib" | "nucleusflow" | "open-sans" | "oxml" | "oxmllib.github.io" | "pacs008" | "pain001" | "pain001-fast" | "pain001-loader-mt101" | "pain001-loader-xlsx" | "pain001-lsp" | "pain001-mcp" | "pain001-mockbank" | "pain001-plugin-template" | "pain001-sdk-cpp" | "pain001-sdk-dotnet" | "pain001-sdk-go" | "pain001-sdk-java" | "pain001-sdk-rust" | "pain001-web" | "password-generator-pro" | "pipelines" | "pm2md" | "publications" | "pumkinraidapp" | "pythondev" | "qrc" | "raidhos" | "rlg" | "rousseau" | "routefinder" | "rssgen" | "rustdev" | "sebastienrousseau" | "serde_yml" | "shokunin" | "sinewavegenerator" | "sitemap-gen" | "skeletonic" | "standards" | "static-site-generator" | "staticdatagen" | "staticrux" | "staticweaver" | "stocks" | "stratos" | "swiftcore" | "swiftcoregames" | "swiftcorewave" | "talkwave" | "tunnelward" | "uon" | "vrd" | "whitecollarboxingtraining" | "wiserone" | "xtasks";
 
 /** All available formats */
 export type CdnFormat = "avif" | "ico" | "png" | "svg" | "webp";

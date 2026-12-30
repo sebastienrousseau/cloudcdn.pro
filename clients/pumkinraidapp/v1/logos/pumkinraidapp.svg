@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="PumkinRaidApp logo">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#1E1B4B"/>
+    </linearGradient>
+    <linearGradient id="pumpkin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FB923C"/>
+      <stop offset="100%" stop-color="#EA580C"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#sky)"/>
+  <circle cx="92" cy="30" r="14" fill="#BAE6FD"/>
+  <circle cx="98" cy="26" r="12" fill="#121833"/>
+  <rect x="59" y="34" width="10" height="16" rx="4" fill="#22C55E"/>
+  <ellipse cx="48" cy="74" rx="22" ry="26" fill="#EA580C"/>
+  <ellipse cx="80" cy="74" rx="22" ry="26" fill="#EA580C"/>
+  <ellipse cx="64" cy="74" rx="20" ry="28" fill="url(#pumpkin)"/>
+  <polygon points="48,66 58,66 53,58" fill="#FEF08A"/>
+  <polygon points="70,66 80,66 75,58" fill="#FEF08A"/>
+  <path d="M48 80 Q64 92 80 80" stroke="#FEF08A" stroke-width="5" stroke-linecap="round" fill="none"/>
+</svg>
