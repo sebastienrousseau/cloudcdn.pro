@@ -22,6 +22,14 @@ into the *sprints* used during development.
 - **Swift packages**: a logo and a README demo each for `swiftcore`, `swiftcoregames` and `swiftcorewave`.
 - **README demos for the oxml family**: `demo-0.0.22` for `oxml-cli`, `oxml-json`, `oxml-lsp`, `oxml-mcp`, `oxml-wasm`, `xmlschema` and `oxmllib.github.io`.
 
+### Security
+
+- **minimatch 11.0.25 or later** (GHSA-p9q2-3w37-w9wr), a development dependency. An older version can no longer be installed.
+
+### Changed
+
+- Wrangler, Playwright, SimpleWebAuthn, the MCP SDK and the pinned CI actions are up to date.
+
 ## [0.0.47] - 2026-12-26
 
 ### Added
