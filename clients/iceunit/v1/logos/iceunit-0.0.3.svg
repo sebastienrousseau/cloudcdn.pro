@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-labelledby="t">
+  <title id="t">iceunit</title>
+  <!-- SPDX-FileCopyrightText: 2026 Sebastien Rousseau
+       SPDX-License-Identifier: Apache-2.0 OR MIT
+       Faceted triple ice-crystal glyph (Noun Project Pro icon #2332436)
+       set on an obsidian rounded tile with a glacial cyan-to-indigo ramp. -->
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#131926"/>
+      <stop offset="1" stop-color="#0B0E14"/>
+    </linearGradient>
+    <linearGradient id="ice" x1="96" y1="72" x2="416" y2="440" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#BAE6FD"/>
+      <stop offset="0.52" stop-color="#38BDF8"/>
+      <stop offset="1" stop-color="#818CF8"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#tile)"/>
+  <rect x="4" y="4" width="504" height="504" rx="108" fill="none" stroke="#38BDF8" stroke-opacity="0.22" stroke-width="8"/>
+  <g transform="translate(88, 88) scale(0.09333333)">
+    <path fill="url(#ice)" d="m3600 1092h-916.88l-208.12 208.01v-479.59l-675-675-675 675v1241l-170.44-170.55h-954.56v954.56l608.29 608.29h318.15l-701.44-701.21v-556.88l900 900v358.88h225v-2540.9l393.75-393.75v2934.7h112.5v-2934.7l393.75 393.75v2540.9h225v-245.36l1125-1162.6zm-3295.5 1024.2h556.88l263.59 263.47v556.88zm2471.6-799.2h519.3l-820.46 858.04v-556.88zm-301.16 1574v-556.88l900-937.57v556.88z"/>
+  </g>
+</svg>

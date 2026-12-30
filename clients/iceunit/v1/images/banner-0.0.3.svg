@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" fill="none">
+  <rect width="1280" height="640" rx="16" fill="#0B0E14"/>
+  <defs>
+    <linearGradient id="barGrad" x1="0" y1="0" x2="1280" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="55%" stop-color="#818CF8"/>
+      <stop offset="100%" stop-color="#EE6FF8"/>
+    </linearGradient>
+    <linearGradient id="progGrad" x1="64" y1="119" x2="176" y2="119" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="55%" stop-color="#818CF8"/>
+      <stop offset="100%" stop-color="#EE6FF8"/>
+    </linearGradient>
+    <linearGradient id="wordGrad" x1="114" y1="0" x2="365" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="44%" stop-color="#F8FAFC"/>
+      <stop offset="46%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="96" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#172033"/>
+      <stop offset="1" stop-color="#0F1522"/>
+    </linearGradient>
+    <linearGradient id="ice" x1="16" y1="12" x2="80" y2="84" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#BAE6FD"/>
+      <stop offset="0.52" stop-color="#38BDF8"/>
+      <stop offset="1" stop-color="#818CF8"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Left Section: MacBook Air 2020 TUI Preview -->
+  <g transform="translate(52, 152) scale(1.76)">
+    <rect x="40" y="20" width="240" height="145" rx="8" fill="#131926" stroke="#334155" stroke-width="2"/>
+    <rect x="52" y="30" width="216" height="120" rx="4" fill="#0B0E14"/>
+    <text x="64" y="54" font-family="monospace" font-size="7.5" fill="#7DD3FC" font-weight="bold">$ bash install.sh</text>
+    <text x="64" y="69" font-family="monospace" font-size="6.8" fill="#34D399">✓ System Initialization</text>
+    <text x="64" y="81" font-family="monospace" font-size="6.8" fill="#34D399">✓ Thermal Setup (mbpfan)</text>
+    <text x="64" y="93" font-family="monospace" font-size="6.8" fill="#34D399">✓ Wi-Fi BCM4377b + iwd</text>
+    <text x="64" y="105" font-family="monospace" font-size="6.8" fill="#34D399">✓ TLP + tlp-pd Power</text>
+    <path d="M 64 119 L 210 119" stroke="#1E293B" stroke-width="4" stroke-linecap="round"/>
+    <path d="M 64 119 L 176 119" stroke="url(#progGrad)" stroke-width="4" stroke-linecap="round"/>
+    <text x="64" y="133" font-family="monospace" font-size="6.8" fill="#C4B5FD">Installing Niri + Dux Shell...</text>
+    <path d="M24 165 Q24 178 40 178 H280 Q296 178 296 165" fill="#131926" stroke="#334155" stroke-width="2"/>
+    <circle cx="160" cy="172" r="3" fill="#475569"/>
+  </g>
+
+  <!-- Right Section: Ice Crystals Emblem & Hook -->
+  <g transform="translate(596, 148)">
+    <g transform="translate(0, 0)">
+      <rect width="92" height="92" rx="20" fill="url(#tile)" stroke="#38BDF8" stroke-opacity="0.3" stroke-width="1.5"/>
+      <g transform="translate(15, 15) scale(0.01722222)">
+        <path fill="url(#ice)" d="m3600 1092h-916.88l-208.12 208.01v-479.59l-675-675-675 675v1241l-170.44-170.55h-954.56v954.56l608.29 608.29h318.15l-701.44-701.21v-556.88l900 900v358.88h225v-2540.9l393.75-393.75v2934.7h112.5v-2934.7l393.75 393.75v2540.9h225v-245.36l1125-1162.6zm-3295.5 1024.2h556.88l263.59 263.47v556.88zm2471.6-799.2h519.3l-820.46 858.04v-556.88zm-301.16 1574v-556.88l900-937.57v556.88z"/>
+      </g>
+      <text x="114" y="68" font-family="system-ui, -apple-system, sans-serif" font-size="74" font-weight="800" fill="#F8FAFC">iceunit</text>
+    </g>
+
+    <text y="152" font-family="system-ui, -apple-system, sans-serif" font-size="35" font-weight="700" fill="#FFFFFF">CachyOS + Niri + Dux Shell</text>
+    <text y="196" font-family="system-ui, -apple-system, sans-serif" font-size="31" font-weight="600" fill="#94A3B8">for T2 MacBook Air 2020 (Intel)</text>
+    <text y="246" font-family="system-ui, -apple-system, sans-serif" font-size="20.5" font-weight="400" fill="#CBD5E1">T2 hardware fixes, 5 GHz iwd Wi-Fi &amp; 1.6x Retina Wayland.</text>
+
+    <g transform="translate(0, 286)">
+      <rect width="166" height="40" rx="20" fill="#1E293B"/>
+      <text x="83" y="26" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13.5" font-weight="bold" fill="#34D399">THERMAL SAFE</text>
+
+      <rect x="182" width="166" height="40" rx="20" fill="#1E293B"/>
+      <text x="265" y="26" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13.5" font-weight="bold" fill="#38BDF8">BCM4377B + IWD</text>
+
+      <rect x="364" width="186" height="40" rx="20" fill="#1E293B"/>
+      <text x="457" y="26" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13.5" font-weight="bold" fill="#C4B5FD">NIRI + DUX SHELL</text>
+    </g>
+  </g>
+
+  <rect y="630" width="1280" height="10" fill="url(#barGrad)"/>
+</svg>
