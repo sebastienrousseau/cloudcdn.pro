@@ -19200,12 +19200,28 @@
     "size": 40072
   },
   {
+    "name": "demo-0.0.22.avif",
+    "path": "oxmllib.github.io/v1/images/demo-0.0.22.avif",
+    "project": "oxmllib.github.io",
+    "category": "images",
+    "format": "avif",
+    "size": 39473
+  },
+  {
     "name": "demo-0.0.22.png",
     "path": "oxmllib.github.io/v1/images/demo-0.0.22.png",
     "project": "oxmllib.github.io",
     "category": "images",
     "format": "png",
     "size": 362381
+  },
+  {
+    "name": "demo-0.0.22.webp",
+    "path": "oxmllib.github.io/v1/images/demo-0.0.22.webp",
+    "project": "oxmllib.github.io",
+    "category": "images",
+    "format": "webp",
+    "size": 51056
   },
   {
     "name": "favicon.ico",
@@ -33544,12 +33560,52 @@
     "size": 115976
   },
   {
+    "name": "background-wide-0.0.9.avif",
+    "path": "pumkinraidapp/v1/images/background-wide-0.0.9.avif",
+    "project": "pumkinraidapp",
+    "category": "images",
+    "format": "avif",
+    "size": 57958
+  },
+  {
+    "name": "background-wide-0.0.9.webp",
+    "path": "pumkinraidapp/v1/images/background-wide-0.0.9.webp",
+    "project": "pumkinraidapp",
+    "category": "images",
+    "format": "webp",
+    "size": 65530
+  },
+  {
+    "name": "phantom-0.0.9.avif",
+    "path": "pumkinraidapp/v1/images/phantom-0.0.9.avif",
+    "project": "pumkinraidapp",
+    "category": "images",
+    "format": "avif",
+    "size": 4530
+  },
+  {
     "name": "phantom-0.0.9.png",
     "path": "pumkinraidapp/v1/images/phantom-0.0.9.png",
     "project": "pumkinraidapp",
     "category": "images",
     "format": "png",
     "size": 18856
+  },
+  {
+    "name": "phantom-0.0.9.webp",
+    "path": "pumkinraidapp/v1/images/phantom-0.0.9.webp",
+    "project": "pumkinraidapp",
+    "category": "images",
+    "format": "webp",
+    "size": 8598
+  },
+  {
+    "name": "pumpkin1-0.0.9.avif",
+    "path": "pumkinraidapp/v1/images/pumpkin1-0.0.9.avif",
+    "project": "pumkinraidapp",
+    "category": "images",
+    "format": "avif",
+    "size": 2199
   },
   {
     "name": "pumpkin1-0.0.9.png",
@@ -33560,6 +33616,22 @@
     "size": 8180
   },
   {
+    "name": "pumpkin1-0.0.9.webp",
+    "path": "pumkinraidapp/v1/images/pumpkin1-0.0.9.webp",
+    "project": "pumkinraidapp",
+    "category": "images",
+    "format": "webp",
+    "size": 2160
+  },
+  {
+    "name": "pumpkin2-0.0.9.avif",
+    "path": "pumkinraidapp/v1/images/pumpkin2-0.0.9.avif",
+    "project": "pumkinraidapp",
+    "category": "images",
+    "format": "avif",
+    "size": 2879
+  },
+  {
     "name": "pumpkin2-0.0.9.png",
     "path": "pumkinraidapp/v1/images/pumpkin2-0.0.9.png",
     "project": "pumkinraidapp",
@@ -33568,12 +33640,36 @@
     "size": 13653
   },
   {
+    "name": "pumpkin2-0.0.9.webp",
+    "path": "pumkinraidapp/v1/images/pumpkin2-0.0.9.webp",
+    "project": "pumkinraidapp",
+    "category": "images",
+    "format": "webp",
+    "size": 4636
+  },
+  {
+    "name": "pumpkin3-0.0.9.avif",
+    "path": "pumkinraidapp/v1/images/pumpkin3-0.0.9.avif",
+    "project": "pumkinraidapp",
+    "category": "images",
+    "format": "avif",
+    "size": 3137
+  },
+  {
     "name": "pumpkin3-0.0.9.png",
     "path": "pumkinraidapp/v1/images/pumpkin3-0.0.9.png",
     "project": "pumkinraidapp",
     "category": "images",
     "format": "png",
     "size": 16864
+  },
+  {
+    "name": "pumpkin3-0.0.9.webp",
+    "path": "pumkinraidapp/v1/images/pumpkin3-0.0.9.webp",
+    "project": "pumkinraidapp",
+    "category": "images",
+    "format": "webp",
+    "size": 5644
   },
   {
     "name": "pumkinraidapp.svg",
