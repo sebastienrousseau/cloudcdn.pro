@@ -18,6 +18,7 @@ into the *sprints* used during development.
 - **Profile drawings at `/live/<set>/<name>.svg`**: the banners and cards on the GitHub and Gitea profile pages of `sebastienrousseau` and `beonux`. The route reads them from their repositories, tries again when GitHub's file server fails, then uses a second source, then the last copy that worked. `live` is now a reserved name.
 - **Smaller beonux-shell pictures**: `demo-1200-0.0.1.webp` and `desktop-1600-0.0.1.webp`. GitHub's image proxy refuses the full-size files.
 - **README demo for rlg**: `rlg/v1/images/demo-0.0.24.gif`. The README served it from raw.githubusercontent.com.
+- **README demo for qrc**: `qrc/v1/images/demo-0.0.9.gif`, a recording of the program at work.
 - **PumkinRaidApp pictures**: the logo, `images/demo-0.0.9.gif` and the five game pictures its README and pages show.
 - **Swift packages**: a logo and a README demo each for `swiftcore`, `swiftcoregames` and `swiftcorewave`.
 - **README demos for the oxml family**: `demo-0.0.22` for `oxml-cli`, `oxml-json`, `oxml-lsp`, `oxml-mcp`, `oxml-wasm`, `xmlschema` and `oxmllib.github.io`.
@@ -25,6 +26,7 @@ into the *sprints* used during development.
 ### Security
 
 - **minimatch 11.0.25 or later** (GHSA-p9q2-3w37-w9wr), a development dependency. An older version can no longer be installed.
+- **ws 8.23.4 or later** (GHSA-rx28-c24h-x234, GHSA-w7p6-25gg-jppr, GHSA-8862-65x6-997w, GHSA-25qv-j4h4-x525), which the development tool wrangler brings. An older version can no longer be installed.
 
 ### Changed
 
